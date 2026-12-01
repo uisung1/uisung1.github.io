@@ -455,7 +455,7 @@
   .mapbox { width: 100%; max-height: 100%; display: flex; flex-direction: column; }
   .mapwrap { padding: 5px 6px 0; background: #1b2029; display: flex; justify-content: center; }
   .mapwrap canvas {
-    display: block; width: min(100%, 340px); height: auto;
+    display: block; width: min(100%, 380px); height: auto;
     image-rendering: pixelated;
     border: 1px solid #4a4030;
   }
@@ -1085,10 +1085,10 @@ const TOWN_DEFS = {
     world: { x: 33, y: 20 }, exitTo: { tx: 33, ty: 19, dir: 'up' },
     spawn: { tx: 9, ty: 9, dir: 'up' },
     buildings: [
-      { t: 'house', x: 1, y: 3, w: 4, h: 3, roof: '#b9743c', wall: '#e9d3a2' },
-      { t: 'house', x: 15, y: 3, w: 4, h: 3, roof: '#a2553a', wall: '#e9d3a2' },
-      { t: 'house', x: 1, y: 7, w: 3, h: 3, roof: '#b9743c', wall: '#e9d3a2' },
-      { t: 'house', x: 16, y: 7, w: 3, h: 3, roof: '#a2553a', wall: '#e9d3a2' },
+      { t: 'house', x: 1, y: 3, w: 4, h: 3, roof: '#b9743c', wall: '#e9d3a2', flat: true },
+      { t: 'house', x: 15, y: 3, w: 4, h: 3, roof: '#a2553a', wall: '#e9d3a2', flat: true },
+      { t: 'house', x: 1, y: 7, w: 3, h: 3, roof: '#b9743c', wall: '#e9d3a2', flat: true },
+      { t: 'house', x: 16, y: 7, w: 3, h: 3, roof: '#a2553a', wall: '#e9d3a2', flat: true },
       { t: 'tent', x: 7, y: 3, w: 3, h: 2 },
       { t: 'well', x: 9, y: 5, w: 2, h: 2 },
       { t: 'cactus', x: 5, y: 5 }, { t: 'cactus', x: 14, y: 5 },
@@ -1101,8 +1101,8 @@ const TOWN_DEFS = {
     world: { x: 24, y: 8 }, exitTo: { tx: 24, ty: 9, dir: 'down' },
     spawn: { tx: 9, ty: 10, dir: 'up' },
     buildings: [
-      { t: 'house', x: 2, y: 4, w: 4, h: 3, roof: '#9c5a3a', wall: '#d8b98a' },
-      { t: 'house', x: 14, y: 4, w: 4, h: 3, roof: '#7a6a4a', wall: '#d8b98a' },
+      { t: 'house', x: 2, y: 4, w: 4, h: 3, roof: '#9c5a3a', wall: '#d8b98a', flat: true },
+      { t: 'house', x: 14, y: 4, w: 4, h: 3, roof: '#7a6a4a', wall: '#d8b98a', flat: true },
       { t: 'mine', x: 8, y: 2, w: 4, h: 2 },
       { t: 'stall', x: 2, y: 10, w: 3, h: 2, aw: '#b07f4a' },
       { t: 'crate', x: 12, y: 8 }, { t: 'crate', x: 13, y: 9 },
@@ -1116,12 +1116,12 @@ const TOWN_DEFS = {
     world: { x: 21, y: 15 }, exitTo: { tx: 21, ty: 16, dir: 'down' },
     spawn: { tx: 9, ty: 11, dir: 'up' },
     buildings: [
-      { t: 'castle', x: 6, y: 2, w: 8, h: 4 },
+      { t: 'castle', x: 6, y: 3, w: 8, h: 4 },
       { t: 'house', x: 1, y: 7, w: 4, h: 3, roof: '#a8433a', wall: '#f2e8ce' },
       { t: 'house', x: 15, y: 7, w: 4, h: 3, roof: '#3f5f9c', wall: '#f2e8ce' },
       { t: 'stall', x: 2, y: 10, w: 3, h: 2, aw: '#a8433a' },
       { t: 'stall', x: 15, y: 10, w: 3, h: 2, aw: '#3f5f9c' },
-      { t: 'fountain', x: 9, y: 6, w: 2, h: 2 },
+      { t: 'fountain', x: 9, y: 7, w: 2, h: 2 },
       { t: 'statue', x: 5, y: 6 }, { t: 'statue', x: 14, y: 6 },
       { t: 'banner', x: 6, y: 8 }, { t: 'banner', x: 13, y: 8 },
       { t: 'barrel', x: 4, y: 11 }
@@ -1132,7 +1132,7 @@ const TOWN_DEFS = {
     world: { x: 34, y: 5 }, exitTo: { tx: 34, ty: 6, dir: 'down' },
     spawn: { tx: 9, ty: 10, dir: 'up' },
     buildings: [
-      { t: 'tower', x: 7, y: 2, w: 6, h: 4 },
+      { t: 'tower', x: 7, y: 3, w: 6, h: 4 },
       { t: 'house', x: 1, y: 6, w: 3, h: 3, roof: '#7a5ac0', wall: '#e8e0ff' },
       { t: 'house', x: 16, y: 6, w: 3, h: 3, roof: '#4f6fc0', wall: '#e8e0ff' },
       { t: 'crystal', x: 4, y: 4 }, { t: 'crystal', x: 15, y: 4 },
@@ -1164,9 +1164,9 @@ const NPCS = [
 
   { id: 'smith', map: 'capital', kind: 'smith', tx: 5, ty: 9, name: '대장장이 쇠돌', hat: 'band', hair: '#3b2a1e', cloth: '#5c6b7a', prop: 'hammer' },
   { id: 'cook', map: 'capital', kind: 'cook', tx: 14, ty: 9, name: '요리사 보글', hat: 'chef', hair: '#5a4028', cloth: '#f0ead8', prop: 'ladle' },
-  { id: 'steward', map: 'capital', kind: 'steward', tx: 11, ty: 6, name: '왕실 시종장 시온', hat: 'plume', hair: '#8a8070', cloth: '#3f5f9c', prop: 'scroll' },
+  { id: 'steward', map: 'capital', kind: 'steward', tx: 11, ty: 7, name: '왕실 시종장 시온', hat: 'plume', hair: '#8a8070', cloth: '#3f5f9c', prop: 'scroll' },
 
-  { id: 'mage', map: 'magic', kind: 'mage', tx: 9, ty: 6, name: '마법 스승 별', hat: 'wizard', hair: '#e8e8f0', cloth: '#5b4a9c', prop: 'staff' },
+  { id: 'mage', map: 'magic', kind: 'mage', tx: 9, ty: 7, name: '마법 스승 별', hat: 'wizard', hair: '#e8e8f0', cloth: '#5b4a9c', prop: 'staff' },
   { id: 'alchemist', map: 'magic', kind: 'alchemist', tx: 4, ty: 9, name: '연금술사 라벤', hat: 'hood', hair: '#3f8f88', cloth: '#3f8f88', prop: 'flask' },
   { id: 'runescribe', map: 'magic', kind: 'runescribe', tx: 15, ty: 9, name: '룬 학자 글자', hat: 'circlet', hair: '#b8b8d0', cloth: '#4a4a8a', prop: 'book' },
 
@@ -1941,6 +1941,42 @@ function landmarkTile(g, sx, sy, pal, ch) {
 }
 
 /* ---------- 오브젝트 ---------- */
+function drawFlatHouse(g, o, pal) {
+  const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
+  const wall = o.wall || pal.wall;
+  const wallD = shade(wall, -0.16);
+  const roof = o.roof || '#c99a5a';
+  /* 벽 */
+  R(g, x + 2, y + 12, w - 4, h - 14, wall);
+  R(g, x + 2, y + 12, w - 4, 2, shade(wall, 0.12));
+  for (let yy = y + 16; yy < y + h - 4; yy += 7) R(g, x + 2, yy, w - 4, 1, wallD);
+  R(g, x + 2, y + h - 4, w - 4, 2, shade(wall, -0.22));
+  /* 평지붕 */
+  R(g, x + 1, y + 4, w - 2, 10, roof);
+  R(g, x + 1, y + 4, w - 2, 2, shade(roof, 0.16));
+  R(g, x + 1, y + 12, w - 2, 2, shade(roof, -0.2));
+  R(g, x + 1, y + 2, w - 2, 3, shade(wall, 0.08));
+  for (let xx = x + 4; xx < x + w - 4; xx += 6) R(g, xx, y + 2, 3, 2, wall);
+  /* 옥상 장식 */
+  R(g, x + 7, y, 5, 3, '#b9884f');
+  R(g, x + 8, y - 1, 3, 2, '#7fc264');
+  R(g, x + w - 14, y + 1, 4, 2, '#a5763f');
+  /* 문 */
+  const dx = x + Math.round(w / 2 - 5);
+  R(g, dx - 1, y + h - 15, 12, 13, '#5a3a1a');
+  R(g, dx, y + h - 14, 10, 12, '#8a5a33');
+  R(g, dx + 1, y + h - 13, 8, 10, '#a5763f');
+  R(g, dx + 7, y + h - 9, 1, 2, '#f2c14e');
+  /* 창 */
+  for (const wx of [x + 5, x + w - 11]) {
+    R(g, wx - 1, y + 18, 7, 8, '#5a3a1a');
+    R(g, wx, y + 19, 5, 6, '#4a6a9a');
+    R(g, wx, y + 19, 5, 2, '#8fb0d8');
+  }
+  /* 천장 덮개 */
+  R(g, x + w / 2 - 6, y + 12, 12, 2, shade(roof, -0.3));
+}
+
 function drawHouse(g, o, pal) {
   const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
   const wall = o.wall || pal.wall;
@@ -2004,60 +2040,117 @@ function drawHouse(g, o, pal) {
   }
 }
 
-function drawCastle(g, o, pal) {
+function drawCastle(g, o) {
   const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
-  R(g, x + 4, y + 16, w - 8, h - 16, '#e8ddc4');
-  R(g, x + 4, y + 16, w - 8, 2, '#f6ecd8');
-  for (let i = 0; i < 8; i++) R(g, x + 8 + i * 12, y + 12, 6, 4, '#d8ccb0');
-  /* 탑 */
-  for (const tx of [x + 2, x + w - 18]) {
-    R(g, tx, y + 6, 16, h - 6, '#e2d5b8');
-    R(g, tx, y + 6, 16, 2, '#f4e8d0');
-    for (let i = 0; i < 4; i++) R(g, tx + i * 4, y + 2, 3, 4, '#d8ccb0');
-    R(g, tx + 5, y + 16, 6, 8, '#5a86b8');
-    R(g, tx + 5, y + 16, 6, 2, '#9fd0f0');
+  const stone = '#e9ddc2', stoneD = '#c9b997', stoneL = '#f7eed8';
+  /* 성벽 */
+  R(g, x + 6, y + 20, w - 12, h - 22, stone);
+  for (let yy = y + 20; yy < y + h - 2; yy += 6) R(g, x + 6, yy, w - 12, 1, stoneD);
+  for (let xx = x + 14; xx < x + w - 8; xx += 12) R(g, xx, y + 20, 1, h - 22, 'rgba(120,100,70,0.18)');
+  R(g, x + 6, y + h - 4, w - 12, 3, stoneD);
+  /* 총안 */
+  for (let i = 0; i < 12; i++) R(g, x + 8 + i * 10, y + 16, 6, 5, stone);
+  for (let i = 0; i < 12; i++) R(g, x + 8 + i * 10, y + 16, 6, 1, stoneL);
+  /* 중앙 탑 */
+  R(g, x + w / 2 - 16, y + 2, 32, 24, stone);
+  R(g, x + w / 2 - 16, y + 2, 32, 2, stoneL);
+  for (let i = 0; i < 3; i++) R(g, x + w / 2 - 16 + i * 12, y - 2, 7, 5, stone);
+  R(g, x + w / 2 - 12, y + 9, 8, 9, '#5a86b8');
+  R(g, x + w / 2 - 12, y + 9, 8, 3, '#9fd0f0');
+  R(g, x + w / 2 + 4, y + 9, 8, 9, '#5a86b8');
+  R(g, x + w / 2 + 4, y + 9, 8, 3, '#9fd0f0');
+  /* 양쪽 탑 */
+  for (const tx of [x + 1, x + w - 21]) {
+    R(g, tx, y + 8, 20, h - 10, stone);
+    R(g, tx, y + 8, 20, 2, stoneL);
+    for (let i = 0; i < 5; i++) R(g, tx + i * 4, y + 4, 3, 5, stone);
+    /* 원뿔 지붕 */
+    for (let i = 0; i < 8; i++) {
+      const half = 10 - i;
+      R(g, tx + 10 - half, y + 4 - i, half * 2, 1, i % 3 === 0 ? '#3f5f9c' : '#4f6fb0');
+    }
+    R(g, tx + 9, y - 6, 2, 4, '#8a7a5a');
+    R(g, tx + 11, y - 6, 8, 5, '#b8433a');
+    R(g, tx + 11, y - 6, 8, 1, '#d95a4a');
+    R(g, tx + 5, y + 20, 10, 12, '#4a6a9a');
+    R(g, tx + 5, y + 20, 10, 3, '#8fb0d8');
+    R(g, tx + 4, y + 19, 12, 2, stoneD);
   }
-  /* 성문 */
-  R(g, x + w / 2 - 12, y + h - 26, 24, 26, '#6b4322');
-  R(g, x + w / 2 - 10, y + h - 24, 20, 24, '#8a5a33');
-  R(g, x + w / 2 - 10, y + h - 24, 20, 2, '#a5763f');
-  R(g, x + w / 2 - 1, y + h - 16, 2, 16, '#6b4322');
-  /* 깃발 */
-  R(g, x + 9, y - 4, 2, 8, '#5a4a3a');
-  R(g, x + 11, y - 4, 9, 5, '#b8433a');
-  R(g, x + w - 11, y - 4, 2, 8, '#5a4a3a');
-  R(g, x + w - 19, y - 4, 9, 5, '#3f5f9c');
-  R(g, x + 4, y + 16, w - 8, 1, '#c9bda0');
+  /* 대문 */
+  const gx = x + w / 2 - 13;
+  R(g, gx, y + h - 24, 26, 22, '#4a3018');
+  R(g, gx + 1, y + h - 23, 24, 21, '#6b4322');
+  for (let i = 0; i < 6; i++) R(g, gx + 2 + i * 4, y + h - 22, 1, 20, '#8a5a33');
+  R(g, gx - 2, y + h - 26, 30, 3, stoneD);
+  R(g, gx - 2, y + h - 26, 30, 1, stoneL);
+  /* 현수막 */
+  for (const bx of [x + 10, x + w - 14]) {
+    R(g, bx, y + 24, 4, 12, '#a8433a');
+    R(g, bx, y + 24, 4, 1, '#c95a4a');
+    R(g, bx, y + 36, 1, 2, '#a8433a');
+    R(g, bx + 3, y + 36, 1, 2, '#a8433a');
+  }
   /* 창 */
-  for (let i = 0; i < 3; i++) {
-    R(g, x + 14 + i * 18, y + 20, 5, 7, '#4a6a9a');
-    R(g, x + 14 + i * 18, y + 20, 5, 2, '#8fb0d8');
+  for (let i = 0; i < 4; i++) {
+    R(g, x + 16 + i * 24, y + 26, 7, 10, '#5a6a8a');
+    R(g, x + 16 + i * 24, y + 26, 7, 3, '#8fa8c8');
+    R(g, x + 16 + i * 24, y + 26, 7, 1, '#c9b997');
   }
 }
 
 function drawTower(g, o, pal) {
   const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
   const cx = x + w / 2;
-  R(g, x + 8, y + 26, w - 16, h - 26, '#e8e0ff');
-  R(g, x + 8, y + 26, w - 16, 2, '#f6f0ff');
-  for (let i = 0; i < 7; i++) {
-    const rw = w - 20 - i * 3;
-    R(g, cx - rw / 2, y + 24 - i * 3, rw, 3, i % 2 ? '#7a5ac0' : '#8f6fd8');
+  const stone = '#e6dcf6', stoneD = '#b9aad8', stoneL = '#f6f0ff';
+  /* 본체 */
+  R(g, x + 10, y + 22, w - 20, h - 24, stone);
+  for (let yy = y + 22; yy < y + h - 2; yy += 6) R(g, x + 10, yy, w - 20, 1, stoneD);
+  for (let xx = x + 18; xx < x + w - 12; xx += 10) R(g, xx, y + 22, 1, h - 24, 'rgba(90,70,140,0.16)');
+  R(g, x + 10, y + h - 4, w - 20, 3, stoneD);
+  /* 2층 · 3층 */
+  R(g, cx - 24, y + 14, 48, 10, stone);
+  R(g, cx - 24, y + 14, 48, 1, stoneL);
+  R(g, cx - 18, y + 6, 36, 9, stone);
+  R(g, cx - 18, y + 6, 36, 1, stoneL);
+  /* 아치 창 */
+  const win = (wx, wy) => {
+    R(g, wx, wy, 7, 9, '#5a4a9c');
+    R(g, wx + 1, wy + 1, 5, 7, '#c9b0ff');
+    R(g, wx + 2, wy + 2, 3, 4, '#fff0ff');
+    R(g, wx - 1, wy - 1, 9, 1, stoneD);
+  };
+  win(cx - 18, y + 24); win(cx + 11, y + 24);
+  win(cx - 3, y + 25);
+  win(cx - 12, y + 7); win(cx + 6, y + 7);
+  win(cx - 3, y + 16);
+  /* 문 */
+  R(g, cx - 10, y + h - 22, 20, 20, '#4a3070');
+  R(g, cx - 9, y + h - 21, 18, 19, '#6a4aa8');
+  R(g, cx - 9, y + h - 21, 18, 2, '#8a6ac8');
+  R(g, cx - 1, y + h - 16, 2, 14, '#4a3070');
+  /* 지붕 */
+  for (let i = 0; i < 12; i++) {
+    const half = 20 - i * 1.5;
+    R(g, cx - half, y + 6 - i, half * 2, 1, i % 3 === 0 ? '#6a48b0' : '#7a5ac0');
   }
-  R(g, cx - 3, y + 4, 6, 12, '#5a3a9a');
-  R(g, cx - 2, y + 2, 4, 3, '#c9a0ff');
-  R(g, cx - 1, y - 1, 2, 4, '#ffeaa0');
-  /* 문 · 창 */
-  R(g, cx - 6, y + h - 18, 12, 18, '#5a3a9a');
-  R(g, cx - 5, y + h - 16, 10, 16, '#7a5ac0');
-  for (let i = 0; i < 2; i++) {
-    R(g, cx - 10, y + 34 + i * 14, 6, 7, '#c9b0ff');
-    R(g, cx + 4, y + 34 + i * 14, 6, 7, '#c9b0ff');
-    R(g, cx - 10, y + 34 + i * 14, 6, 2, '#fff0ff');
-    R(g, cx + 4, y + 34 + i * 14, 6, 2, '#fff0ff');
+  R(g, cx - 24, y + 5, 48, 2, '#5a3a9a');
+  /* 첨탑과 수정 */
+  R(g, cx - 1, y - 12, 2, 8, '#8a7ac0');
+  R(g, cx - 3, y - 18, 6, 7, '#c9b0ff');
+  R(g, cx - 2, y - 17, 2, 5, '#fff0ff');
+  g.globalAlpha = 0.35;
+  R(g, cx - 7, y - 21, 14, 14, '#c9b0ff');
+  g.globalAlpha = 1;
+  /* 발코니 난간 */
+  for (const by of [y + 13, y + 23]) {
+    R(g, cx - 26, by, 52, 1, stoneD);
+    for (let i = 0; i < 8; i++) R(g, cx - 24 + i * 7, by + 1, 2, 2, '#8a6ac8');
   }
-  for (let i = 0; i < 4; i++) R(g, x + 4 + i * 6, y + 24, 4, 3, '#6a4aa8');
-  for (let i = 0; i < 4; i++) R(g, x + w - 28 + i * 6, y + 24, 4, 3, '#6a4aa8');
+  /* 룬 문양 */
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2;
+    R(g, cx + Math.cos(a) * 14, y + h - 10 + Math.sin(a) * 5, 2, 2, '#9be3ff');
+  }
 }
 
 function drawStall(g, o, pal) {
@@ -2114,33 +2207,65 @@ function drawFountain(g, o) {
 
 function drawTent(g, o) {
   const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
-  R(g, x + 2, y + h - 4, w - 4, 3, '#b08650');
-  for (let i = 0; i < h - 2; i++) {
-    const half = Math.round((w / 2 - 3) * (i / (h - 3)));
-    R(g, x + w / 2 - half - 2, y + 2 + i, half * 2 + 4, 1, i % 4 === 0 ? '#e8d3a8' : '#dcc398');
+  const cx = x + w / 2;
+  g.globalAlpha = 0.18;
+  R(g, x + 2, y + h - 2, w - 4, 2, '#000');
+  g.globalAlpha = 1;
+  /* 천막 */
+  for (let i = 0; i < h - 6; i++) {
+    const half = Math.round((w / 2 - 2) * (i / (h - 7)));
+    const stripe = Math.floor(i / 4) % 2;
+    R(g, cx - half, y + 3 + i, half * 2, 1, stripe ? '#e8d3a8' : '#c98a5a');
+    R(g, cx - half, y + 3 + i, 2, 1, '#8a5a33');
+    R(g, cx + half - 2, y + 3 + i, 2, 1, '#8a5a33');
   }
-  R(g, x + w / 2 - 2, y + 2, 4, h - 4, '#8a5a33');
-  R(g, x + w / 2 - 5, y + h - 10, 10, 9, '#5a3a1a');
-  R(g, x + w / 2 - 4, y + h - 9, 8, 8, '#7a5230');
-  R(g, x + 1, y + h - 6, w - 2, 2, '#c98a5a');
-  R(g, x + w - 6, y + 1, 2, 3, '#c2604a');
+  /* 입구 */
+  R(g, cx - 7, y + h - 12, 14, 11, '#5a3a1a');
+  R(g, cx - 6, y + h - 11, 12, 10, '#7a5230');
+  R(g, cx - 6, y + h - 11, 12, 1, '#96683c');
+  /* 기둥과 깃발 */
+  R(g, x + 2, y + h - 7, 2, 7, '#8a5a33');
+  R(g, x + w - 4, y + h - 7, 2, 7, '#8a5a33');
+  R(g, cx, y - 4, 1, 8, '#8a5a33');
+  R(g, cx + 1, y - 4, 6, 4, '#d95a4a');
+  R(g, cx + 1, y - 4, 6, 1, '#f07a6a');
+  /* 로프 */
+  R(g, x + 1, y + h - 8, 4, 1, '#c9bda0');
+  R(g, x + w - 5, y + h - 8, 4, 1, '#c9bda0');
 }
 
 function drawMine(g, o) {
   const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
-  R(g, x + 2, y + 4, w - 4, h - 4, '#8a7a62');
-  R(g, x + 2, y + 4, w - 4, 2, '#a89880');
-  R(g, x + 5, y + 8, w - 10, h - 8, '#2a2620');
-  R(g, x + 5, y + 8, w - 10, 2, '#4a443a');
-  /* 지지대 */
-  R(g, x + 3, y + 2, 3, h - 2, '#8a5a33');
-  R(g, x + w - 6, y + 2, 3, h - 2, '#8a5a33');
-  R(g, x + 2, y + 1, w - 4, 3, '#a5763f');
-  R(g, x + 2, y + 1, w - 4, 1, '#c98a5a');
+  /* 바위 언덕 */
+  R(g, x - 2, y + 6, w + 4, h - 6, '#9c7247');
+  R(g, x - 2, y + 6, w + 4, 2, '#c9a06a');
+  for (let i = 0; i < 6; i++) {
+    R(g, x + 2 + i * 10, y + 8 + (i % 3) * 4, 6, 2, '#8a6238');
+  }
+  /* 입구 */
+  R(g, x + 6, y + 9, w - 12, h - 9, '#2a2620');
+  R(g, x + 7, y + 10, w - 14, 3, '#4a443a');
+  /* 목재 지지대 */
+  R(g, x + 3, y + 4, 4, h - 4, '#8a5a33');
+  R(g, x + w - 7, y + 4, 4, h - 4, '#8a5a33');
+  R(g, x + 2, y + 3, w - 4, 4, '#a5763f');
+  R(g, x + 2, y + 3, w - 4, 1, '#c98a5a');
+  R(g, x + 12, y + 9, 1, 7, '#6b4322');
   /* 레일 */
-  R(g, x + w / 2 - 3, y + h - 6, 6, 2, '#6a6a72');
-  R(g, x + w / 2 - 3, y + h - 3, 6, 1, '#8a8a92');
-  R(g, x + w / 2 - 7, y + 8, 2, 4, '#c9a23c');
+  R(g, x + 8, y + h - 5, w - 16, 2, '#6a6a72');
+  for (let i = 0; i < 6; i++) R(g, x + 8 + i * 7, y + h - 4, 4, 1, '#8a8a92');
+  /* 광차 */
+  R(g, x + w - 22, y + h - 12, 12, 7, '#8a6a45');
+  R(g, x + w - 22, y + h - 12, 12, 1, '#b08a5a');
+  R(g, x + w - 20, y + h - 11, 8, 3, '#4a4a52');
+  R(g, x + w - 21, y + h - 5, 3, 2, '#4a4a52');
+  R(g, x + w - 14, y + h - 5, 3, 2, '#4a4a52');
+  /* 램프 */
+  R(g, x + 8, y + 12, 2, 6, '#5a4a38');
+  R(g, x + 7, y + 10, 4, 3, '#ffd88a');
+  g.globalAlpha = 0.25;
+  R(g, x + 4, y + 8, 10, 10, '#ffd88a');
+  g.globalAlpha = 1;
 }
 
 function drawBoat(g, o) {
@@ -2461,7 +2586,8 @@ function buildBg(id) {
 
   /* 오브젝트 */
   const drawers = {
-    house: drawHouse, castle: drawCastle, tower: drawTower, tent: drawTent,
+    house: (g, o, p) => (o.flat ? drawFlatHouse(g, o, p) : drawHouse(g, o, p)),
+    castle: drawCastle, tower: drawTower, tent: drawTent,
     stall: drawStall, well: drawWell, fountain: drawFountain, mine: drawMine,
     boat: drawBoat, dock: drawDock, sign: drawSign, fence: drawFence,
     barrel: drawBarrel, crate: drawBarrel, bench: drawBarrel,
@@ -5552,11 +5678,11 @@ function drawWorldMap() {
       mapctx.fillStyle = '#20242e';
       mapctx.fillRect(cx - 2, cy, 4, 4);
     }
-    mapctx.font = '7px "Noto Sans KR", sans-serif';
+    mapctx.font = 'bold 8.5px "Noto Sans KR", sans-serif';
     mapctx.textAlign = 'center';
-    mapctx.fillStyle = 'rgba(0,0,0,0.7)';
+    mapctx.fillStyle = 'rgba(0,0,0,0.75)';
     mapctx.fillText(m.name, cx + 0.5, cy - 6.5);
-    mapctx.fillStyle = '#f6e8c8';
+    mapctx.fillStyle = '#fff3d0';
     mapctx.fillText(m.name, cx, cy - 7);
   }
 
