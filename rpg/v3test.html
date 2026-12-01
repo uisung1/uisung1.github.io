@@ -832,7 +832,7 @@ const THEMES = {
     flower: ['#f6c94e', '#f07f9c', '#f8f2df']
   },
   coast: {
-    ground: ['#e6d3a0', '#dcc78f', '#f0e2b4', '#cfb881'],
+    ground: ['#e5d4a2', '#e0ce9a', '#ecdcb0', '#d8c48e'],
     path: ['#d8c286', '#cbb476', '#e8d59c'],
     water: ['#3594c0', '#2a82ae', '#63b6dd'],
     leaf: ['#3f8f5a', '#55a86b', '#2a6b45'],
@@ -841,7 +841,7 @@ const THEMES = {
     flower: ['#f2a0b6', '#ffe6a0', '#ffffff']
   },
   desert: {
-    ground: ['#e3c07c', '#d9b56d', '#eed090', '#cfa961'],
+    ground: ['#e0c07e', '#dbba76', '#e7ca8c', '#d5b46e'],
     path: ['#cbaa6b', '#bd9c5d', '#dbbd80'],
     water: ['#3f9ac4', '#3387ae', '#6fbbe6'],
     leaf: ['#7f9a45', '#95ae58', '#647d34'],
@@ -850,7 +850,7 @@ const THEMES = {
     flower: ['#f0c060', '#e08a4a', '#f8e0a0']
   },
   canyon: {
-    ground: ['#c99a63', '#bd8c55', '#d9ad76', '#b07f4a'],
+    ground: ['#c69a65', '#c0925c', '#d0a670', '#b98a56'],
     path: ['#b78b55', '#a97e4a', '#c99f6a'],
     water: ['#4a8f9c', '#3a7b88', '#7bbfc9'],
     leaf: ['#6f8f4a', '#86a45c', '#57733a'],
@@ -2583,6 +2583,9 @@ function buildBg(id) {
     }
   }
 
+  /* 지역별 바닥 장식 */
+  paintThemeDecor(g, map, P);
+
   /* 큰 나무 */
   if (id === 'town') {
     drawWorldTree(g, 10.5 * T, 8 * T, stage);
@@ -2616,6 +2619,91 @@ function buildBg(id) {
 
   waterTiles[id] = waters;
   return c;
+}
+
+/* 마을별 바닥 장식 */
+function paintThemeDecor(g, map, P) {
+  const r = (x, y, k) => hash(x * 13 + k, y * 7 + map.id.length);
+  const isGround = (x, y) => {
+    if (!map.g[y] || map.g[y][x] === undefined) return false;
+    return '.p,g'.includes(map.g[y][x]) || map.g[y][x] === ',';
+  };
+  if (map.theme === 'coast') {
+    for (let y = 0; y < map.h; y++) for (let x = 0; x < map.w; x++) {
+      if (!isGround(x, y)) continue;
+      const h = r(x, y, 3);
+      const sx = x * T, sy = y * T;
+      if (h > 0.9) {
+        /* 조개 */
+        R(g, sx + 5, sy + 8, 6, 4, '#f6d8e0');
+        R(g, sx + 6, sy + 8, 1, 3, '#e0b8c4');
+        R(g, sx + 9, sy + 8, 1, 3, '#e0b8c4');
+      } else if (h > 0.84) {
+        /* 불가사리 */
+        R(g, sx + 6, sy + 7, 4, 4, '#f0a070');
+        R(g, sx + 4, sy + 8, 8, 2, '#f0a070');
+      } else if (h > 0.78) {
+        R(g, sx + 3, sy + 11, 3, 1, '#f6efd8');
+      }
+    }
+  } else if (map.theme === 'desert') {
+    for (let y = 0; y < map.h; y++) for (let x = 0; x < map.w; x++) {
+      if (!isGround(x, y)) continue;
+      const h = r(x, y, 5);
+      const sx = x * T, sy = y * T;
+      if (h > 0.86) {
+        R(g, sx + 3, sy + 11, 9, 1, '#c9a465');
+        R(g, sx + 5, sy + 9, 5, 1, '#d4b478');
+      } else if (h > 0.8) {
+        R(g, sx + 7, sy + 8, 2, 2, '#e8d8b0');
+        R(g, sx + 9, sy + 10, 6, 2, '#e8d8b0');
+      } else if (h > 0.76) {
+        R(g, sx + 10, sy + 6, 3, 1, '#f2e6c4');
+      }
+    }
+  } else if (map.theme === 'canyon') {
+    for (let y = 0; y < map.h; y++) for (let x = 0; x < map.w; x++) {
+      if (!isGround(x, y)) continue;
+      const h = r(x, y, 7);
+      const sx = x * T, sy = y * T;
+      if (h > 0.88) {
+        R(g, sx + 4, sy + 6, 1, 6, '#9c7448');
+        R(g, sx + 5, sy + 11, 4, 1, '#9c7448');
+      } else if (h > 0.82) {
+        R(g, sx + 9, sy + 9, 5, 3, '#a8804f');
+        R(g, sx + 10, sy + 8, 3, 2, '#c99a63');
+      }
+    }
+  } else if (map.theme === 'capital') {
+    /* 광장 꽃밭 */
+    for (let x = 2; x < 18; x += 3) {
+      for (const y of [8, 9]) {
+        if (!isGround(x, y)) continue;
+        const sx = x * T + 2, sy = y * T + 10;
+        R(g, sx, sy, 12, 4, '#8a6030');
+        R(g, sx + 1, sy + 1, 10, 2, '#5a8a3a');
+        for (let k = 0; k < 3; k++) {
+          R(g, sx + 2 + k * 3, sy - 2, 2, 3, '#4c9553');
+          R(g, sx + 2 + k * 3, sy - 3, 2, 2, k % 2 ? '#e85a6a' : '#f6d35a');
+        }
+      }
+    }
+  } else if (map.theme === 'magic') {
+    /* 룬 원 */
+    const cx = 9.5 * T, cy = 8.5 * T;
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      R(g, cx + Math.cos(a) * 42 - 1, cy + Math.sin(a) * 24 - 1, 2, 2, 'rgba(200,180,255,0.5)');
+    }
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      R(g, cx + Math.cos(a) * 26 - 1, cy + Math.sin(a) * 15 - 1, 3, 3, '#d8c8ff');
+    }
+    for (let y = 0; y < map.h; y++) for (let x = 0; x < map.w; x++) {
+      if (!isGround(x, y)) continue;
+      if (r(x, y, 9) > 0.9) R(g, x * T + 6, y * T + 7, 1, 1, '#e8ddff');
+    }
+  }
 }
 
 function drawCampfireBase(g, o) {
@@ -3419,7 +3507,7 @@ function drawBattle(t) {
   const e = battle.enemy;
   if (e) {
     const spr = monsterSprite(e.region, e.shape, e.boss);
-    const sc = e.boss ? 2.2 : 2.6;
+    const sc = e.boss ? 1.85 : 2.6;
     const w = spr.width * sc, h = spr.height * sc;
     const ex = VIEW_W / 2 + 14 - w / 2;
     const ey = 118 - h + Math.sin(t * 2.2) * 2;
@@ -4633,6 +4721,7 @@ function startBattle(regionKey, shapeKey, opts) {
   floaters = [];
   prevMode = mode;
   mode = 'battle';
+  if (battle.returnMode === 'dungeon') $('ovDungeon').hidden = true;
   $('ovBattle').hidden = false;
   $('bEnemyName').textContent = enemy.name;
   $('bEnemyLv').textContent = enemy.lv;
@@ -5130,6 +5219,7 @@ function endBattle(result) {
   battle.enemy = null;
   $('ovBattle').hidden = true;
   mode = battle.returnMode === 'dungeon' ? 'dungeon' : 'field';
+  if (mode === 'dungeon' && dungeon.active) $('ovDungeon').hidden = false;
   AudioSys.setScene(sceneForMap());
   $('bRoot').hidden = false;
   $('bList').hidden = true;
@@ -5300,7 +5390,7 @@ async function resolveDungeonTile(tile) {
     giveItem(key);
     stats.chests++;
     AudioSys.sfx('chest');
-    dungeonLog('보물상자! ' + won(g) + '와 ' + ITEMS[key].name + '을(를) 얻었다.', 'good');
+    dungeonLog('보물상자! ' + won(g) + '와 ' + ITEMS[key].name + josa(ITEMS[key].name, '을', '를') + ' 얻었다.', 'good');
     updateHud();
   } else if (t === 'trap') {
     const dmg = Math.max(4, Math.round(totals().maxHp * (0.1 + Math.random() * 0.08)));
