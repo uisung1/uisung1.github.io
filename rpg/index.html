@@ -486,7 +486,7 @@
   }
   .cell {
     position: relative;
-    min-height: 34px;
+    min-height: 38px;
     border: 1px solid #223049;
     border-radius: 4px;
     background: #101827;
@@ -518,7 +518,7 @@
     padding: 6px;
   }
   .eqslot {
-    min-height: 48px;
+    min-height: 54px;
     padding: 3px;
     border: 1px solid #223049;
     border-radius: 6px;
@@ -4948,13 +4948,14 @@ function bindPad(el, fn) {
 bindPad($('btnA'), pressA);
 bindPad($('btnB'), pressB);
 
-$('dgExit').addEventListener('click', () => dungeonRetreat());
+$('dgExit').addEventListener('click', ev => { ev.currentTarget.blur(); dungeonRetreat(); });
 
 $('sndBtn').addEventListener('click', ev => {
   ev.preventDefault();
   AudioSys.unlock();
   const m = AudioSys.setMuted(!AudioSys.isMuted());
   $('sndBtn').textContent = m ? '🔇' : '🔊';
+  $('sndBtn').blur();
   scheduleSave();
 });
 
@@ -4981,8 +4982,8 @@ $('hudBag').addEventListener('click', () => {
 $('bagClose').addEventListener('click', closeBag);
 $('bagEquip').addEventListener('click', ev => { ev.currentTarget.blur(); bagEquip(); });
 $('bagRotate').addEventListener('click', ev => { ev.currentTarget.blur(); bagRotate(); });
-$('tabInv').addEventListener('click', () => setBagTab('inv'));
-$('tabEq').addEventListener('click', () => setBagTab('eq'));
+$('tabInv').addEventListener('click', ev => { ev.currentTarget.blur(); setBagTab('inv'); });
+$('tabEq').addEventListener('click', ev => { ev.currentTarget.blur(); setBagTab('eq'); });
 $('bagUse').addEventListener('click', ev => { ev.currentTarget.blur(); bagUse(); });
 $('bagDrop').addEventListener('click', ev => { ev.currentTarget.blur(); bagDrop(); });
 
