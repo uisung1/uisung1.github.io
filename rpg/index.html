@@ -853,7 +853,7 @@ function drawMountain(g, sx, sy, tx, ty) {
     R(g, sx + 8 - w, yy, w * 2, 1, '#79818a');
     R(g, sx + 8 - w, yy, Math.max(1, Math.round(w * 0.55)), 1, '#9aa2ab');
     if (w > 2) R(g, sx + 8 + w - 2, yy, 2, 1, '#5b626b');
-    if (y < h * 0.3) R(g, sx + 8 - w + 1, yy, Math.max(1, w * 2 - 2), 1, '#e8eef4');
+    if (y < h * 0.26 && n > 0.32) R(g, sx + 8 - w + 1, yy, Math.max(1, w * 2 - 2), 1, '#dfe8f0');
   }
   R(g, sx + 7, sy + 13, 2, 3, '#4d545c');
 }
@@ -893,30 +893,60 @@ function drawGate(g, sx, sy, world) {
 
 function drawShelter(g, sx, sy) {
   drawGrass(g, sx, sy, 7, 21);
-  /* 작은 오두막 */
-  R(g, sx + 1, sy + 5, 14, 10, '#c8a06a');
-  R(g, sx + 1, sy + 5, 14, 1, '#dbb47c');
-  R(g, sx + 2, sy + 7, 4, 4, '#7fa9c9');
-  R(g, sx + 9, sy + 8, 5, 7, '#7a5230');
-  for (let x = 0; x < 16; x += 2) R(g, sx + x, sy + 4, 2, 3, '#8f4335');
-  R(g, sx - 1, sy + 2, 18, 3, '#b45b48');
-  R(g, sx - 1, sy + 2, 18, 1, '#d0705c');
-  R(g, sx + 12, sy, 3, 3, '#8a978f');
-  /* 장작더미 */
-  R(g, sx + 13, sy + 13, 3, 2, '#8d643b');
+  const x = sx - 5, y = sy - 5, w = 27, h = 15;
+  /* 벽과 지붕 */
+  R(g, x, y + 6, w, h, '#c8a06a');
+  R(g, x, y + 6, w, 1, '#dbb47c');
+  R(g, x, y + h + 5, w, 1, 'rgba(0,0,0,0.15)');
+  R(g, x - 2, y + 2, w + 4, 6, '#b45b48');
+  R(g, x - 2, y + 2, w + 4, 1, '#d0705c');
+  for (let i = 0; i < w + 4; i += 3) R(g, x - 2 + i, y + 4, 2, 3, '#8f4335');
+  /* 창과 문 */
+  R(g, x + 3, y + 9, 6, 5, '#7fa9c9');
+  R(g, x + 4, y + 10, 4, 3, '#a8cbe4');
+  R(g, x + 15, y + 10, 7, 9, '#7a5230');
+  R(g, x + 16, y + 11, 5, 7, '#8d643b');
+  R(g, x + 19, y + 14, 1, 1, '#f2c14e');
+  /* 굴뚝과 연기 */
+  R(g, x + 8, y - 1, 4, 5, '#8a978f');
+  R(g, x + 8, y - 2, 4, 2, '#6f767f');
+  g.globalAlpha = 0.22;
+  R(g, x + 9, y - 6, 4, 4, '#e8eef4');
+  R(g, x + 12, y - 10, 4, 4, '#e8eef4');
+  g.globalAlpha = 1;
+  /* 장작더미와 그루터기 */
+  R(g, x + w - 2, y + h + 2, 6, 3, '#8d643b');
+  R(g, x + w - 1, y + h + 2, 4, 1, '#a87b4c');
+  R(g, x - 4, y + h + 3, 4, 3, '#6f4a30');
 }
 
 function drawVillage(g, sx, sy) {
   drawGrass(g, sx, sy, 15, 31);
-  R(g, sx - 2, sy + 6, 10, 9, '#d0b891');
-  R(g, sx - 2, sy + 6, 10, 1, '#e3cfaa');
-  R(g, sx - 3, sy + 3, 12, 4, '#8f4335');
-  R(g, sx + 1, sy + 9, 3, 3, '#7fa9c9');
-  R(g, sx + 6, sy + 9, 3, 6, '#7a5230');
-  R(g, sx + 9, sy + 8, 5, 7, '#c8a06a');
-  R(g, sx + 9, sy + 5, 6, 4, '#b45b48');
-  R(g, sx + 12, sy + 10, 2, 3, '#7a5230');
-  R(g, sx + 4, sy + 1, 2, 2, '#b3bac2');
+  /* 왼쪽 집 */
+  const ax = sx - 9, ay = sy - 4;
+  R(g, ax, ay + 7, 14, 10, '#d0b891');
+  R(g, ax, ay + 7, 14, 1, '#e3cfaa');
+  R(g, ax - 1, ay + 3, 16, 5, '#8f4335');
+  R(g, ax - 1, ay + 3, 16, 1, '#b45b48');
+  R(g, ax + 3, ay + 10, 4, 4, '#7fa9c9');
+  R(g, ax + 4, ay + 11, 2, 2, '#a8cbe4');
+  R(g, ax + 8, ay + 11, 4, 6, '#7a5230');
+  /* 오른쪽 집 */
+  const bx = sx + 5, by = sy + 4;
+  R(g, bx, by + 5, 12, 9, '#c8a06a');
+  R(g, bx, by + 5, 12, 1, '#dbb47c');
+  R(g, bx - 1, by + 1, 14, 5, '#b45b48');
+  R(g, bx - 1, by + 1, 14, 1, '#d0705c');
+  R(g, bx + 3, by + 8, 3, 3, '#7fa9c9');
+  R(g, bx + 7, by + 9, 3, 5, '#7a5230');
+  /* 울타리와 깃발 */
+  for (let i = 0; i < 5; i++) {
+    R(g, sx - 12 + i * 5, sy + 13, 2, 5, '#a87b4c');
+    R(g, sx - 12 + i * 5, sy + 14, 5, 1, '#c98d55');
+  }
+  R(g, sx + 12, sy + 1, 1, 9, '#8a6a45');
+  R(g, sx + 13, sy + 1, 5, 3, '#e8e3d8');
+  R(g, sx + 13, sy + 1, 2, 3, '#5f9df0');
 }
 
 /* 세계수: 단계가 오를수록 수관이 커지고 꽃과 빛나는 열매가 맺힌다 */
