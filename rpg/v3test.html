@@ -2408,8 +2408,8 @@ function drawLamp(g, o) {
 /* ---------- 큰 세계수 ---------- */
 function drawWorldTree(g, cx, baseY, st) {
   const k = 0.8 + st * 0.06;
-  const canopyCY = baseY - 64 - st * 2;
-  const rx = 45 * k, ry = 30 * k;
+  const canopyCY = baseY - 58 - st;
+  const rx = 45 * k, ry = 28 * k;
   const dark = st >= 3 ? '#2a6b3c' : '#275c34';
   const mid = st >= 3 ? '#3f8f52' : '#357a45';
   const light = st >= 3 ? '#5ab872' : '#479455';
@@ -2772,6 +2772,11 @@ function paintTownGrowth(g, P) {
   }
   if (st >= 2) {
     /* 돌길 포장 */
+    for (let x = 6; x <= 13; x++) for (let y = 8; y <= 9; y++) {
+      const sx = x * T, sy = y * T;
+      R(g, sx + 1, sy + 1, 6, 6, 'rgba(220,215,200,0.22)');
+      R(g, sx + 8, sy + 8, 6, 6, 'rgba(220,215,200,0.18)');
+    }
     for (let x = 9; x <= 10; x++) for (let y = 10; y <= 13; y++) {
       const sx = x * T, sy = y * T;
       R(g, sx + 1, sy + 1, 6, 6, 'rgba(220,215,200,0.35)');
