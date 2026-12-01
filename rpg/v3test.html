@@ -460,7 +460,7 @@
   .mapwrap { padding: 4px 6px 0; background: #1b2029; display: flex; justify-content: center; align-items: center; }
   .mapwrap canvas {
     display: block; width: auto; height: auto;
-    max-width: 100%; max-height: 180px;
+    max-width: 100%; max-height: clamp(140px, calc(75vw - 110px), 250px);
     image-rendering: pixelated;
     border: 1px solid #4a4030;
   }
@@ -5864,28 +5864,40 @@ function drawWorldMap() {
     mapctx.fillText(m.name, cx, ly);
   }
 
-  /* 플레이어 */
+  /* 플레이어 (깃발 핀) */
   const pt = playerWorldTile();
   const px = pt.x * s + s / 2, py = pt.y * s + s / 2;
+  mapctx.strokeStyle = 'rgba(255,255,255,0.65)';
+  mapctx.lineWidth = 1;
+  mapctx.beginPath();
+  mapctx.arc(px, py, 7, 0, Math.PI * 2);
+  mapctx.stroke();
+  /* 핀 */
   mapctx.fillStyle = '#ffffff';
   mapctx.beginPath();
-  mapctx.moveTo(px, py - 6);
-  mapctx.lineTo(px + 5, py + 3);
-  mapctx.lineTo(px - 5, py + 3);
+  mapctx.moveTo(px, py - 14);
+  mapctx.lineTo(px + 7, py - 4);
+  mapctx.lineTo(px + 2, py - 4);
+  mapctx.lineTo(px, py);
+  mapctx.lineTo(px - 2, py - 4);
+  mapctx.lineTo(px - 7, py - 4);
   mapctx.closePath();
   mapctx.fill();
   mapctx.fillStyle = '#d9553f';
   mapctx.beginPath();
-  mapctx.moveTo(px, py - 4);
-  mapctx.lineTo(px + 3, py + 2);
-  mapctx.lineTo(px - 3, py + 2);
+  mapctx.moveTo(px, py - 12);
+  mapctx.lineTo(px + 5, py - 5);
+  mapctx.lineTo(px - 5, py - 5);
   mapctx.closePath();
   mapctx.fill();
-  mapctx.strokeStyle = 'rgba(255,255,255,0.5)';
-  mapctx.lineWidth = 1;
+  mapctx.fillStyle = '#ffe08a';
   mapctx.beginPath();
-  mapctx.arc(px, py, 8, 0, Math.PI * 2);
-  mapctx.stroke();
+  mapctx.arc(px, py - 7, 2, 0, Math.PI * 2);
+  mapctx.fill();
+  mapctx.fillStyle = '#d9553f';
+  mapctx.beginPath();
+  mapctx.arc(px, py - 1, 2, 0, Math.PI * 2);
+  mapctx.fill();
 
   $('mapInfo').textContent = '탐험 ' + fogPercent() + '% · 지나온 곳만 지도에 남습니다';
 }
