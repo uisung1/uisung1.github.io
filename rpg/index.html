@@ -590,8 +590,8 @@ const MAP_TOWN_ROWS = [
   '#T...f.YYYY.f..#',
   '#......YYY....T#',
   '#.T.....A....T.#',
-  '#...,.,,,,,.,..#',
-  '#T...,,,,,,,...#',
+  '#......,,,,,...#',
+  '#T....,,,,,....#',
   '#..T..f,,,....T#',
   '#.f....,,.f....#',
   '#######EE#######'
@@ -911,7 +911,7 @@ function drawVillage(g, sx, sy) {
 function drawTownTree(g, st) {
   const cx = TREE_TILE.x * T + 8;
   const baseY = (TREE_TILE.y + 1) * T;
-  const k = 0.84 + st * 0.075;
+  const k = 0.86 + st * 0.065;
   const px = (ccx, ccy, rx, ry, c) => {
     g.fillStyle = c;
     for (let y = -ry; y <= ry; y++) {
@@ -921,62 +921,69 @@ function drawTownTree(g, st) {
   };
 
   /* 그림자와 뿌리 */
-  px(cx, baseY - 3, 34 + st * 2, 5, 'rgba(0,0,0,0.2)');
+  px(cx, baseY - 3, 30 + st * 3, 5, 'rgba(0,0,0,0.2)');
   g.fillStyle = '#4f3520';
-  g.fillRect(cx - 16, baseY - 6, 8, 3);
-  g.fillRect(cx + 8, baseY - 6, 8, 3);
-  g.fillRect(cx - 21, baseY - 4, 6, 2);
-  g.fillRect(cx + 15, baseY - 4, 6, 2);
+  g.fillRect(cx - 18, baseY - 8, 9, 4);
+  g.fillRect(cx + 9, baseY - 8, 9, 4);
+  g.fillRect(cx - 25, baseY - 6, 8, 3);
+  g.fillRect(cx + 17, baseY - 6, 8, 3);
 
   /* 줄기 */
-  const trunkTop = 60;
-  for (let y = trunkTop; y <= baseY - 2; y++) {
-    const p = (y - trunkTop) / (baseY - 2 - trunkTop);
-    const w = Math.round(5 + p * 6);
-    const xx = cx - w + Math.round(Math.sin(p * 3) * 1);
-    R(g, xx, y, w * 2, 1, '#6b4a2e');
-    R(g, xx, y, 2, 1, '#8a6640');
-    R(g, xx + w * 2 - 2, y, 2, 1, '#452f1e');
+  const top = 68;
+  for (let y = top; y <= baseY - 3; y++) {
+    const p = (y - top) / (baseY - 3 - top);
+    const w = Math.round(4 + p * 6);
+    const off = Math.round(Math.sin(p * 2.8) * 2);
+    R(g, cx - w + off, y, w * 2, 1, '#6b4a2e');
+    R(g, cx - w + off, y, 2, 1, '#8a6640');
+    R(g, cx + w + off - 2, y, 2, 1, '#452f1e');
   }
   /* 나이테 결 */
-  for (let i = 0; i < 7; i++) {
-    const y = trunkTop + 6 + i * 6;
-    R(g, cx - 6 + Math.floor(hash(i, 3) * 4), y, 1, 4, '#452f1e');
+  for (let i = 0; i < 6; i++) {
+    const y = top + 5 + i * 7;
+    R(g, cx - 5 + Math.floor(hash(i, 3) * 5), y, 1, 4, '#452f1e');
   }
+  /* 큰 가지 */
+  R(g, cx - 3, 66, 3, 16, '#5c3f28');
+  R(g, cx + 1, 70, 3, 12, '#5c3f28');
 
   /* 수관 */
-  const dull = ['#235c37', '#2a6b41', '#357c48', '#3f8f52'];
-  const mid = ['#22603a', '#2a7040', '#368a4a', '#43a057'];
-  const bright = ['#4aab5d', '#5ac06c', '#6ac977'];
-  px(cx, 40, 44 * k, 26 * k, st === 0 ? dull[0] : mid[0]);
-  px(cx - 26 * k, 46, 20 * k, 14 * k, st === 0 ? dull[1] : mid[1]);
-  px(cx + 26 * k, 46, 20 * k, 14 * k, st === 0 ? dull[1] : mid[1]);
-  px(cx, 34, 40 * k, 24 * k, st === 0 ? dull[2] : mid[2]);
-  px(cx - 20 * k, 34, 20 * k, 15 * k, st === 0 ? dull[2] : mid[2]);
-  px(cx + 20 * k, 34, 20 * k, 15 * k, st === 0 ? dull[2] : mid[2]);
-  px(cx, 20, 30 * k, 18 * k, st === 0 ? dull[3] : mid[3]);
-  px(cx - 12 * k, 26, 16 * k, 11 * k, bright[0]);
-  px(cx + 13 * k, 28, 13 * k, 9 * k, bright[1]);
-  px(cx, 12, 20 * k, 12 * k, bright[1]);
+  const dark = st === 0 ? '#20492c' : '#22603a';
+  const mid = st === 0 ? '#2a5f38' : '#2f7d43';
+  const mid2 = st === 0 ? '#35744a' : '#3f9552';
+  const light = st === 0 ? '#4a8f58' : '#57b96a';
+  const light2 = st === 0 ? '#63a86c' : '#6ecf7c';
+
+  px(cx, 46, 48 * k, 25 * k, dark);
+  px(cx - 34 * k, 42, 22 * k, 17 * k, dark);
+  px(cx + 34 * k, 42, 22 * k, 17 * k, dark);
+  px(cx, 38, 46 * k, 24 * k, mid);
+  px(cx - 26 * k, 34, 24 * k, 18 * k, mid);
+  px(cx + 26 * k, 34, 24 * k, 18 * k, mid);
+  px(cx, 28, 40 * k, 22 * k, mid2);
+  px(cx - 20 * k, 24, 20 * k, 15 * k, light);
+  px(cx + 22 * k, 26, 18 * k, 13 * k, light);
+  px(cx, 16, 26 * k, 15 * k, light2);
+  px(cx - 8 * k, 12, 16 * k, 9 * k, light2);
 
   /* 잎 결 */
-  for (let i = 0; i < 160; i++) {
+  for (let i = 0; i < 240; i++) {
     const a = hash(i, 3), b = hash(i, 9);
-    const x = cx + Math.round((a - 0.5) * 92 * k);
-    const y = Math.round(8 + b * 52);
-    const dx = (x - cx) / (46 * k), dy = (y - 30) / (28 * k);
+    const x = cx + Math.round((a - 0.5) * 96 * k);
+    const y = Math.round(2 + b * 62 * k);
+    const dx = (x - cx) / (48 * k), dy = (y - 34) / (34 * k);
     if (dx * dx + dy * dy > 1) continue;
-    g.fillStyle = b > 0.55 ? (st >= 2 ? '#7ad98a' : '#6ac977') : (st === 0 ? '#1c4a2c' : '#23603a');
+    g.fillStyle = b > 0.62 ? light : (b > 0.3 ? mid2 : dark);
     g.fillRect(x, y, a > 0.6 ? 2 : 1, 1);
   }
 
   /* 단계별 장식: 꽃, 열매, 빛 */
   if (st >= 2) {
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 30; i++) {
       const a = hash(i * 3 + 1, 5), b = hash(i * 7 + 2, 11);
-      const x = cx + Math.round((a - 0.5) * 76 * k);
-      const y = Math.round(12 + b * 46);
-      const dx = (x - cx) / (44 * k), dy = (y - 28) / (26 * k);
+      const x = cx + Math.round((a - 0.5) * 92 * k);
+      const y = Math.round(6 + b * 56 * k);
+      const dx = (x - cx) / (47 * k), dy = (y - 32) / (33 * k);
       if (dx * dx + dy * dy > 1) continue;
       const c = i % 3 === 0 ? '#ffd9e6' : i % 3 === 1 ? '#ffbfd4' : '#fff1f6';
       R(g, x, y, 2, 2, c);
@@ -984,10 +991,10 @@ function drawTownTree(g, st) {
     }
   }
   if (st >= 3) {
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 14; i++) {
       const a = hash(i * 5 + 3, 7), b = hash(i * 11 + 1, 13);
-      const x = cx + Math.round((a - 0.5) * 70 * k);
-      const y = Math.round(14 + b * 42);
+      const x = cx + Math.round((a - 0.5) * 86 * k);
+      const y = Math.round(8 + b * 50 * k);
       g.globalAlpha = 0.55;
       R(g, x - 2, y - 2, 5, 5, '#fff2a8');
       g.globalAlpha = 1;
