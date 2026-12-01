@@ -2331,6 +2331,11 @@ function onBump(ent) {
   else if (ent.kind === 'mage') mageTalk();
   else if (ent.kind === 'explorer') explorerTalk();
   else if (ent.kind === 'smith') smithTalk();
+  else if (ent.kind === 'fisher') specialistTalk('fisher');
+  else if (ent.kind === 'miner') specialistTalk('miner');
+  else if (ent.kind === 'alchemist') specialistTalk('alchemist');
+  else if (ent.kind === 'cook') specialistTalk('cook');
+  else if (ent.kind === 'ruin') ruinTalk();
   else if (ent.kind === 'shelter') shelterTalk();
   else if (ent.kind === 'village') villageTalk();
 }
@@ -3122,7 +3127,7 @@ function cellClick(x, y) {
   if (bagHeld) {
     if (fitsAt(bagHeld.key, bagHeld.rot, x, y)) {
       inv.push({ key: bagHeld.key, x: x, y: y, rot: bagHeld.rot });
-      bagMsg = ITEMS[bagHeld.key].name + '을(를) 놓았습니다.';
+      bagMsg = ITEMS[bagHeld.key].name + josa(ITEMS[bagHeld.key].name, '을', '를') + ' 놓았습니다.';
       bagHeld = null;
       updateHud();
       renderBag();
@@ -3142,7 +3147,7 @@ function pickUp(idx) {
   bagHeld = { key: it.key, rot: it.rot, from: { x: it.x, y: it.y, rot: it.rot } };
   inv.splice(idx, 1);
   bagCur = { x: it.x, y: it.y };
-  bagMsg = ITEMS[it.key].name + '을(를) 집었습니다. 놓을 칸을 누르세요. (회전 가능)';
+  bagMsg = ITEMS[it.key].name + josa(ITEMS[it.key].name, '을', '를') + ' 집었습니다. 놓을 칸을 누르세요. (회전 가능)';
   updateHud();
   renderBag();
 }
@@ -3207,7 +3212,7 @@ function bagUse() {
 
 function bagDrop() {
   if (!bagHeld) { bagMsg = '버릴 물건을 먼저 골라 주세요.'; renderBag(); return; }
-  bagMsg = ITEMS[bagHeld.key].name + '을(를) 버렸습니다.';
+  bagMsg = ITEMS[bagHeld.key].name + josa(ITEMS[bagHeld.key].name, '을', '를') + ' 버렸습니다.';
   bagHeld = null;
   updateHud();
   renderBag();
