@@ -830,20 +830,32 @@ function drawPeak(g, cx, baseY, w, hgt) {
   }
 }
 
-function drawRock(g, sx, sy, tx, ty) {
+function drawCliff(g, sx, sy, tx, ty) {
   const n = hash(tx, ty);
-  R(g, sx, sy, 16, 16, n > 0.5 ? PAL.rockB : '#6f767f');
-  for (let i = 0; i < 5; i++) {
+  R(g, sx, sy, 16, 16, n > 0.5 ? '#6e767f' : '#666e77');
+  for (let i = 0; i < 6; i++) {
     const a = hash(tx * 7 + i, ty * 5 + i * 9);
     const b = hash(tx * 13 + i * 3, ty * 17 + i);
-    R(g, sx + Math.floor(a * 13), sy + Math.floor(b * 13), 3, 2, a > 0.5 ? PAL.rockA : PAL.rockD);
+    R(g, sx + Math.floor(a * 12), sy + 2 + Math.floor(b * 11), 3 + (i % 2), 2, a > 0.5 ? '#7f8790' : '#565e67');
   }
-  drawPeak(g, sx + 5, sy + 15, 6, 11 + Math.floor(n * 4));
-  drawPeak(g, sx + 12, sy + 15, 4, 8 + Math.floor(hash(ty, tx) * 4));
-  if (n > 0.55) {
-    R(g, sx + 2, sy + 14, 3, 1, '#5b626b');
-    R(g, sx + 11, sy + 15, 3, 1, '#5b626b');
+  R(g, sx, sy, 16, 2, '#8d949c');
+  R(g, sx, sy + 13, 16, 3, '#454c54');
+}
+
+function drawMountain(g, sx, sy, tx, ty) {
+  drawCliff(g, sx, sy, tx, ty);
+  const n = hash(ty, tx);
+  const h = 17 + Math.round(n * 5);
+  const base = sy + 16;
+  for (let y = 0; y < h; y++) {
+    const w = Math.max(1, Math.round(8 * (y + 1) / h));
+    const yy = base - h + y;
+    R(g, sx + 8 - w, yy, w * 2, 1, '#79818a');
+    R(g, sx + 8 - w, yy, Math.max(1, Math.round(w * 0.55)), 1, '#9aa2ab');
+    if (w > 2) R(g, sx + 8 + w - 2, yy, 2, 1, '#5b626b');
+    if (y < h * 0.3) R(g, sx + 8 - w + 1, yy, Math.max(1, w * 2 - 2), 1, '#e8eef4');
   }
+  R(g, sx + 7, sy + 13, 2, 3, '#4d545c');
 }
 
 function drawRoad(g, sx, sy, tx, ty) {
@@ -1021,7 +1033,8 @@ function paintTownTile(g, t, x, y, sx, sy) {
 }
 
 function paintWorldTile(g, t, x, y, sx, sy) {
-  if (t === '#' || t === '^') { drawRock(g, sx, sy, x, y); }
+  if (t === '#') { drawCliff(g, sx, sy, x, y); }
+  else if (t === '^') { drawMountain(g, sx, sy, x, y); }
   else if (t === '~') { drawWater(g, sx, sy, x, y); }
   else if (t === 'B') { drawBridge(g, sx, sy, x, y); }
   else if (t === 'T') { drawGrass(g, sx, sy, x, y); drawTree(g, sx, sy, x, y); }
