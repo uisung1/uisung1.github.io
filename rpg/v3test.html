@@ -199,7 +199,7 @@
   .ptitle .sub { font-size: 9px; font-weight: 700; color: #ffe6b8; }
 
   /* ---------- 대화 ---------- */
-  #ovDialog { align-items: flex-end; padding: 6px; pointer-events: none; }
+  #ovDialog { align-items: flex-end; padding: 6px; pointer-events: none; z-index: 5; }
   #ovDialog .dwrap { width: 100%; pointer-events: auto; }
   .dname {
     display: inline-block;
@@ -251,7 +251,7 @@
   .choice.off { opacity: .5; }
 
   /* ---------- 전투 ---------- */
-  #ovBattle { pointer-events: none; flex-direction: column; }
+  #ovBattle { pointer-events: none; flex-direction: column; z-index: 3; }
   .ep {
     position: absolute; left: 6px; top: 6px;
     width: 64%;
@@ -336,6 +336,7 @@
     align-items: center; justify-content: center;
     padding: 6px;
     background: rgba(12, 8, 4, .55);
+    z-index: 3;
   }
   .bagbox { width: 100%; }
   .bagtabs { display: flex; gap: 5px; padding: 7px 9px 0; }
@@ -410,6 +411,7 @@
     align-items: center; justify-content: center;
     padding: 5px;
     background: rgba(4, 7, 12, .66);
+    z-index: 2;
   }
   .dgbox { width: 100%; height: 100%; display: flex; flex-direction: column; }
   .dghead .d { color: #ffdf9a; font-size: 9.5px; font-weight: 700; }
@@ -473,7 +475,7 @@
   }
 
   /* ---------- 토스트 · 확인 ---------- */
-  #ovToast { align-items: flex-start; justify-content: center; padding-top: 8px; pointer-events: none; }
+  #ovToast { align-items: flex-start; justify-content: center; padding-top: 8px; pointer-events: none; z-index: 9; }
   #toastText {
     max-width: 94%;
     padding: 4px 10px;
@@ -4446,21 +4448,22 @@ function makeEnemy(regionKey, shapeKey, opts) {
   opts = opts || {};
   const R = REGIONS[regionKey] || REGIONS.forest;
   const base = MON_SHAPES[shapeKey] || MON_SHAPES.tri;
-  const lv = Math.max(1, Math.round(partner.lv + (R.tier - 1) * 0.6));
-  const scale = 1 + (lv - 1) * 0.12;
-  const hp = Math.round(base.hp * scale * (1 + R.tier * 0.07));
+  const tier = R.tier;
+  const lv = Math.max(1, partner.lv + Math.floor((tier - 1) / 2));
+  const scale = 1 + (lv - 1) * 0.1;
+  const hp = Math.round(base.hp * scale * (1 + tier * 0.04));
   return {
     name: R.names[shapeKey] || '사물 몬스터',
     shape: shapeKey, region: regionKey,
     trait: ({ tri: '△ 빠름', sq: '□ 단단함', cir: '○ 강타', star: '☆ 마법', hex: '⬡ 기술', trap: '⏢ 방해' })[shapeKey],
     lv, maxHp: hp, hp,
-    atk: Math.max(1, Math.round(base.atk * scale * (0.9 + R.tier * 0.05))),
+    atk: Math.max(1, Math.round(base.atk * scale * (1 + tier * 0.03))),
     def: Math.max(0, Math.round(base.def * scale)),
-    spd: Math.max(1, Math.round(base.spd * (0.9 + R.tier * 0.04))),
+    spd: Math.max(1, Math.round(base.spd * (0.9 + tier * 0.04))),
     magic: base.magic || null,
     mat: base.mat, spirit: base.spirit,
-    gold: [Math.round(base.hp * 0.22 + R.tier * 6), Math.round(base.hp * 0.42 + R.tier * 10)],
-    exp: Math.round(6 + lv * 2 + R.tier * 2),
+    gold: [Math.round(base.hp * 0.22 + tier * 6), Math.round(base.hp * 0.42 + tier * 10)],
+    exp: Math.round(6 + lv * 2 + tier * 2),
     boss: false, hurt: 0
   };
 }
@@ -4506,7 +4509,9 @@ function startBattle(regionKey, shapeKey, opts) {
   $('bEnemyTrait').textContent = enemy.trait;
   $('bAllyName').textContent = partner.name;
   AudioSys.setScene(enemy.boss ? 'boss' : 'battle');
-  setBattleMsg(opts.intro || (enemy.boss ? enemy.name + '이(가) 길을 막아섰다!' : enemy.name + '이(가) 나타났다!'));
+  setBattleMsg(opts.intro || (enemy.boss
+    ? enemy.name + josa(enemy.name, '이', '가') + ' 길을 막아섰다!'
+    : enemy.name + josa(enemy.name, '이', '가') + ' 나타났다!'));
   renderBattleMenu();
   updateBattleUI();
 }
@@ -4733,6 +4738,7 @@ async function playerAttack() {
   if (!battle.active) return;
   battle.busy = false;
   battle.turn++;
+  setBattleMsg('무엇을 할까?');
   renderBattleMenu();
   updateBattleUI();
 }
@@ -4750,6 +4756,7 @@ async function playerGuard() {
   await enemyTurn();
   if (!battle.active) return;
   battle.busy = false;
+  setBattleMsg('무엇을 할까?');
   renderBattleMenu();
   updateBattleUI();
 }
@@ -4780,6 +4787,7 @@ async function playerSkill(key) {
   await enemyTurn();
   if (!battle.active) return;
   battle.busy = false;
+  setBattleMsg('무엇을 할까?');
   renderBattleMenu();
   updateBattleUI();
 }
@@ -4814,6 +4822,7 @@ async function playerMagic(key) {
   await enemyTurn();
   if (!battle.active) return;
   battle.busy = false;
+  setBattleMsg('무엇을 할까?');
   renderBattleMenu();
   updateBattleUI();
 }
@@ -4835,6 +4844,7 @@ async function playerItem(key) {
   await enemyTurn();
   if (!battle.active) return;
   battle.busy = false;
+  setBattleMsg('무엇을 할까?');
   renderBattleMenu();
   updateBattleUI();
   updateHud();
@@ -4865,6 +4875,7 @@ async function tryFlee() {
     await enemyTurn();
     if (!battle.active) return;
     battle.busy = false;
+    setBattleMsg('무엇을 할까?');
     renderBattleMenu();
     updateBattleUI();
   }
@@ -4923,7 +4934,7 @@ async function battleVictory() {
   battle.busy = true;
   const e = battle.enemy;
   AudioSys.sfx('win');
-  setBattleMsg(e.name + '을(를) 쓰러뜨렸다!');
+  setBattleMsg(e.name + josa(e.name, '을', '를') + ' 쓰러뜨렸다!');
   updateBattleUI();
   await sleep(500);
 
@@ -4951,7 +4962,7 @@ async function battleVictory() {
     spiritMsg = '\n정령의 기운이 흩어졌다...';
   }
   setBattleMsg(
-    e.name + '을(를) 이겼다!\n+' + goldGain + 'G · EXP +' + e.exp +
+    e.name + josa(e.name, '을', '를') + ' 이겼다!\n+' + goldGain + 'G · EXP +' + e.exp +
     (drops.length ? ' · ' + drops.join(', ') : '') + spiritMsg +
     (ups ? '\n★ 레벨 업! Lv.' + partner.lv : '')
   );
@@ -5132,10 +5143,10 @@ async function resolveDungeonTile(tile) {
     const shape = pick(['tri', 'sq', 'cir', 'star', 'hex', 'trap']);
     const enemy = makeEnemy('magic', shape, {});
     enemy.name = '유적의 ' + enemy.name;
-    dungeonLog('발판 위에서 ' + enemy.name + '이(가) 튀어나왔다!', 'bad');
+    dungeonLog('발판 위에서 ' + enemy.name + josa(enemy.name, '이', '가') + ' 튀어나왔다!', 'bad');
     startBattle('magic', shape, {
       enemy,
-      intro: enemy.name + '이(가) 길을 막는다!',
+      intro: enemy.name + josa(enemy.name, '이', '가') + ' 길을 막는다!',
       onWin: () => {
         dungeon.busy = false;
         $('dgRoll').disabled = false;
@@ -5182,11 +5193,11 @@ async function resolveDungeonTile(tile) {
     updateHud();
   } else if (t === 'boss') {
     const boss = makeBoss(P);
-    dungeonLog('마지막 발판! ' + boss.name + '이(가) 깨어난다!', 'hi');
+    dungeonLog('마지막 발판! ' + boss.name + josa(boss.name, '이', '가') + ' 깨어난다!', 'hi');
     AudioSys.sfx('bless');
     startBattle('magic', boss.shape, {
       enemy: boss,
-      intro: boss.name + '이(가) 길을 막아섰다!',
+      intro: boss.name + josa(boss.name, '이', '가') + ' 길을 막아섰다!',
       onWin: () => onBossWin()
     });
     return;
