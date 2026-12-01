@@ -1665,6 +1665,7 @@ function saveGame() {
       bless: { ...blessBonus },
       followers: followers.map(f => f.shape),
       inv: inv.map(it => ({ key: it.key, x: it.x, y: it.y, rot: it.rot })),
+      heldItem: held ? { key: held.key, rot: held.rot } : null,
       equip: { ...equip },
       skills: { ...learnedSkills },
       magic: { ...learnedMagic },
@@ -1757,6 +1758,7 @@ function loadGame() {
       if (ok) inv.push({ key: it.key, x: it.x, y: it.y, rot: it.rot || 0 });
       else addItem(it.key, it.rot || 0);
     });
+    if (d.heldItem && ITEMS[d.heldItem.key]) addItem(d.heldItem.key, d.heldItem.rot | 0);
     if (d.equip) for (const slot of Object.keys(equip)) {
       const k = d.equip[slot];
       equip[slot] = (k && ITEMS[k] && ITEMS[k].equip === slot) ? k : null;
