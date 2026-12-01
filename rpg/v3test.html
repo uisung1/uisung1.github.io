@@ -364,7 +364,7 @@
   }
   .cell {
     position: relative;
-    min-height: 30px;
+    min-height: 28px;
     border: 2px solid #c9a877;
     border-radius: 5px;
     background: #fdf4e0;
@@ -4537,9 +4537,7 @@ function renderInv() {
       if (it) {
         b.style.background = ITEMS[it.key].color + '99';
         b.style.borderColor = shade(ITEMS[it.key].color, -0.25);
-        if (it.x === x && it.y === y) {
-          b.innerHTML = '<span class="lb">' + ITEMS[it.key].short + '</span>';
-        }
+        b.innerHTML = '<span class="lb">' + ITEMS[it.key].short + '</span>';
       }
       b.addEventListener('click', () => cellClick(x, y));
       gridEl.appendChild(b);
