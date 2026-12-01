@@ -1169,7 +1169,7 @@ function drawTownTree(g, st) {
   const top = 64;
   for (let y = top; y <= baseY - 3; y++) {
     const p = (y - top) / (baseY - 3 - top);
-    const w = Math.round(3 + p * 5);
+    const w = Math.round(4 + p * 7);
     const off = Math.round(Math.sin(p * 2.8) * 2);
     R(g, cx - w + off, y, w * 2, 1, '#6b4a2e');
     R(g, cx - w + off, y, 2, 1, '#8a6640');
@@ -1206,6 +1206,17 @@ function drawTownTree(g, st) {
   px(cx, 16, 26 * k, 15 * k, light2);
   px(cx - 8 * k, 12, 16 * k, 9 * k, light2);
 
+  /* 잎 덩어리로 윤곽을 끊는다 */
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + 0.4;
+    const lx = cx + Math.cos(a) * 38 * k;
+    const ly = 36 + Math.sin(a) * 23 * k;
+    px(lx, ly, 13 * k, 10 * k, i % 2 ? mid2 : mid);
+    px(lx - 2 * k, ly - 3 * k, 7 * k, 5 * k, light);
+  }
+  /* 수관 아래 그늘 */
+  px(cx, 60 * k / 1.0 + 2, 30 * k, 5 * k, '#1b4429');
+
   /* 잎 결 */
   for (let i = 0; i < 240 + stv * 40; i++) {
     const a = hash(i, 3), b = hash(i, 9);
@@ -1213,8 +1224,8 @@ function drawTownTree(g, st) {
     const y = Math.round(2 + b * 62 * k);
     const dx = (x - cx) / (48 * k), dy = (y - 34) / (34 * k);
     if (dx * dx + dy * dy > 1) continue;
-    g.fillStyle = b > 0.62 ? light : (b > 0.3 ? mid2 : dark);
-    g.fillRect(x, y, a > 0.6 ? 2 : 1, 1);
+    g.fillStyle = b > 0.55 ? light2 : (b > 0.3 ? light : (b > 0.12 ? mid2 : dark));
+    g.fillRect(x, y, a > 0.55 ? 2 : 1, 1);
   }
 
   /* 단계별 장식: 꽃, 열매, 빛 */
