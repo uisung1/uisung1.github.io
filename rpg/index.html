@@ -1633,8 +1633,7 @@ function totals() {
 }
 function clampVitals() {
   const t = totals();
-  partner.maxHp = t.maxHp;
-  partner.hp = Math.min(partner.hp, partner.maxHp);
+  partner.hp = Math.min(partner.hp, t.maxHp);
   partner.st = Math.min(partner.st, t.maxSt);
   partner.mp = Math.min(partner.mp, t.maxMp);
 }
@@ -4456,9 +4455,10 @@ function talkTo(npc) {
 }
 
 function healAll(ratio) {
-  partner.hp = Math.min(partner.maxHp, partner.hp + partner.maxHp * ratio);
-  partner.st = partner.maxSt;
-  partner.mp = partner.maxMp;
+  const T = totals();
+  partner.hp = Math.min(T.maxHp, partner.hp + T.maxHp * ratio);
+  partner.st = T.maxSt;
+  partner.mp = T.maxMp;
   updateHud();
   showToast('기운이 회복됐다');
 }
@@ -4670,7 +4670,7 @@ function bagUse() {
     renderBag(); return;
   }
   const onlyHeal = it.heal && !it.atk && !it.def && !it.spd && !it.hp && !it.st && !it.mp;
-  if (onlyHeal && partner.hp >= partner.maxHp) { bagMsg = 'HP가 가득 차 있어요.'; renderBag(); return; }
+  if (onlyHeal && partner.hp >= totals().maxHp) { bagMsg = 'HP가 가득 차 있어요.'; renderBag(); return; }
   if (held) held = null; else inv.splice(selectedItemIndex(), 1);
   const msg = applyItemEffect(it);
   bagMsg = it.name + ' 사용! ' + msg;
@@ -4823,9 +4823,9 @@ function updateBattleUI() {
     ? 'linear-gradient(#ffd06a,#e05a3a)' : 'linear-gradient(#ff9a7a,#e04a3a)';
   $('bAllyBar').style.width = clamp(partner.hp / t.maxHp * 100, 0, 100) + '%';
   $('bAllyHpTxt').textContent = Math.ceil(partner.hp);
-  $('bAllyStBar').style.width = clamp(partner.st / partner.maxSt * 100, 0, 100) + '%';
+  $('bAllyStBar').style.width = clamp(partner.st / t.maxSt * 100, 0, 100) + '%';
   $('bAllyStTxt').textContent = Math.round(partner.st);
-  $('bAllyMpBar').style.width = clamp(partner.mp / partner.maxMp * 100, 0, 100) + '%';
+  $('bAllyMpBar').style.width = clamp(partner.mp / t.maxMp * 100, 0, 100) + '%';
   $('bAllyMpTxt').textContent = Math.round(partner.mp);
   $('bAllyLv').textContent = 'Lv.' + partner.lv;
   const root = $('bRoot');
@@ -5043,7 +5043,7 @@ async function playerGuard() {
   if (battle.busy || !battle.active) return;
   battle.busy = true;
   battle.guard = true;
-  partner.st = Math.min(partner.maxSt, partner.st + 4);
+  partner.st = Math.min(totals().maxSt, partner.st + 4);
   setBattleMsg(partner.name + '은(는) 방어 자세를 취했다. (ST +4)');
   AudioSys.sfx('guard');
   updateBattleUI();
