@@ -263,7 +263,7 @@
     font-size: 9.5px; color: #fff3d9;
   }
   .ep .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
-  .ep b { font-size: 10.5px; }
+  .ep b { font-size: 11.5px; letter-spacing: .01em; }
   .ep .bar { margin-top: 3px; height: 6px; }
   .ep .trait { color: #ffd86e; font-size: 8.5px; }
 
@@ -3211,9 +3211,9 @@ function paintMon(g, shape, tint, region, boss) {
   }
 
   /* 다리 */
-  const legY = boss ? S - 10 : S - 7;
-  R(g, cx - r * 0.45, legY, boss ? 6 : 3, boss ? 8 : 5, dark);
-  R(g, cx + r * 0.45 - (boss ? 6 : 3), legY, boss ? 6 : 3, boss ? 8 : 5, dark);
+  const legY = boss ? S - 6 : S - 4;
+  R(g, cx - r * 0.5, legY, boss ? 8 : 4, boss ? 7 : 5, dark);
+  R(g, cx + r * 0.5 - (boss ? 8 : 4), legY, boss ? 8 : 4, boss ? 7 : 5, dark);
 
   /* 눈 */
   const eyeY = cy - (boss ? 3 : 2);
@@ -3497,32 +3497,63 @@ function drawSpirit(g, f, x, y, t) {
 let battleShake = 0;
 let floaters = [];
 
+const BATTLE_SKY = {
+  forest: ['#31586a', '#83b47c'],
+  coast: ['#3f7fa8', '#bcd8c8'],
+  desert: ['#b5763a', '#e8c88e'],
+  canyon: ['#6b3f34', '#c09468'],
+  capital: ['#4a6a9a', '#9fc27f'],
+  magic: ['#3a2a5c', '#6f5fa8'],
+  ruin: ['#241c30', '#4a3550']
+};
+
 function drawBattle(t) {
   const region = battle.region || 'forest';
   const P = THEMES[region === 'ruin' ? 'canyon' : region] || THEMES.forest;
   /* 하늘 */
   const grad = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-  const sky = battle.boss ? ['#2a1a2e', '#3a2038'] : [shade(P.ground[2], 0.45), shade(P.ground[0], 0.3)];
+  const sky = battle.boss ? ['#241a2e', '#3a2440'] : (BATTLE_SKY[region] || BATTLE_SKY.forest);
   grad.addColorStop(0, sky[0]);
   grad.addColorStop(1, sky[1]);
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 
+  /* 해 · 구름 */
+  if (!battle.boss) {
+    ctx.globalAlpha = 0.35;
+    ctx.fillStyle = '#fff6d0';
+    ctx.beginPath();
+    ctx.arc(206, 26, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 0.25;
+    R(ctx, 24, 20, 26, 4, '#ffffff');
+    R(ctx, 32, 17, 16, 4, '#ffffff');
+    R(ctx, 130, 34, 22, 3, '#ffffff');
+    ctx.globalAlpha = 1;
+  }
+
   /* 먼 풍경 */
-  ctx.globalAlpha = 0.35;
-  for (let i = 0; i < 8; i++) {
-    const x = (i * 40 - 10 + Math.sin(i) * 6);
-    R(ctx, x, 70 + (i % 3) * 6, 34, 30, P.ground[3]);
+  ctx.globalAlpha = 0.4;
+  for (let i = 0; i < 9; i++) {
+    const x = (i * 34 - 8 + Math.sin(i) * 5);
+    const hh = 24 + (i % 4) * 9;
+    R(ctx, x, 96 - hh, 30, hh, shade(P.ground[3], -0.12));
+  }
+  ctx.globalAlpha = 0.22;
+  for (let i = 0; i < 6; i++) {
+    const x = (i * 50 + 10);
+    R(ctx, x, 52, 22, 16, shade(P.ground[3], -0.2));
+    R(ctx, x + 8, 44, 8, 10, shade(P.ground[3], -0.2));
   }
   ctx.globalAlpha = 1;
   R(ctx, 0, 96, VIEW_W, 96, P.ground[1]);
-  R(ctx, 0, 96, VIEW_W, 3, P.ground[2]);
-  for (let i = 0; i < 20; i++) {
-    const x = hash(i, 2) * VIEW_W;
-    R(ctx, x, 100 + hash(i, 5) * 60, 3, 1, P.ground[3]);
+  R(ctx, 0, 96, VIEW_W, 3, shade(P.ground[1], 0.2));
+  for (let i = 0; i < 26; i++) {
+    const x = hash(i, 3) * VIEW_W;
+    R(ctx, x, 100 + hash(i, 5) * 60, 4, 1, P.ground[3]);
   }
   if (battle.region === 'ruin') {
-    for (let i = 0; i < 5; i++) R(ctx, 8 + i * 52, 30 + (i % 2) * 14, 6, 50, 'rgba(20,16,26,0.35)');
+    for (let i = 0; i < 5; i++) R(ctx, 8 + i * 52, 28 + (i % 2) * 12, 6, 52, 'rgba(15,10,20,0.45)');
   }
 
   const sx = Math.sin(t * 30) * battleShake;
@@ -4717,7 +4748,9 @@ function makeBoss(floor) {
   const scale = 1 + (partner.lv - 1) * 0.05 + (floor - 1) * 0.12;
   const hp = Math.round(b.hp * scale);
   return {
-    name: b.name, shape: b.shape, region: 'magic', trait: b.trait,
+    name: b.name, shape: b.shape,
+    region: ['canyon', 'magic', 'capital'][Math.min(floor - 1, 2)],
+    trait: b.trait,
     lv: partner.lv + floor * 2, maxHp: hp, hp,
     atk: Math.round(b.atk * scale), def: Math.round(b.def * scale), spd: b.spd,
     magic: b.magic, mat: 'gem', spirit: 1,
@@ -4769,7 +4802,7 @@ function updateBattleUI() {
   if (!e) return;
   $('bEnemyBar').style.width = clamp(e.hp / e.maxHp * 100, 0, 100) + '%';
   $('bEnemyBar').style.background = e.hp / e.maxHp < 0.3
-    ? 'linear-gradient(#ff9a8a,#d9553f)' : 'linear-gradient(#ff8a8a,#d4605a)';
+    ? 'linear-gradient(#ffd06a,#e05a3a)' : 'linear-gradient(#ff9a7a,#e04a3a)';
   $('bAllyBar').style.width = clamp(partner.hp / t.maxHp * 100, 0, 100) + '%';
   $('bAllyHpTxt').textContent = Math.ceil(partner.hp);
   $('bAllyStBar').style.width = clamp(partner.st / partner.maxSt * 100, 0, 100) + '%';
