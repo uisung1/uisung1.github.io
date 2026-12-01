@@ -559,7 +559,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 6px 9px;
+    padding: 4px 8px;
     background: #1b2740;
     color: #f2c14e;
     font-size: 10.5px;
@@ -578,10 +578,10 @@
     cursor: pointer;
   }
   .dgview { padding: 4px 6px 0; }
-  .dgview canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .dgview canvas { display: block; width: 100%; height: auto; aspect-ratio: 320 / 72; image-rendering: pixelated; }
   .dglog {
     flex: 1;
-    min-height: 40px;
+    min-height: 34px;
     overflow: auto;
     padding: 5px 9px;
     font-size: 10px;
@@ -719,7 +719,7 @@
       <div class="overlay" id="ovDungeon" hidden>
         <div class="dgbox">
           <div class="dghead"><span>🕯 잊혀진 고대유적</span><span class="d" id="dgDepth">1 / 3</span><button id="dgExit" class="dgx">나가기</button></div>
-          <div class="dgview"><canvas id="dgcv" width="252" height="96"></canvas></div>
+          <div class="dgview"><canvas id="dgcv" width="320" height="72"></canvas></div>
           <div class="dglog" id="dgLog"></div>
           <div class="dgfine" id="dgFine"></div>
           <div class="dgacts" id="dgActs"></div>
@@ -3650,43 +3650,43 @@ function drawDungeon(t) {
   const c = dgCtx;
   const W2 = dgCv.width, H2 = dgCv.height;
   R(c, 0, 0, W2, H2, '#0a1017');
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 70; i++) {
     const a = hash(i, 2), b = hash(i, 7);
     R(c, Math.floor(a * W2), Math.floor(b * H2), 2, 2, a > 0.5 ? '#111a24' : '#0d151d');
   }
-  const xs = [52, 126, 200];
+  /* 세 갈래 굴 */
+  const xs = [Math.round(W2 * 0.19), Math.round(W2 * 0.5), Math.round(W2 * 0.81)];
+  const top = H2 - 40;
   for (let i = 0; i < 3; i++) {
     const x = xs[i];
-    const on = (DUNGEON.phase === 'roll' || DUNGEON.phase === 'resolved')
-      ? i === DUNGEON.choice
-      : i === DUNGEON.sel;
-    R(c, x - 19, 54, 38, 40, on ? '#16324f' : '#0e1926');
-    R(c, x - 15, 58, 30, 36, on ? '#0a1725' : '#070e15');
-    R(c, x - 19, 54, 38, 2, on ? '#4d8fc0' : '#1c2c3e');
-    for (let k = 0; k < 4; k++) {
-      R(c, x - 14 + k * 8, 92 - (k % 2) * 2, 4, 2, '#1b2a3a');
+    const on = i === DUNGEON.sel || (DUNGEON.phase !== 'choose' && i === DUNGEON.choice);
+    R(c, x - 21, top, 42, 40, on ? '#16324f' : '#0e1926');
+    R(c, x - 16, top + 4, 32, 36, on ? '#0a1725' : '#070e15');
+    R(c, x - 21, top, 42, 2, on ? '#4d8fc0' : '#1c2c3e');
+    R(c, x - 21, top, 2, 40, on ? '#2f5f8c' : '#16222f');
+    R(c, x + 19, top, 2, 40, on ? '#2f5f8c' : '#16222f');
+    if (on) {
+      c.globalAlpha = 0.25 + 0.15 * Math.sin(t * 3 + i);
+      R(c, x - 14, top + 10, 28, 30, '#5fd8f5');
+      c.globalAlpha = 1;
     }
   }
   /* 나침반 */
-  const cx = W2 / 2, cy = 30;
-  R(c, cx - 26, cy - 20, 52, 2, '#233448');
-  R(c, cx - 26, cy + 20, 52, 2, '#233448');
-  R(c, cx - 27, cy - 20, 2, 42, '#233448');
-  R(c, cx + 25, cy - 20, 2, 42, '#233448');
-  let ang = 0;
-  if (DUNGEON.phase === 'roll') {
-    ang = DUNGEON.roll * 16;
-  } else if (DUNGEON.phase === 'resolved') {
-    ang = [-Math.PI * 0.82, Math.PI / 2, Math.PI * 0.18][DUNGEON.choice] || 0;
-  } else {
-    ang = -Math.PI / 2;
+  const cx = W2 / 2, cy = Math.round(H2 * 0.3);
+  R(c, cx - 30, cy - 18, 60, 2, '#233448');
+  R(c, cx - 30, cy + 18, 60, 2, '#233448');
+  R(c, cx - 31, cy - 18, 2, 38, '#233448');
+  R(c, cx + 29, cy - 18, 2, 38, '#233448');
+  let ang = -Math.PI / 2;
+  if (DUNGEON.phase === 'roll') ang = DUNGEON.roll * 16;
+  else if (DUNGEON.phase === 'resolved') {
+    ang = [Math.PI * 0.62, Math.PI / 2, Math.PI * 0.38][DUNGEON.choice] || 0;
   }
-  const len = 18;
-  for (let s = 2; s <= len; s += 1.5) {
+  for (let s = 2; s <= 15; s += 1.5) {
     const x = cx + Math.cos(ang) * s;
     const y = cy + Math.sin(ang) * s * 0.8;
-    const w = s > len - 4 ? 3 : 2;
-    R(c, x - w / 2, y - w / 2, w, w, s > len - 6 ? '#ffe08a' : '#9be3ff');
+    const w = s > 11 ? 3 : 2;
+    R(c, x - w / 2, y - w / 2, w, w, s > 9 ? '#ffe08a' : '#9be3ff');
   }
   R(c, cx - 2, cy - 2, 4, 4, '#e8f4ff');
   R(c, cx - 1, cy - 1, 2, 2, '#2b4c7e');
