@@ -200,7 +200,7 @@
 
   /* ---------- 대화 ---------- */
   #ovDialog { align-items: flex-end; padding: 6px; pointer-events: none; z-index: 5; }
-  #ovDialog .dwrap { width: 100%; pointer-events: auto; }
+  #ovDialog .dwrap { width: 100%; pointer-events: auto; max-height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
   .dname {
     display: inline-block;
     margin: 0 0 3px 3px;
@@ -220,6 +220,8 @@
     background: linear-gradient(#fdf3dc, #f4e2bb);
     box-shadow: 0 0 0 2px #c79a5e, 0 6px 16px rgba(0, 0, 0, .45);
     color: var(--ink);
+    max-height: 100%;
+    overflow-y: auto;
   }
   .dtext {
     font-size: clamp(11px, 3.3vw, 13.5px);
@@ -338,8 +340,9 @@
     background: rgba(12, 8, 4, .55);
     z-index: 3;
   }
-  .bagbox { width: 100%; }
-  .bagtabs { display: flex; gap: 5px; padding: 7px 9px 0; }
+  .bagbox { width: 100%; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+  .bagtabs { display: flex; gap: 5px; padding: 7px 9px 0; flex: 0 0 auto; }
+  #paneInv, #paneEq { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
   .bagtabs button {
     flex: 1; padding: 5px;
     border-radius: 6px;
@@ -452,11 +455,11 @@
     background: rgba(8, 10, 14, .72);
     z-index: 4;
   }
-  .mapbox { width: 100%; max-height: 100%; display: flex; flex-direction: column; }
-  .mapwrap { padding: 4px 6px 0; background: #1b2029; display: flex; justify-content: center; }
+  .mapbox { width: 100%; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+  .mapwrap { padding: 4px 6px 0; background: #1b2029; display: flex; justify-content: center; align-items: center; }
   .mapwrap canvas {
     display: block; width: auto; height: auto;
-    max-width: 100%; max-height: 200px;
+    max-width: 100%; max-height: 180px;
     image-rendering: pixelated;
     border: 1px solid #4a4030;
   }
@@ -775,7 +778,7 @@
     </div>
   </div>
 
-  <div class="hint">WASD·방향키 이동 · Space/Enter = A · Esc/X = B</div>
+  <div class="hint">WASD·방향키 이동 · Space=A · Esc=B · M=지도</div>
 </div>
 
 <script>
@@ -1668,7 +1671,9 @@ function saveGame() {
       stats: { ...stats },
       towns: [...visitedTowns],
       fog: fogToSave(),
-      muted: AudioSys.isMuted()
+      muted: AudioSys.isMuted(),
+      musicOn: AudioSys.isMusicOn(),
+      sfxOn: AudioSys.isSfxOn()
     }));
   } catch (e) { /* 저장 불가 환경 */ }
 }
@@ -1762,6 +1767,8 @@ function loadGame() {
     (d.towns || []).forEach(t => visitedTowns.add(t));
     fogFromSave(d.fog);
     if (d.muted) AudioSys.setMuted(true);
+    if (d.musicOn === false) AudioSys.setMusicOn(false);
+    if (d.sfxOn === false) AudioSys.setSfxOn(false);
     clampVitals();
     const m = MAPS[d.map] || MAPS.town;
     return {
@@ -5581,6 +5588,7 @@ function setMap(id, tx, ty, dir) {
   if (m.world) {
     revealFog(player.tx, player.ty, 4);
   } else {
+    if (!visitedTowns.has(id)) stats.towns++;
     visitedTowns.add(id);
     if (m.worldTile) revealFog(m.worldTile.x, m.worldTile.y, 4);
   }
