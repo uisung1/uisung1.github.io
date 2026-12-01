@@ -360,11 +360,11 @@
   }
   .invgrid {
     display: grid; grid-template-columns: repeat(6, 1fr);
-    gap: 3px; padding: 6px 8px;
+    gap: 3px; padding: 5px 8px;
   }
   .cell {
     position: relative;
-    min-height: 36px;
+    min-height: 30px;
     border: 2px solid #c9a877;
     border-radius: 5px;
     background: #fdf4e0;
@@ -393,12 +393,12 @@
   .eqslot.filled { border-style: solid; border-color: #a8752f; background: #ffe9b8; color: var(--ink); }
   .eqslot .t { font-size: 8px; color: #9a7846; }
   .baginfo {
-    padding: 0 10px 6px;
-    font-size: 10px; color: #6b4c28; min-height: 2.5em; line-height: 1.35;
+    padding: 0 10px 4px;
+    font-size: 9.5px; color: #6b4c28; min-height: 1.9em; line-height: 1.3;
   }
-  .bagfoot { display: flex; gap: 4px; padding: 0 8px 8px; }
+  .bagfoot { display: flex; gap: 4px; padding: 0 8px 7px; }
   .bagfoot button {
-    flex: 1; padding: 6px 2px;
+    flex: 1; padding: 5px 2px;
     border-radius: 6px;
     border: 2px solid #b98c50;
     background: #fff6e3;
@@ -4533,8 +4533,8 @@ function renderInv() {
         (bagCur.x === x && bagCur.y === y ? ' sel' : '') +
         (h === true ? ' ok' : h === false ? ' no' : '');
       if (it) {
-        b.style.background = ITEMS[it.key].color + '55';
-        b.style.borderColor = '#a8752f';
+        b.style.background = ITEMS[it.key].color + '99';
+        b.style.borderColor = shade(ITEMS[it.key].color, -0.25);
         if (it.x === x && it.y === y) {
           b.innerHTML = '<span class="lb">' + ITEMS[it.key].short + '</span>';
         }
