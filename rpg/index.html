@@ -1640,9 +1640,7 @@ function guideRoot() {
     choices: [
       { label: '정령을 어떻게 풀죠?', action: () => guideAnswer('spirit') },
       { label: '바닥의 구역이 뭐죠?', action: () => guideAnswer('zone') },
-      { label: '나무의 축복이 뭔가요?', action: () => guideAnswer('bless') },
       { label: '가방이 너무 작아요', action: () => guideAnswer('bag') },
-      { label: '마을 사람들은요?', action: () => guideAnswer('folk') },
       { label: '그냥 둘러볼게요', action: closeDialog }
     ]
   });
@@ -1659,7 +1657,8 @@ function guideAnswer(kind) {
       pages: [
         '동그라미·세모·네모 모양에 정령이 붙잡혀 있지.',
         '그 녀석을 이기면 사슬이 풀리고 정령은 세계수로 돌아간다네.',
-        '사슬이 부서지면 구슬·파편·조각이 떨어지지.'
+        '두 마리마다 세계수가 축복을 내려, 공격·방어·속도·최대 HP 중 하나가 자라나지.',
+        '사슬이 부서지면 구슬·파편·조각이 떨어지고.'
       ],
       choices: back
     });
@@ -1698,7 +1697,8 @@ function guideAnswer(kind) {
       pages: [
         '가방은 여섯 칸뿐이라네. 아무거나 다 담을 수는 없지.',
         '가득 차면 나무 밑 교환소에서 사물을 바꾸거나, 버리거나, 써서 자리를 비우게.',
-        'B 버튼을 누르면 가방을 열 수 있다네.'
+        '마을 사람들에게 사물 2개를 주면 약초·돌·의상으로 조합해 준다네.',
+        'B 버튼을 누르면 가방을 열 수 있지.'
       ],
       choices: back
     });
