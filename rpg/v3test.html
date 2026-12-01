@@ -5871,8 +5871,24 @@ function validateWorld() {
   if (solidOn('world', 5, 6) || solidOn('world', 14, 4)) console.warn('world landmark solid');
 }
 
+function fit() {
+  const dev = document.querySelector('.device');
+  if (!dev) return;
+  const innerW = Math.min(window.innerWidth - 20, 480);
+  const reserved = 16 + 50 + 152 + 16 + 24;
+  const maxH = Math.max(170, window.innerHeight - reserved);
+  const w = Math.max(240, Math.min(innerW, maxH * 4 / 3));
+  const h = Math.round(w * 3 / 4);
+  const screen = $('screen');
+  screen.style.width = Math.round(w) + 'px';
+  screen.style.height = h + 'px';
+}
+
 function init() {
   bindUI();
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', () => setTimeout(fit, 120));
   const start = loadGame();
   if (start) {
     setMap(start.map, start.tx, start.ty, start.dir);
