@@ -3325,6 +3325,14 @@ function checkAutoDeliver(kind) {
 
 function doDeliver(kind, step, idx) {
   const npc = (SPECIALS[kind] && SPECIALS[kind].name) || (CRAFTS[kind] && CRAFTS[kind].name) || '마을 사람';
+  if (step.reward && step.reward.item && !canAddItem(step.reward.item)) {
+    openDialog({
+      speaker: npc,
+      pages: ['물건은 넉넉히 가져왔구나. 그런데 가방에 자리가 없어 보상을 줄 수가 없네.', '한 칸 비우고 다시 와 주게.'],
+      choices: [{ label: '알겠습니다', action: closeDialog }]
+    });
+    return;
+  }
   consumeWant(step.want);
   AudioSys.sfx('bless');
   deliveryStep[kind] = idx + 1;
@@ -3334,7 +3342,8 @@ function doDeliver(kind, step, idx) {
     let added = 0;
     for (let i = 0; i < n; i++) if (addItem(step.reward.item)) added++;
     got = ITEMS[step.reward.item].name + ' ×' + added;
-    if (added < n) got += ' (가방이 가득 차 일부는 두고 왔다)';
+    if (added === 0) got = '';
+    else if (added < n) got += ' (가방이 가득 차 일부는 두고 왔다)';
   }
   updateHud();
   const pages = step.pages.slice();
