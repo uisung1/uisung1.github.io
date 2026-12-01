@@ -1345,6 +1345,9 @@ function buildTownMap(id) {
   }[id] || [];
   treeSpots.forEach(([x, y]) => { if (g[y][x] === '.') put(g, x, y, 'T'); });
 
+  /* 출구는 마지막에 다시 찍어 길에 덮이지 않게 한다 */
+  put(g, 9, 13, 'E'); put(g, 10, 13, 'E');
+
   const objs = def.buildings.map(o => ({ ...o }));
   MAPS[id] = {
     id, name: def.name, w, h, g, objects: objs,
@@ -1382,6 +1385,7 @@ Object.keys(TOWN_DEFS).forEach(buildTownMap);
       for (let x = o.x; x < o.x + (o.w || 1); x++)
         if (g[y] && g[y][x] !== undefined) g[y][x] = ch;
   });
+  put(g, 6, 11, 'E');
 
   MAPS.shelter = {
     id: 'shelter', name: '숲속 쉼터', w, h, g, objects,
