@@ -1793,7 +1793,7 @@ function groundTile(g, sx, sy, pal, x, y, variants) {
   if (h > 0.93) {
     const fx = sx + 4 + Math.floor(h * 8);
     const fy = sy + 7;
-    R(g, fx, fy, 2, 2, PAL.flowerA);
+    R(g, fx, fy, 2, 2, pal.flower[0]);
     R(g, fx + 1, fy + 1, 1, 1, '#fff6c0');
   } else if (h > 0.88) {
     R(g, sx + 8, sy + 10, 1, 2, variants[2]);
@@ -1873,7 +1873,7 @@ function treeTile(g, sx, sy, pal, x, y) {
   R(g, sx + cx + 1, sy + cy + 1, 4, 2, pal.leaf[2]);
   R(g, sx + cx + 2, sy + cy - 2, 3, 2, pal.leaf[1]);
   R(g, sx + cx - 2, sy + cy + 2, 4, 1, pal.leaf[2]);
-  if (h > 0.75) R(g, sx + cx + 3, sy + cy - 5, 1, 1, PAL.flowerC);
+  if (h > 0.75) R(g, sx + cx + 3, sy + cy - 5, 1, 1, pal.flower[2]);
 }
 
 function wallTile(g, sx, sy, pal, x, y) {
