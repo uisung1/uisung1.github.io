@@ -3203,9 +3203,9 @@ function updateFollowers(dt) {
   const dv = DIRS[player.dir] || [0, 1];
   for (let i = 0; i < followers.length; i++) {
     const f = followers[i];
-    const back = 10 + i * 9;
+    const back = 11 + i * 12;
     const tx = player.px + 8 - dv[0] * back;
-    const ty = player.py + 12 - dv[1] * back * 0.8;
+    const ty = player.py + 10 - dv[1] * back * 0.9;
     if (f.x == null) { f.x = tx; f.y = ty; }
     const k = Math.min(1, dt * 5.5);
     f.x += (tx - f.x) * k;
@@ -3213,18 +3213,14 @@ function updateFollowers(dt) {
   }
 }
 
-function drawFollowers(t) {
-  for (let i = 0; i < followers.length; i++) {
-    const f = followers[i];
-    if (f.x == null) continue;
-    const ph = f.phase || 0;
-    const bob = Math.sin(t * 3.2 + ph) * 1.6;
-    const sp = SHAPES[f.shape];
-    ctx.globalAlpha = 0.20 + 0.10 * Math.sin(t * 4 + ph);
-    pixelEllipse(ctx, f.x, f.y + bob, 6, 6, sp.color);
-    ctx.globalAlpha = 1;
-    ctx.drawImage(monsterSprite(sp.art), Math.round(f.x - 6), Math.round(f.y - 10 + bob), 12, 12);
-  }
+function drawFollower(f, t) {
+  const ph = f.phase || 0;
+  const bob = Math.sin(t * 3.2 + ph) * 1.6;
+  const sp = SHAPES[f.shape];
+  ctx.globalAlpha = 0.20 + 0.10 * Math.sin(t * 4 + ph);
+  pixelEllipse(ctx, f.x, f.y + bob, 6, 6, sp.color);
+  ctx.globalAlpha = 1;
+  ctx.drawImage(monsterSprite(sp.art), Math.round(f.x - 6), Math.round(f.y - 10 + bob), 12, 12);
 }
 
 function drawWisps(t) {
@@ -3276,10 +3272,13 @@ function renderField(t) {
   drawTreeLife(t);
   const layer = [];
   for (const e of entities()) layer.push({ y: e.ty * T + 16, draw: () => drawEntity(e, t) });
+  for (const f of followers) {
+    if (f.x == null) continue;
+    layer.push({ y: f.y + 10, draw: () => drawFollower(f, t) });
+  }
   layer.push({ y: player.py + 16, draw: drawPlayer });
   layer.sort((a, b) => a.y - b.y);
   for (const item of layer) item.draw();
-  drawFollowers(t);
   drawTimeTint(t);
   drawWisps(t);
   drawRestSparkles(t);
@@ -3346,8 +3345,8 @@ function renderBattle(t) {
   /* 동행 정령이 곁에 떠 있다 */
   for (let i = 0; i < followers.length; i++) {
     const sp = SHAPES[followers[i].shape];
-    const fx = 10 + i * 15;
-    const fy = 60 + Math.round(Math.sin(t * 2.6 + i) * 2);
+    const fx = 8 + i * 14;
+    const fy = 100 + Math.round(Math.sin(t * 2.6 + i) * 2);
     ctx.globalAlpha = 0.35;
     pixelEllipse(ctx, fx + 6, fy + 6, 7, 7, sp.color);
     ctx.globalAlpha = 1;
