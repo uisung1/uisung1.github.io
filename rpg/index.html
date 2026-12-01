@@ -859,18 +859,23 @@ function drawMountain(g, sx, sy, tx, ty) {
 }
 
 function drawRoad(g, sx, sy, tx, ty) {
-  drawGrass(g, sx, sy, tx, ty);
   const n = hash(tx * 3, ty * 7);
-  R(g, sx + 1, sy + 2, 14, 12, n > 0.5 ? PAL.roadA : PAL.roadB);
-  R(g, sx + 2, sy + 2, 12, 1, '#ddc094');
-  for (let i = 0; i < 5; i++) {
+  R(g, sx, sy, 16, 16, n > 0.5 ? PAL.roadA : PAL.roadB);
+  for (let i = 0; i < 6; i++) {
     const a = hash(tx * 11 + i, ty * 5 + i * 3);
     const b = hash(tx * 2 + i * 7, ty * 9 + i);
-    R(g, sx + 2 + Math.floor(a * 11), sy + 3 + Math.floor(b * 10), 2, 1, a > 0.5 ? '#a8834f' : '#e0c497');
+    R(g, sx + 1 + Math.floor(a * 13), sy + 1 + Math.floor(b * 13), 2, 1, a > 0.5 ? '#a8834f' : '#e0c497');
   }
-  /* 길 가장자리 */
-  if (tileAt(tx, ty - 1) !== ',') R(g, sx + 2, sy + 1, 12, 1, PAL.grassD);
-  if (tileAt(tx, ty + 1) !== ',') R(g, sx + 2, sy + 14, 12, 1, PAL.grassD);
+  const link = c => c === ',' || c === 'B' || c === 'E';
+  const up = tileAt(tx, ty - 1), dn = tileAt(tx, ty + 1);
+  const lf = tileAt(tx - 1, ty), rt = tileAt(tx + 1, ty);
+  if (!link(up)) { R(g, sx, sy, 16, 1, '#7d6a48'); R(g, sx, sy + 1, 16, 1, '#a8834f'); }
+  if (!link(dn)) { R(g, sx, sy + 15, 16, 1, '#7d6a48'); R(g, sx, sy + 14, 16, 1, '#a8834f'); }
+  if (!link(lf)) { R(g, sx, sy, 1, 16, '#7d6a48'); R(g, sx + 1, sy, 1, 16, '#a8834f'); }
+  if (!link(rt)) { R(g, sx + 15, sy, 1, 16, '#7d6a48'); R(g, sx + 14, sy, 1, 16, '#a8834f'); }
+  /* 길 가장자리 풀 */
+  if (!link(up) && hash(tx, ty) > 0.45) for (let i = 0; i < 4; i++) R(g, sx + 2 + i * 4, sy + 1, 2, 1, PAL.grassD);
+  if (!link(dn) && hash(tx, ty + 5) > 0.45) for (let i = 0; i < 4; i++) R(g, sx + 2 + i * 4, sy + 14, 2, 1, PAL.grassD);
 }
 
 function drawGate(g, sx, sy, world) {
