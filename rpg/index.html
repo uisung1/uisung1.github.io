@@ -4721,7 +4721,7 @@ function renderBattle(t) {
   R(ctx, 0, 0, VW, VH, '#0b1220');
   const bs = Math.max(VW / 256, VH / 192);
   ctx.save();
-  ctx.translate(Math.round((VW - 256 * bs) / 2), Math.round((VH - 192 * bs) / 2));
+  ctx.translate(Math.round((VW - 256 * bs) / 2), Math.round((VH - 192 * bs) / 2) - 20);
   ctx.scale(bs, bs);
   R(ctx, 0, 0, 256, 40, '#1d2f49');
   R(ctx, 0, 40, 256, 34, '#2a4762');
