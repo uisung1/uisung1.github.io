@@ -3291,8 +3291,11 @@ function drawBattle(t) {
     const w = spr.width * sc, h = spr.height * sc;
     const ex = VIEW_W / 2 + 14 - w / 2;
     const ey = 118 - h + Math.sin(t * 2.2) * 2;
-    ctx.globalAlpha = 0.25;
-    R(ctx, ex + w * 0.2, 118, w * 0.6, 6, '#000');
+    ctx.globalAlpha = 0.3;
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.ellipse(VIEW_W / 2 + 14, 120, w * 0.32, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
     ctx.globalAlpha = 1;
     if (e.hurt > 0) {
       ctx.globalAlpha = 0.55 + Math.sin(t * 40) * 0.3;
@@ -3311,20 +3314,30 @@ function drawBattle(t) {
   }
 
   /* 아군 */
-  const px = 52, py = 104;
-  ctx.globalAlpha = 0.22;
-  R(ctx, px + 2, py + 12, 14, 3, '#000');
+  const px = 42, py = 120;
+  ctx.globalAlpha = 0.25;
+  ctx.fillStyle = '#000';
+  ctx.beginPath();
+  ctx.ellipse(px + 16, py + 2, 16, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
   ctx.globalAlpha = 1;
-  const pdir = 'right';
-  drawChibi(ctx, px, py - 12, HERO_LOOK, pdir, 0, 0);
-  R(ctx, px + 9, py - 12, 3, 2, '#5fbf4f');
-  R(ctx, px + 14, py - 5, 1, 9, '#c9ccd4');
+  ctx.save();
+  ctx.translate(px, py - 40);
+  ctx.scale(2, 2);
+  drawChibi(ctx, 0, 0, HERO_LOOK, 'right', 0, 0);
+  /* 이파리 · 검 */
+  R(ctx, 9, 0, 3, 2, '#5fbf4f');
+  R(ctx, 10, -1, 2, 2, '#7fd86a');
+  R(ctx, 14, 7, 1, 10, '#c9ccd4');
+  R(ctx, 14, 6, 1, 2, '#e8ecf4');
+  R(ctx, 13, 15, 3, 1, '#8a5a33');
+  ctx.restore();
   if (battle.guard) {
     ctx.globalAlpha = 0.5 + Math.sin(t * 6) * 0.2;
     ctx.strokeStyle = '#9be3ff';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(px + 8, py - 2, 14, 0, Math.PI * 2);
+    ctx.arc(px + 16, py - 16, 26, 0, Math.PI * 2);
     ctx.stroke();
     ctx.globalAlpha = 1;
   }
@@ -3604,20 +3617,24 @@ const AudioSys = (function () {
     if (!timer) timer = setInterval(tick, 60);
   }
 
-  function tone(freq, dur, wave, vol, when, dest) {
+  function tone(freq, dur, wave, vol, dest, when) {
     if (!ac || muted) return;
-    const t0 = when == null ? ac.currentTime : when;
-    const o = ac.createOscillator();
-    const g = ac.createGain();
-    o.type = wave || 'square';
-    o.frequency.setValueAtTime(freq, t0);
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), t0 + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    o.connect(g);
-    g.connect(dest || sfxGain || master);
-    o.start(t0);
-    o.stop(t0 + dur + 0.02);
+    try {
+      const t0 = when == null ? ac.currentTime : when;
+      const target = dest || sfxGain || master;
+      if (!target) return;
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      o.type = wave || 'square';
+      o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), t0 + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g);
+      g.connect(target);
+      o.start(t0);
+      o.stop(t0 + dur + 0.02);
+    } catch (e) { /* 오디오 오류는 게임을 막지 않는다 */ }
   }
 
   function tick() {
@@ -3628,19 +3645,19 @@ const AudioSys = (function () {
       const note = S.mel[mi % S.mel.length];
       const semi = note[0], len = note[1];
       if (semi > -99) {
-        tone(N(S.root, semi), eighthDur * len * 0.92, S.wave, S.vol, nextTime, musicGain);
-        tone(N(S.root * 0.5, semi), eighthDur * len * 0.5, 'sine', S.vol * 0.35, nextTime, musicGain);
+        tone(N(S.root, semi), eighthDur * len * 0.92, S.wave, S.vol, musicGain, nextTime);
+        tone(N(S.root * 0.5, semi), eighthDur * len * 0.5, 'sine', S.vol * 0.35, musicGain, nextTime);
       }
       /* 베이스 */
       if (eighth % 4 === 0) {
         const b = S.bass[bi % S.bass.length];
-        tone(N(S.root / 2, b), eighthDur * 3.4, 'triangle', 0.05, nextTime, musicGain);
+        tone(N(S.root / 2, b), eighthDur * 3.4, 'triangle', 0.05, musicGain, nextTime);
         if (eighth % 8 === 0) bi++;
       }
       /* 패드 화음 */
       if (eighth % 8 === 0) {
         const ch = S.chord[(eighth / 8) % S.chord.length];
-        ch.forEach((s, i) => tone(N(S.root, s), eighthDur * 6, S.padWave, 0.018, nextTime + i * 0.02, musicGain));
+        ch.forEach((s, i) => tone(N(S.root, s), eighthDur * 6, S.padWave, 0.018, musicGain, nextTime + i * 0.02));
       }
       nextTime += eighthDur * len;
       eighth += len;
@@ -5723,6 +5740,7 @@ function bindUI() {
   $('mnSave').addEventListener('click', () => { saveGame(); showToast('저장했다'); });
   $('mnReset').addEventListener('click', () => {
     showConfirm('정말 처음부터 시작할까요?\n저장된 진행이 모두 사라집니다.', () => {
+      saveReady = false;
       resetSave();
       location.reload();
     });
