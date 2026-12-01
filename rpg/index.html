@@ -2478,8 +2478,8 @@ function drawWorldTree(g, cx, baseY, st) {
     lobe(cx + bx * rx - 3, canopyCY + by * ry - 5, rx * br * 0.6, ry * br * 0.55, light);
   }
   /* 잎 결 */
-  for (let i = 0; i < 30; i++) {
-    const a = (i / 30) * Math.PI * 2 + st * 0.6;
+  for (let i = 0; i < 22; i++) {
+    const a = (i / 22) * Math.PI * 2 + st * 0.6;
     const rr = 0.25 + hash(i, st) * 0.7;
     R(g, cx + Math.cos(a) * rx * rr, canopyCY + Math.sin(a) * ry * rr, 3, 2, i % 3 ? dark : light);
   }
@@ -2492,12 +2492,14 @@ function drawWorldTree(g, cx, baseY, st) {
 
   /* 단계별 꽃 · 열매 · 빛 */
   if (st >= 2) {
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 10; i++) {
       const a = hash(i, st) * Math.PI * 2;
       const rr = 0.42 + hash(i + 3, st) * 0.5;
       const x = cx + Math.cos(a) * rx * rr, y = canopyCY + Math.sin(a) * ry * rr;
-      R(g, x, y, 2, 2, i % 2 ? '#f7a8c0' : '#fff0b0');
-      R(g, x - 1, y + 1, 1, 1, i % 2 ? '#f7a8c0' : '#fff0b0');
+      const fc = i % 2 ? '#f7a8c0' : '#fff0b0';
+      R(g, x - 1, y, 4, 2, fc);
+      R(g, x, y - 1, 2, 4, fc);
+      R(g, x, y, 2, 2, '#fffbe8');
     }
   }
   if (st >= 3) {
