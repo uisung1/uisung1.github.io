@@ -971,10 +971,10 @@ function drawTownTree(g, st) {
   g.fillRect(cx + 17, baseY - 6, 8, 3);
 
   /* 줄기 */
-  const top = 68;
+  const top = 64;
   for (let y = top; y <= baseY - 3; y++) {
     const p = (y - top) / (baseY - 3 - top);
-    const w = Math.round(4 + p * 6);
+    const w = Math.round(3 + p * 5);
     const off = Math.round(Math.sin(p * 2.8) * 2);
     R(g, cx - w + off, y, w * 2, 1, '#6b4a2e');
     R(g, cx - w + off, y, 2, 1, '#8a6640');
@@ -986,8 +986,8 @@ function drawTownTree(g, st) {
     R(g, cx - 5 + Math.floor(hash(i, 3) * 5), y, 1, 4, '#452f1e');
   }
   /* 큰 가지 */
-  R(g, cx - 3, 66, 3, 16, '#5c3f28');
-  R(g, cx + 1, 70, 3, 12, '#5c3f28');
+  R(g, cx - 4, 62, 4, 18, '#5c3f28');
+  R(g, cx + 1, 66, 4, 14, '#5c3f28');
 
   /* 수관 */
   const dark = st === 0 ? '#20492c' : '#22603a';
@@ -997,6 +997,9 @@ function drawTownTree(g, st) {
   const light2 = st === 0 ? '#63a86c' : '#6ecf7c';
 
   px(cx, 46, 48 * k, 25 * k, dark);
+  px(cx - 22 * k, 52, 17 * k, 10 * k, dark);
+  px(cx + 22 * k, 52, 17 * k, 10 * k, dark);
+  px(cx, 54, 20 * k, 9 * k, dark);
   px(cx - 34 * k, 42, 22 * k, 17 * k, dark);
   px(cx + 34 * k, 42, 22 * k, 17 * k, dark);
   px(cx, 38, 46 * k, 24 * k, mid);
@@ -1465,7 +1468,6 @@ let returned = 0;               // 세계수로 돌려보낸 정령 수
 let stage = 0;                  // 세계수 성장 단계 0~3
 let followers = [];             // 지금 따라다니는 정령들
 const MAX_FOLLOW = 3;
-const trail = [];               // 동행 정령이 따라올 발자취
 let wisps = [];                 // 나무로 날아가는 빛
 let treeBurst = 0;              // 성장 연출 타이머
 let lastBless = null;
@@ -1658,7 +1660,6 @@ function setMap(id) {
   ctx.imageSmoothingEnabled = false;
   paintMap();
   buildDist();
-  trail.length = 0;
   fit();
 }
 
@@ -1707,7 +1708,6 @@ async function goMap(id, tx, ty, dir) {
   player.px = tx * T; player.py = ty * T;
   player.moving = false; player.dir = dir;
   player.stepsSinceBattle = 2;
-  trail.length = 0;
   updateHud();
   trans.p = 1; trans.dir = -1;
   await sleep(300);
@@ -3117,7 +3117,6 @@ function respawn() {
   player.stepsSinceBattle = 2;
   partner.hp = partner.maxHp;
   partner.st = partner.maxSt;
-  trail.length = 0;
 }
 
 async function endBattle(result) {
@@ -3200,24 +3199,32 @@ function drawTreeLife(t) {
   }
 }
 
-function drawFollowers(t) {
-  if (mapId !== 'town' && mapId !== 'world') return;
+function updateFollowers(dt) {
+  const dv = DIRS[player.dir] || [0, 1];
   for (let i = 0; i < followers.length; i++) {
     const f = followers[i];
-    const idx = Math.max(0, trail.length - 1 - (i + 1) * 15);
-    const p = trail[idx] || { x: player.px + 8, y: player.py + 10 };
-    const bob = Math.sin(t * 3.2 + f.phase) * 1.6;
-    const sp = SHAPES[f.shape];
-    ctx.globalAlpha = 0.22 + 0.12 * Math.sin(t * 4 + f.phase);
-    pixelEllipse(ctx, p.x, p.y + bob, 7, 7, sp.color);
-    ctx.globalAlpha = 1;
-    ctx.drawImage(monsterSprite(sp.art), Math.round(p.x - 6), Math.round(p.y - 9 + bob), 12, 12);
+    const back = 10 + i * 9;
+    const tx = player.px + 8 - dv[0] * back;
+    const ty = player.py + 12 - dv[1] * back * 0.8;
+    if (f.x == null) { f.x = tx; f.y = ty; }
+    const k = Math.min(1, dt * 5.5);
+    f.x += (tx - f.x) * k;
+    f.y += (ty - f.y) * k;
   }
 }
 
-function spawnTrailPoint() {
-  trail.push({ x: player.px + 8, y: player.py + 10 });
-  while (trail.length > 160) trail.shift();
+function drawFollowers(t) {
+  for (let i = 0; i < followers.length; i++) {
+    const f = followers[i];
+    if (f.x == null) continue;
+    const ph = f.phase || 0;
+    const bob = Math.sin(t * 3.2 + ph) * 1.6;
+    const sp = SHAPES[f.shape];
+    ctx.globalAlpha = 0.20 + 0.10 * Math.sin(t * 4 + ph);
+    pixelEllipse(ctx, f.x, f.y + bob, 6, 6, sp.color);
+    ctx.globalAlpha = 1;
+    ctx.drawImage(monsterSprite(sp.art), Math.round(f.x - 6), Math.round(f.y - 10 + bob), 12, 12);
+  }
 }
 
 function drawWisps(t) {
@@ -3584,7 +3591,7 @@ function update(dt, now) {
       player.walk = 0;
       if (held.length) tryStep(held[held.length - 1]);
     }
-    if (player.moving) spawnTrailPoint();
+    updateFollowers(dt);
     updateTreeRest(dt);
   }
 
@@ -3658,7 +3665,6 @@ window.__rpg = {
     setMap(id);
     player.tx = tx; player.ty = ty;
     player.px = tx * T; player.py = ty * T;
-    trail.length = 0;
     updateHud();
   },
   give(n) { addReturned(n || 1); },
