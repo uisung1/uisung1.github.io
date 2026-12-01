@@ -1056,8 +1056,8 @@ const TOWN_DEFS = {
       { t: 'well', x: 6, y: 10, w: 2, h: 2 },
       { t: 'sign', x: 8, y: 12 },
       { t: 'fence', x: 12, y: 12, w: 3 },
-      { t: 'bench', x: 5, y: 9 },
-      { t: 'barrel', x: 5, y: 10 },
+      { t: 'bench', x: 4, y: 8 },
+      { t: 'barrel', x: 2, y: 12 },
       { t: 'barrel', x: 13, y: 11 }
     ],
     tree: true
@@ -1572,7 +1572,7 @@ function giveItem(key) {
   if (addItem(key)) { updateHud(); return true; }
   const v = Math.max(4, Math.round((ITEMS[key].value || 10) / 2));
   gold += v;
-  showToast('가방이 가득 차 ' + ITEMS[key].name + ' 대신 ' + won(v) + '을 받았다');
+  showToast('가방이 가득 차 ' + ITEMS[key].name + ' 대신 ' + won(v) + '를 받았다');
   updateHud();
   return false;
 }
@@ -2399,91 +2399,117 @@ function drawLamp(g, o) {
 
 /* ---------- 큰 세계수 ---------- */
 function drawWorldTree(g, cx, baseY, st) {
-  const k = 0.78 + st * 0.07;
-  const rx = 48 * k, ry = 32 * k;
-  const canopyY = baseY - 58;
+  const k = 0.8 + st * 0.06;
+  const canopyCY = baseY - 64 - st * 2;
+  const rx = 45 * k, ry = 30 * k;
+  const dark = st >= 3 ? '#2a6b3c' : '#275c34';
+  const mid = st >= 3 ? '#3f8f52' : '#357a45';
+  const light = st >= 3 ? '#5ab872' : '#479455';
+
   /* 그림자 */
-  g.globalAlpha = 0.18;
-  R(g, cx - 30, baseY - 4, 60, 8, '#000');
+  g.globalAlpha = 0.2;
+  for (let i = 0; i < 5; i++) {
+    const w = 30 - i * 5;
+    R(g, cx - w, baseY - 2 + i, w * 2, 2, '#000');
+  }
   g.globalAlpha = 1;
+
   /* 뿌리 */
-  R(g, cx - 16, baseY - 4, 32, 6, '#5b3c22');
-  R(g, cx - 20, baseY - 2, 8, 4, '#4a301c');
-  R(g, cx + 12, baseY - 2, 8, 4, '#4a301c');
-  /* 줄기 */
-  for (let y = 0; y < 40; y++) {
-    const p = y / 40;
-    const wd = Math.round(9 + p * 5);
-    R(g, cx - wd, baseY - 6 - y, wd * 2, 1, y % 7 === 0 ? '#6b4526' : '#7a5230');
-    R(g, cx - wd, baseY - 6 - y, 3, 1, '#96683c');
-    R(g, cx + wd - 3, baseY - 6 - y, 2, 1, '#5b3c22');
+  for (const [dx, w, hh] of [[-20, 10, 5], [-10, 6, 6], [10, 6, 6], [20, 10, 5]]) {
+    R(g, cx + dx - w / 2, baseY - hh, w, hh, '#5b3c22');
+    R(g, cx + dx - w / 2, baseY - hh, w, 2, '#6b4526');
   }
-  for (let i = 0; i < 3; i++) {
-    R(g, cx - 5 + i * 4, baseY - 30 + i * 3, 2, 14 - i * 3, '#5b3c22');
+
+  /* 줄기 (밑동이 퍼진다) */
+  for (let i = 0; i < 56; i++) {
+    const p = i / 56;
+    const flare = p > 0.82 ? Math.round((p - 0.82) * 46) : 0;
+    const half = Math.round(7 + (1 - p) * 3 + flare);
+    const yy = baseY - 3 - i;
+    R(g, cx - half, yy, half * 2, 1, i % 6 === 0 ? '#6b4526' : '#7f5634');
+    R(g, cx - half, yy, 2, 1, '#9a6b3e');
+    R(g, cx + half - 2, yy, 2, 1, '#5b3c22');
   }
+  /* 껍질 결 · 옹이 */
+  for (let i = 0; i < 5; i++) {
+    const x = cx - 5 + i * 2.5;
+    R(g, x, baseY - 44 + (i % 3) * 4, 1, 22, '#6b4526');
+  }
+  R(g, cx - 2, baseY - 30, 5, 4, '#5b3c22');
+  R(g, cx - 1, baseY - 29, 3, 2, '#8a5a33');
+
   /* 가지 */
-  R(g, cx - 22, baseY - 44, 22, 3, '#6b4526');
-  R(g, cx + 2, baseY - 48, 20, 3, '#6b4526');
-  R(g, cx - 30, baseY - 50, 12, 2, '#7a5230');
-  R(g, cx + 18, baseY - 54, 14, 2, '#7a5230');
+  for (const [dir, yy, len] of [[-1, 40, 20], [1, 46, 20], [-1, 50, 14], [1, 52, 15]]) {
+    for (let i = 0; i < len; i++) {
+      const x = cx + dir * i;
+      const y = baseY - 3 - yy - Math.round(i * 0.55);
+      R(g, x, y, 3, 2, '#6b4526');
+      R(g, x, y, 2, 1, '#8a5a33');
+    }
+  }
+
   /* 수관 */
-  const greens = st >= 3 ? ['#3a8a4e', '#4fa864', '#2a6b3c'] : ['#357a45', '#479455', '#275c34'];
-  const blobs = [
-    [0, 0, 1.0], [-0.62, 0.18, 0.62], [0.62, 0.18, 0.62],
-    [-0.34, -0.42, 0.6], [0.36, -0.4, 0.58], [0, 0.42, 0.7],
-    [-0.78, -0.18, 0.4], [0.8, -0.16, 0.4]
-  ];
-  for (const [bx, by, br] of blobs) {
-    const ex = cx + bx * rx, ey = canopyY + by * ry;
-    const rX = rx * br * 0.62, rY = ry * br * 0.68;
+  const lobe = (ex, ey, rX, rY, color) => {
     for (let y = -rY; y <= rY; y++) {
       const w = Math.round(rX * Math.sqrt(Math.max(0, 1 - (y * y) / (rY * rY))));
-      R(g, ex - w, ey + y, w * 2, 1, greens[y < -rY * 0.2 ? 1 : 0]);
+      if (w > 0) R(g, ex - w, ey + y, w * 2, 1, color);
     }
-    R(g, ex - rX * 0.5, ey - rY * 0.55, rX * 0.6, rY * 0.35, greens[1]);
+  };
+  const lobes = [
+    [-0.68, 0.2, 0.62], [0.68, 0.2, 0.62], [-0.34, -0.52, 0.58], [0.36, -0.5, 0.55],
+    [0, 0.5, 0.68], [-0.9, -0.12, 0.4], [0.9, -0.1, 0.4], [0, 0, 0.86]
+  ];
+  for (const [bx, by, br] of lobes) {
+    lobe(cx + bx * rx, canopyCY + by * ry + 2, rx * br, ry * br, dark);
+  }
+  for (const [bx, by, br] of lobes) {
+    lobe(cx + bx * rx, canopyCY + by * ry - 1, rx * br * 0.92, ry * br * 0.9, mid);
+  }
+  for (const [bx, by, br] of lobes.slice(0, 5)) {
+    lobe(cx + bx * rx - 3, canopyCY + by * ry - 5, rx * br * 0.6, ry * br * 0.55, light);
   }
   /* 잎 결 */
-  for (let i = 0; i < 26; i++) {
-    const a = (i / 26) * Math.PI * 2 + st;
-    const rr = 0.35 + (i % 5) * 0.13;
-    const lx = cx + Math.cos(a) * rx * rr;
-    const ly = canopyY + Math.sin(a) * ry * rr;
-    R(g, lx, ly, 3, 2, i % 3 ? greens[2] : greens[0]);
+  for (let i = 0; i < 30; i++) {
+    const a = (i / 30) * Math.PI * 2 + st * 0.6;
+    const rr = 0.25 + hash(i, st) * 0.7;
+    R(g, cx + Math.cos(a) * rx * rr, canopyCY + Math.sin(a) * ry * rr, 3, 2, i % 3 ? dark : light);
   }
   /* 수관 그늘 */
-  g.globalAlpha = 0.2;
-  for (let i = 0; i < 3; i++) {
-    const yy = canopyY + ry * 0.4 + i * 4;
-    R(g, cx - rx * 0.6, yy, rx * 1.2, 3, '#12351f');
+  g.globalAlpha = 0.22;
+  for (let i = 0; i < 4; i++) {
+    R(g, cx - rx * 0.55 + i * 6, canopyCY + ry * 0.45 + i * 3, rx * 1.15, 3, '#12351f');
   }
   g.globalAlpha = 1;
+
   /* 단계별 꽃 · 열매 · 빛 */
   if (st >= 2) {
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 16; i++) {
       const a = hash(i, st) * Math.PI * 2;
-      const rr = 0.4 + hash(i + 3, st) * 0.55;
-      R(g, cx + Math.cos(a) * rx * rr, canopyY + Math.sin(a) * ry * rr, 2, 2,
-        i % 2 ? '#f7a8c0' : '#fff0b0');
+      const rr = 0.42 + hash(i + 3, st) * 0.5;
+      const x = cx + Math.cos(a) * rx * rr, y = canopyCY + Math.sin(a) * ry * rr;
+      R(g, x, y, 2, 2, i % 2 ? '#f7a8c0' : '#fff0b0');
+      R(g, x - 1, y + 1, 1, 1, i % 2 ? '#f7a8c0' : '#fff0b0');
     }
   }
   if (st >= 3) {
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 9; i++) {
       const a = hash(i + 9, st) * Math.PI * 2;
-      const rr = 0.5 + hash(i + 4, st) * 0.4;
-      R(g, cx + Math.cos(a) * rx * rr, canopyY + Math.sin(a) * ry * rr + 3, 3, 3, '#ffe08a');
-      R(g, cx + Math.cos(a) * rx * rr + 1, canopyY + Math.sin(a) * ry * rr + 4, 1, 1, '#fffbe0');
+      const rr = 0.5 + hash(i + 4, st) * 0.38;
+      const x = cx + Math.cos(a) * rx * rr, y = canopyCY + Math.sin(a) * ry * rr + 4;
+      R(g, x, y, 3, 3, '#ffe08a');
+      R(g, x + 1, y + 1, 1, 1, '#fffbe0');
     }
   }
   if (st >= 4) {
     for (let i = 0; i < 10; i++) {
       const a = (i / 10) * Math.PI * 2 + 0.4;
-      R(g, cx + Math.cos(a) * rx * 1.02, canopyY + Math.sin(a) * ry * 1.02, 1, 1, '#c9f0ff');
+      R(g, cx + Math.cos(a) * rx * 1.04, canopyCY + Math.sin(a) * ry * 1.04, 1, 1, '#c9f0ff');
     }
   }
   if (st >= 5) {
-    for (let i = 0; i < 6; i++) {
-      const x = cx - 30 + i * 12;
-      R(g, x, canopyY - ry - 2 + (i % 3), 2, 2, '#fff6d8');
+    for (let i = 0; i < 7; i++) {
+      const x = cx - 30 + i * 10;
+      R(g, x, canopyCY - ry - 3 + (i % 3), 2, 2, '#fff6d8');
     }
   }
 }
@@ -4079,7 +4105,7 @@ function craftDialog(npcName, intro, recipes) {
         consumeNeed(r.need);
         if (r.give === 'gold') {
           gold += r.amount;
-          showToast(won(r.amount) + '을 받았다');
+          showToast(won(r.amount) + '를 받았다');
         } else {
           giveItem(r.give);
           showToast(give + josa(give, '을', '를') + ' 받았다');
@@ -4518,7 +4544,7 @@ function cellClick(x, y) {
         held = { key: other.key, rot: other.rot, from: { x: other.x, y: other.y, rot: other.rot } };
         bagMsg = ITEMS[nk].name + ' ↔ ' + ITEMS[other.key].name + ' 자리를 바꿨습니다.';
       } else {
-        bagMsg = '그 자리에는 ' + ITEMS[held.key].name + '이(가) 들어가지 않아요. 회전하거나 빈 칸을 누르세요. (사라지지 않아요)';
+        bagMsg = '그 자리에는 ' + ITEMS[held.key].name + '이 들어가지 않아요. 회전하거나 빈 칸을 누르세요. (사라지지 않아요)';
       }
       updateHud();
       renderBag();
@@ -4622,7 +4648,7 @@ function bagEquip() {
   const slot = it.equip;
   const prev = equip[slot];
   if (prev && !canAddItem(prev)) {
-    bagMsg = '가방에 자리가 없어 해제할 ' + ITEMS[prev].name + '을(를) 넣지 못했어요.';
+    bagMsg = '가방에 자리가 없어 해제할 ' + ITEMS[prev].name + '을 넣지 못했어요.';
     renderBag(); return;
   }
   equip[slot] = key;
@@ -5250,7 +5276,7 @@ function openFieldChest() {
   const key = pick(pool);
   giveItem(key);
   AudioSys.sfx('chest');
-  showToast('보물상자! ' + won(g) + '와 ' + ITEMS[key].name + '을(를) 얻었다');
+  showToast('보물상자! ' + won(g) + '와 ' + ITEMS[key].name + josa(ITEMS[key].name, '을', '를') + ' 얻었다');
   updateHud();
   scheduleSave();
 }
@@ -5437,7 +5463,7 @@ function onBossWin() {
     gold += bonus;
     partner.hp = Math.min(totals().maxHp, partner.hp + totals().maxHp * 0.35);
     partner.st = Math.min(partner.maxSt, partner.st + 6);
-    dungeonLog('수호자를 물리쳤다! ' + won(bonus) + '을 얻고 아래층으로 내려간다.', 'good');
+    dungeonLog('수호자를 물리쳤다! ' + won(bonus) + '를 얻고 아래층으로 내려간다.', 'good');
     buildFloor(dungeon.floor + 1);
     dungeonLog('── ' + dungeon.floor + '층 ──', 'hi');
     revealFog(14, 4, 4);
