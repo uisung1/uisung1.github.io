@@ -71,6 +71,18 @@
     letter-spacing: .16em;
     color: #5b5341;
   }
+  .brand .brandr { display: flex; align-items: center; gap: 8px; }
+  .brand .snd {
+    border: 1px solid #b3a88f;
+    background: #e9e1cf;
+    color: #5b5341;
+    font-size: 10px;
+    line-height: 1;
+    padding: 2px 5px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .brand .snd:active { background: #d8cdb6; }
   .brand .home {
     font-size: 10px;
     color: #6b6250;
@@ -448,6 +460,145 @@
     letter-spacing: .01em;
   }
 
+
+  /* =========================================================
+     5. 도형 그리드 가방 · 장비창 · 던전
+     ========================================================= */
+  .bagtabs { display: flex; gap: 4px; padding: 6px 8px 0; }
+  .bagtabs button {
+    flex: 1;
+    padding: 5px;
+    border-radius: 6px;
+    border: 1px solid #2c3d5c;
+    background: #151f31;
+    color: #9fb0c8;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .bagtabs button.on { background: #2b4c7e; border-color: #6fa4e8; color: #fff; }
+  .invgrid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
+    padding: 6px;
+  }
+  .cell {
+    position: relative;
+    min-height: 34px;
+    border: 1px solid #223049;
+    border-radius: 4px;
+    background: #101827;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .02);
+  }
+  .cell.on { border-color: #3d5680; }
+  .cell.sel { outline: 2px solid #9be3ff; outline-offset: -2px; }
+  .cell.ok { outline: 2px solid #7ee0a0; outline-offset: -2px; }
+  .cell.no { outline: 2px solid #ff8a8a; outline-offset: -2px; }
+  .cell .lb {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7.5px;
+    font-weight: 800;
+    color: #f2f7ff;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, .8);
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .eqgrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 6px;
+  }
+  .eqslot {
+    min-height: 48px;
+    padding: 3px;
+    border: 1px solid #223049;
+    border-radius: 6px;
+    background: #101827;
+    color: #8fa0b8;
+    font: inherit;
+    font-size: 8px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+  }
+  .eqslot.filled { border-color: #4d6fa5; background: #18233a; color: #eaf0fa; }
+  .eqslot .t { font-size: 8px; color: #7fa8d8; }
+
+  /* 던전 */
+  #ovDungeon {
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    background: rgba(4, 7, 12, .6);
+  }
+  .dgbox {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 9px;
+    border: 2px solid #dfe7f5;
+    background: linear-gradient(#101a26, #080e17);
+    box-shadow: 0 0 0 2px #05080e, 0 10px 24px rgba(0, 0, 0, .6);
+    overflow: hidden;
+  }
+  .dghead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 9px;
+    background: #1b2740;
+    color: #f2c14e;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
+  .dghead .d { color: #9be3ff; }
+  .dgview { padding: 4px 6px 0; }
+  .dgview canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .dglog {
+    flex: 1;
+    min-height: 40px;
+    overflow: auto;
+    padding: 5px 9px;
+    font-size: 10px;
+    line-height: 1.55;
+    color: #c9d6e8;
+  }
+  .dglog div { margin-bottom: 2px; }
+  .dglog .hi { color: #ffe08a; font-weight: 700; }
+  .dglog .bad { color: #ff9a9a; }
+  .dglog .good { color: #8ff0c6; }
+  .dgacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 4px 8px 8px; }
+  .dgacts button {
+    padding: 7px 3px;
+    border-radius: 6px;
+    border: 1px solid #2c3d5c;
+    background: #1c2740;
+    color: #dbe5f5;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    line-height: 1.25;
+  }
+  .dgacts button.sel { background: #2b4c7e; border-color: #6fa4e8; color: #fff; }
+  .dgacts button.wide { grid-column: 1 / -1; padding: 5px; font-size: 9px; color: #c6d2e6; }
+  .dgacts button small { display: block; font-size: 8px; font-weight: 600; color: #9fb0c8; }
+  .dgfine { padding: 0 9px 6px; font-size: 9px; color: #8fa0b8; }
+
   @media (max-height: 720px) {
     .brand { display: none; }
     .hint { display: none; }
@@ -467,7 +618,10 @@
 <div class="device">
   <div class="brand">
     <span class="logo">PIXEL TALE</span>
-    <a class="home" href="../">← 홈</a>
+    <span class="brandr">
+      <button id="sndBtn" class="snd" aria-label="소리 켜기/끄기">🔊</button>
+      <a class="home" href="../">← 홈</a>
+    </span>
   </div>
 
   <!-- 상태 표시줄 -->
@@ -522,18 +676,42 @@
         </div>
       </div>
 
-      <!-- 가방 (여섯 칸) -->
+      <!-- 가방 (도형 그리드) -->
       <div class="overlay" id="ovBag" hidden>
         <div class="bagbox">
-          <div class="baghead"><span>🎒 가방</span><span id="bagCount">3 / 6</span></div>
-          <div class="bagstats" id="bagStats">ATK 6 · DEF 2 · SPD 5</div>
-          <div class="slots" id="bagSlots"></div>
-          <div class="baginfo" id="bagInfo">아이템을 선택하세요.</div>
+          <div class="baghead"><span>🎒 가방</span><span id="bagCount">3 / 24칸</span></div>
+          <div class="bagtabs">
+            <button id="tabInv" class="on">가방</button>
+            <button id="tabEq">장비</button>
+          </div>
+          <div id="paneInv">
+            <div class="bagstats" id="bagStats">ATK 8 · DEF 2 · SPD 5</div>
+            <div class="invgrid" id="invGrid"></div>
+            <div class="baginfo" id="bagInfo">칸을 눌러 집고, 원하는 칸을 눌러 놓으세요.</div>
+          </div>
+          <div id="paneEq" hidden>
+            <div class="bagstats" id="eqStats">장착한 장비가 없습니다.</div>
+            <div class="eqgrid" id="eqGrid"></div>
+            <div class="baginfo" id="eqInfo">장비 칸을 누르면 해제합니다.</div>
+          </div>
           <div class="bagfoot">
             <button id="bagUse">사용</button>
+            <button id="bagEquip">장착</button>
+            <button id="bagRotate">회전</button>
             <button id="bagDrop">버리기</button>
             <button id="bagClose">닫기</button>
           </div>
+        </div>
+      </div>
+
+      <!-- 잊혀진 고대유적 · 세계수 아래 던전 -->
+      <div class="overlay" id="ovDungeon" hidden>
+        <div class="dgbox">
+          <div class="dghead"><span>🕯 잊혀진 고대유적</span><span class="d" id="dgDepth">1 / 3</span></div>
+          <div class="dgview"><canvas id="dgcv" width="252" height="96"></canvas></div>
+          <div class="dglog" id="dgLog"></div>
+          <div class="dgfine" id="dgFine"></div>
+          <div class="dgacts" id="dgActs"></div>
         </div>
       </div>
 
@@ -1282,6 +1460,81 @@ function drawSmith(g, x, y, t) {
   R(g, x + 5, y + 6 + b, 6, 2, '#4a342a');
 }
 
+
+/* 낚시꾼: 밀짚모자와 낚싯대 */
+function drawFisher(g, x, y, t) {
+  const b = Math.round(Math.sin(t * 2.3 + 0.3) * 0.5);
+  R(g, x + 3, y + 15, 10, 2, 'rgba(0,0,0,0.18)');
+  R(g, x + 14, y + 3, 1, 12, '#8a6a45');
+  R(g, x + 14, y + 3, 3, 1, '#a8854f');
+  R(g, x + 3, y + 9 + b, 10, 6, '#4a7fa8');
+  R(g, x + 5, y + 10 + b, 6, 5, '#9fd8ff');
+  R(g, x + 3, y + 9 + b, 10, 1, '#6fa4c8');
+  R(g, x + 4, y + 2 + b, 8, 6, '#e8b78f');
+  R(g, x + 2, y + 1 + b, 12, 3, '#e0c07a');
+  R(g, x + 4, y + 0 + b, 8, 2, '#d4b06a');
+  R(g, x + 6, y + 4 + b, 1, 2, '#2b2318');
+  R(g, x + 9, y + 4 + b, 1, 2, '#2b2318');
+  R(g, x + 7, y + 6 + b, 2, 1, '#c9826a');
+}
+
+/* 광부: 램프 달린 헬멧 */
+function drawMiner(g, x, y, t) {
+  const b = Math.round(Math.sin(t * 1.8 + 1.1) * 0.5);
+  R(g, x + 3, y + 15, 10, 2, 'rgba(0,0,0,0.18)');
+  R(g, x + 13, y + 5, 1, 10, '#6f4a30');
+  R(g, x + 10, y + 4, 5, 2, '#9aa3a8');
+  R(g, x + 2, y + 8 + b, 12, 7, '#6b7079');
+  R(g, x + 2, y + 8 + b, 12, 1, '#8b9199');
+  R(g, x + 4, y + 2 + b, 8, 6, '#e0b58a');
+  R(g, x + 3, y + 1 + b, 10, 3, '#d9a63c');
+  R(g, x + 2, y + 3 + b, 12, 1, '#b8892c');
+  R(g, x + 7, y + 0 + b, 2, 2, '#c3ccd1');
+  R(g, x + 6, y + 4 + b, 1, 2, '#2b2318');
+  R(g, x + 9, y + 4 + b, 1, 2, '#2b2318');
+  R(g, x + 7, y + 6 + b, 2, 1, '#3a2a1a');
+  R(g, x + 5, y + 10 + b, 6, 2, '#8b9199');
+}
+
+/* 연금술사: 청록 로브와 플라스크 */
+function drawAlchemist(g, x, y, t) {
+  const b = Math.round(Math.sin(t * 2.0 + 0.9) * 0.6);
+  R(g, x + 3, y + 15, 10, 2, 'rgba(0,0,0,0.18)');
+  R(g, x + 13, y + 6, 1, 8, '#8a6a45');
+  R(g, x + 12, y + 4, 3, 3, '#9be3ff');
+  R(g, x + 12, y + 5, 3, 1, '#e8f8ff');
+  R(g, x + 3, y + 8 + b, 10, 7, '#3f8f88');
+  R(g, x + 3, y + 8 + b, 10, 1, '#5fb8ae');
+  R(g, x + 5, y + 12 + b, 3, 3, '#cfd6de');
+  R(g, x + 4, y + 2 + b, 8, 6, '#f2c9a0');
+  R(g, x + 3, y + 1 + b, 10, 2, '#2f6f6a');
+  R(g, x + 4, y + 3 + b, 2, 4, '#2f6f6a');
+  R(g, x + 10, y + 3 + b, 2, 4, '#2f6f6a');
+  R(g, x + 6, y + 4 + b, 2, 2, '#2b4c7e');
+  R(g, x + 9, y + 4 + b, 2, 2, '#2b4c7e');
+  R(g, x + 6, y + 4 + b, 1, 1, '#9be3ff');
+  R(g, x + 9, y + 4 + b, 1, 1, '#9be3ff');
+  R(g, x + 7, y + 7 + b, 2, 1, '#c9826a');
+}
+
+/* 요리사: 흰 모자와 앞치마 */
+function drawCook(g, x, y, t) {
+  const b = Math.round(Math.sin(t * 2.2 + 0.5) * 0.5);
+  R(g, x + 3, y + 15, 10, 2, 'rgba(0,0,0,0.18)');
+  R(g, x + 12, y + 8, 1, 6, '#8a6a45');
+  R(g, x + 10, y + 6, 4, 3, '#c3ccd1');
+  R(g, x + 3, y + 8 + b, 10, 7, '#e8e3d8');
+  R(g, x + 3, y + 8 + b, 10, 1, '#fffaf0');
+  R(g, x + 4, y + 11 + b, 8, 4, '#f4efe2');
+  R(g, x + 4, y + 2 + b, 8, 6, '#f7d3ad');
+  R(g, x + 3, y + 0 + b, 10, 3, '#ffffff');
+  R(g, x + 4, y - 1 + b, 8, 2, '#f0f4f8');
+  R(g, x + 6, y + 4 + b, 1, 2, '#3a2a1a');
+  R(g, x + 9, y + 4 + b, 1, 2, '#3a2a1a');
+  R(g, x + 7, y + 6 + b, 2, 1, '#c9826a');
+  R(g, x + 3, y + 8 + b, 10, 1, '#d8d2c2');
+}
+
 /* =========================================================
    5. 정령·몬스터 스프라이트
    ========================================================= */
@@ -1405,6 +1658,31 @@ const MON_PAINT = {
     R(g, 4, 12, 2, 2, dark);
     R(g, 10, 12, 2, 2, dark);
   },
+  golem(g) {
+    const body = '#8a9199', light = '#b3bac2', dark = '#5d646d', ink = '#2b3138', eye = '#9be3ff';
+    R(g, 3, 3, 10, 9, body);
+    R(g, 3, 3, 10, 1, light);
+    R(g, 3, 11, 10, 1, ink);
+    R(g, 3, 3, 1, 9, ink);
+    R(g, 12, 3, 1, 9, ink);
+    R(g, 5, 6, 2, 2, eye);
+    R(g, 9, 6, 2, 2, eye);
+    R(g, 4, 7, 1, 1, '#ffffff');
+    R(g, 8, 7, 1, 1, '#ffffff');
+    R(g, 6, 9, 4, 1, ink);
+    R(g, 1, 4, 2, 6, dark);
+    R(g, 13, 4, 2, 6, dark);
+    R(g, 1, 4, 2, 1, light);
+    R(g, 13, 4, 2, 1, light);
+    R(g, 4, 12, 3, 3, dark);
+    R(g, 9, 12, 3, 3, dark);
+    R(g, 4, 15, 3, 1, ink);
+    R(g, 9, 15, 3, 1, ink);
+    R(g, 6, 1, 4, 2, dark);
+    R(g, 7, 0, 2, 1, light);
+    R(g, 5, 5, 1, 1, dark);
+    R(g, 10, 8, 2, 1, dark);
+  },
   sp_circle(g) { paintOrb(g, '#5fd8f5', '#c3f4ff', '#0f4459'); },
   sp_tri(g) { paintOrb(g, '#f2c14e', '#ffeeb8', '#57400f'); },
   sp_sq(g) { paintOrb(g, '#b48cf0', '#e3d3ff', '#35205c'); }
@@ -1501,58 +1779,66 @@ const partner = {
   atk: 8, def: 2, spd: 5, exp: 0, expNext: 22, art: 'leaf'
 };
 
-/* ---------- 가방: 여섯 칸 ---------- */
-const SLOT_MAX = 6;
+/* ---------- 가방: 도형 그리드(6×4) ---------- */
+const GRID_W = 6, GRID_H = 4;
 const ITEMS = {
-  potion: { name: '회복약', short: '회복약', desc: 'HP 30 회복', color: '#ff8a8a', heal: 30 },
-  ball:   { name: '포획구', short: '포획구', desc: '야생 몬스터를 잡는다', color: '#f2c14e' },
-  tonic:  { name: '강화약', short: '강화약', desc: 'ATK +2 (사용)', color: '#9be3ff', atk: 2 },
-  bead:   { name: '둥근 구슬', short: '구슬', desc: '○ 정령의 혼 · 조합 재료', color: '#7fe6ff', material: true },
-  shard:  { name: '세모 파편', short: '파편', desc: '△ 정령의 혼 · 조합 재료', color: '#ffd166', material: true },
-  cube:   { name: '네모 조각', short: '조각', desc: '□ 정령의 혼 · 조합 재료', color: '#c79bff', material: true },
+  potion: { name: '회복약', short: '회복약', desc: 'HP 30 회복', color: '#ff8a8a', heal: 30, shape: '1x2' },
+  ball:   { name: '포획구', short: '포획구', desc: '야생 몬스터를 잡는다', color: '#f2c14e', shape: '1x1' },
+  tonic:  { name: '강화약', short: '강화약', desc: 'ATK +2 (사용)', color: '#9be3ff', atk: 2, shape: '1x1' },
 
-  herb_tea: { name: '숲의 탕약', short: '탕약', desc: 'HP 20 회복', color: '#7fe0a8', heal: 20 },
-  dew:      { name: '이슬 약초', short: '이슬', desc: 'HP 12 회복 · 최대 HP +1', color: '#a8f0ff', heal: 12, hp: 1 },
-  vital:    { name: '활력 잎', short: '활력', desc: 'HP 8 · ST 6 회복', color: '#b6f07a', heal: 8, st: 6 },
-  flint:    { name: '부싯돌', short: '부싯돌', desc: 'ATK +1', color: '#ffb36b', atk: 1 },
-  pebble:   { name: '단단한 조약돌', short: '조약돌', desc: 'ATK +2', color: '#c9c3b8', atk: 2 },
-  reson:    { name: '공명석', short: '공명석', desc: 'ATK +1 · SPD +1', color: '#d0b3ff', atk: 1, spd: 1 },
-  moss:     { name: '이끼 망토', short: '망토', desc: 'DEF +1', color: '#8fd7a0', def: 1 },
-  scarf:    { name: '바람 스카프', short: '스카프', desc: 'SPD +2', color: '#9fd8ff', spd: 2 },
-  vest:     { name: '삼베 조끼', short: '조끼', desc: 'DEF +1 · 최대 HP +2', color: '#e0cba0', def: 1, hp: 2 },
+  bead:   { name: '둥근 구슬', short: '구슬', desc: '○ 정령의 혼 · 조합 재료', color: '#7fe6ff', material: true, shape: '1x1' },
+  shard:  { name: '세모 파편', short: '파편', desc: '△ 정령의 혼 · 조합 재료', color: '#ffd166', material: true, shape: 'L3' },
+  cube:   { name: '네모 조각', short: '조각', desc: '□ 정령의 혼 · 조합 재료', color: '#c79bff', material: true, shape: '2x2' },
+  ore:    { name: '철광석', short: '광석', desc: '대장일 · 조합 재료', color: '#b9c2cc', material: true, shape: '2x1' },
+  gem:    { name: '빛나는 원석', short: '원석', desc: '귀한 조합 재료', color: '#9be3ff', material: true, shape: '1x1' },
+  relic:  { name: '고대 조각', short: '고대', desc: '유적의 조각 · 조합 재료', color: '#ffe08a', material: true, shape: '1x1' },
 
-  /* 조합법을 깨우면 만들 수 있는 것들 */
-  light_potion: { name: '빛의 물약', short: '빛물약', desc: 'HP 60 회복', color: '#ffe08a', heal: 60 },
-  star_tea:     { name: '별의 차', short: '별차', desc: 'ST 12 · MP 5 회복', color: '#b8a8ff', st: 12, mp: 5 },
-  rune_stone:   { name: '룬 조약돌', short: '룬돌', desc: 'ATK +3', color: '#9be3ff', atk: 3 },
-  star_cloak:   { name: '별빛 망토', short: '별망토', desc: 'DEF +2 · SPD +1', color: '#c4b5ff', def: 2, spd: 1 },
+  herb_tea: { name: '숲의 탕약', short: '탕약', desc: 'HP 20 회복', color: '#7fe0a8', heal: 20, shape: '1x2' },
+  dew:      { name: '이슬 약초', short: '이슬', desc: 'HP 12 회복 · 최대 HP +1', color: '#a8f0ff', heal: 12, hp: 1, shape: '1x1' },
+  vital:    { name: '활력 잎', short: '활력', desc: 'HP 8 · ST 6 회복', color: '#b6f07a', heal: 8, st: 6, shape: '1x2' },
+  flint:    { name: '부싯돌', short: '부싯돌', desc: 'ATK +1', color: '#ffb36b', atk: 1, shape: '1x1' },
+  pebble:   { name: '단단한 조약돌', short: '조약돌', desc: 'ATK +2', color: '#c9c3b8', atk: 2, shape: '1x1' },
+  reson:    { name: '공명석', short: '공명석', desc: 'ATK +1 · SPD +1', color: '#d0b3ff', atk: 1, spd: 1, shape: '1x1' },
+  light_potion: { name: '빛의 물약', short: '빛물약', desc: 'HP 60 회복', color: '#ffe08a', heal: 60, shape: '1x2' },
+  star_tea:     { name: '별의 차', short: '별차', desc: 'ST 12 · MP 5 회복', color: '#b8a8ff', st: 12, mp: 5, shape: '1x2' },
+  rune_stone:   { name: '룬 조약돌', short: '룬돌', desc: 'ATK +3', color: '#9be3ff', atk: 3, shape: '1x1' },
 
-  recipe_book: { name: '고대 조합서', short: '조합서', desc: '사용하면 새 조합법이 열린다', color: '#ffcf70', book: true }
+  fish:        { name: '생선', short: '생선', desc: 'HP 15 회복', color: '#9fd8ff', heal: 15, shape: '2x1' },
+  smoked_fish: { name: '훈제 생선', short: '훈제', desc: 'HP 35 · ST 4 회복', color: '#ffcf8a', heal: 35, st: 4, shape: '2x1' },
+  stew:        { name: '버섯 스튜', short: '스튜', desc: 'HP 40 · ST 8 회복', color: '#ffb98a', heal: 40, st: 8, shape: '2x2' },
+  elixir:      { name: '만능약', short: '만능약', desc: 'HP 50 · ST 10 · MP 5 회복', color: '#c9ffe4', heal: 50, st: 10, mp: 5, shape: '1x2' },
+
+  hat_leaf:   { name: '이파리 모자', short: '이파리', desc: '모자 · DEF +1 SPD +1', color: '#8fd06a', equip: 'hat', stats: { def: 1, spd: 1 }, shape: '2x1' },
+  hat_ancient:{ name: '고대의 투구', short: '투구', desc: '모자 · DEF +2 최대 HP +3', color: '#cfd6de', equip: 'hat', stats: { def: 2, maxHp: 3 }, shape: '2x1' },
+  neck_bead:  { name: '구슬 목걸이', short: '구슬목', desc: '목걸이 · 최대 MP +3', color: '#7fe6ff', equip: 'neck', stats: { maxMp: 3 }, shape: '1x1' },
+  neck_rune:  { name: '룬 목걸이', short: '룬목', desc: '목걸이 · ATK +1 최대 MP +5', color: '#9be3ff', equip: 'neck', stats: { atk: 1, maxMp: 5 }, shape: '2x1' },
+  scarf:      { name: '바람 스카프', short: '스카프', desc: '목걸이 · SPD +2', color: '#9fd8ff', equip: 'neck', stats: { spd: 2 }, shape: '2x2' },
+  brace_stone:{ name: '돌 팔찌', short: '돌팔찌', desc: '팔찌 · DEF +1', color: '#c9c3b8', equip: 'brace', stats: { def: 1 }, shape: '1x1' },
+  brace_rune: { name: '룬 팔찌', short: '룬팔찌', desc: '팔찌 · ATK +1 DEF +1', color: '#9be3ff', equip: 'brace', stats: { atk: 1, def: 1 }, shape: '2x1' },
+  ring_reed:  { name: '갈대 반지', short: '갈대반', desc: '반지 · SPD +1', color: '#c8e0a0', equip: 'ring', stats: { spd: 1 }, shape: '1x1' },
+  ring_guard: { name: '수호자의 반지', short: '수호반', desc: '반지 · DEF +2', color: '#ffe08a', equip: 'ring', stats: { def: 2 }, shape: '1x1' },
+  moss:       { name: '이끼 망토', short: '망토', desc: '상의 · DEF +1', color: '#8fd7a0', equip: 'top', stats: { def: 1 }, shape: '2x2' },
+  vest:       { name: '삼베 조끼', short: '조끼', desc: '상의 · DEF +1 최대 HP +2', color: '#e0cba0', equip: 'top', stats: { def: 1, maxHp: 2 }, shape: '2x2' },
+  top_scale:  { name: '비늘 갑옷', short: '비늘갑', desc: '상의 · DEF +3', color: '#9fd8e8', equip: 'top', stats: { def: 3 }, shape: '2x2' },
+  bottom_pants:{ name: '여행 바지', short: '바지', desc: '하의 · SPD +1', color: '#a8b8d8', equip: 'bottom', stats: { spd: 1 }, shape: '2x1' },
+  bottom_scale:{ name: '비늘 각반', short: '각반', desc: '하의 · DEF +2', color: '#9fd8e8', equip: 'bottom', stats: { def: 2 }, shape: '2x1' },
+  shoes_moss: { name: '이끼 신발', short: '이끼신', desc: '신발 · SPD +1', color: '#8fd7a0', equip: 'shoes', stats: { spd: 1 }, shape: '1x2' },
+  shoes_wind: { name: '바람 신발', short: '바람신', desc: '신발 · SPD +2', color: '#9fd8ff', equip: 'shoes', stats: { spd: 2 }, shape: '1x2' },
+  tool_rod:   { name: '낚싯대', short: '낚싯대', desc: '도구 · SPD +1 최대 ST +2', color: '#c98d55', equip: 'tool', stats: { spd: 1, maxSt: 2 }, shape: '3x1' },
+  tool_pick:  { name: '곡괭이', short: '곡괭이', desc: '도구 · ATK +2', color: '#b9c2cc', equip: 'tool', stats: { atk: 2 }, shape: '3x1' },
+  tool_hammer:{ name: '대장 망치', short: '망치', desc: '도구 · ATK +3', color: '#a87b4c', equip: 'tool', stats: { atk: 3 }, shape: '3x1' },
+
+  recipe_book: { name: '고대 조합서', short: '조합서', desc: '사용하면 새 조합법이 열린다', color: '#ffcf70', book: true, shape: '2x2' }
 };
 
-const CRAFTS = {
-  girl: {
-    name: '약초 소녀 이슬',
-    intro: '숲에서 약초를 캐고 있어요. 사물 2개를 주면 약초를 달여 드릴게요.',
-    pool: ['herb_tea', 'dew', 'vital'], pool2: ['light_potion', 'star_tea']
-  },
-  boy: {
-    name: '돌 소년 돌돌',
-    intro: '예쁜 돌을 많이 주웠어! 사물 2개면 돌로 만든 물건을 만들어 줄게.',
-    pool: ['flint', 'pebble', 'reson'], pool2: ['rune_stone', 'reson']
-  },
-  woman: {
-    name: '옷 여인 실비',
-    intro: '실을 짜서 옷을 만들어요. 사물 2개를 주면 옷을 지어 드릴게요.',
-    pool: ['moss', 'scarf', 'vest'], pool2: ['star_cloak', 'vest']
-  }
-};
 
 const STAGES = [
   { at: 0, name: '잿빛 나무', desc: '빛이 흐린 나무', resident: null },
   { at: 2, name: '푸른 나무', desc: '새잎이 돋은 나무', resident: '방랑 마법사 별' },
   { at: 5, name: '꽃피는 나무', desc: '꽃과 열매가 맺힌 나무', resident: '탐험가 노을' },
-  { at: 9, name: '빛나는 나무', desc: '빛을 뿜는 나무', resident: '대장장이 쇠돌' }
+  { at: 9, name: '빛나는 나무', desc: '빛을 뿜는 나무', resident: '대장장이 쇠돌' },
+  { at: 12, name: '별을 품은 나무', desc: '별빛이 내려앉은 나무', resident: '연금술사 라벤' },
+  { at: 16, name: '노래하는 나무', desc: '나무가 노래하는 경지', resident: '요리사 보글' }
 ];
 
 const SKILLS = {
@@ -1569,37 +1855,231 @@ const MAGIC = {
   heal: { name: '치유의 빛', mp: 5, heal: 0.4, desc: '최대 HP의 40% 회복' }
 };
 
-let bag = ['potion', 'potion', 'ball'];
+const CRAFTS = {
+  girl: {
+    name: '약초 소녀 이슬',
+    intro: '숲에서 약초를 캐고 있어요. 사물 2개를 주면 약초를 달여 드릴게요.',
+    pool: ['herb_tea', 'dew', 'vital'], pool2: ['light_potion', 'star_tea']
+  },
+  boy: {
+    name: '돌 소년 돌돌',
+    intro: '예쁜 돌을 많이 주웠어! 사물 2개면 돌로 만든 물건을 만들어 줄게.',
+    pool: ['brace_stone', 'ring_reed', 'neck_bead'], pool2: ['brace_rune', 'ring_guard', 'reson']
+  },
+  woman: {
+    name: '옷 여인 실비',
+    intro: '실을 짜서 옷을 만들어요. 사물 2개를 주면 옷을 지어 드릴게요.',
+    pool: ['hat_leaf', 'vest', 'shoes_moss'], pool2: ['top_scale', 'bottom_scale', 'scarf', 'shoes_wind']
+  }
+};
 
-function bagCount(key) { return bag.filter(k => k === key).length; }
-function bagFull() { return bag.length >= SLOT_MAX; }
-function addItem(key) { if (bagFull()) return false; bag.push(key); updateHud(); return true; }
+/* 전문 제작자: 재료를 받아 전문 아이템을 만든다 */
+const SPECIALS = {
+  fisher: {
+    name: '낚시꾼 파도',
+    intro: '강에서 물고기를 잡지. 사물이나 물고기로 물건을 바꿔 줄게.',
+    crafts: [
+      { need: { shard: 1 }, give: 'fish' },
+      { need: { fish: 2 }, give: 'smoked_fish' },
+      { need: { ore: 1, shard: 1 }, give: 'tool_rod' }
+    ],
+    wants: { flint: 1 }, wantText: '낚싯바늘로 쓸 부싯돌 1개'
+  },
+  miner: {
+    name: '광부 두더',
+    intro: '유적 아래에서 광석을 캐. 재료를 주면 광석을 나눠 주지.',
+    crafts: [
+      { need: { cube: 1 }, give: 'ore' },
+      { need: { ore: 2 }, give: 'gem' },
+      { need: { gem: 1, ore: 1 }, give: 'tool_pick' }
+    ],
+    wants: { relic: 1 }, wantText: '유적에서 캐낸 고대 조각 1개'
+  },
+  smith: {
+    name: '대장장이 쇠돌',
+    intro: '나무가 빛나서 내 불도 살아났어. 장비를 벼려 주지.',
+    crafts: [
+      { need: { ore: 2 }, give: 'tool_hammer' },
+      { need: { ore: 2, shard: 1 }, give: 'top_scale' },
+      { need: { ore: 2, bead: 1 }, give: 'bottom_scale' }
+    ],
+    wants: { ore: 2 }, wantText: '철광석 2개'
+  },
+  alchemist: {
+    name: '연금술사 라벤',
+    intro: '사물의 혼을 달여 약을 만든다. 재료만 있으면 무엇이든.',
+    crafts: [
+      { need: { dew: 1, bead: 1 }, give: 'elixir' },
+      { need: { shard: 1, bead: 1 }, give: 'light_potion' },
+      { need: { gem: 1, cube: 1 }, give: 'neck_rune' }
+    ],
+    wants: { dew: 1 }, wantText: '이슬 약초 1개'
+  },
+  cook: {
+    name: '요리사 보글',
+    intro: '따뜻한 한 끼가 최고지. 재료를 가져오면 요리를 해 주겠네.',
+    crafts: [
+      { need: { fish: 2 }, give: 'stew' },
+      { need: { herb_tea: 1, vital: 1 }, give: 'star_tea' },
+      { need: { smoked_fish: 1, herb_tea: 1 }, give: 'elixir' }
+    ],
+    wants: { fish: 1 }, wantText: '생선 1마리'
+  }
+};
+
+/* 자동 납품 퀘스트: 말을 걸면 조건이 채워졌을 때 바로 건넨다 */
+const DELIVERIES = {
+  fisher: [
+    { want: { flint: 1 }, pages: ['부싯돌이군! 낚싯바늘을 벼릴 수 있겠어.'], reward: { item: 'fish', n: 2 } },
+    { want: { fish: 2 }, pages: ['생선을 두 마리나! 잘 말려서 돌려주지.'], reward: { item: 'smoked_fish', n: 1 } }
+  ],
+  girl: [
+    { want: { dew: 2 }, pages: ['이슬 약초를 두 개나 캐 왔네요!'], reward: { item: 'light_potion', n: 1 } }
+  ],
+  boy: [
+    { want: { bead: 2 }, pages: ['구슬을 두 개나! 예쁜 팔찌를 만들게.'], reward: { item: 'brace_stone', n: 1 } }
+  ],
+  woman: [
+    { want: { shard: 2 }, pages: ['세모 파편으로 장식을 만들 수 있겠어요.'], reward: { item: 'hat_leaf', n: 1 } }
+  ],
+  miner: [
+    { want: { relic: 1 }, pages: ['유적의 조각! 이건 광맥을 찾는 데 쓴다네.'], reward: { item: 'ore', n: 2 } },
+    { want: { cube: 2 }, pages: ['네모 조각은 단단하지. 광석과 바꿔 주지.'], reward: { item: 'gem', n: 1 } }
+  ],
+  smith: [
+    { want: { ore: 2 }, pages: ['철광석이 좋구나. 한 자루 벼려 주마.'], reward: { item: 'tool_hammer', n: 1 } },
+    { want: { relic: 2 }, pages: ['고대의 조각이라… 이건 특별한 벼림감이야.'], reward: { item: 'ring_guard', n: 1 } }
+  ],
+  alchemist: [
+    { want: { dew: 1 }, pages: ['이슬 약초라. 달이면 빛이 날 거야.'], reward: { item: 'elixir', n: 1 } },
+    { want: { gem: 1 }, pages: ['원석의 빛이 좋군. 목걸이를 만들어 줄게.'], reward: { item: 'neck_rune', n: 1 } }
+  ],
+  cook: [
+    { want: { fish: 1 }, pages: ['싱싱한 생선이군! 바로 끓여 주지.'], reward: { item: 'stew', n: 1 } },
+    { want: { herb_tea: 1 }, pages: ['좋은 국물이 날 탕약이야. 이걸 받게.'], reward: { item: 'star_tea', n: 1 } }
+  ]
+};
+const deliveryStep = { fisher: 0, girl: 0, boy: 0, woman: 0, miner: 0, smith: 0, alchemist: 0, cook: 0 };
+
+let bagHeld = null;
+let bagTab = 'inv';
+let bagCur = { x: 0, y: 0 };
+let bagMsg = '칸을 눌러 집고, 원하는 칸을 눌러 놓으세요.';
+const equip = { hat: null, neck: null, brace: null, ring: null, top: null, bottom: null, shoes: null, tool: null };
+const EQUIP_SLOTS = [
+  ['hat', '모자'], ['neck', '목걸이'], ['brace', '팔찌'], ['ring', '반지'],
+  ['top', '상의'], ['bottom', '하의'], ['shoes', '신발'], ['tool', '도구']
+];
+
+let inv = [];
+
+/* ---------- 도형 ---------- */
+const SHAPE_CELLS = {
+  '1x1': [[0, 0]],
+  '2x1': [[0, 0], [1, 0]],
+  '1x2': [[0, 0], [0, 1]],
+  '3x1': [[0, 0], [1, 0], [2, 0]],
+  '2x2': [[0, 0], [1, 0], [0, 1], [1, 1]],
+  'L3': [[0, 0], [0, 1], [1, 1]],
+  'T4': [[0, 0], [1, 0], [2, 0], [1, 1]]
+};
+
+function shapeKeyOf(key) { return (ITEMS[key] && ITEMS[key].shape) || '1x1'; }
+
+function shapeCells(key, rot) {
+  let cells = (SHAPE_CELLS[shapeKeyOf(key)] || SHAPE_CELLS['1x1']).map(c => [c[0], c[1]]);
+  const r = ((rot || 0) % 4 + 4) % 4;
+  for (let i = 0; i < r; i++) cells = cells.map(([x, y]) => [-y, x]);
+  const minX = Math.min(...cells.map(c => c[0]));
+  const minY = Math.min(...cells.map(c => c[1]));
+  return cells.map(([x, y]) => [x - minX, y - minY]);
+}
+
+function invOccupy() {
+  const g = Array.from({ length: GRID_H }, () => new Array(GRID_W).fill(-1));
+  inv.forEach((it, i) => {
+    for (const [dx, dy] of shapeCells(it.key, it.rot)) {
+      const x = it.x + dx, y = it.y + dy;
+      if (y >= 0 && y < GRID_H && x >= 0 && x < GRID_W) g[y][x] = i;
+    }
+  });
+  return g;
+}
+
+function fitsAt(key, rot, px, py, ignoreIdx) {
+  const g = invOccupy();
+  for (const [dx, dy] of shapeCells(key, rot)) {
+    const x = px + dx, y = py + dy;
+    if (x < 0 || y < 0 || x >= GRID_W || y >= GRID_H) return false;
+    const o = g[y][x];
+    if (o >= 0 && o !== ignoreIdx) return false;
+  }
+  return true;
+}
+
+function canAddItem(key) {
+  for (let rot = 0; rot < 4; rot++) {
+    const cells = shapeCells(key, rot);
+    const w = Math.max(...cells.map(c => c[0])) + 1;
+    const h = Math.max(...cells.map(c => c[1])) + 1;
+    for (let y = 0; y + h <= GRID_H; y++) {
+      for (let x = 0; x + w <= GRID_W; x++) {
+        if (fitsAt(key, rot, x, y)) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function addItem(key) {
+  for (let rot = 0; rot < 4; rot++) {
+    const cells = shapeCells(key, rot);
+    const w = Math.max(...cells.map(c => c[0])) + 1;
+    const h = Math.max(...cells.map(c => c[1])) + 1;
+    for (let y = 0; y + h <= GRID_H; y++) {
+      for (let x = 0; x + w <= GRID_W; x++) {
+        if (fitsAt(key, rot, x, y)) {
+          inv.push({ key: key, x: x, y: y, rot: rot });
+          updateHud();
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
 function takeItem(key) {
-  const i = bag.indexOf(key);
+  const i = inv.findIndex(it => it.key === key);
   if (i < 0) return false;
-  bag.splice(i, 1);
+  inv.splice(i, 1);
   updateHud();
   return true;
 }
-function materialCount() { return bag.filter(k => ITEMS[k] && ITEMS[k].material).length; }
-function materialKeys() { return bag.filter(k => ITEMS[k] && ITEMS[k].material); }
+
+function bagCount(key) { return inv.filter(it => it.key === key).length; }
+function bagUsed() { return inv.reduce((n, it) => n + shapeCells(it.key, it.rot).length, 0); }
+function bagFull() { return !canAddItem('bead'); }
+function materialCount() { return inv.filter(it => ITEMS[it.key] && ITEMS[it.key].material).length; }
+function materialKeys() { return inv.filter(it => ITEMS[it.key] && ITEMS[it.key].material).map(it => it.key); }
+function invKeys() { return [...new Set(inv.map(it => it.key))]; }
 
 function applyItemEffect(it) {
   const parts = [];
   if (it.heal) {
     const before = partner.hp;
     partner.hp = Math.min(partner.maxHp, partner.hp + it.heal);
-    parts.push('HP +' + (partner.hp - before));
+    parts.push('HP +' + Math.round(partner.hp - before));
   }
   if (it.st) {
     const before = partner.st;
     partner.st = Math.min(partner.maxSt, partner.st + it.st);
-    parts.push('ST +' + (partner.st - before));
+    parts.push('ST +' + Math.round(partner.st - before));
   }
   if (it.mp) {
     const before = partner.mp;
     partner.mp = Math.min(partner.maxMp, partner.mp + it.mp);
-    parts.push('MP +' + (partner.mp - before));
+    parts.push('MP +' + Math.round(partner.mp - before));
   }
   if (it.atk) { partner.atk += it.atk; parts.push('ATK +' + it.atk); }
   if (it.def) { partner.def += it.def; parts.push('DEF +' + it.def); }
@@ -1623,18 +2103,24 @@ const ENT_DEFS = [
   { id: 'mage',     map: 'town',  kind: 'mage',     tx: 12, ty: 9,  name: '방랑 마법사 별', minStage: 1 },
   { id: 'explorer', map: 'town',  kind: 'explorer', tx: 12, ty: 10, name: '탐험가 노을', minStage: 2 },
   { id: 'smith',    map: 'town',  kind: 'smith',    tx: 3,  ty: 10, name: '대장장이 쇠돌', minStage: 3 },
+  { id: 'alchemist',map: 'town',  kind: 'alchemist',tx: 5,  ty: 10, name: '연금술사 라벤', minStage: 4 },
+  { id: 'cook',     map: 'town',  kind: 'cook',     tx: 9,  ty: 10, name: '요리사 보글', minStage: 5 },
   { id: 'shelter',  map: 'world', kind: 'shelter',  tx: 4,  ty: 4,  name: '숲속 쉼터' },
-  { id: 'village',  map: 'world', kind: 'village',  tx: 21, ty: 5,  name: '강변 작은 마을' }
+  { id: 'village',  map: 'world', kind: 'village',  tx: 21, ty: 5,  name: '강변 작은 마을' },
+  { id: 'fisher',   map: 'world', kind: 'fisher',   tx: 22, ty: 6,  name: '낚시꾼 파도' },
+  { id: 'ruin',     map: 'world', kind: 'ruin',     tx: 11, ty: 4,  name: '잊혀진 고대유적' },
+  { id: 'miner',    map: 'world', kind: 'miner',    tx: 10, ty: 4,  name: '광부 두더' }
 ];
 
+let entCacheKey = '';
+let entCacheList = [];
 function entities() {
-  const out = [];
-  for (const e of ENT_DEFS) {
-    if (e.map !== mapId) continue;
-    if (e.minStage != null && stage < e.minStage) continue;
-    out.push(e);
+  const key = mapId + '|' + stage;
+  if (entCacheKey !== key) {
+    entCacheKey = key;
+    entCacheList = ENT_DEFS.filter(e => e.map === mapId && (e.minStage == null || stage >= e.minStage));
   }
-  return out;
+  return entCacheList;
 }
 
 function entityAt(tx, ty) {
@@ -1745,12 +2231,13 @@ function updateHud() {
   $('hudStTxt').textContent = 'ST ' + Math.round(partner.st);
   $('hudExpBar').style.width = clamp(partner.exp / partner.expNext, 0, 1) * 100 + '%';
   const bagEl = $('hudBag');
-  bagEl.textContent = '가방 ' + bag.length + '/' + SLOT_MAX;
+  bagEl.textContent = '가방 ' + bagUsed() + '/' + (GRID_W * GRID_H);
   bagEl.classList.toggle('full', bagFull());
   $('hudFreed').textContent = '✦ ' + returned;
   $('hudFollow').textContent = '동행 ' + followers.length;
   $('hudClock').textContent = 'Day ' + clock.day + ' · ' + phaseName();
   $('hudClock').classList.toggle('night', phase() === 3);
+  scheduleSave();
 }
 
 let toastTimer = null;
@@ -1803,6 +2290,7 @@ function encounterChance() {
 }
 
 function onStepEnd() {
+  AudioSys.sfx('step');
   player.tx = Math.round(player.toX / T);
   player.ty = Math.round(player.toY / T);
   player.stepsSinceBattle++;
@@ -1983,7 +2471,8 @@ function guideAnswer(kind) {
       pages: [
         '월드맵에서는 한 칸 옮길 때마다 시간이 흐르네. 아침, 낮, 노을, 밤이지.',
         '마을에서 가까운 곳은 정령이 약하고 드물게 나오지만, 멀어질수록 자주 나오고 강해지네.',
-        '동쪽 강 건너에 강변 작은 마을, 북서쪽 숲에 쉼터가 있지. 쉼터에서는 쉬어서 회복할 수 있다네.'
+        '동쪽 강 건너에 강변 작은 마을, 북서쪽 숲에 쉼터가 있지. 쉼터에서는 쉬어서 회복할 수 있다네.',
+        '북쪽 산기슭에는 잊혀진 고대유적 입구가 있다네. 나침반을 따라 세 번의 갈림길을 지나면 유적의 심장이 나오지.'
       ],
       choices: back
     });
@@ -2030,6 +2519,7 @@ function bless() {
   const o = pick(opts);
   o.apply();
   blessBonus[o.key] += 1;
+  AudioSys.sfx('bless');
   lastBless = o.label;
   updateHud();
   return o;
@@ -2210,7 +2700,7 @@ function acceptQuest() {
 }
 
 function finishQuest() {
-  if (bagFull()) {
+  if (!canAddItem('recipe_book')) {
     openDialog({
       speaker: '탐험가 노을',
       pages: ['가방이 가득 찼어. 한 칸 비우고 다시 와 줄래?'],
@@ -2306,6 +2796,7 @@ function smithForge(kind) {
   takeItem(mats[0]);
   takeItem(mats[1]);
   if (kind === 'atk') partner.atk += 2; else partner.def += 2;
+  AudioSys.sfx('craft');
   updateHud();
   openDialog({
     speaker: '대장장이 쇠돌',
@@ -2376,7 +2867,7 @@ function villageTalk() {
 
 function villageTake() {
   villageGift = true;
-  if (bagFull()) {
+  if (!canAddItem('potion')) {
     openDialog({
       speaker: '강변 마을 사람',
       pages: ['가방이 가득 찼구나. 한 칸 비우고 다시 오렴.'],
@@ -2387,7 +2878,7 @@ function villageTake() {
   addItem('potion');
   openDialog({
     speaker: '강변 마을 사람',
-    pages: ['회복약을 받았다. (가방 ' + bag.length + '/' + SLOT_MAX + ')', '강 건너편 산길도 한번 가 봐.'],
+    pages: ['회복약을 받았다. (가방 ' + bagUsed() + '/' + (GRID_W * GRID_H) + '칸)', '강 건너편 산길도 한번 가 봐.'],
     choices: [{ label: '알겠습니다', action: closeDialog }]
   });
 }
@@ -2401,6 +2892,7 @@ function craftPool(kind) {
 }
 
 function craftTalk(kind) {
+  if (checkAutoDeliver(kind)) return;
   const npc = CRAFTS[kind];
   const n = materialCount();
   const choices = [];
@@ -2439,9 +2931,18 @@ function craft(kind) {
   const npc = CRAFTS[kind];
   const mats = materialKeys();
   if (mats.length < 2) { craftTalk(kind); return; }
+  const key = pick(craftPool(kind));
+  AudioSys.sfx('craft');
+  if (!canAddItem(key)) {
+    openDialog({
+      speaker: npc.name,
+      pages: ['만들 것은 나왔는데 가방에 자리가 없네요.', '가방을 비우고 다시 와 주세요.'],
+      choices: [{ label: '알겠어요', action: closeDialog }]
+    });
+    return;
+  }
   takeItem(mats[0]);
   takeItem(mats[1]);
-  const key = pick(craftPool(kind));
   addItem(key);
   const it = ITEMS[key];
   updateHud();
@@ -2449,7 +2950,7 @@ function craft(kind) {
     speaker: npc.name,
     pages: [
       '자, ' + it.name + josa(it.name, '이', '가') + ' 나왔어요!',
-      it.desc + '. 가방에 넣어 두었어요. (가방 ' + bag.length + '/' + SLOT_MAX + ')'
+      it.desc + '. 가방에 넣어 두었어요. (가방 ' + bagUsed() + '/' + (GRID_W * GRID_H) + '칸)'
     ],
     choices: [
       { label: '하나 더 만들기', action: () => craftTalk(kind) },
@@ -2472,6 +2973,7 @@ function enhance(kind) {
   takeItem(mat[0]);
   upgrades[kind] += 1;
   if (kind === 'atk') partner.atk += 1; else partner.def += 1;
+  AudioSys.sfx('craft');
   updateHud();
   openDialog({
     speaker: npc.name,
@@ -2487,103 +2989,693 @@ function enhance(kind) {
 }
 
 /* =========================================================
-   15. 가방 (여섯 칸)
+   15. 가방 (도형 그리드) · 장비창
    ========================================================= */
-let bagSel = 0;
+function applyEquipStats(stats, sign) {
+  const s = stats || {};
+  if (s.atk) partner.atk += s.atk * sign;
+  if (s.def) partner.def += s.def * sign;
+  if (s.spd) partner.spd += s.spd * sign;
+  if (s.maxHp) {
+    partner.maxHp += s.maxHp * sign;
+    if (sign > 0) partner.hp += s.maxHp;
+    else partner.hp = Math.min(partner.hp, partner.maxHp);
+  }
+  if (s.maxSt) {
+    partner.maxSt += s.maxSt * sign;
+    if (sign > 0) partner.st += s.maxSt;
+    else partner.st = Math.min(partner.st, partner.maxSt);
+  }
+  if (s.maxMp) {
+    partner.maxMp += s.maxMp * sign;
+    if (sign > 0) partner.mp += s.maxMp;
+    else partner.mp = Math.min(partner.mp, partner.maxMp);
+  }
+  partner.hp = Math.min(partner.hp, partner.maxHp);
+  partner.st = Math.min(partner.st, partner.maxSt);
+  partner.mp = Math.min(partner.mp, partner.maxMp);
+  updateHud();
+}
 
 function openBag() {
   if (mode !== 'field' || trans.active) return;
   mode = 'bag';
-  bagSel = 0;
+  bagTab = 'inv';
+  bagMsg = '칸을 눌러 집고, 원하는 칸을 눌러 놓으세요.';
+  bagCur = { x: 0, y: 0 };
+  if (bagHeld) {
+    inv.push({ key: bagHeld.key, x: bagHeld.from.x, y: bagHeld.from.y, rot: bagHeld.from.rot });
+    bagHeld = null;
+  }
   $('ovBag').hidden = false;
   renderBag();
 }
 
 function closeBag() {
+  if (bagHeld) {
+    if (fitsAt(bagHeld.key, bagHeld.from.rot, bagHeld.from.x, bagHeld.from.y)) {
+      inv.push({ key: bagHeld.key, x: bagHeld.from.x, y: bagHeld.from.y, rot: bagHeld.from.rot });
+    } else {
+      addItem(bagHeld.key);
+    }
+    bagHeld = null;
+  }
   $('ovBag').hidden = true;
   mode = 'field';
+  updateHud();
   clearBumpOnClose();
 }
 
 function renderBag() {
-  const box = $('bagSlots');
-  box.innerHTML = '';
-  for (let i = 0; i < SLOT_MAX; i++) {
-    const key = bag[i];
-    const b = document.createElement('button');
-    b.className = 'slot' + (i === bagSel ? ' sel' : '') + (key ? '' : ' empty');
-    b.innerHTML = key
-      ? '<span class="dot" style="background:' + ITEMS[key].color + '"></span><span class="nm">' + ITEMS[key].short + '</span>'
-      : '<span class="nm">빈 칸</span>';
-    b.addEventListener('click', () => { bagSel = i; renderBag(); });
-    box.appendChild(b);
-  }
-  $('bagCount').textContent = bag.length + ' / ' + SLOT_MAX;
-  const bonus = k => blessBonus[k] ? '(+' + blessBonus[k] + ')' : '';
-  $('bagStats').textContent = 'ATK ' + partner.atk + bonus('ATK') + ' · DEF ' + partner.def + bonus('DEF') +
-    ' · SPD ' + partner.spd + bonus('SPD') + ' · HP ' + Math.round(partner.hp) + '/' + partner.maxHp + bonus('HP') +
-    ' · ✦ ' + returned + ' · 동행 ' + followers.length;
-  const key = bag[bagSel];
-  $('bagInfo').textContent = key
-    ? ITEMS[key].name + ' — ' + ITEMS[key].desc
-    : '빈 칸입니다.';
-  $('bagUse').disabled = !key;
-  $('bagDrop').disabled = !key;
+  $('tabInv').classList.toggle('on', bagTab === 'inv');
+  $('tabEq').classList.toggle('on', bagTab === 'eq');
+  $('paneInv').hidden = bagTab !== 'inv';
+  $('paneEq').hidden = bagTab !== 'eq';
+  if (bagTab === 'inv') renderInv();
+  else renderEq();
 }
 
-function bagMove(d) {
-  if (d === 'left') bagSel = (bagSel + SLOT_MAX - 1) % SLOT_MAX;
-  else if (d === 'right') bagSel = (bagSel + 1) % SLOT_MAX;
-  else if (d === 'up') bagSel = (bagSel + SLOT_MAX - 3) % SLOT_MAX;
-  else if (d === 'down') bagSel = (bagSel + 3) % SLOT_MAX;
+function renderInv() {
+  const grid = $('invGrid');
+  grid.innerHTML = '';
+  const occ = invOccupy();
+  const held = bagHeld ? shapeCells(bagHeld.key, bagHeld.rot) : null;
+  const heldMap = new Map();
+  if (held) {
+    const ok = fitsAt(bagHeld.key, bagHeld.rot, bagCur.x, bagCur.y);
+    for (const [dx, dy] of held) heldMap.set((bagCur.y + dy) * GRID_W + (bagCur.x + dx), ok);
+  }
+  for (let y = 0; y < GRID_H; y++) {
+    for (let x = 0; x < GRID_W; x++) {
+      const b = document.createElement('button');
+      const idx = occ[y][x];
+      const it = idx >= 0 ? inv[idx] : null;
+      const hi = heldMap.get(y * GRID_W + x);
+      b.className = 'cell' +
+        (it ? ' on' : '') +
+        (bagCur.x === x && bagCur.y === y ? ' sel' : '') +
+        (hi === true ? ' ok' : hi === false ? ' no' : '');
+      if (it) b.style.background = ITEMS[it.key].color + '44';
+      if (it && it.x === x && it.y === y) {
+        b.innerHTML = '<span class="lb">' + ITEMS[it.key].short + '</span>';
+      }
+      b.addEventListener('click', () => cellClick(x, y));
+      grid.appendChild(b);
+    }
+  }
+  $('bagCount').textContent = '가방 ' + bagUsed() + ' / ' + (GRID_W * GRID_H) + '칸';
+  const bonus = k => blessBonus[k] ? '(+' + blessBonus[k] + ')' : '';
+  $('bagStats').textContent = 'ATK ' + partner.atk + bonus('ATK') + ' · DEF ' + partner.def + bonus('DEF') +
+    ' · SPD ' + partner.spd + bonus('SPD') + ' · HP ' + Math.round(partner.hp) + '/' + partner.maxHp +
+    ' · 가방 ' + inv.length + '개 · ✦ ' + returned;
+  $('bagInfo').textContent = bagMsg;
+  const heldKey = bagHeld ? bagHeld.key : null;
+  $('bagUse').disabled = !heldKey;
+  $('bagEquip').disabled = !heldKey || !ITEMS[heldKey].equip;
+  $('bagRotate').disabled = !heldKey;
+  $('bagDrop').disabled = !heldKey;
+}
+
+function renderEq() {
+  const box = $('eqGrid');
+  box.innerHTML = '';
+  for (const [slot, label] of EQUIP_SLOTS) {
+    const key = equip[slot];
+    const b = document.createElement('button');
+    b.className = 'eqslot' + (key ? ' filled' : '');
+    b.innerHTML = '<span class="t">' + label + '</span>' +
+      (key ? '<span>' + ITEMS[key].short + '</span>' : '<span>—</span>');
+    b.addEventListener('click', () => unequipSlot(slot));
+    box.appendChild(b);
+  }
+  const worn = EQUIP_SLOTS.filter(([s]) => equip[s]).length;
+  $('eqStats').textContent = 'ATK ' + partner.atk + ' · DEF ' + partner.def + ' · SPD ' + partner.spd +
+    ' · HP ' + Math.round(partner.hp) + '/' + partner.maxHp + ' · 장착 ' + worn + '/8';
+  $('eqInfo').textContent = bagMsg || '장비 칸을 누르면 해제합니다.';
+}
+
+function cellClick(x, y) {
+  if (bagTab !== 'inv') return;
+  bagCur = { x: x, y: y };
+  const occ = invOccupy();
+  const idx = occ[y][x];
+  if (bagHeld) {
+    if (fitsAt(bagHeld.key, bagHeld.rot, x, y)) {
+      inv.push({ key: bagHeld.key, x: x, y: y, rot: bagHeld.rot });
+      bagMsg = ITEMS[bagHeld.key].name + '을(를) 놓았습니다.';
+      bagHeld = null;
+      updateHud();
+      renderBag();
+      return;
+    }
+    if (idx >= 0) { pickUp(idx); return; }
+    bagMsg = '여기에는 들어가지 않아요. 회전해 보세요.';
+    renderBag();
+    return;
+  }
+  if (idx >= 0) pickUp(idx);
+  else { bagMsg = '빈 칸입니다.'; renderBag(); }
+}
+
+function pickUp(idx) {
+  const it = inv[idx];
+  bagHeld = { key: it.key, rot: it.rot, from: { x: it.x, y: it.y, rot: it.rot } };
+  inv.splice(idx, 1);
+  bagCur = { x: it.x, y: it.y };
+  bagMsg = ITEMS[it.key].name + '을(를) 집었습니다. 놓을 칸을 누르세요. (회전 가능)';
+  updateHud();
   renderBag();
 }
 
+function bagMove(d) {
+  if (bagTab !== 'inv') return;
+  if (d === 'left') bagCur.x = (bagCur.x + GRID_W - 1) % GRID_W;
+  else if (d === 'right') bagCur.x = (bagCur.x + 1) % GRID_W;
+  else if (d === 'up') bagCur.y = (bagCur.y + GRID_H - 1) % GRID_H;
+  else if (d === 'down') bagCur.y = (bagCur.y + 1) % GRID_H;
+  renderBag();
+}
+
+function bagPressA() {
+  if (bagTab !== 'inv') { unequipSlot(EQUIP_SLOTS[Math.min(7, 0)][0]); return; }
+  cellClick(bagCur.x, bagCur.y);
+}
+
+function bagRotate() {
+  if (!bagHeld) return;
+  bagHeld.rot = (bagHeld.rot + 1) % 4;
+  const ok = fitsAt(bagHeld.key, bagHeld.rot, bagCur.x, bagCur.y);
+  bagMsg = '회전! ' + (ok ? '여기에 놓을 수 있어요.' : '여기에는 들어가지 않아요. 칸을 옮겨 보세요.');
+  renderBag();
+}
+
+function selectedItemIndex() {
+  if (bagHeld) return -1;
+  const occ = invOccupy();
+  const row = occ[bagCur.y];
+  return row ? row[bagCur.x] : -1;
+}
+
 function bagUse() {
-  const key = bag[bagSel];
-  if (!key) return;
+  const key = bagHeld ? bagHeld.key : (selectedItemIndex() >= 0 ? inv[selectedItemIndex()].key : null);
+  if (!key) { bagMsg = '쓸 물건을 먼저 골라 주세요.'; renderBag(); return; }
   const it = ITEMS[key];
-  if (key === 'ball') {
-    $('bagInfo').textContent = '포획구는 전투 중에만 쓸 수 있어요.';
-    return;
-  }
+  if (key === 'ball') { bagMsg = '포획구는 전투 중에만 쓸 수 있어요.'; renderBag(); return; }
   if (it.book) {
-    if (recipesUnlocked) {
-      $('bagInfo').textContent = '이미 조합법을 모두 익혔어요.';
-      return;
-    }
+    if (recipesUnlocked) { bagMsg = '이미 조합법을 모두 익혔어요.'; renderBag(); return; }
     recipesUnlocked = true;
-    takeItem(key);
-    $('bagInfo').textContent = '고대 조합서를 읽었다! 마을 사람들의 새 조합법이 열렸다.';
+    if (bagHeld) { bagHeld = null; } else { inv.splice(selectedItemIndex(), 1); }
+    bagMsg = '고대 조합서를 읽었다! 마을 사람들의 새 조합법이 열렸다.';
     showToast('새 조합법이 열렸다!', 2000);
+    updateHud();
     renderBag();
     return;
   }
   if (!itemIsUsable(it)) {
-    $('bagInfo').textContent = it.material
-      ? '정령의 사물이에요. 마을 사람에게 조합이나 강화를 맡겨 보세요.'
-      : '지금은 쓸 수 없어요.';
+    bagMsg = it.material ? '조합 재료예요. 제작자에게 가져가 보세요.' : '지금은 쓸 수 없어요.';
+    renderBag();
     return;
   }
   const onlyHeal = it.heal && !it.atk && !it.def && !it.spd && !it.hp && !it.st && !it.mp;
-  if (onlyHeal && partner.hp >= partner.maxHp) {
-    $('bagInfo').textContent = 'HP가 가득 차 있어요.';
-    return;
-  }
-  takeItem(key);
+  if (onlyHeal && partner.hp >= partner.maxHp) { bagMsg = 'HP가 가득 차 있어요.'; renderBag(); return; }
+  if (bagHeld) { bagHeld = null; } else { inv.splice(selectedItemIndex(), 1); }
   const msg = applyItemEffect(it);
-  $('bagInfo').textContent = it.name + ' 사용! ' + msg;
-  renderBag();
+  bagMsg = it.name + ' 사용! ' + msg;
   updateHud();
+  renderBag();
 }
 
 function bagDrop() {
-  const key = bag[bagSel];
-  if (!key) return;
-  takeItem(key);
-  $('bagInfo').textContent = ITEMS[key].name + '을(를) 버렸습니다.';
-  renderBag();
+  if (!bagHeld) { bagMsg = '버릴 물건을 먼저 골라 주세요.'; renderBag(); return; }
+  bagMsg = ITEMS[bagHeld.key].name + '을(를) 버렸습니다.';
+  bagHeld = null;
   updateHud();
+  renderBag();
+}
+
+function bagEquip() {
+  if (!bagHeld) { bagMsg = '장착할 물건을 먼저 골라 주세요.'; renderBag(); return; }
+  const key = bagHeld.key;
+  const it = ITEMS[key];
+  if (!it.equip) { bagMsg = it.name + '은(는) 장착할 수 없어요.'; renderBag(); return; }
+  const slot = it.equip;
+  const prev = equip[slot];
+  if (prev && !canAddItem(prev)) {
+    bagMsg = '인벤토리를 비워 주세요. (해제할 ' + ITEMS[prev].name + '을(를) 넣을 자리가 없어요)';
+    renderBag();
+    return;
+  }
+  equip[slot] = key;
+  applyEquipStats(it.stats, 1);
+  bagHeld = null;
+  if (prev) {
+    addItem(prev);
+    applyEquipStats(ITEMS[prev].stats, -1);
+  }
+  bagMsg = it.name + ' 장착!' + (prev ? ' (' + ITEMS[prev].name + ' 해제)' : '');
+  updateHud();
+  renderBag();
+}
+
+function unequipSlot(slot) {
+  const key = equip[slot];
+  if (!key) return;
+  if (!canAddItem(key)) {
+    bagMsg = '인벤토리를 비워 주세요.';
+    renderBag();
+    return;
+  }
+  addItem(key);
+  equip[slot] = null;
+  applyEquipStats(ITEMS[key].stats, -1);
+  bagMsg = ITEMS[key].name + josa(ITEMS[key].name, '을', '를') + ' 해제해 가방에 넣었습니다.';
+  updateHud();
+  renderBag();
+}
+
+function setBagTab(tab) {
+  bagTab = tab;
+  bagMsg = tab === 'inv' ? '칸을 눌러 집고, 원하는 칸을 눌러 놓으세요.' : '장비 칸을 누르면 해제합니다.';
+  renderBag();
+}
+/* =========================================================
+   15-2. 전문 제작자 · 자동 납품 의뢰
+   ========================================================= */
+function wantName(want) {
+  return Object.keys(want).map(k => (ITEMS[k] ? ITEMS[k].short : k) + ' ' + want[k] + '개').join(' · ');
+}
+
+function hasWant(want) {
+  return Object.keys(want).every(k => bagCount(k) >= want[k]);
+}
+
+function consumeWant(want) {
+  for (const k of Object.keys(want)) {
+    for (let i = 0; i < want[k]; i++) takeItem(k);
+  }
+  updateHud();
+}
+
+function costLabel(need) {
+  return Object.keys(need).map(k => (ITEMS[k] ? ITEMS[k].short : k) + '×' + need[k]).join(' ');
+}
+
+function pendingDelivery(kind) {
+  const list = DELIVERIES[kind];
+  if (!list) return null;
+  const idx = deliveryStep[kind] || 0;
+  return list[idx] ? { step: list[idx], idx: idx } : null;
+}
+
+/* 말을 걸었을 때 조건이 차 있으면 곧바로 건넨다 */
+function checkAutoDeliver(kind) {
+  const p = pendingDelivery(kind);
+  if (!p || !hasWant(p.step.want)) return false;
+  doDeliver(kind, p.step, p.idx);
+  return true;
+}
+
+function doDeliver(kind, step, idx) {
+  const npc = (SPECIALS[kind] && SPECIALS[kind].name) || (CRAFTS[kind] && CRAFTS[kind].name) || '마을 사람';
+  consumeWant(step.want);
+  AudioSys.sfx('bless');
+  deliveryStep[kind] = idx + 1;
+  let got = '';
+  if (step.reward && step.reward.item) {
+    const n = step.reward.n || 1;
+    let added = 0;
+    for (let i = 0; i < n; i++) if (addItem(step.reward.item)) added++;
+    got = ITEMS[step.reward.item].name + ' ×' + added;
+    if (added < n) got += ' (가방이 가득 차 일부는 두고 왔다)';
+  }
+  updateHud();
+  const pages = step.pages.slice();
+  if (got) pages.push(got + josa(got, '을', '를') + ' 받았다!');
+  const next = DELIVERIES[kind] && DELIVERIES[kind][deliveryStep[kind]];
+  if (next) pages.push('다음에는 ' + wantName(next.want) + '을(를) 가져와 주게.');
+  openDialog({
+    speaker: npc,
+    pages: pages,
+    choices: [
+      { label: '더 이야기하기', action: () => (SPECIALS[kind] ? specialistTalk(kind) : craftTalk(kind)) },
+      { label: '돌아가기', action: closeDialog }
+    ]
+  });
+  showToast('의뢰 완료! ' + (got || '보상을 받았다'), 1900);
+}
+
+function specialistTalk(kind) {
+  if (checkAutoDeliver(kind)) return;
+  const sp = SPECIALS[kind];
+  const p = pendingDelivery(kind);
+  const pages = [sp.intro];
+  if (p) pages.push('부탁이 하나 있네 — ' + wantName(p.step.want) + '. 가져오면 바로 받지.');
+  const choices = sp.crafts.map((c, i) => ({
+    label: costLabel(c.need) + ' → ' + ITEMS[c.give].name,
+    action: () => specialCraft(kind, i)
+  }));
+  choices.push({ label: '다음에 오기', action: closeDialog });
+  openDialog({ speaker: sp.name, pages: pages, choices: choices });
+}
+
+function specialCraft(kind, i) {
+  const sp = SPECIALS[kind];
+  const c = sp.crafts[i];
+  if (!hasWant(c.need)) {
+    openDialog({
+      speaker: sp.name,
+      pages: ['재료가 모자라네. ' + costLabel(c.need) + '이(가) 필요해.'],
+      choices: [{ label: '알겠어요', action: closeDialog }]
+    });
+    return;
+  }
+  if (!canAddItem(c.give)) {
+    openDialog({
+      speaker: sp.name,
+      pages: ['가방에 자리가 없어 만들 수가 없네. 비우고 다시 오게.'],
+      choices: [{ label: '알겠어요', action: closeDialog }]
+    });
+    return;
+  }
+  consumeWant(c.need);
+  addItem(c.give);
+  AudioSys.sfx('craft');
+  updateHud();
+  openDialog({
+    speaker: sp.name,
+    pages: [ITEMS[c.give].name + josa(ITEMS[c.give].name, '을', '를') + ' 만들었네!', ITEMS[c.give].desc + '.'],
+    choices: [
+      { label: '또 만들기', action: () => specialistTalk(kind) },
+      { label: '고맙습니다', action: closeDialog }
+    ]
+  });
+}
+
+/* 마을 사람들(약초 소녀·돌 소년·옷 여인)도 납품 의뢰를 받는다 */
+function villagerDeliverable(kind) {
+  return !!pendingDelivery(kind) && hasWant(pendingDelivery(kind).step.want);
+}
+/* =========================================================
+   15-3. 잊혀진 고대유적 · 세계수 아래 던전
+   ========================================================= */
+const DUNGEON = {
+  active: false, depth: 0, maxDepth: 3, phase: 'choose', sel: 0,
+  choice: 0, roll: 0, result: null, log: [], loot: [], bossRound: false
+};
+let ruinsCleared = false;
+
+const DUNGEON_ROUTES = [
+  { label: '왼쪽 굴', hint: '전투가 잦다', w: { battle: 0.58, treasure: 0.14, rest: 0.18, trap: 0.10 } },
+  { label: '가운데 굴', hint: '무난하다', w: { battle: 0.42, treasure: 0.24, rest: 0.24, trap: 0.10 } },
+  { label: '오른쪽 굴', hint: '보물·쉼터', w: { battle: 0.26, treasure: 0.34, rest: 0.30, trap: 0.10 } }
+];
+
+const DUNGEON_LOOT = ['potion', 'light_potion', 'ore', 'gem', 'relic', 'star_tea',
+                      'hat_ancient', 'ring_guard', 'top_scale', 'neck_rune', 'tool_rod', 'elixir'];
+
+const dgCv = $('dgcv');
+const dgCtx = dgCv.getContext('2d');
+
+function dgLog(text, cls) {
+  DUNGEON.log.push({ t: text, cls: cls || '' });
+  if (DUNGEON.log.length > 40) DUNGEON.log.shift();
+}
+
+function ruinTalk() {
+  openDialog({
+    speaker: '잊혀진 고대유적',
+    pages: [
+      '세계수의 뿌리 아래로 이어지는 석조 계단. 푸른 빛이 아래에서 새어 나온다.',
+      '세 번의 갈림길을 지나면 유적의 심장이 나온다고 한다. 들어가 볼까?'
+    ],
+    choices: [
+      { label: '유적으로 들어간다', action: enterDungeon },
+      { label: '돌아간다', action: closeDialog }
+    ]
+  });
+}
+
+function enterDungeon() {
+  dlg.open = false;
+  dlg.choices = null;
+  $('ovDialog').hidden = true;
+  DUNGEON.active = true;
+  DUNGEON.depth = 0;
+  DUNGEON.phase = 'choose';
+  DUNGEON.sel = 0;
+  DUNGEON.roll = 0;
+  DUNGEON.result = null;
+  DUNGEON.loot = [];
+  DUNGEON.bossRound = false;
+  DUNGEON.log = [];
+  dgLog('잊혀진 고대유적. 축축한 흙냄새와 희미한 푸른 빛.');
+  dgLog('나침반이 세 갈래 굴을 가리킨다. 길을 고르자.');
+  mode = 'dungeon';
+  $('ovDungeon').hidden = false;
+  renderDungeon();
+}
+
+function dungeonChoose(i) {
+  if (mode !== 'dungeon' || DUNGEON.phase !== 'choose') return;
+  DUNGEON.choice = i;
+  DUNGEON.sel = i;
+  DUNGEON.phase = 'roll';
+  DUNGEON.roll = 0;
+  DUNGEON.bossRound = DUNGEON.depth >= DUNGEON.maxDepth - 1;
+  AudioSys.sfx('dice');
+  renderDungeon();
+}
+
+function pickNodeType(w) {
+  const r = Math.random();
+  let acc = 0;
+  for (const t of ['battle', 'treasure', 'rest', 'trap']) {
+    acc += w[t];
+    if (r < acc) return t;
+  }
+  return 'battle';
+}
+
+function dungeonRollUpdate(dt) {
+  if (mode !== 'dungeon' || DUNGEON.phase !== 'roll') return;
+  DUNGEON.roll += dt;
+  if (DUNGEON.roll < 1.5) return;
+  const route = DUNGEON_ROUTES[DUNGEON.choice];
+  if (DUNGEON.bossRound) {
+    DUNGEON.phase = 'resolved';
+    dgLog('나침반이 아래쪽 깊은 문을 가리킨다.', 'hi');
+    dgLog('거대한 문이 열리고 고대 수호자가 깨어난다!', 'bad');
+    renderDungeon();
+    startDungeonBattle(true);
+    return;
+  }
+  const type = pickNodeType(route.w);
+  DUNGEON.phase = 'resolved';
+  dgLog('나침반이 ' + route.label + josa(route.label, '을', '를') + ' 가리킨다.', 'hi');
+  resolveDungeonNode(type);
+}
+
+function resolveDungeonNode(type) {
+  if (type === 'battle') {
+    dgLog('통로 끝에서 무언가 움직인다. 전투다!', 'bad');
+    renderDungeon();
+    startDungeonBattle(false);
+    return;
+  }
+  if (type === 'treasure') {
+    const key = pick(DUNGEON_LOOT);
+    if (addItem(key)) {
+      DUNGEON.loot.push(ITEMS[key].name);
+      AudioSys.sfx('chest');
+      dgLog('낡은 상자를 열었다 — ' + ITEMS[key].name + ' 획득!', 'good');
+    } else {
+      dgLog('상자를 열었지만 가방이 가득 차 두고 나왔다.', 'bad');
+    }
+  } else if (type === 'rest') {
+    const before = partner.hp;
+    partner.hp = Math.min(partner.maxHp, partner.hp + partner.maxHp * 0.4);
+    partner.st = partner.maxSt;
+    updateHud();
+    dgLog('푸른 물이 고인 샘을 만났다. HP +' + Math.round(partner.hp - before) + ', ST 회복.', 'good');
+  } else {
+    const dmg = Math.max(3, Math.round(partner.maxHp * 0.16));
+    partner.hp = Math.max(1, partner.hp - dmg);
+    updateHud();
+    dgLog('바닥이 꺼졌다! ' + dmg + ' 피해를 입었다.', 'bad');
+  }
+  advanceDungeon();
+}
+
+function advanceDungeon() {
+  DUNGEON.depth++;
+  if (DUNGEON.depth >= DUNGEON.maxDepth) {
+    finishDungeon('rounds');
+    return;
+  }
+  DUNGEON.phase = 'choose';
+  DUNGEON.sel = 0;
+  dgLog('더 깊은 갈림길이 나온다. (' + (DUNGEON.depth + 1) + '번째 갈림길)');
+  renderDungeon();
+}
+
+async function startDungeonBattle(boss) {
+  $('ovDungeon').hidden = true;
+  await transitionTo('battle', () => startBattle(null, { dungeon: true, boss: !!boss }));
+}
+
+function dungeonBattleWon(isBoss) {
+  if (!DUNGEON.active) return;
+  $('ovDungeon').hidden = false;
+  mode = 'dungeon';
+  if (isBoss) {
+    dgLog('고대 수호자가 무너져 내린다!', 'good');
+    const key = pick(['hat_ancient', 'top_scale', 'ring_guard', 'neck_rune']);
+    if (addItem(key)) {
+      DUNGEON.loot.push(ITEMS[key].name);
+      dgLog('수호자의 보물 — ' + ITEMS[key].name + ' 획득!', 'good');
+    }
+    for (let i = 0; i < 2; i++) {
+      if (addItem('relic')) DUNGEON.loot.push(ITEMS.relic.name);
+    }
+    ruinsCleared = true;
+    DUNGEON.depth = DUNGEON.maxDepth;
+    finishDungeon('boss');
+    return;
+  }
+  DUNGEON.phase = 'choose';
+  advanceDungeon();
+}
+
+function finishDungeon(kind) {
+  const lootNames = [...new Set(DUNGEON.loot)];
+  DUNGEON.active = false;
+  mode = 'field';
+  $('ovDungeon').hidden = true;
+  updateHud();
+  const pages = [];
+  AudioSys.sfx('win');
+  if (kind === 'boss') {
+    pages.push('유적의 심장이 조용해졌다. 고대 수호자의 빛이 세계수로 흘러든다.');
+    pages.push('전리품: ' + (lootNames.length ? lootNames.join(', ') : '없음'));
+    pages.push('광부 두더가 이 소식을 듣고 유적 앞에서 광석을 나눠 주기 시작했다.');
+    ruinsCleared = true;
+  } else if (kind === 'rounds') {
+    pages.push('세 번의 갈림길을 지나 발밑이 무너지기 시작했다. 서둘러 빠져나왔다.');
+    pages.push('전리품: ' + (lootNames.length ? lootNames.join(', ') : '없음'));
+  } else {
+    pages.push('더 들어가지 않고 유적에서 빠져나왔다.');
+    pages.push('전리품: ' + (lootNames.length ? lootNames.join(', ') : '없음'));
+  }
+  pages.push('HP ' + Math.round(partner.hp) + '/' + partner.maxHp + ' · 유적 입구로 돌아왔다.');
+  openDialog({
+    speaker: '잊혀진 고대유적',
+    pages: pages,
+    choices: [{ label: '돌아가기', action: closeDialog }]
+  });
+  showToast(kind === 'boss' ? '유적 정화 완료! ✦ 보물 획득' : '유적에서 나왔다.', 2000);
+}
+
+function dungeonRetreat() {
+  if (mode !== 'dungeon' || DUNGEON.phase === 'roll') return;
+  finishDungeon('retreat');
+}
+
+function renderDungeon() {
+  if (!DUNGEON.active) return;
+  $('dgDepth').textContent = DUNGEON.bossRound
+    ? '보스 · ' + (DUNGEON.depth + 1) + ' / ' + DUNGEON.maxDepth
+    : (DUNGEON.depth + 1) + ' / ' + DUNGEON.maxDepth;
+  const box = $('dgLog');
+  box.innerHTML = '';
+  for (const line of DUNGEON.log.slice(-7)) {
+    const d = document.createElement('div');
+    d.className = line.cls || '';
+    d.textContent = line.t;
+    box.appendChild(d);
+  }
+  $('dgFine').textContent = 'HP ' + Math.round(partner.hp) + '/' + partner.maxHp +
+    ' · ST ' + Math.round(partner.st) + ' · MP ' + partner.mp +
+    ' · 가방 ' + bagUsed() + '/' + (GRID_W * GRID_H);
+  const acts = $('dgActs');
+  acts.innerHTML = '';
+  if (DUNGEON.phase === 'choose') {
+    DUNGEON_ROUTES.forEach((r, i) => {
+      const b = document.createElement('button');
+      if (i === DUNGEON.sel) b.className = 'sel';
+      b.innerHTML = (i + 1) + '. ' + r.label + '<small>' + r.hint + '</small>';
+      b.addEventListener('click', () => dungeonChoose(i));
+      acts.appendChild(b);
+    });
+    const b = document.createElement('button');
+    b.className = 'wide';
+    b.textContent = '지금 나간다 (획득물 유지)';
+    b.addEventListener('click', dungeonRetreat);
+    acts.appendChild(b);
+  } else if (DUNGEON.phase === 'roll') {
+    const b = document.createElement('button');
+    b.className = 'wide';
+    b.textContent = '나침반이 도는 중…';
+    b.disabled = true;
+    acts.appendChild(b);
+  } else {
+    const b = document.createElement('button');
+    b.className = 'wide';
+    b.textContent = '계속';
+    b.addEventListener('click', () => {
+      if (DUNGEON.depth >= DUNGEON.maxDepth) { finishDungeon('rounds'); return; }
+      DUNGEON.phase = 'choose';
+      DUNGEON.sel = 0;
+      renderDungeon();
+    });
+    acts.appendChild(b);
+  }
+}
+
+/* 던전 화면의 나침반 · 굴 그림 */
+function drawDungeon(t) {
+  const c = dgCtx;
+  const W2 = dgCv.width, H2 = dgCv.height;
+  R(c, 0, 0, W2, H2, '#0a1017');
+  for (let i = 0; i < 60; i++) {
+    const a = hash(i, 2), b = hash(i, 7);
+    R(c, Math.floor(a * W2), Math.floor(b * H2), 2, 2, a > 0.5 ? '#111a24' : '#0d151d');
+  }
+  const xs = [52, 126, 200];
+  for (let i = 0; i < 3; i++) {
+    const x = xs[i];
+    const on = (DUNGEON.phase === 'roll' || DUNGEON.phase === 'resolved')
+      ? i === DUNGEON.choice
+      : i === DUNGEON.sel;
+    R(c, x - 19, 54, 38, 40, on ? '#16324f' : '#0e1926');
+    R(c, x - 15, 58, 30, 36, on ? '#0a1725' : '#070e15');
+    R(c, x - 19, 54, 38, 2, on ? '#4d8fc0' : '#1c2c3e');
+    for (let k = 0; k < 4; k++) {
+      R(c, x - 14 + k * 8, 92 - (k % 2) * 2, 4, 2, '#1b2a3a');
+    }
+  }
+  /* 나침반 */
+  const cx = W2 / 2, cy = 30;
+  R(c, cx - 26, cy - 20, 52, 2, '#233448');
+  R(c, cx - 26, cy + 20, 52, 2, '#233448');
+  R(c, cx - 27, cy - 20, 2, 42, '#233448');
+  R(c, cx + 25, cy - 20, 2, 42, '#233448');
+  let ang = 0;
+  if (DUNGEON.phase === 'roll') {
+    ang = DUNGEON.roll * 16;
+  } else if (DUNGEON.phase === 'resolved') {
+    ang = [-Math.PI * 0.82, Math.PI / 2, Math.PI * 0.18][DUNGEON.choice] || 0;
+  } else {
+    ang = -Math.PI / 2;
+  }
+  const len = 18;
+  for (let s = 2; s <= len; s += 1.5) {
+    const x = cx + Math.cos(ang) * s;
+    const y = cy + Math.sin(ang) * s * 0.8;
+    const w = s > len - 4 ? 3 : 2;
+    R(c, x - w / 2, y - w / 2, w, w, s > len - 6 ? '#ffe08a' : '#9be3ff');
+  }
+  R(c, cx - 2, cy - 2, 4, 4, '#e8f4ff');
+  R(c, cx - 1, cy - 1, 2, 2, '#2b4c7e');
 }
 /* =========================================================
    16. 전투
@@ -2596,6 +3688,13 @@ const FOES = [
 
 const B_ACTS = ['attack', 'guard', 'skill', 'magic', 'item', 'run'];
 let battle = null;
+
+function makeBoss() {
+  return {
+    key: 'golem', art: 'golem', name: '고대 수호자', lv: 6, spirit: false,
+    maxHp: 130, atk: 13, def: 5, spd: 4, exp: 80
+  };
+}
 
 function makeEnemy(ent) {
   const d = ent && typeof ent.dist === 'number' ? ent.dist : distHere();
@@ -2640,10 +3739,12 @@ async function encounter(ent) {
   await transitionTo('battle', () => startBattle(ent));
 }
 
-async function startBattle(ent) {
-  const enemy = makeEnemy(ent);
+async function startBattle(ent, cfg) {
+  const isBoss = !!(cfg && cfg.boss);
+  const enemy = isBoss ? makeBoss() : makeEnemy(ent);
   battle = {
-    enemy: enemy, ehp: enemy.maxHp, emax: enemy.maxHp, ent: ent || null,
+    enemy: enemy, ehp: enemy.maxHp, emax: enemy.maxHp, ent: isBoss ? null : (ent || null),
+    dungeon: !!(cfg && cfg.dungeon), boss: isBoss,
     phase: 'intro', sel: 0, menu: null, msel: 0, rows: [],
     message: '', fx: null, pop: null, t: 0, guard: false, slow: 0
   };
@@ -2753,7 +3854,7 @@ function battleMenuRows() {
     }
     if (!rows.length) rows.push({ key: 'none', label: '아직 배운 마법이 없다', right: '', disabled: true });
   } else {
-    const keys = [...new Set(bag)];
+    const keys = invKeys();
     for (const k of keys) {
       const it = ITEMS[k];
       if (!it) continue;
@@ -2833,6 +3934,7 @@ async function actAttack() {
   battle.phase = 'busy'; updateBattleUI();
   stats.attacks++;
   const r = physicalHit(1);
+  AudioSys.sfx('hit');
   if (r.miss) {
     await bsay(partner.name + '의 공격이 빗나갔다!', 700);
   } else {
@@ -2853,6 +3955,7 @@ async function actGuard() {
   if (!battle || battle.phase !== 'menu') return;
   battle.phase = 'busy'; updateBattleUI();
   battle.guard = true;
+  AudioSys.sfx('guard');
   stats.guards++;
   const gain = passives.guard_master ? 5 : 3;
   partner.st = Math.min(partner.maxSt, partner.st + gain);
@@ -2908,6 +4011,7 @@ async function useMagic(key) {
   partner.mp -= mg.mp;
   battle.phase = 'busy';
   if (mg.heal) {
+    AudioSys.sfx('heal');
     const before = partner.hp;
     partner.hp = Math.min(partner.maxHp, partner.hp + Math.round(partner.maxHp * mg.heal));
     updateHud(); updateBattleUI();
@@ -2916,6 +4020,7 @@ async function useMagic(key) {
     await enemyTurn();
     return;
   }
+  AudioSys.sfx('magic');
   const r = magicHit(mg.mult);
   battle.ehp = Math.max(0, battle.ehp - r.dmg);
   battle.fx = { who: 'enemy', t: 0.5 };
@@ -3037,6 +4142,7 @@ async function victory(caught) {
   battle.phase = 'busy'; updateBattleUI();
   const e = battle.enemy;
   stats.battles++;
+  AudioSys.sfx('win');
   if (!caught) await bsay(e.name + josa(e.name, '을', '를') + ' 쓰러뜨렸다!', 760);
 
   partner.exp += e.exp;
@@ -3073,7 +4179,7 @@ async function victory(caught) {
     }
     const it = ITEMS[e.item];
     if (addItem(e.item)) {
-      await bsay(it.name + josa(it.name, '을', '를') + ' 얻었다! (가방 ' + bag.length + '/' + SLOT_MAX + ')', 1000);
+      await bsay(it.name + josa(it.name, '을', '를') + ' 얻었다! (가방 ' + bagUsed() + '/' + (GRID_W * GRID_H) + '칸)', 1000);
     } else {
       await bsay('가방이 가득 차서 ' + it.name + josa(it.name, '을', '를') + ' 두고 왔다.', 1050);
     }
@@ -3087,6 +4193,7 @@ async function victory(caught) {
 async function defeat() {
   if (!battle) return;
   battle.phase = 'busy';
+  AudioSys.sfx('lose');
   await bsay(partner.name + josa(partner.name, '이', '가') + ' 쓰러졌다...', 850);
 
   const lost = followers.length;
@@ -3127,13 +4234,31 @@ function respawn() {
 async function endBattle(result) {
   if (!battle) return;
   const wasSpirit = battle.enemy.spirit;
+  const wasDungeon = !!battle.dungeon;
+  const wasBoss = !!battle.boss;
   const gotFollower = wasSpirit && followers.length > 0;
+  if (wasDungeon && result === 'win') {
+    await transitionTo('dungeon', () => {
+      $('ovBattle').hidden = true;
+      $('bList').hidden = true;
+      $('bActs').hidden = false;
+      battle = null;
+      clearBumpOnClose();
+      updateHud();
+    });
+    $('ovDungeon').hidden = false;
+    dungeonBattleWon(wasBoss);
+    return;
+  }
   await transitionTo('field', () => {
     $('ovBattle').hidden = true;
     $('bList').hidden = true;
     $('bActs').hidden = false;
     battle = null;
-    if (result === 'lose') respawn();
+    if (result === 'lose') {
+      if (DUNGEON.active) { DUNGEON.active = false; $('ovDungeon').hidden = true; }
+      respawn();
+    }
     updateHud();
     clearBumpOnClose();
   });
@@ -3146,21 +4271,240 @@ async function endBattle(result) {
   }
 }
 /* =========================================================
+   16. 소리 (Web Audio 8비트) · 저장
+   ========================================================= */
+const AudioSys = (function () {
+  let ac = null, master = null, music = null, muted = false;
+  let timer = null, beat = 0, scene = 'town';
+  const SCENES = {
+    town: { root: 262, pat: [0, 4, 7, 4, 2, 7, 4, 0], bass: [0, 0, 5, 5] },
+    world: { root: 220, pat: [0, 3, 7, 5, 0, 7, 5, 3], bass: [0, 3, 0, 5] },
+    dungeon: { root: 196, pat: [0, 3, 6, 3, 0, 10, 6, 3], bass: [0, 3, 0, 3] }
+  };
+
+  function unlock() {
+    if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try { ac = new AC(); } catch (e) { ac = null; return; }
+    master = ac.createGain();
+    master.gain.value = muted ? 0 : 0.5;
+    master.connect(ac.destination);
+    music = ac.createGain();
+    music.gain.value = 0.14;
+    music.connect(master);
+    if (!timer) timer = setInterval(loop, 300);
+  }
+
+  function beep(freq, dur, type, vol, dest, when) {
+    if (!ac || muted) return;
+    const t0 = (when == null ? ac.currentTime : when);
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    o.type = type || 'square';
+    o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.001, vol || 0.12), t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.12));
+    o.connect(g);
+    g.connect(dest || master);
+    o.start(t0);
+    o.stop(t0 + (dur || 0.12) + 0.03);
+  }
+
+  function loop() {
+    if (!ac || muted) return;
+    const s = SCENES[scene] || SCENES.town;
+    const n = s.pat[beat % s.pat.length];
+    beep(s.root * Math.pow(2, n / 12), 0.19, 'square', 0.05, music);
+    if (beat % 4 === 0) {
+      const b = s.bass[(beat / 4) % s.bass.length];
+      beep((s.root / 2) * Math.pow(2, b / 12), 0.34, 'triangle', 0.07, music);
+    }
+    beat++;
+  }
+
+  function sfx(kind) {
+    if (!ac || muted) return;
+    const t = ac.currentTime;
+    if (kind === 'step') beep(150, 0.035, 'square', 0.04);
+    else if (kind === 'ui') beep(560, 0.05, 'square', 0.05);
+    else if (kind === 'hit') { beep(130, 0.07, 'sawtooth', 0.11); beep(80, 0.13, 'square', 0.09, null, t + 0.03); }
+    else if (kind === 'guard') beep(330, 0.1, 'triangle', 0.1);
+    else if (kind === 'magic') { beep(520, 0.09, 'sine', 0.1); beep(780, 0.13, 'sine', 0.09, null, t + 0.06); }
+    else if (kind === 'heal') { beep(660, 0.1, 'sine', 0.1); beep(880, 0.14, 'sine', 0.08, null, t + 0.07); }
+    else if (kind === 'win') { [523, 659, 784].forEach((f, i) => beep(f, 0.14, 'square', 0.1, null, t + i * 0.09)); }
+    else if (kind === 'lose') { [392, 330, 262].forEach((f, i) => beep(f, 0.18, 'triangle', 0.1, null, t + i * 0.12)); }
+    else if (kind === 'bless') { [784, 988, 1175].forEach((f, i) => beep(f, 0.16, 'triangle', 0.11, null, t + i * 0.1)); }
+    else if (kind === 'craft') { beep(440, 0.06, 'square', 0.09); beep(660, 0.09, 'square', 0.09, null, t + 0.07); }
+    else if (kind === 'chest') { [660, 880, 1046].forEach((f, i) => beep(f, 0.11, 'square', 0.09, null, t + i * 0.08)); }
+    else if (kind === 'dice') { for (let i = 0; i < 6; i++) beep(300 + i * 70, 0.04, 'square', 0.06, null, t + i * 0.09); }
+  }
+
+  return {
+    unlock: unlock,
+    sfx: sfx,
+    setScene: function (s) { if (s !== scene) { scene = s; beat = 0; } },
+    isMuted: function () { return muted; },
+    setMuted: function (m) {
+      muted = !!m;
+      if (master) master.gain.value = muted ? 0 : 0.5;
+      return muted;
+    }
+  };
+})();
+
+/* ---------- 저장 ---------- */
+const SAVE_KEY = 'pixelTale2.save.v2';
+let saveTimer = null;
+let saveReady = false;
+
+function scheduleSave() {
+  if (!saveReady) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveGame, 800);
+}
+
+function saveGame() {
+  if (!saveReady) return;
+  try {
+    const data = {
+      v: 2,
+      map: mapId, tx: player.tx, ty: player.ty, dir: player.dir,
+      returned: returned, day: clock.day, tick: clock.tick,
+      lv: partner.lv, hp: partner.hp, maxHp: partner.maxHp,
+      st: partner.st, maxSt: partner.maxSt, mp: partner.mp, maxMp: partner.maxMp,
+      atk: partner.atk, def: partner.def, spd: partner.spd,
+      exp: partner.exp, expNext: partner.expNext,
+      bless: Object.assign({}, blessBonus),
+      followers: followers.map(f => f.shape),
+      inv: inv.map(it => ({ key: it.key, x: it.x, y: it.y, rot: it.rot })),
+      equip: Object.assign({}, equip),
+      recipes: recipesUnlocked,
+      quest: Object.assign({}, quest),
+      delivery: Object.assign({}, deliveryStep),
+      skills: Object.assign({}, learnedSkills),
+      passives: Object.assign({}, passives),
+      magic: Object.assign({}, learnedMagic),
+      stats: Object.assign({}, stats),
+      upgrades: Object.assign({}, upgrades),
+      villageGift: villageGift,
+      ruins: ruinsCleared,
+      muted: AudioSys.isMuted()
+    };
+    localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+  } catch (e) { /* 저장할 수 없는 환경 */ }
+}
+
+function loadGame() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { d = null; }
+  if (!d || d.v !== 2) return false;
+  returned = d.returned || 0;
+  stage = stageFor(returned);
+  clock.day = d.day || 1;
+  clock.tick = d.tick || 0;
+  partner.lv = d.lv || 1;
+  partner.maxHp = d.maxHp || partner.maxHp;
+  partner.hp = Math.min(d.hp == null ? partner.maxHp : d.hp, partner.maxHp);
+  partner.maxSt = d.maxSt || partner.maxSt;
+  partner.st = Math.min(d.st == null ? partner.maxSt : d.st, partner.maxSt);
+  partner.maxMp = d.maxMp || partner.maxMp;
+  partner.mp = Math.min(d.mp == null ? partner.maxMp : d.mp, partner.maxMp);
+  partner.atk = d.atk || partner.atk;
+  partner.def = d.def || partner.def;
+  partner.spd = d.spd || partner.spd;
+  partner.exp = d.exp || 0;
+  partner.expNext = d.expNext || partner.expNext;
+  if (d.bless) Object.assign(blessBonus, d.bless);
+  followers = (d.followers || []).filter(s => SHAPES[s]).map((s, i) => ({ shape: s, phase: i * 1.3 }));
+  inv = [];
+  (d.inv || []).forEach(it => {
+    if (!ITEMS[it.key]) return;
+    const cells = shapeCells(it.key, it.rot || 0);
+    const ok = cells.every(([dx, dy]) => {
+      const x = it.x + dx, y = it.y + dy;
+      if (x < 0 || y < 0 || x >= GRID_W || y >= GRID_H) return false;
+      return !inv.some(o => shapeCells(o.key, o.rot).some(([ox, oy]) => o.x + ox === x && o.y + oy === y));
+    });
+    if (ok) inv.push({ key: it.key, x: it.x, y: it.y, rot: it.rot || 0 });
+  });
+  if (d.equip) {
+    for (const slot of Object.keys(equip)) {
+      const k = d.equip[slot];
+      equip[slot] = (k && ITEMS[k] && ITEMS[k].equip === slot) ? k : null;
+    }
+  }
+  recipesUnlocked = !!d.recipes;
+  if (d.quest) quest = Object.assign({ state: 'none', progress: 0, need: 3 }, d.quest);
+  if (d.delivery) Object.assign(deliveryStep, d.delivery);
+  if (d.skills) Object.assign(learnedSkills, d.skills);
+  if (d.passives) Object.assign(passives, d.passives);
+  if (d.magic) Object.assign(learnedMagic, d.magic);
+  if (d.stats) Object.assign(stats, d.stats);
+  if (d.upgrades) Object.assign(upgrades, d.upgrades);
+  villageGift = !!d.villageGift;
+  ruinsCleared = !!d.ruins;
+  const targetMap = MAPS[d.map] ? d.map : 'town';
+  setMap(targetMap);
+  const tx = clamp(d.tx || 7, 0, MW - 1), ty = clamp(d.ty || 10, 0, MH - 1);
+  player.tx = tx; player.ty = ty;
+  player.px = tx * T; player.py = ty * T;
+  player.dir = d.dir || 'down';
+  player.moving = false;
+  if (d.muted) AudioSys.setMuted(true);
+  return true;
+}
+
+function resetSave() {
+  try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* 무시 */ }
+}
+/* =========================================================
    17. 그리기 — 필드 · 전투 · 전환
    ========================================================= */
 function drawPlayer() {
   drawHero(ctx, Math.round(player.px), Math.round(player.py), player.dir, player.moving ? player.walk + 0.06 : 0);
 }
 
+const NPC_DRAW = {
+  guide: drawGuide, girl: drawGirl, boy: drawBoy, woman: drawWoman,
+  mage: drawMage, explorer: drawExplorer, smith: drawSmith,
+  fisher: drawFisher, miner: drawMiner, alchemist: drawAlchemist, cook: drawCook
+};
+const npcCache = {};
+
+/* 사람 스프라이트는 한 번만 그려 두고 복사한다 */
+function npcSprite(kind) {
+  if (npcCache[kind]) return npcCache[kind];
+  const c = document.createElement('canvas');
+  c.width = 32; c.height = 32;
+  const g = c.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  const fn = NPC_DRAW[kind];
+  if (fn) fn(g, 8, 8, 0.35);
+  npcCache[kind] = c;
+  return c;
+}
+
 function drawEntity(e, t) {
   const x = e.tx * T, y = e.ty * T;
-  if (e.kind === 'guide') drawGuide(ctx, x, y, t);
-  else if (e.kind === 'girl') drawGirl(ctx, x, y, t);
-  else if (e.kind === 'boy') drawBoy(ctx, x, y, t);
-  else if (e.kind === 'woman') drawWoman(ctx, x, y, t);
-  else if (e.kind === 'mage') drawMage(ctx, x, y, t);
-  else if (e.kind === 'explorer') drawExplorer(ctx, x, y, t);
-  else if (e.kind === 'smith') drawSmith(ctx, x, y, t);
+  if (NPC_DRAW[e.kind]) {
+    const sway = Math.round(Math.sin(t * 2 + (e.tx + e.ty) * 0.4) * 0.7);
+    ctx.drawImage(npcSprite(e.kind), x - 8, y - 8 + sway);
+  }
+  else if (e.kind === 'ruin') {
+    const glow = 0.4 + 0.3 * Math.sin(t * 1.6);
+    R(ctx, x + 1, y + 3, 14, 13, '#3c4652');
+    R(ctx, x + 2, y + 4, 12, 11, '#0b1119');
+    R(ctx, x + 1, y + 2, 14, 2, '#6b757f');
+    R(ctx, x + 1, y + 2, 2, 14, '#59636d');
+    R(ctx, x + 13, y + 2, 2, 14, '#59636d');
+    ctx.globalAlpha = glow * 0.5;
+    R(ctx, x + 4, y + 6, 8, 8, '#5fd8f5');
+    ctx.globalAlpha = glow;
+    R(ctx, x + 6, y + 8, 4, 5, '#9be3ff');
+    ctx.globalAlpha = 1;
+  }
   else if (e.kind === 'tree') {
     const pulse = 0.5 + 0.5 * Math.sin(t * 1.8);
     ctx.globalAlpha = 0.12 + 0.1 * pulse + stage * 0.04;
@@ -3257,18 +4601,74 @@ function drawRestSparkles(t) {
   }
 }
 
+const tintCache = {};
+function tintFor(ph) {
+  const key = VW + 'x' + VH + ':' + ph;
+  if (tintCache[key]) return tintCache[key];
+  const c = document.createElement('canvas');
+  c.width = VW; c.height = VH;
+  const g = c.getContext('2d');
+  const grd = g.createLinearGradient(0, 0, 0, VH);
+  if (ph === 0) {
+    grd.addColorStop(0, 'rgba(255,214,140,0.17)');
+    grd.addColorStop(0.55, 'rgba(255,222,160,0.06)');
+    grd.addColorStop(1, 'rgba(255,196,110,0.11)');
+  } else if (ph === 1) {
+    grd.addColorStop(0, 'rgba(255,252,226,0.06)');
+    grd.addColorStop(1, 'rgba(176,214,255,0.04)');
+  } else if (ph === 2) {
+    grd.addColorStop(0, 'rgba(255,124,58,0.28)');
+    grd.addColorStop(0.5, 'rgba(255,148,84,0.15)');
+    grd.addColorStop(1, 'rgba(108,54,96,0.26)');
+  } else {
+    grd.addColorStop(0, 'rgba(22,30,84,0.46)');
+    grd.addColorStop(0.55, 'rgba(26,34,86,0.36)');
+    grd.addColorStop(1, 'rgba(8,12,36,0.5)');
+  }
+  g.fillStyle = grd;
+  g.fillRect(0, 0, VW, VH);
+  tintCache[key] = c;
+  return c;
+}
+
+let mapLights = [];
+function buildLights() {
+  mapLights = [];
+  for (let y = 0; y < MH; y++) {
+    for (let x = 0; x < MW; x++) {
+      if (grid[y][x] === 'H') mapLights.push({ x: x * T + 3, y: y * T + 5 });
+    }
+  }
+}
+
 function drawTimeTint(t) {
   const ph = phase();
-  ctx.fillStyle = PHASE_TINT[ph];
-  ctx.fillRect(0, 0, VW, VH);
+  ctx.drawImage(tintFor(ph), 0, 0);
   if (ph === 3) {
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 22; i++) {
       const a = hash(i, 7), b = hash(i, 13);
-      const x = Math.floor(a * VW), y = Math.floor(b * VH * 0.6);
-      ctx.globalAlpha = 0.25 + 0.45 * Math.abs(Math.sin(t * 0.8 + i));
+      const x = Math.floor(a * VW), y = Math.floor(b * VH * 0.55);
+      ctx.globalAlpha = 0.2 + 0.5 * Math.abs(Math.sin(t * 0.8 + i));
       R(ctx, x, y, 1, 1, '#e6ecff');
       ctx.globalAlpha = 1;
     }
+    for (const L of mapLights) {
+      ctx.globalAlpha = 0.45 + 0.15 * Math.sin(t * 2 + L.x);
+      R(ctx, L.x, L.y, 6, 5, '#ffd98a');
+      ctx.globalAlpha = 1;
+    }
+    for (let i = 0; i < 6; i++) {
+      const a = hash(i, 21), b = hash(i, 33);
+      const x = a * VW + Math.sin(t * 0.7 + i) * 12;
+      const y = b * VH * 0.7 + Math.cos(t * 0.9 + i) * 6;
+      ctx.globalAlpha = 0.35 + 0.35 * Math.abs(Math.sin(t * 1.3 + i));
+      R(ctx, x, y, 2, 1, '#d8ff9a');
+      ctx.globalAlpha = 1;
+    }
+  } else if (ph === 2) {
+    ctx.globalAlpha = 0.10;
+    R(ctx, 0, 0, VW, VH * 0.35, '#ff9a5a');
+    ctx.globalAlpha = 1;
   }
 }
 
@@ -3395,8 +4795,9 @@ function pressA() {
   if (trans.active) return;
   if (mode === 'field') interact();
   else if (mode === 'dialog') dialogAdvance();
-  else if (mode === 'bag') bagUse();
+  else if (mode === 'bag') bagPressA();
   else if (mode === 'battle') battleConfirm();
+  else if (mode === 'dungeon') dungeonConfirm();
 }
 
 function pressB() {
@@ -3404,7 +4805,17 @@ function pressB() {
   if (mode === 'dialog') closeDialog();
   else if (mode === 'bag') closeBag();
   else if (mode === 'battle') battleBack();
+  else if (mode === 'dungeon') dungeonRetreat();
   else if (mode === 'field') openBag();
+}
+
+function dungeonConfirm() {
+  if (mode !== 'dungeon') return;
+  if (DUNGEON.phase === 'choose') dungeonChoose(DUNGEON.sel);
+  else if (DUNGEON.phase === 'resolved') {
+    if (DUNGEON.depth >= DUNGEON.maxDepth) finishDungeon('rounds');
+    else { DUNGEON.phase = 'choose'; DUNGEON.sel = 0; renderDungeon(); }
+  }
 }
 
 function battleConfirm() {
@@ -3435,6 +4846,11 @@ function pressDir(d, edge) {
     }
   } else if (mode === 'bag') {
     bagMove(d);
+  } else if (mode === 'dungeon') {
+    if (DUNGEON.phase === 'choose') {
+      DUNGEON.sel = (DUNGEON.sel + (d === 'down' || d === 'right' ? 1 : 2)) % 3;
+      renderDungeon();
+    }
   } else if (mode === 'battle' && battle && battle.phase === 'menu') {
     if (battle.menu) {
       const n = (battle.rows || []).length || 1;
@@ -3518,6 +4934,20 @@ function bindPad(el, fn) {
 bindPad($('btnA'), pressA);
 bindPad($('btnB'), pressB);
 
+$('sndBtn').addEventListener('click', ev => {
+  ev.preventDefault();
+  AudioSys.unlock();
+  const m = AudioSys.setMuted(!AudioSys.isMuted());
+  $('sndBtn').textContent = m ? '🔇' : '🔊';
+  scheduleSave();
+});
+
+$('screen').addEventListener('click', ev => {
+  if (mode === 'dialog') dialogAdvance();
+});
+
+['pointerdown', 'keydown'].forEach(name => addEventListener(name, () => AudioSys.unlock()));
+
 $('bActs').addEventListener('click', ev => {
   const b = ev.target.closest('button');
   if (!b || !battle || battle.phase !== 'menu' || battle.menu) return;
@@ -3533,6 +4963,10 @@ $('hudBag').addEventListener('click', () => {
 });
 
 $('bagClose').addEventListener('click', closeBag);
+$('bagEquip').addEventListener('click', ev => { ev.currentTarget.blur(); bagEquip(); });
+$('bagRotate').addEventListener('click', ev => { ev.currentTarget.blur(); bagRotate(); });
+$('tabInv').addEventListener('click', () => setBagTab('inv'));
+$('tabEq').addEventListener('click', () => setBagTab('eq'));
 $('bagUse').addEventListener('click', ev => { ev.currentTarget.blur(); bagUse(); });
 $('bagDrop').addEventListener('click', ev => { ev.currentTarget.blur(); bagDrop(); });
 
@@ -3617,6 +5051,11 @@ function update(dt, now) {
     if (battle.fx) { battle.fx.t -= dt; if (battle.fx.t <= 0) battle.fx = null; }
     if (battle.pop) { battle.pop.t -= dt; if (battle.pop.t <= 0) battle.pop = null; }
   }
+
+  if (mode === 'dungeon') {
+    dungeonRollUpdate(dt);
+    drawDungeon(now / 1000);
+  }
 }
 
 function render(t) {
@@ -3631,6 +5070,8 @@ function tick(now) {
   lastT = now;
   update(dt, now);
   render(now / 1000);
+  AudioSys.setScene((mode === 'dungeon' || (mode === 'battle' && battle && battle.dungeon))
+    ? 'dungeon' : (mapId === 'world' ? 'world' : 'town'));
   requestAnimationFrame(tick);
 }
 
@@ -3642,13 +5083,25 @@ addEventListener('error', ev => {
   try { window.__errs.push(String(ev.message || ev.error)); } catch (e) { /* 무시 */ }
 });
 
-setMap('town');
-player.px = player.tx * T;
-player.py = player.ty * T;
+const restored = loadGame();
+if (!restored) {
+  setMap('town');
+  player.px = player.tx * T;
+  player.py = player.ty * T;
+  addItem('potion');
+  addItem('potion');
+  addItem('ball');
+}
+saveReady = true;
 updateHud();
+$('sndBtn').textContent = AudioSys.isMuted() ? '🔇' : '🔊';
 fit();
 requestAnimationFrame(() => { fit(); requestAnimationFrame(tick); });
-showToast('아래쪽 출구로 월드맵에 나가 정령을 만나 보세요.', 4200);
+showToast(restored
+  ? '이어서 합니다 — Day ' + clock.day + ' · ' + phaseName()
+  : '아래쪽 출구로 월드맵에 나가 정령을 만나 보세요.', 4200);
+addEventListener('beforeunload', saveGame);
+addEventListener('pagehide', saveGame);
 
 /* 개발용 확인 손잡이 (화면에는 보이지 않는다) */
 window.__rpg = {
@@ -3659,9 +5112,12 @@ window.__rpg = {
       day: clock.day, phase: phaseName(), dist: distHere(),
       hp: Math.round(partner.hp), maxHp: partner.maxHp, st: Math.round(partner.st),
       mp: partner.mp, lv: partner.lv, atk: partner.atk, def: partner.def, spd: partner.spd,
-      bag: bag.slice(), skills: Object.keys(learnedSkills), passives: Object.keys(passives),
+      bag: inv.map(it => it.key), bagUsed: bagUsed(), equip: Object.assign({}, equip),
+      skills: Object.keys(learnedSkills), passives: Object.keys(passives),
       magic: Object.keys(learnedMagic), quest: quest.state, recipes: recipesUnlocked,
-      enemies: battle ? { name: battle.enemy.name, hp: battle.ehp, max: battle.emax, menu: battle.menu } : null
+      enemies: battle ? { name: battle.enemy.name, hp: battle.ehp, max: battle.emax, menu: battle.menu } : null,
+      dungeon: DUNGEON.active ? { depth: DUNGEON.depth, phase: DUNGEON.phase, loot: DUNGEON.loot.slice() } : null,
+      recipesUnlocked: recipesUnlocked, ruinsCleared: ruinsCleared
     };
   },
   errors() { return window.__errs.slice(); },
@@ -3690,10 +5146,23 @@ window.__rpg = {
     updateHud();
   },
   battle() { if (mode === 'field' && !trans.active) encounter(null); },
-  bag(full) { if (full) bag = ['potion', 'tonic', 'bead', 'shard', 'cube', 'herb_tea']; updateHud(); },
+  bag(full) {
+    inv = [];
+    if (full) ['potion','tonic','bead','shard','cube','herb_tea','ore','gem'].forEach(k => addItem(k));
+    updateHud();
+  },
   materials(n) {
-    const pool = ['bead', 'shard', 'cube'];
-    for (let i = 0; i < (n || 2) && !bagFull(); i++) bag.push(pool[i % 3]);
+    const pool = ['bead', 'shard', 'cube', 'ore', 'gem'];
+    for (let i = 0; i < (n || 2); i++) addItem(pool[i % 5]);
+    updateHud();
+  },
+  items(list) { (list || []).forEach(k => addItem(k)); updateHud(); },
+  dungeon() { if (mode === 'field') enterDungeon(); },
+  equipDebug() {
+    ['hat_ancient','neck_rune','brace_rune','ring_guard','top_scale','bottom_scale','shoes_wind','tool_hammer'].forEach(k => {
+      const it = ITEMS[k];
+      if (!equip[it.equip]) { equip[it.equip] = k; applyEquipStats(it.stats, 1); }
+    });
     updateHud();
   }
 };
