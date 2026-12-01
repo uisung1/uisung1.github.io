@@ -453,25 +453,26 @@
     z-index: 4;
   }
   .mapbox { width: 100%; max-height: 100%; display: flex; flex-direction: column; }
-  .mapwrap { padding: 5px 6px 0; background: #1b2029; display: flex; justify-content: center; }
+  .mapwrap { padding: 4px 6px 0; background: #1b2029; display: flex; justify-content: center; }
   .mapwrap canvas {
-    display: block; width: min(100%, 380px); height: auto;
+    display: block; width: auto; height: auto;
+    max-width: 100%; max-height: 200px;
     image-rendering: pixelated;
     border: 1px solid #4a4030;
   }
-  .mapinfo { padding: 4px 8px 2px; font-size: 9.5px; color: #7a5c36; font-weight: 700; }
+  .mapinfo { padding: 3px 8px 1px; font-size: 9px; color: #7a5c36; font-weight: 700; }
   .maplegend {
-    display: flex; flex-wrap: wrap; gap: 3px 9px;
-    padding: 2px 8px 6px;
-    font-size: 8.5px; color: #8a6a3f;
+    display: flex; flex-wrap: wrap; gap: 2px 8px;
+    padding: 1px 8px 4px;
+    font-size: 8px; color: #8a6a3f;
   }
   .maplegend span { white-space: nowrap; }
-  .mapfoot { padding: 0 7px 7px; }
+  .mapfoot { padding: 0 7px 6px; }
   .mapfoot button {
-    width: 100%; padding: 7px;
+    width: 100%; padding: 6px;
     border-radius: 7px; border: 2px solid #8a5a33;
     background: #efdcb6; color: var(--ink);
-    font: inherit; font-size: 11px; font-weight: 900; cursor: pointer;
+    font: inherit; font-size: 10.5px; font-weight: 900; cursor: pointer;
   }
 
   /* ---------- 토스트 · 확인 ---------- */
@@ -5798,10 +5799,11 @@ function drawWorldMap() {
   const marks = [];
   for (const key of Object.keys(TOWN_DEFS)) {
     const d = TOWN_DEFS[key];
-    marks.push({ x: d.world.x, y: d.world.y, kind: 'town', name: d.name });
+    const below = (key === 'capital');
+    marks.push({ x: d.world.x, y: d.world.y, kind: 'town', name: d.name, dy: below ? 14 : -7 });
   }
-  marks.push({ x: 5, y: 6, kind: 'shelter', name: '숲속 쉼터' });
-  marks.push({ x: 14, y: 4, kind: 'ruin', name: '고대유적' });
+  marks.push({ x: 5, y: 6, kind: 'shelter', name: '숲속 쉼터', dy: -7 });
+  marks.push({ x: 14, y: 4, kind: 'ruin', name: '고대유적', dy: -7 });
 
   for (const m of marks) {
     if (!fog[m.y] || !fog[m.y][m.x]) continue;
@@ -5831,12 +5833,14 @@ function drawWorldMap() {
       mapctx.fillStyle = '#20242e';
       mapctx.fillRect(cx - 2, cy, 4, 4);
     }
-    mapctx.font = 'bold 8.5px "Noto Sans KR", sans-serif';
+    const ly = cy + (m.dy || -7);
+    mapctx.font = 'bold 10px "Noto Sans KR", sans-serif';
     mapctx.textAlign = 'center';
-    mapctx.fillStyle = 'rgba(0,0,0,0.75)';
-    mapctx.fillText(m.name, cx + 0.5, cy - 6.5);
-    mapctx.fillStyle = '#fff3d0';
-    mapctx.fillText(m.name, cx, cy - 7);
+    const tw = mapctx.measureText(m.name).width;
+    mapctx.fillStyle = 'rgba(24,18,10,0.72)';
+    mapctx.fillRect(cx - tw / 2 - 2, ly - 8, tw + 4, 10);
+    mapctx.fillStyle = '#ffe9b0';
+    mapctx.fillText(m.name, cx, ly);
   }
 
   /* 플레이어 */
