@@ -1403,9 +1403,9 @@ const MON_PAINT = {
 };
 
 const SHAPES = {
-  circle: { art: 'sp_circle', name: '둥근 정령', color: '#7fe6ff', item: 'bead',  hp: 26, atk: 8, def: 1, spd: 5 },
+  circle: { art: 'sp_circle', name: '둥근 정령', color: '#7fe6ff', item: 'bead',  hp: 26, atk: 7, def: 1, spd: 5 },
   tri:    { art: 'sp_tri',    name: '세모 정령', color: '#ffd166', item: 'shard', hp: 20, atk: 6, def: 1, spd: 9 },
-  sq:     { art: 'sp_sq',     name: '네모 정령', color: '#c79bff', item: 'cube',  hp: 32, atk: 5, def: 4, spd: 3 }
+  sq:     { art: 'sp_sq',     name: '네모 정령', color: '#c79bff', item: 'cube',  hp: 30, atk: 4, def: 3, spd: 3 }
 };
 
 function shapePoints(shape, cx, cy, r, n) {
@@ -1489,9 +1489,9 @@ let villageGift = false;
 let restHintShown = false;
 
 const partner = {
-  name: '모찌', lv: 1, hp: 30, maxHp: 30,
+  name: '모찌', lv: 1, hp: 34, maxHp: 34,
   st: 12, maxSt: 12, mp: 8, maxMp: 8,
-  atk: 6, def: 2, spd: 5, exp: 0, expNext: 24, art: 'leaf'
+  atk: 8, def: 2, spd: 5, exp: 0, expNext: 22, art: 'leaf'
 };
 
 /* ---------- 가방: 여섯 칸 ---------- */
@@ -2603,8 +2603,8 @@ function makeEnemy(ent) {
       key: sp.art, art: sp.art, name: sp.name, lv: lv, spirit: true,
       shape: shape, item: sp.item,
       maxHp: Math.round(sp.hp + (lv - 1) * 6 + d * 0.5),
-      atk: Math.round(sp.atk + (lv - 1) * 1.8),
-      def: Math.round(sp.def + (lv - 1) * 0.6),
+      atk: Math.round(sp.atk + (lv - 1) * 1.5),
+      def: Math.round(sp.def + (lv - 1) * 0.5),
       spd: Math.round(sp.spd + (lv - 1) * 0.6),
       exp: 6 + lv * 4 + Math.floor(d * 0.8)
     };
@@ -2801,14 +2801,14 @@ function physicalHit(mult) {
   if (Math.random() < miss) return { miss: true };
   const base = partner.atk + irand(-1, 2);
   const crit = Math.random() < 0.12;
-  return { dmg: Math.max(1, Math.round(base * (mult || 1) * (crit ? 1.7 : 1) - e.def)), crit: crit };
+  return { dmg: Math.max(2, Math.round(base * (mult || 1) * (crit ? 1.7 : 1) - e.def * 0.8)), crit: crit };
 }
 
 function magicHit(mult) {
   const e = battle.enemy;
   const base = partner.atk + irand(0, 2);
   const crit = Math.random() < 0.1;
-  return { dmg: Math.max(1, Math.round(base * mult * (crit ? 1.5 : 1) - e.def * 0.5)), crit: crit };
+  return { dmg: Math.max(2, Math.round(base * mult * (crit ? 1.5 : 1) - e.def * 0.4)), crit: crit };
 }
 
 function checkUnlocks() {
