@@ -3727,6 +3727,11 @@ function drawDungeonBoard(t) {
     }
     /* 아이콘 */
     drawTileIcon(g, x, y + h / 2, tl.type, done);
+    /* 발판 번호 */
+    g.font = '6px "Noto Sans KR", sans-serif';
+    g.textAlign = 'center';
+    g.fillStyle = here ? '#ffe08a' : '#9a8cb0';
+    g.fillText(i === 0 ? '출발' : (isBoss ? '보스' : String(i)), x, y + h + 6);
     /* 보스 왕관 표시 */
     if (isBoss) {
       R(g, x - 5, y - 6, 10, 3, '#f2c14e');
