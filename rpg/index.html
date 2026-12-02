@@ -4764,7 +4764,7 @@ function boardEnterNode(node) {
 
 /* ---------- 카메라 · 렌더 ---------- */
 const BOARD_TOP = 30, BOARD_BOT = 26;
-const BOARD_SCALE = 0.75;               /* 16px 타일을 12px로 그려 대륙이 한눈에 들어오게 */
+const BOARD_SCALE = 0.66;               /* 16px 타일을 10.5px로 그려 대륙 전체가 한눈에 들어오게 */
 const boardCam = { x: 0, y: 0 };
 function boardViewH() { return VIEW_H - BOARD_TOP - BOARD_BOT; }
 function boardViewW16() { return VIEW_W / BOARD_SCALE; }
@@ -5015,11 +5015,11 @@ function drawBoardNode(n, t) {
   }
   /* 이름표 (아래쪽 거점은 위에 붙여 잘리지 않게) */
   ctx.fillStyle = '#fff2d6';
-  ctx.font = 'bold 8px "Noto Sans KR", sans-serif';
+  ctx.font = 'bold 10px "Noto Sans KR", sans-serif';
   ctx.textAlign = 'center';
   if (n.y >= BH - 3) {
     const tw = ctx.measureText(n.name).width;
-    R(ctx, x + 8 - tw / 2 - 2, y - 13, tw + 4, 10, 'rgba(20,16,24,0.72)');
+    R(ctx, x + 8 - tw / 2 - 2, y - 14, tw + 4, 11, 'rgba(20,16,24,0.72)');
     ctx.fillText(n.name, x + 8, y - 5);
   } else {
     ctx.fillText(n.name, x + 8, y + 22);
