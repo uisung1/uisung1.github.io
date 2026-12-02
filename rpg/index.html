@@ -4770,14 +4770,17 @@ function boardEnterNode(node) {
 
 /* ---------- 카메라 · 렌더 ---------- */
 const BOARD_TOP = 30, BOARD_BOT = 26;
+const BOARD_SCALE = 0.75;               /* 16px 타일을 12px로 그려 대륙이 한눈에 들어오게 */
 const boardCam = { x: 0, y: 0 };
 function boardViewH() { return VIEW_H - BOARD_TOP - BOARD_BOT; }
+function boardViewW16() { return VIEW_W / BOARD_SCALE; }
+function boardViewH16() { return boardViewH() / BOARD_SCALE; }
 function refreshBoardCamera() {
   const px = board.x * T + 8, py = board.y * T + 8;
-  const maxX = Math.max(0, BW * T - VIEW_W);
-  const maxY = Math.max(0, BH * T - boardViewH());
-  boardCam.x = clamp(px - VIEW_W / 2, 0, maxX);
-  boardCam.y = clamp(py - boardViewH() / 2, 0, maxY);
+  const maxX = Math.max(0, BW * T - boardViewW16());
+  const maxY = Math.max(0, BH * T - boardViewH16());
+  boardCam.x = clamp(px - boardViewW16() / 2, 0, maxX);
+  boardCam.y = clamp(py - boardViewH16() / 2, 0, maxY);
 }
 
 const BOARD_TILE_COLORS = {
@@ -4850,9 +4853,11 @@ function drawBoard(t) {
   ctx.beginPath();
   ctx.rect(0, BOARD_TOP, VIEW_W, boardViewH());
   ctx.clip();
-  ctx.translate(-cx, -cy + BOARD_TOP);
-  const x0 = Math.max(0, Math.floor(cx / T) - 1), x1 = Math.min(BW - 1, Math.ceil((cx + VIEW_W) / T));
-  const y0 = Math.max(0, Math.floor(cy / T) - 1), y1 = Math.min(BH - 1, Math.ceil((cy + boardViewH()) / T));
+  ctx.translate(0, BOARD_TOP);
+  ctx.scale(BOARD_SCALE, BOARD_SCALE);
+  ctx.translate(-cx, -cy);
+  const x0 = Math.max(0, Math.floor(cx / T) - 1), x1 = Math.min(BW - 1, Math.ceil((cx + boardViewW16()) / T));
+  const y0 = Math.max(0, Math.floor(cy / T) - 1), y1 = Math.min(BH - 1, Math.ceil((cy + boardViewH16()) / T));
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) drawBoardTile(ctx, x, y, t);
 
   /* 이벤트 */
@@ -5016,9 +5021,9 @@ function drawBoardNode(n, t) {
   }
   /* 이름표 */
   ctx.fillStyle = '#fff2d6';
-  ctx.font = 'bold 6px "Noto Sans KR", sans-serif';
+  ctx.font = 'bold 8px "Noto Sans KR", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(n.name, x + 8, y + 20);
+  ctx.fillText(n.name, x + 8, y + 22);
   ctx.textAlign = 'left';
   /* 현재 위치 표시 */
   if (board.x === n.x && board.y === n.y) {
