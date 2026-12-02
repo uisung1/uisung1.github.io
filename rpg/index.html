@@ -4173,7 +4173,7 @@ function buildRouteNodes(dest) {
   const n = dest.steps;
   const nodes = [{ type: 'start' }];
   const mid = [];
-  const pool = ['road', 'road', 'fight', 'fight', 'herb', 'chest', 'camp', 'trader'];
+  const pool = ['road', 'road', 'road', 'herb', 'chest', 'camp', 'trader', 'fight', 'fight'];
   if (dest.theme === 'coast') pool.push('fish', 'fish');
   if (dest.theme === 'snow') pool.push('ore', 'ore');
   if (dest.theme === 'volcano') pool.push('ore', 'ore', 'fight');
@@ -4370,6 +4370,7 @@ async function resolveRouteNode() {
             enterDungeon(target.dungeon, { fromRoute: true });
           } else {
             route.active = false;
+            mode = 'field';
             fadeTo(() => setMap(target.map, MAPS[target.map].spawn.tx, MAPS[target.map].spawn.ty, 'up'));
           }
         } },
@@ -6484,6 +6485,7 @@ function updateCtxLine() {
 let menuTab = 'status';
 function openMenu() {
   if (mode === 'battle' || mode === 'dialog' || mode === 'bag' || mode === 'confirm') return;
+  if (mode === 'storage') return;
   prevMode = mode;
   mode = 'menu';
   $('ovMenu').hidden = false;
@@ -8047,7 +8049,7 @@ function bindUI() {
   if (startBtn) startBtn.addEventListener('click', () => {
     AudioSys.unlock();
     if (mode === 'menu') closeMenu();
-    else if (mode === 'field' || mode === 'dungeon') openMenu();
+    else if (mode === 'field' || mode === 'dungeon' || mode === 'route') openMenu();
     else if (mode === 'dialog') advanceDialog();
   });
   if ($('mnClose')) $('mnClose').addEventListener('click', closeMenu);
@@ -8288,7 +8290,7 @@ window.__PT = {
   },
   setMap, giveItem, openBag, closeBag, openMenu, closeMenu,
   openRouteSelect, startRoute, rollRoute, leaveRoute,
-  enterDungeon, dungeonEscapeDialog, dungeonBossBattle, descendStairs, climbStairs,
+  enterDungeon, dungeonEscapeDialog, dungeonBossBattle, descendStairs, climbStairs, leaveDungeonToSurface,
   talkTo: (id) => { const n = npcsOnMap().find(x => x.id === id); if (n) talkTo(n); },
   npcPos: (id) => { const n = NPCS.find(x => x.id === id); return n ? { map: n.map, tx: n.tx, ty: n.ty } : null; },
   pressDir, pressA, pressB, interact,
