@@ -2627,8 +2627,11 @@ function pal(map) { return THEMES[map.theme] || THEMES.forest; }
 function groundTile(g, sx, sy, pal, x, y, variants) {
   const h = hash(x, y);
   R(g, sx, sy, T, T, variants[0]);
+  g.globalAlpha = 0.45;
   R(g, sx, sy, T, 2, variants[2]);
+  g.globalAlpha = 0.5;
   R(g, sx, sy + T - 2, T, 2, variants[3]);
+  g.globalAlpha = 1;
   /* 풀결 */
   for (let i = 0; i < 3; i++) {
     const hx = hash(x * 7 + i, y * 11 - i);
