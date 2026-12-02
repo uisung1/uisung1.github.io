@@ -4876,7 +4876,7 @@ function genDungeonFloor(floor) {
   }
 
   /* 입구 위치 */
-  const entry = { x: stairsUp.x, y: Math.min(DUNGEON_H - 2, stairsUp.y + 1) };
+  const entry = { x: stairsUp.x, y: Math.min(DUNGEON_H - 2, stairsUp.y + 2) };
   if (g[entry.y][entry.x] !== '.' || occ.has(key(entry.x, entry.y))) {
     const s = freeSpot(rooms[0]) || { x: stairsUp.x, y: stairsUp.y };
     entry.x = s.x; entry.y = s.y;
@@ -4907,7 +4907,7 @@ function restoreFloor(floor, data) {
   player.tx = e.x; player.ty = e.y;
   player.px = e.x * T; player.py = e.y * T;
   player.moving = false;
-  player.dir = 'up';
+  player.dir = 'down';
   camX = clamp(player.px + 8 - VIEW_W / 2, 0, Math.max(0, MW * T - VIEW_W));
   camY = clamp(player.py + 8 - VIEW_H / 2, 0, Math.max(0, MH * T - VIEW_H));
   areaBanner.text = dungeon.def.name + ' B' + floor + 'F';
@@ -5118,11 +5118,12 @@ function dungeonTarget() {
   if (mode !== 'dungeon' || trans.active || dungeon.busy) return null;
   const px = player.tx, py = player.ty;
   const [dx, dy] = DIRS[player.dir];
-  const cand = [[px, py], [px + dx, py + dy]];
+  /* 계단은 밟고 서서 A (실수로 나가지 않게) */
+  const su = dungeon.map.stairsUp, sd = dungeon.map.stairsDown;
+  if (su && su.x === px && su.y === py) return { kind: 'up', x: px, y: py, label: dungeon.floor > 1 ? '위층으로' : '미궁 밖으로', act: climbStairs };
+  if (sd && sd.x === px && sd.y === py) return { kind: 'down', x: px, y: py, label: '아래층으로', act: descendStairs };
+  const cand = [[px + dx, py + dy]];
   for (const [x, y] of cand) {
-    const su = dungeon.map.stairsUp, sd = dungeon.map.stairsDown;
-    if (su && su.x === x && su.y === y) return { kind: 'up', x, y, label: dungeon.floor > 1 ? '위층으로' : '미궁 밖으로', act: climbStairs };
-    if (sd && sd.x === x && sd.y === y) return { kind: 'down', x, y, label: '아래층으로', act: descendStairs };
     const s = dungeon.survivors.find(v => v.x === x && v.y === y);
     if (s) return { kind: 'survivor', x, y, label: '조난자에게 말 걸기', act: () => talkSurvivor(s) };
     const ch = dungeon.chests.find(c => c.x === x && c.y === y && !c.open);
@@ -5174,7 +5175,15 @@ function descendStairs() {
 }
 function climbStairs() {
   if (dungeon.floor <= 1) {
-    leaveDungeonToSurface('stairs');
+    AudioSys.sfx('ui');
+    openDialog({
+      name: '미궁 밖으로',
+      pages: ['입구다. 미궁을 나가 마을로 돌아갈까?'],
+      choices: [
+        { label: '나간다', fn: () => { closeDialog(); leaveDungeonToSurface('stairs'); } },
+        { label: '계속 탐험한다', fn: closeDialog }
+      ]
+    });
     return;
   }
   AudioSys.sfx('door');
