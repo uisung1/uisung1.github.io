@@ -1620,7 +1620,7 @@ function buildTown() {
   /* 길 · 광장 */
   rectSet(g, 13, 4, 1, 14, ',');
   rectSet(g, 2, 10, 23, 1, ',');
-  rectSet(g, 9, 8, 8, 4, 'S');
+  rectSet(g, 9, 8, 7, 3, 'S');
   rectSet(g, 3, 15, 21, 1, ',');
   rectSet(g, 3, 6, 1, 4, ',');          /* 오두막 앞길 */
   rectSet(g, 20, 5, 1, 5, ',');         /* 장터 앞길 */
@@ -1644,10 +1644,18 @@ function buildTown() {
   addObj(objects, g, { t: 'sign', x: 12, y: 16, w: 1, h: 1, label: '남문 · 여정' }, 'b');
   /* 약초밭 · 꽃밭 · 소품 */
   objects.push({ t: 'garden', x: 16, y: 11, w: 3, h: 2 });
-  objects.push({ t: 'flowerbed', x: 7, y: 8, w: 2, h: 1 });
-  objects.push({ t: 'flowerbed', x: 17, y: 9, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 6, y: 9, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 17, y: 8, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 15, y: 13, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 2, y: 10, w: 1, h: 2 });
+  /* 작은 연못 (남서) */
+  rectSet(g, 4, 16, 4, 2, '~');
+  put(g, 3, 16, 'T');
+  put(g, 8, 17, 'T');
   addObj(objects, g, { t: 'lamp', x: 11, y: 12 }, 'b');
   addObj(objects, g, { t: 'lamp', x: 16, y: 7 }, 'b');
+  addObj(objects, g, { t: 'lamp', x: 14, y: 7 }, 'b');
+  addObj(objects, g, { t: 'bench', x: 14, y: 10, w: 1, h: 1 }, 'b');
   addObj(objects, g, { t: 'bench', x: 12, y: 8, w: 1, h: 1 }, 'b');
   addObj(objects, g, { t: 'barrel', x: 6, y: 6 }, 'b');
   addObj(objects, g, { t: 'crate', x: 17, y: 6 }, 'b');
@@ -3335,10 +3343,12 @@ function paintGroundTile(g, map, x, y, ch, T2) {
       R(g, sx + 1, sy + 2, T - 2, 4, '#5a3a34');
       R(g, sx + 3, sy + 8, 5, 2, '#8a4a3a');
     } else {
-      R(g, sx, sy, T, T, '#3f6b38');
-      R(g, sx + 1, sy + 1, T - 2, 8, '#4f8a44');
-      R(g, sx + 2, sy + 3, 4, 3, h > 0.5 ? '#6aa85a' : '#3a6b34');
-      R(g, sx + 9, sy + 6, 4, 3, '#5f9a52');
+      R(g, sx, sy, T, T, '#2c4a28');
+      R(g, sx + 1, sy + 1, T - 2, 8, '#37602f');
+      R(g, sx + 2, sy + 3, 4, 3, h > 0.5 ? '#4a7a3c' : '#2a4526');
+      R(g, sx + 9, sy + 6, 4, 3, '#3f6b36');
+      R(g, sx + 2, sy + 11, 12, 3, '#22381f');
+      if (h > 0.82) R(g, sx + 5, sy + 4, 2, 2, h > 0.92 ? '#f0d060' : '#e8a0b0');
     }
     return;
   }
