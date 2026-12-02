@@ -4647,7 +4647,7 @@ function drawRouteNodeIcon(x, y, type, done, r) {
 const dungeon = {
   active: false, id: null, def: null, floor: 1, seed: 0,
   map: null, monsters: [], nodes: [], chests: [], survivors: [],
-  boss: null, busy: false, floorData: {}, animT: 0,
+  boss: null, busy: false, floorData: {}, animT: 0, grace: 0,
   returnTo: 'town', clearedNow: false
 };
 const DUNGEON_W = 30, DUNGEON_H = 22;
@@ -4672,6 +4672,7 @@ function enterDungeon(id, opts) {
   dungeon.floorData = {};
   dungeon.clearedNow = false;
   dungeon.animT = 0;
+  dungeon.grace = 0.8;
   dungeon.returnTo = id === 'coast' ? 'coastpost' : id === 'frost' ? 'snowpost' : id === 'volcano' ? 'volcanopost' : 'town';
   stats.dungeons++;
   genDungeonFloor(1);
@@ -4913,6 +4914,7 @@ function restoreFloor(floor, data) {
   areaBanner.text = dungeon.def.name + ' B' + floor + 'F';
   areaBanner.sub = floor === dungeon.def.floors ? '가장 깊은 층 · 수호자의 기척' : '아래로 내려가는 계단을 찾자';
   areaBanner.t = 2.4;
+  dungeon.grace = 0.8;
   AudioSys.setScene('dungeon');
   updateHud();
   updateCtxLine();
@@ -4936,13 +4938,14 @@ function dungeonBeginStep(nx, ny, d) { beginStep(nx, ny, d); }
 function updateDungeon(dt) {
   if (!dungeon.active) return;
   dungeon.animT += dt;
+  dungeon.grace = Math.max(0, dungeon.grace - dt);
   /* 조난자 · 상자 · 거점의 기척 */
   dungeon.monsters.forEach(m => {
     const k = Math.min(1, dt * 8);
     m.px += (m.x - m.px) * k;
     m.py += (m.y - m.py) * k;
     m.alert = Math.max(0, m.alert - dt);
-    if (mode !== 'dungeon' || dungeon.busy || trans.active || player.moving) return;
+    if (mode !== 'dungeon' || dungeon.busy || trans.active || player.moving || dungeon.grace > 0) return;
     m.cd -= dt;
     if (m.cd > 0) return;
     m.cd = 0.55 + Math.random() * 0.5;
@@ -4983,6 +4986,7 @@ function startMonsterBattle(m) {
     intro: enemy.name + josa(enemy.name, '이', '가') + ' 달려든다!',
     onWin: () => {
       dungeon.busy = false;
+      dungeon.grace = 1.3;
       const i = dungeon.monsters.indexOf(m);
       if (i >= 0) dungeon.monsters.splice(i, 1);
       if (dungeon.map) dungeon.map.monsters = dungeon.monsters;
@@ -4990,6 +4994,7 @@ function startMonsterBattle(m) {
     },
     onFlee: () => {
       dungeon.busy = false;
+      dungeon.grace = 1.3;
       const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
       for (const [dx, dy] of dirs) {
         const nx = m.x + dx * 2, ny = m.y + dy * 2;
@@ -6399,7 +6404,7 @@ function drawStorage() {
   ctx.fillStyle = '#8a7a5a';
   ctx.font = '6.5px "Noto Sans KR", sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText(storageSel.panel === 'bag' ? '가방 칸을 고르고 A를 누르면 보관함에 넣는다' : '보관함 칸에서 A를 누르면 가방으로 꺼낸다', 6, 176);
+  ctx.fillText(storageSel.panel === 'bag' ? '가방 칸 + A = 보관함에 넣기' : '보관함 칸 + A = 가방으로 꺼내기', 6, 174);
 }
 
 /* ---------- 하단 안내 · 메뉴 ---------- */
@@ -8262,6 +8267,14 @@ window.__PT = {
   sharpen: (kind) => { if (forge[kind] >= 3 || bagCount('ore') < 2 || gold < 50) return false; takeItem('ore'); takeItem('ore'); gold -= 50; forge[kind]++; updateHud(); return true; },
   learn: (kind, key) => { if (kind === 'magic') { learnedMagic[key] = true; } else { learnedSkills[key] = true; } return true; },
   dungeonGoto: (floor) => { if (!dungeon.active) return null; genDungeonFloor(floor); return dungeon.floor; },
+  dungeonDebug: () => dungeon.active ? {
+    floor: dungeon.floor, nodes: dungeon.nodes.map(n => ({ kind: n.kind, x: n.x, y: n.y, gone: n.gone })),
+    chests: dungeon.chests.map(c => ({ x: c.x, y: c.y, open: c.open })),
+    monsters: dungeon.monsters.map(m => ({ x: m.x, y: m.y, shape: m.shape })),
+    survivors: dungeon.survivors.map(s2 => ({ id: s2.id, x: s2.x, y: s2.y })),
+    boss: dungeon.boss, stairs: { up: dungeon.map.stairsUp, down: dungeon.map.stairsDown },
+    rooms: dungeon.map.rooms, grace: dungeon.grace, busy: dungeon.busy
+  } : null,
   killBoss: () => { if (dungeon.active && dungeon.boss) { dungeon.boss.defeated = true; flags['clear_' + dungeon.id] = true; } return !!dungeon.boss; },
   win: () => { if (battle.active) battleVictory(); },
   hurt: (n) => { partner.hp = Math.max(0, partner.hp - (n || 10)); updateHud(); },
