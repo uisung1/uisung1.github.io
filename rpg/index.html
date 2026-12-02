@@ -3655,11 +3655,18 @@ function drawDungeonMouth(g, o, t) {
   R(g, x + 10, y - 2, 12, 6, '#8a8278');
   R(g, x + 3, y + 4, 5, 5, '#8a8278');
   R(g, x + w - 9, y + 3, 6, 6, '#8a8278');
-  /* 입구 */
-  R(g, x + 12, y + 12, w - 24, h - 12, '#141018');
-  R(g, x + 14, y + 14, w - 28, h - 14, '#201a26');
-  R(g, x + 17, y + 18, 5, 4, '#2a2232');
-  R(g, x + w - 22, y + 17, 4, 3, '#2a2232');
+  /* 입구 (둥근 아치) */
+  const ox = x + 12, oy = y + 12, ow = w - 24, oh = h - 12;
+  for (let r = 0; r < oh; r++) {
+    const inset = r < 7 ? Math.round((7 - r) * 1.4) : 0;
+    R(g, ox + inset, oy + r, ow - inset * 2, 1, r < 2 ? '#0c0a10' : '#141018');
+  }
+  for (let r = 3; r < oh; r++) {
+    const inset = r < 7 ? Math.round((7 - r) * 1.4) : 0;
+    R(g, ox + inset + 2, oy + r, ow - inset * 2 - 4, 1, '#201a26');
+  }
+  R(g, ox + 6, oy + 16, 5, 4, '#2a2232');
+  R(g, ox + ow - 11, oy + 15, 4, 3, '#2a2232');
   /* 룬빛 */
   const gl = 0.4 + 0.3 * Math.sin(t * 2.4);
   g.globalAlpha = gl;
@@ -4067,8 +4074,6 @@ const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 
 function tryMove(d) {
   if (player.moving || trans.active) return;
-  /* 출구 위에 서 있으면 바로 여정 */
-  if (mode === 'field' && tileAt(player.tx, player.ty) === 'E') { openRouteSelect(); return; }
   player.dir = d;
   const [dx, dy] = DIRS[d];
   const nx = player.tx + dx, ny = player.ty + dy;
