@@ -1716,7 +1716,7 @@ function buildTown() {
   MAPS.town = {
     id: 'town', name: '새벽골', w, h, g, objects,
     theme: 'hub', pal: 'hub', bgm: 'town_forest', outdoor: true,
-    spawn: { tx: 15, ty: 16, dir: 'up' },
+    spawn: { tx: 15, ty: 10, dir: 'up' },
     gates: { s: { tx: 15, ty: 20, to: 'route', dir: 'down' } },
     doorTile: { x: 3, y: 4, to: 'cabin' },
     desc: '장터 · 대장간 · 수련장 · 은행 · 여관이 있는 작은 마을'
@@ -1788,6 +1788,8 @@ function buildOutpost(spec) {
     outpost: true, dungeon: spec.dungeon, desc: spec.desc
   };
 }
+
+function townSpawn() { return (MAPS.town && MAPS.town.spawn) || { tx: 15, ty: 10, dir: 'up' }; }
 
 function buildMaps() {
   buildTown();
@@ -4476,7 +4478,7 @@ function leaveRoute() {
     board.busy = false;
     board.steps = 0;
     mode = 'field';
-    fadeTo(() => setMap('town', 15, 16, 'up'));
+    fadeTo(() => setMap('town', townSpawn().tx, townSpawn().ty, 'up'));
   });
 }
 
@@ -4740,7 +4742,7 @@ function boardEnterNode(node) {
     mode = 'field';
     board.busy = false;
     AudioSys.sfx('door');
-    fadeTo(() => setMap('town', 15, 16, 'up'));
+    fadeTo(() => setMap('town', townSpawn().tx, townSpawn().ty, 'up'));
     return;
   }
   if (node.type === 'post') {
@@ -9219,7 +9221,7 @@ function startGame() {
       board.steps = clamp(start.board.steps || 0, 0, 6);
     }
   } else {
-    setMap('town', 15, 16, 'up');
+    setMap('town', townSpawn().tx, townSpawn().ty, 'up');
     setTimeout(() => {
       openDialog({
         name: '새벽골',
