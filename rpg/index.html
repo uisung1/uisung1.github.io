@@ -2388,11 +2388,10 @@ function specialSprite(art) {
     }
     R(g, cx - 20, cy - 14, 16, 6, '#e88aa8');
     R(g, cx + 4, cy - 16, 12, 5, '#e07a9e');
-    /* 눈 */
+    /* 눈 — 작은 점 */
     for (const ex of [-11, 11]) {
-      R(g, cx + ex - 6, cy - 6, 12, 12, '#ffffff');
-      R(g, cx + ex - 3, cy - 2, 6, 7, '#20242e');
-      R(g, cx + ex - 2, cy - 1, 2, 2, '#ffffff');
+      R(g, cx + ex - 3, cy - 3, 5, 4, '#20242e');
+      R(g, cx + ex - 2, cy - 2, 2, 2, '#ffe0e8');
     }
     R(g, cx - 7, cy + 8, 14, 3, '#7a2a48');
     R(g, cx - 6, cy + 8, 3, 2, '#ffe0e8');
@@ -2551,19 +2550,11 @@ function paintMon(g, shape, tint, region, boss) {
   R(g, cx - r * 0.5, legY, boss ? 8 : 4, boss ? 7 : 5, dark);
   R(g, cx + r * 0.5 - (boss ? 8 : 4), legY, boss ? 8 : 4, boss ? 7 : 5, dark);
 
-  /* 눈 */
-  const eyeY = cy - (boss ? 3 : 2);
-  const ew = boss ? 7 : 4, eh = boss ? 8 : 5;
-  const ex = boss ? 7 : 4;
-  R(g, cx - ex - ew / 2, eyeY - eh / 2, ew, eh, '#ffffff');
-  R(g, cx + ex - ew / 2, eyeY - eh / 2, ew, eh, '#ffffff');
-  R(g, cx - ex - 1, eyeY - 1, boss ? 3 : 2, boss ? 4 : 3, ink);
-  R(g, cx + ex - 1, eyeY - 1, boss ? 3 : 2, boss ? 4 : 3, ink);
-  R(g, cx - ex - 1, eyeY - 1, 1, 1, '#ffffff');
-  R(g, cx + ex - 1, eyeY - 1, 1, 1, '#ffffff');
-
-  /* 입 */
-  R(g, cx - (boss ? 3 : 2), eyeY + (boss ? 6 : 4), boss ? 6 : 4, 1, ink);
+  /* 눈 — 큰 눈 대신 작은 점 (미니멀 실루엣) */
+  const eyeY = cy - (boss ? 2 : 1);
+  const ex = boss ? 6 : 4;
+  R(g, cx - ex - 1, eyeY - 1, boss ? 3 : 2, boss ? 3 : 2, ink);
+  R(g, cx + ex - 1, eyeY - 1, boss ? 3 : 2, boss ? 3 : 2, ink);
 
   /* 모티프 장식 */
   paintMotif(g, t, shape, cx, cy, r, body, dark, light, boss);
@@ -4378,7 +4369,7 @@ function routePositions(total) {
   const pts = [];
   if (total <= 8) {
     for (let i = 0; i < total; i++) {
-      const x = 24 + i * (208 / Math.max(1, total - 1));
+      const x = 26 + i * (186 / Math.max(1, total - 1));
       const y = 98 + Math.sin(i * 0.92 + 0.2) * 19;
       pts.push({ x, y });
     }
@@ -4386,11 +4377,11 @@ function routePositions(total) {
     const top = Math.ceil(total / 2);
     const bot = total - top;
     for (let i = 0; i < top; i++) {
-      pts.push({ x: 24 + i * (208 / Math.max(1, top - 1)), y: 76 });
+      pts.push({ x: 26 + i * (186 / Math.max(1, top - 1)), y: 76 });
     }
     for (let i = 0; i < bot; i++) {
       const k = bot - 1 - i;
-      pts.push({ x: 40 + k * (192 / Math.max(1, bot - 1)), y: 124 });
+      pts.push({ x: 40 + k * (172 / Math.max(1, bot - 1)), y: 124 });
     }
   }
   return pts;
@@ -4532,10 +4523,12 @@ function drawRouteScreen(t) {
     ctx.textAlign = 'center';
     ctx.fillText(routeShortLabel(nd, i), p.x, p.y + r + 8);
     if (isDest) {
-      /* 도착 깃발 */
-      R(ctx, p.x + r - 2, p.y - r - 14, 2, 14, '#8a6a45');
-      R(ctx, p.x + r, p.y - r - 14, 11, 7, '#d95a4a');
-      R(ctx, p.x + r, p.y - r - 14, 11, 2, '#f07a6a');
+      /* 도착 깃발 (오른쪽 끝이면 왼쪽으로) */
+      const flip = p.x > 196;
+      const fx = flip ? p.x - r - 11 : p.x + r;
+      R(ctx, flip ? p.x - r : p.x + r - 2, p.y - r - 14, 2, 14, '#8a6a45');
+      R(ctx, fx, p.y - r - 14, 11, 7, '#d95a4a');
+      R(ctx, fx, p.y - r - 14, 11, 2, '#f07a6a');
     }
   }
 
@@ -4570,7 +4563,7 @@ function drawRouteScreen(t) {
   ctx.fillText(route.pos >= route.nodes.length - 1 ? '도착! A로 들어가기' : 'A · 주사위 굴리기', 44, 175);
   ctx.fillStyle = '#a89a82';
   ctx.font = '7px "Noto Sans KR", sans-serif';
-  ctx.fillText('지금: ' + hereLabel + '   ·   B · 여정 접기', 44, 186);
+  ctx.fillText('지금: ' + hereLabel + '   ·   B · 여정 접기', 44, 185);
 }
 
 function drawPawn(x, y) {
@@ -4759,7 +4752,7 @@ function genDungeonFloor(floor) {
   const theme = def.theme;
   const props = [];
   const inRoom = (x, y) => rooms.some(rm => inRect(x, y, rm.x, rm.y, rm.w, rm.h));
-  for (let i = 0; i < 26 + floor * 3; i++) {
+  for (let i = 0; i < 42 + floor * 4; i++) {
     const x = 1 + Math.floor(rng() * (DUNGEON_W - 2));
     const y = 1 + Math.floor(rng() * (DUNGEON_H - 2));
     if (g[y][x] !== '.' || !inRoom(x, y)) continue;
@@ -5236,55 +5229,86 @@ function leaveDungeonToSurface(reason) {
 /* ---------- 렌더 ---------- */
 function dungeonFloorColors(theme, x, y) {
   const h = hash(x * 5 + 3, y * 7 + 1);
-  if (theme === 'forest') return ['#3f5a38', '#35502f', '#4a6742'][Math.floor(h * 3)];
-  if (theme === 'coast') return ['#3f5a5a', '#365050', '#486464'][Math.floor(h * 3)];
-  if (theme === 'snow') return ['#9fb8cc', '#93adc2', '#aac2d4'][Math.floor(h * 3)];
-  return ['#3a2c2c', '#332626', '#453432'][Math.floor(h * 3)];
+  if (theme === 'forest') return ['#31402e', '#2c3a2a', '#364631'][Math.floor(h * 3)];
+  if (theme === 'coast') return ['#2d4144', '#293c40', '#334a4c'][Math.floor(h * 3)];
+  if (theme === 'snow') return ['#7d97ac', '#758fa4', '#86a0b4'][Math.floor(h * 3)];
+  return ['#3a2a28', '#342523', '#42302c'][Math.floor(h * 3)];
 }
 function dungeonWallColors(theme) {
-  if (theme === 'forest') return { top: '#2f4a2c', side: '#24381f', line: '#1a2818' };
-  if (theme === 'coast') return { top: '#2f4a4a', side: '#233a3a', line: '#1a2c2c' };
-  if (theme === 'snow') return { top: '#6f8fa8', side: '#5a7a94', line: '#46627a' };
-  return { top: '#4a2e2a', side: '#38201e', line: '#281414' };
+  if (theme === 'forest') return { top: '#3a5230', side: '#1a2618', line: '#0e160c', moss: '#5a7a3a' };
+  if (theme === 'coast') return { top: '#33565a', side: '#16292c', line: '#0c1a1c', moss: '#3f7a78' };
+  if (theme === 'snow') return { top: '#a8c4d8', side: '#5a7488', line: '#3f586c', moss: '#e8f6ff' };
+  return { top: '#6a3226', side: '#1e1210', line: '#120a08', moss: '#a04a30' };
 }
 
 function drawDungeonFloorTile(g, theme, x, y, ch, t) {
   const sx = x * T, sy = y * T;
+  const wc = dungeonWallColors(theme);
   if (ch === '#') {
-    const wc = dungeonWallColors(theme);
+    const h = hash(x * 3 + 7, y * 5 + 2);
     R(g, sx, sy, T, T, wc.side);
-    R(g, sx, sy, T, 4, wc.top);
-    R(g, sx, sy + 12, T, 4, wc.line);
-    if (hash(x, y) > 0.6) R(g, sx + 3, sy + 6, 4, 2, shade(wc.top, 0.1));
+    R(g, sx, sy, T, 5, wc.top);
+    R(g, sx, sy + 4, T, 1, shade(wc.top, 0.12));
+    R(g, sx, sy + 13, T, 3, wc.line);
+    if (theme === 'snow') {
+      R(g, sx, sy, T, 2, '#d8ecf8');
+      if (h > 0.5) R(g, sx + 3, sy + 6, 4, 3, '#8fb0c8');
+    } else {
+      if (h > 0.45) R(g, sx + 2, sy + 5, 5, 2, shade(wc.top, -0.08));
+      if (h > 0.72) R(g, sx + 9, sy + 8, 2, 2, wc.moss);
+      if (h < 0.2) R(g, sx + 5, sy + 8, 1, 4, wc.line);
+    }
     return;
   }
   if (ch === '~') {
     if (theme === 'snow') {
-      R(g, sx, sy, T, T, '#7fc0e0');
+      R(g, sx, sy, T, T, '#6fb0d0');
       R(g, sx, sy + 2, T, 3, '#bfe8ff');
-      R(g, sx + 4, sy + 9, 6, 1, 'rgba(255,255,255,0.5)');
+      const ph = Math.sin(t * 1.5 + x) * 2;
+      R(g, sx + 4 + ph, sy + 9, 6, 1, 'rgba(255,255,255,0.5)');
     } else {
-      R(g, sx, sy, T, T, '#2f6a86');
-      R(g, sx, sy + 3, T, 2, '#4a90aa');
+      R(g, sx, sy, T, T, '#1f4452');
+      R(g, sx, sy + 3, T, 2, '#2f6a7a');
       const ph = Math.sin(t * 1.6 + x + y) * 2;
-      R(g, sx + 3 + ph, sy + 9, 5, 1, 'rgba(255,255,255,0.35)');
+      R(g, sx + 3 + ph, sy + 9, 5, 1, 'rgba(220,245,255,0.4)');
     }
+    R(g, sx, sy, T, 2, 'rgba(0,0,0,0.35)');
     return;
   }
   if (ch === 'v') {
-    R(g, sx, sy, T, T, '#5a1e14');
-    R(g, sx + 1, sy + 3, 14, 10, '#e05a2a');
-    R(g, sx + 2, sy + 4, 12, 5, '#ff9a4a');
+    R(g, sx, sy, T, T, '#4a1810');
+    R(g, sx + 1, sy + 3, 14, 10, '#d04a20');
+    R(g, sx + 2, sy + 4, 12, 5, '#ff9a3a');
     const ph = Math.sin(t * 3 + x) * 1;
-    R(g, sx + 4, sy + 6 + ph, 6, 1, '#fff0c0');
+    R(g, sx + 4, sy + 6 + ph, 6, 1, '#ffe08a');
+    R(g, sx, sy, T, 2, 'rgba(0,0,0,0.35)');
     return;
   }
-  R(g, sx, sy, T, T, dungeonFloorColors(theme, x, y));
-  if (hash(x * 3 + 1, y * 5 + 4) > 0.82) {
-    R(g, sx + 3, sy + 5, 5, 1, 'rgba(0,0,0,0.16)');
+  /* 바닥 */
+  const base = dungeonFloorColors(theme, x, y);
+  R(g, sx, sy, T, T, base);
+  const h = hash(x * 2 + 9, y * 3 + 5);
+  if (theme === 'forest') {
+    if (h > 0.62) R(g, sx + 3, sy + 5, 5, 1, 'rgba(20,32,18,0.35)');
+    if (h > 0.86) R(g, sx + 9, sy + 10, 3, 2, 'rgba(90,120,60,0.28)');
+    if (h < 0.1) R(g, sx + 2, sy + 11, 4, 1, 'rgba(120,150,70,0.25)');
+  } else if (theme === 'coast') {
+    if (h > 0.6) R(g, sx + 2, sy + 6, 6, 1, 'rgba(10,24,28,0.3)');
+    if (h > 0.87) R(g, sx + 10, sy + 9, 3, 2, 'rgba(150,220,230,0.22)');
+  } else if (theme === 'snow') {
+    if (h > 0.62) R(g, sx + 1, sy + 1, 5, 1, 'rgba(255,255,255,0.35)');
+    if (h > 0.85) R(g, sx + 8, sy + 9, 4, 2, 'rgba(200,230,250,0.35)');
+    if (h < 0.12) R(g, sx + 5, sy + 12, 6, 1, 'rgba(80,110,140,0.35)');
+  } else {
+    if (h > 0.66) R(g, sx + 3, sy + 7, 6, 1, 'rgba(10,6,6,0.4)');
+    if (h > 0.9) R(g, sx + 9, sy + 3, 2, 2, 'rgba(255,110,50,0.5)');
+    if (h < 0.08) R(g, sx + 4, sy + 4, 4, 2, 'rgba(255,160,80,0.22)');
   }
-  if (theme === 'snow' && hash(x, y) > 0.86) R(g, sx + 4, sy + 9, 4, 1, '#e8f8ff');
-  if (theme === 'forest' && hash(x * 2, y) > 0.88) R(g, sx + 6, sy + 10, 2, 1, '#6aa85a');
+  /* 벽 그늘 */
+  const up = grid[y - 1] && grid[y - 1][x] === '#';
+  const left = grid[y] && grid[y][x - 1] === '#';
+  if (up) { R(g, sx, sy, T, 3, 'rgba(0,0,0,0.35)'); R(g, sx, sy, 1, T, 'rgba(0,0,0,0.12)'); }
+  if (left) R(g, sx, sy, 2, T, 'rgba(0,0,0,0.22)');
 }
 
 function drawStairsMark(x, y, up, t) {
@@ -5407,6 +5431,7 @@ function drawDungeon(t) {
   for (const e of ents) e.draw();
   ctx.restore();
 
+  drawTorches(t);
   /* 조명 (횃불 · 어둠) */
   drawDungeonLight(t);
 
@@ -5431,7 +5456,8 @@ function drawDungeonLight(t) {
   const theme = dungeon.def.theme;
   const grd = ctx.createRadialGradient(px, py, 26, px, py, 96);
   grd.addColorStop(0, 'rgba(0,0,0,0)');
-  grd.addColorStop(1, 'rgba(4,6,10,0.62)');
+  grd.addColorStop(0.55, 'rgba(4,6,10,0.22)');
+  grd.addColorStop(1, 'rgba(4,6,10,0.72)');
   ctx.fillStyle = grd;
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   /* 플레이어 등불 */
@@ -5442,6 +5468,27 @@ function drawDungeonLight(t) {
   if (theme === 'volcano') {
     ctx.fillStyle = 'rgba(255,90,40,0.06)';
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+  }
+}
+
+function drawTorches(t) {
+  const theme = dungeon.def.theme;
+  const camTX = Math.round(camX), camTY = Math.round(camY);
+  for (let y = 1; y < MH - 1; y++) {
+    for (let x = 1; x < MW - 1; x++) {
+      if (grid[y][x] !== '#') continue;
+      if (!(grid[y + 1] && grid[y + 1][x] === '.')) continue;
+      if ((x * 3 + y * 7) % 11 !== 0) continue;
+      const sx = x * T - camTX + 6, sy = y * T - camTY + 9;
+      if (sx < -20 || sy < -20 || sx > VIEW_W + 20 || sy > VIEW_H + 20) continue;
+      R(ctx, sx, sy, 2, 8, '#6b5a44');
+      const fl = Math.round(Math.sin(t * 7 + x) * 1);
+      R(ctx, sx - 1, sy - 4 + fl, 4, 5, '#ff9a3a');
+      R(ctx, sx, sy - 3 + fl, 2, 3, '#ffe08a');
+      ctx.globalAlpha = 0.16 + 0.05 * Math.sin(t * 5 + x);
+      R(ctx, sx - 10, sy - 16, 22, 24, theme === 'snow' ? '#bfe8ff' : '#ffb04a');
+      ctx.globalAlpha = 1;
+    }
   }
 }
 
