@@ -1763,9 +1763,11 @@ function townBuilder(id) {
   /* ---- 마을별 기본 배치 ---- */
   if (id === 'capital') {
     /* 성 */
-    add({ t: 'castle', x: cx - 6, y: 1, w: 13, h: 5 }, 'C');
+    add({ t: 'castle', x: cx - 6, y: Math.max(1, cy - 8), w: 13, h: 5 }, 'C');
     /* 성 앞 광장 */
-    rectSet(g, cx - 3, 6, 7, 2, ',');
+    rectSet(g, cx - 3, Math.max(6, cy - 4), 7, 2, ',');
+    deco({ t: 'banner', x: cx - 8, y: Math.max(2, cy - 8) });
+    deco({ t: 'banner', x: cx + 7, y: Math.max(2, cy - 8) });
     /* 대성당 · 병영 · 시장 */
     add({ t: 'tower', x: 2, y: 2, w: 4, h: 4 }, 'O');
     add({ t: 'house', x: w - 7, y: 2, w: 5, h: 3, roof: '#3f5f9c', wall: '#f2e8ce' }, 'H');
