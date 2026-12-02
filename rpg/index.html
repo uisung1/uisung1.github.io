@@ -4769,14 +4769,15 @@ function boardEnterNode(node) {
 }
 
 /* ---------- 카메라 · 렌더 ---------- */
+const BOARD_TOP = 30, BOARD_BOT = 26;
 const boardCam = { x: 0, y: 0 };
-function boardViewW() { return VIEW_W; }
+function boardViewH() { return VIEW_H - BOARD_TOP - BOARD_BOT; }
 function refreshBoardCamera() {
   const px = board.x * T + 8, py = board.y * T + 8;
   const maxX = Math.max(0, BW * T - VIEW_W);
-  const maxY = Math.max(0, BH * T - VIEW_H);
+  const maxY = Math.max(0, BH * T - boardViewH());
   boardCam.x = clamp(px - VIEW_W / 2, 0, maxX);
-  boardCam.y = clamp(py - VIEW_H / 2 - 8, 0, maxY);
+  boardCam.y = clamp(py - boardViewH() / 2, 0, maxY);
 }
 
 const BOARD_TILE_COLORS = {
@@ -4846,9 +4847,12 @@ function drawBoard(t) {
   ctx.fillStyle = '#0e1522';
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   ctx.save();
-  ctx.translate(-cx, -cy);
+  ctx.beginPath();
+  ctx.rect(0, BOARD_TOP, VIEW_W, boardViewH());
+  ctx.clip();
+  ctx.translate(-cx, -cy + BOARD_TOP);
   const x0 = Math.max(0, Math.floor(cx / T) - 1), x1 = Math.min(BW - 1, Math.ceil((cx + VIEW_W) / T));
-  const y0 = Math.max(0, Math.floor(cy / T) - 1), y1 = Math.min(BH - 1, Math.ceil((cy + VIEW_H) / T));
+  const y0 = Math.max(0, Math.floor(cy / T) - 1), y1 = Math.min(BH - 1, Math.ceil((cy + boardViewH()) / T));
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) drawBoardTile(ctx, x, y, t);
 
   /* 이벤트 */
@@ -6100,36 +6104,37 @@ const CABIN_RECIPES = [
 ];
 
 function buildCabin() {
-  const w = 13, h = 10, g = makeGrid(w, h, '#');
+  const w = 16, h = 12, g = makeGrid(w, h, '#');
   const objects = [];
-  rectSet(g, 1, 1, 11, 8, '.');
+  rectSet(g, 1, 1, 14, 10, '.');
   /* 문 (남쪽) */
-  put(g, 6, 9, 'E');
-  put(g, 6, 8, '.');
+  put(g, 8, 11, 'E');
+  put(g, 8, 10, '.');
 
-  addObj(objects, g, { t: 'bed', x: 1, y: 1, w: 2, h: 2 }, 'b');
-  addObj(objects, g, { t: 'shelf', x: 10, y: 1, w: 1, h: 2 }, 'b');
-  addObj(objects, g, { t: 'homechest', x: 4, y: 1, w: 1, h: 1 }, 'b');
-  addObj(objects, g, { t: 'stove', x: 9, y: 5, w: 2, h: 2 }, 'b');
-  addObj(objects, g, { t: 'table', x: 3, y: 5, w: 2, h: 2 }, 'b');
-  addObj(objects, g, { t: 'chair', x: 5, y: 5 }, 'b');
-  addObj(objects, g, { t: 'fireplace', x: 1, y: 6, w: 1, h: 2 }, 'b');
-  objects.push({ t: 'rug', x: 3, y: 3, w: 5, h: 2 });
-  objects.push({ t: 'mat', x: 6, y: 8, w: 1, h: 1 });
-  objects.push({ t: 'window', x: 7, y: 0, w: 2, h: 1 });
+  addObj(objects, g, { t: 'bed', x: 1, y: 1, w: 3, h: 2 }, 'b');
+  addObj(objects, g, { t: 'shelf', x: 14, y: 1, w: 1, h: 2 }, 'b');
+  addObj(objects, g, { t: 'homechest', x: 6, y: 1, w: 1, h: 1 }, 'b');
+  addObj(objects, g, { t: 'stove', x: 12, y: 6, w: 2, h: 2 }, 'b');
+  addObj(objects, g, { t: 'table', x: 4, y: 6, w: 3, h: 2 }, 'b');
+  addObj(objects, g, { t: 'chair', x: 7, y: 6 }, 'b');
+  addObj(objects, g, { t: 'fireplace', x: 1, y: 7, w: 1, h: 2 }, 'b');
+  objects.push({ t: 'rug', x: 4, y: 3, w: 6, h: 2 });
+  objects.push({ t: 'mat', x: 8, y: 10, w: 1, h: 1 });
+  objects.push({ t: 'window', x: 5, y: 0, w: 2, h: 1 });
+  objects.push({ t: 'window', x: 11, y: 0, w: 2, h: 1 });
 
   MAPS.cabin = {
     id: 'cabin', name: '내 오두막', w, h, g, objects,
     theme: 'cabin', pal: 'hub', bgm: 'town_forest', indoor: true,
-    spawn: { tx: 6, ty: 8, dir: 'up' },
-    gates: { s: { tx: 6, ty: 9, to: 'map', map: 'town', dtx: 3, dty: 5, dir: 'down' } },
+    spawn: { tx: 8, ty: 9, dir: 'up' },
+    gates: { s: { tx: 8, ty: 11, to: 'map', map: 'town', dtx: 3, dty: 5, dir: 'down' } },
     desc: '침대 · 보관함 · 주방이 있는 따뜻한 방'
   };
 }
 
 function enterCabin() {
   AudioSys.sfx('door');
-  fadeTo(() => setMap('cabin', 6, 8, 'up'));
+  fadeTo(() => setMap('cabin', 8, 9, 'up'));
 }
 
 function cabinExit() {
