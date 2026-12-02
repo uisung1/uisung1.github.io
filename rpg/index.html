@@ -1675,6 +1675,30 @@ function markSolid(g, x, y, w, h, ch) {
 }
 
 /* 마을 오브젝트 배치기 */
+/* CC0 리소스 마을 주민 (분위기용) */
+const VILLAGER_TILES = {
+  snow: [['ski', 70], ['ski', 71], ['ski', 82], ['ski', 83]],
+  default: [['dungeon', 85], ['dungeon', 98], ['dungeon', 99], ['dungeon', 100]]
+};
+function placeVillagers(id, g, objects, w, h, cx, cy) {
+  const list = VILLAGER_TILES[id === 'snow' ? 'snow' : 'default'];
+  const out = [];
+  const used = (x, y) => objects.some(o => inRect(x, y, o.x, o.y, o.w || 1, o.h || 1)) ||
+    NPCS.some(n => n.map === id && n.tx === x && n.ty === y);
+  let tries = 0;
+  while (out.length < 3 && tries < 60) {
+    const x = clamp(cx - 4 + Math.floor(hash(tries * 3 + 1, w) * 9), 1, w - 2);
+    const y = clamp(cy - 3 + Math.floor(hash(tries * 7 + 5, h) * 7), 1, h - 2);
+    tries++;
+    if (!g[y] || g[y][x] !== '.') continue;
+    if (used(x, y)) continue;
+    if (out.some(v => Math.abs(v.x - x) + Math.abs(v.y - y) < 2)) continue;
+    const t = list[(tries + out.length) % list.length];
+    out.push({ x, y, sheet: t[0], tile: t[1] });
+  }
+  return out;
+}
+
 /* 마을 소품 배치 (길가 등불 · 벤치 · 화분 · 표지판) */
 function scatterTownProps(id, g, objects, w, h, cx, cy) {
   const used = (x, y) => objects.some(o => inRect(x, y, o.x, o.y, o.w || 1, o.h || 1));
@@ -1971,8 +1995,9 @@ function townBuilder(id) {
     gates.n.to = { map: 'world', tx: 5, ty: 23, dir: 'up' };
   }
 
+  const villagers = placeVillagers(id, g, objects, w, h, cx, cy);
   MAPS[id] = {
-    id, name: def.name, w, h, g, objects, gates,
+    id, name: def.name, w, h, g, objects, gates, villagers,
     theme: def.theme, bgm: def.bgm, outdoor: true,
     spawn: { tx: cx, ty: h - 2, dir: 'up' },
     worldTile: { x: wt.x, y: wt.y },
@@ -5034,6 +5059,16 @@ function drawField(t) {
     if (n.map !== mapId) return;
     if (!inView(n.tx, n.ty, 32)) return;
     ents.push({ depth: n.ty * T + T, draw: () => drawNpcWorld(n, t) });
+  });
+  (MAPS[mapId].villagers || []).forEach((v, i) => {
+    if (!inView(v.x, v.y, 32)) return;
+    ents.push({
+      depth: v.y * T + T,
+      draw: () => {
+        const bob = Math.round(Math.sin(t * 1.6 + i) * 0.8);
+        drawAtlas(ctx, v.sheet, v.tile, v.x * T, v.y * T + 1 + bob);
+      }
+    });
   });
   if (map.world) {
     fieldMarks.chests.forEach(c => {
