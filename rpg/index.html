@@ -5391,14 +5391,22 @@ function drawNode(n, t) {
     return;
   }
   if (n.kind === 'fish') {
-    const ph = Math.sin(t * 2 + n.x) * 1.5;
-    ctx.globalAlpha = 0.55;
-    R(ctx, x + 2, y + 9, 6, 1, '#dff4ff');
-    R(ctx, x + 9, y + 11, 5, 1, '#dff4ff');
+    const ph = Math.sin(t * 2 + n.x) * 1.2;
+    /* 낚시꾼이 꽂아 둔 작은 말뚝과 낚싯대 */
+    R(ctx, x + 2, y + 9, 2, 6, '#8a6030');
+    R(ctx, x + 3, y + 4, 1, 6, '#c98d55');
+    ctx.strokeStyle = 'rgba(240,250,255,0.8)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x + 4, y + 4);
+    ctx.quadraticCurveTo(x + 10, y + 6, x + 11, y + 9 + ph);
+    ctx.stroke();
+    R(ctx, x + 10, y + 8 + ph, 3, 3, '#e04a3a');
+    R(ctx, x + 11, y + 9 + ph, 1, 1, '#fff2d6');
+    ctx.globalAlpha = 0.5;
+    R(ctx, x + 8, y + 12, 6, 1, '#dff4ff');
+    R(ctx, x + 10, y + 13, 3, 1, '#dff4ff');
     ctx.globalAlpha = 1;
-    R(ctx, x + 5, y + 7, 1, 4, '#8a5a33');
-    R(ctx, x + 5, y + 6 + ph, 3, 3, '#e04a3a');
-    R(ctx, x + 6, y + 7 + ph, 1, 1, '#fff2d6');
     return;
   }
   /* herb */
@@ -8685,7 +8693,7 @@ function drawInteractCues(t) {
     ctx.strokeRect(x - 7, y - 12, 14, 14);
     ctx.globalAlpha = 1;
     /* 플레이어 위 A 버튼 */
-    const px = player.px + 8 - Math.round(camX), py = player.py - 22 - Math.round(camY);
+    const px = player.px + 8 - Math.round(camX), py = player.py - 15 - Math.round(camY);
     R(ctx, px - 5, py - 6, 11, 10, '#c63a32');
     R(ctx, px - 5, py - 6, 11, 1, '#ff8a7a');
     ctx.fillStyle = '#fff8e8';
