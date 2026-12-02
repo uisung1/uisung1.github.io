@@ -8388,6 +8388,13 @@ window.__PT = {
   killBoss: () => { if (dungeon.active && dungeon.boss) { dungeon.boss.defeated = true; flags['clear_' + dungeon.id] = true; } return !!dungeon.boss; },
   win: () => { if (battle.active) battleVictory(); },
   hurt: (n) => { partner.hp = Math.max(0, partner.hp - (n || 10)); updateHud(); },
+  perf: (n) => {
+    const N = n || 60;
+    const t0 = performance.now();
+    for (let i = 0; i < N; i++) render(i / 60);
+    const t1 = performance.now();
+    return { renderMs: +((t1 - t0) / N).toFixed(3), frames: N };
+  },
   save: () => saveGame(),
   reset: () => { saveReady = false; resetSave(); location.reload(); },
   dump: (id) => { const m = MAPS[id || mapId]; return m ? m.g.map(r => r.join('')) : (dungeon.active ? grid.map(r => r.join('')) : null); },
