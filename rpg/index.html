@@ -4362,44 +4362,114 @@ function leaveRoute() {
 
 /* ---------- 보드 렌더 ---------- */
 const ROUTE_SKY = {
-  forest: ['#2f4a3a', '#7ba86a'],
+  forest: ['#2f4a3a', '#6f9a5a'],
   coast: ['#2f5a72', '#c9bd93'],
   snow: ['#4a6a8a', '#dbe8f2'],
   volcano: ['#3a1a16', '#6a3a2c']
 };
-function routePos(i, total) {
-  const cols = 6;
-  const row = Math.floor(i / cols);
-  const inRow = i % cols;
-  const col = row % 2 === 0 ? inRow : cols - 1 - inRow;
-  const cnt = Math.min(cols, total - row * cols);
-  const offset = row % 2 === 0 ? 0 : (cols - cnt) * 0;
-  return { x: 26 + (col + offset) * 40, y: 62 + row * 36 };
+const ROUTE_GROUND = {
+  forest: ['#4f7a44', '#3f6438', '#6f9a52'],
+  coast: ['#c9bd93', '#bdae82', '#d8cca4'],
+  snow: ['#dbe8f2', '#cfdeea', '#eef6fc'],
+  volcano: ['#4a3230', '#3c2724', '#5a3a34']
+};
+
+function routePositions(total) {
+  const pts = [];
+  if (total <= 8) {
+    for (let i = 0; i < total; i++) {
+      const x = 24 + i * (208 / Math.max(1, total - 1));
+      const y = 98 + Math.sin(i * 0.92 + 0.2) * 19;
+      pts.push({ x, y });
+    }
+  } else {
+    const top = Math.ceil(total / 2);
+    const bot = total - top;
+    for (let i = 0; i < top; i++) {
+      pts.push({ x: 24 + i * (208 / Math.max(1, top - 1)), y: 76 });
+    }
+    for (let i = 0; i < bot; i++) {
+      const k = bot - 1 - i;
+      pts.push({ x: 40 + k * (192 / Math.max(1, bot - 1)), y: 124 });
+    }
+  }
+  return pts;
+}
+
+function drawRouteScenery(t, theme) {
+  const ground = ROUTE_GROUND[theme] || ROUTE_GROUND.forest;
+  /* 하늘 */
+  const sky = ROUTE_SKY[theme] || ROUTE_SKY.forest;
+  const grad = ctx.createLinearGradient(0, 0, 0, 120);
+  grad.addColorStop(0, sky[0]);
+  grad.addColorStop(1, sky[1]);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, VIEW_W, 192);
+  /* 먼 산 · 숲 실루엣 */
+  ctx.globalAlpha = 0.42;
+  for (let i = 0; i < 7; i++) {
+    const x = i * 40 - 12;
+    const hh = 26 + (i % 3) * 12;
+    ctx.fillStyle = shade(sky[0], -0.18);
+    ctx.beginPath();
+    ctx.moveTo(x, 78);
+    ctx.lineTo(x + 22, 78 - hh);
+    ctx.lineTo(x + 44, 78);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.globalAlpha = 0.55;
+  for (let i = 0; i < 14; i++) {
+    const x = i * 20 + (i % 2) * 8;
+    const hh = 12 + (i % 4) * 4;
+    R(ctx, x, 68 - hh, 6, hh, shade(sky[0], -0.28));
+    R(ctx, x - 2, 66 - hh, 10, 5, shade(sky[0], -0.22));
+  }
+  ctx.globalAlpha = 1;
+  /* 땅 */
+  R(ctx, 0, 78, VIEW_W, 84, ground[0]);
+  for (let i = 0; i < 70; i++) {
+    const x = hash(i, 3) * VIEW_W;
+    const y = 80 + hash(i, 7) * 78;
+    R(ctx, x, y, 2, 1, hash(i, 9) > 0.5 ? ground[2] : ground[1]);
+  }
+  /* 길가 나무 · 바위 */
+  for (let i = 0; i < 9; i++) {
+    const x = 8 + i * 28 + (i % 2) * 6;
+    const y = 84 + (i % 3) * 22;
+    if (theme === 'volcano') {
+      R(ctx, x, y, 8, 4, '#2f1e1c');
+      R(ctx, x + 2, y - 3, 4, 3, '#5a3430');
+      if (i % 3 === 0) R(ctx, x + 3, y - 5, 2, 2, '#ff8a4a');
+    } else if (theme === 'snow') {
+      R(ctx, x, y, 1, 8, '#8a6a4a');
+      R(ctx, x - 4, y - 4, 9, 5, '#eef8ff');
+      R(ctx, x - 3, y - 6, 7, 3, '#ffffff');
+    } else {
+      R(ctx, x, y, 2, 9, '#6b4526');
+      R(ctx, x - 6, y - 10, 14, 11, theme === 'coast' ? '#3f8a56' : '#3f7a3c');
+      R(ctx, x - 4, y - 12, 10, 6, theme === 'coast' ? '#5fa86b' : '#5f9a4c');
+    }
+  }
+  if (theme === 'coast') {
+    R(ctx, 0, 150, VIEW_W, 12, '#3f86c4');
+    R(ctx, 0, 150, VIEW_W, 2, '#6fb2e6');
+  }
+}
+
+function routeShortLabel(nd, i) {
+  if (nd.type === 'start') return '마을';
+  if (nd.type === 'gate' || nd.type === 'post') return '도착';
+  return ({ road: '길', herb: '약초', ore: '광맥', fish: '낚시', camp: '쉼터', trader: '상인', fight: '전투', chest: '보물' })[nd.type] || '';
 }
 
 function drawRouteScreen(t) {
   const dest = route.dest;
-  const sky = ROUTE_SKY[dest.theme] || ROUTE_SKY.forest;
-  const grad = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-  grad.addColorStop(0, sky[0]);
-  grad.addColorStop(1, sky[1]);
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-
-  /* 풍경 실루엣 */
-  ctx.globalAlpha = 0.32;
-  for (let i = 0; i < 8; i++) {
-    const x = i * 36 - 10;
-    const hh = 22 + (i % 3) * 10;
-    R(ctx, x, 78 - hh, 28, hh, shade(sky[0], -0.12));
-  }
-  ctx.globalAlpha = 0.22;
-  for (let i = 0; i < 5; i++) R(ctx, i * 58 + 8, 62, 24, 14, shade(sky[0], -0.2));
-  ctx.globalAlpha = 1;
-  R(ctx, 0, 148, VIEW_W, 44, shade(sky[1], -0.2));
+  const theme = dest.theme;
+  drawRouteScenery(t, theme);
 
   /* 머리글 */
-  ctx.globalAlpha = 0.8;
+  ctx.globalAlpha = 0.86;
   R(ctx, 0, 0, VIEW_W, 26, '#141018');
   ctx.globalAlpha = 1;
   ctx.fillStyle = '#ffe6b0';
@@ -4414,19 +4484,22 @@ function drawRouteScreen(t) {
   ctx.font = 'bold 8px "Noto Sans KR", sans-serif';
   ctx.fillText((route.nodes.length - 1 - route.pos) + '칸 남음', VIEW_W - 8, 16);
 
-  /* 경로 */
   const total = route.nodes.length;
-  const pts = [];
-  for (let i = 0; i < total; i++) pts.push(routePos(i, total));
-  ctx.strokeStyle = 'rgba(255,246,220,0.55)';
-  ctx.lineWidth = 2;
-  ctx.setLineDash([3, 3]);
+  const pts = routePositions(total);
+  /* 길 */
+  ctx.strokeStyle = 'rgba(60,44,28,0.35)';
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'round';
   ctx.beginPath();
-  for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i], b = pts[i + 1];
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
-  }
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(232,214,176,0.75)';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
   ctx.stroke();
   ctx.setLineDash([]);
 
@@ -4436,44 +4509,54 @@ function drawRouteScreen(t) {
     const done = i < route.pos;
     const here = i === route.pos;
     const isDest = i === total - 1;
-    const r = isDest ? 13 : 10;
+    const r = isDest ? 14 : 10;
     if (here && !route.rolling) {
-      ctx.globalAlpha = 0.4 + 0.3 * Math.sin(t * 5);
+      ctx.globalAlpha = 0.35 + 0.3 * Math.sin(t * 5);
       ctx.strokeStyle = '#ffe08a';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(p.x, p.y, r + 3, 0, Math.PI * 2); ctx.stroke();
       ctx.globalAlpha = 1;
     }
-    R(ctx, p.x - r, p.y - r, r * 2, r * 2, done ? 'rgba(30,26,24,0.55)' : 'rgba(30,26,24,0.82)');
-    R(ctx, p.x - r, p.y - r, r * 2, 2, done ? '#5a5248' : (isDest ? '#ffd06a' : '#c9b48a'));
-    ctx.strokeStyle = isDest ? '#ffd06a' : 'rgba(255,246,220,0.5)';
+    ctx.globalAlpha = done ? 0.62 : 1;
+    R(ctx, p.x - r, p.y - r + 2, r * 2, r * 2, 'rgba(40,28,20,0.32)');
+    R(ctx, p.x - r, p.y - r, r * 2, r * 2, done ? '#4a4238' : (isDest ? '#3a2e22' : '#2f2a24'));
+    R(ctx, p.x - r, p.y - r, r * 2, 2, done ? '#6a6258' : (isDest ? '#ffd06a' : '#c9b48a'));
+    ctx.strokeStyle = isDest ? '#ffd06a' : 'rgba(255,246,220,0.55)';
     ctx.lineWidth = 1;
     ctx.strokeRect(p.x - r + 0.5, p.y - r + 0.5, r * 2 - 1, r * 2 - 1);
-    drawRouteNodeIcon(p.x, p.y, nd.type, done);
-    if (i === 0 || isDest) {
-      ctx.fillStyle = done ? '#8a7a5a' : '#ffe6b0';
-      ctx.font = '6px "Noto Sans KR", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(i === 0 ? '출발' : (isDest ? '도착' : ''), p.x, p.y + r + 8);
+    drawRouteNodeIcon(p.x, p.y, nd.type, done, r);
+    ctx.globalAlpha = 1;
+    /* 이름표 */
+    ctx.fillStyle = done ? 'rgba(240,232,210,0.5)' : '#fff2d6';
+    ctx.font = '6px "Noto Sans KR", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(routeShortLabel(nd, i), p.x, p.y + r + 8);
+    if (isDest) {
+      /* 도착 깃발 */
+      R(ctx, p.x + r - 2, p.y - r - 14, 2, 14, '#8a6a45');
+      R(ctx, p.x + r, p.y - r - 14, 11, 7, '#d95a4a');
+      R(ctx, p.x + r, p.y - r - 14, 11, 2, '#f07a6a');
     }
   }
 
-  /* 말(플레이어) */
-  const pp = pts[Math.min(route.pos, pts.length - 1)];
-  const hop = route.hop ? Math.abs(Math.sin(route.hop * Math.PI)) * 8 : 0;
-  const px = pp.x, py = pp.y - 16 - hop;
+  /* 말 */
+  const idx = Math.min(route.pos, pts.length - 1);
+  const pp = pts[idx];
+  const hop = route.hop ? Math.abs(Math.sin(route.hop * Math.PI)) * 9 : 0;
+  const px = pp.x, py = pp.y - 20 - hop;
   ctx.globalAlpha = 0.25;
   ctx.fillStyle = '#000';
-  ctx.beginPath(); ctx.ellipse(px, pp.y + 5, 6, 2, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(px, pp.y + 7, 7, 2.5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.globalAlpha = 1;
-  drawPawn(px - 5, py - 8);
+  drawPawn(px - 6, py - 10);
 
-  /* 주사위 · 안내 */
-  ctx.globalAlpha = 0.85;
+  /* 현재 위치 · 이벤트 안내 */
+  const hereNd = route.nodes[Math.min(route.pos, route.nodes.length - 1)];
+  const hereLabel = hereNd ? nodeLabel(hereNd, route.pos) : '';
+  ctx.globalAlpha = 0.88;
   R(ctx, 0, 162, VIEW_W, 30, '#141018');
   ctx.globalAlpha = 1;
-  const dsize = 22;
-  const dx = 12, dy = 166;
+  const dsize = 22, dx = 12, dy = 166;
   R(ctx, dx, dy, dsize, dsize, route.rolling ? '#ffd06a' : '#f6f0e0');
   R(ctx, dx, dy, dsize, 2, '#ffffff');
   R(ctx, dx, dy + dsize - 2, dsize, 2, '#c9b48a');
@@ -4483,81 +4566,84 @@ function drawRouteScreen(t) {
   ctx.fillText(route.dice ? String(route.dice) : '?', dx + dsize / 2, dy + 16);
   ctx.textAlign = 'left';
   ctx.fillStyle = '#ffe6b0';
-  ctx.font = '8px "Noto Sans KR", sans-serif';
-  ctx.fillText(route.pos >= route.nodes.length - 1 ? '도착! A로 들어가기' : 'A · 주사위 굴리기', 44, 177);
+  ctx.font = 'bold 8px "Noto Sans KR", sans-serif';
+  ctx.fillText(route.pos >= route.nodes.length - 1 ? '도착! A로 들어가기' : 'A · 주사위 굴리기', 44, 175);
   ctx.fillStyle = '#a89a82';
   ctx.font = '7px "Noto Sans KR", sans-serif';
-  ctx.fillText('B · 여정 접기   SELECT · 다른 길', 44, 187);
+  ctx.fillText('지금: ' + hereLabel + '   ·   B · 여정 접기', 44, 186);
 }
 
 function drawPawn(x, y) {
-  R(ctx, x + 2, y + 2, 6, 7, '#3f6fa8');
-  R(ctx, x + 2, y + 2, 6, 1, '#6f9fd8');
-  R(ctx, x + 1, y + 8, 8, 2, '#2c4f7a');
-  R(ctx, x + 3, y - 2, 4, 4, '#e8b98e');
-  R(ctx, x + 3, y - 3, 4, 2, '#3a2a22');
-  R(ctx, x + 4, y + 10, 2, 3, '#333d4e');
-  R(ctx, x + 6, y + 10, 2, 3, '#333d4e');
+  R(ctx, x + 3, y + 2, 7, 8, '#3f6fa8');
+  R(ctx, x + 3, y + 2, 7, 1, '#6f9fd8');
+  R(ctx, x + 2, y + 9, 9, 2, '#2c4f7a');
+  R(ctx, x + 4, y - 2, 5, 5, '#e8b98e');
+  R(ctx, x + 4, y - 3, 5, 3, '#3a2a22');
+  R(ctx, x + 4, y + 11, 2, 4, '#333d4e');
+  R(ctx, x + 7, y + 11, 2, 4, '#333d4e');
+  R(ctx, x + 9, y - 1, 1, 12, '#c9ccd4');
+  R(ctx, x + 8, y + 11, 3, 1, '#8a5a33');
 }
 
-function drawRouteNodeIcon(x, y, type, done) {
-  const c = done ? '#6a6258' : '#ffe0a0';
+function drawRouteNodeIcon(x, y, type, done, r) {
+  const c = done ? '#8a8278' : '#ffe0a0';
+  const s = (r || 10) / 10;
   if (type === 'start') {
-    R(ctx, x - 4, y - 4, 9, 8, '#7a5230');
-    R(ctx, x - 4, y - 6, 9, 3, '#c2604a');
-    R(ctx, x - 1, y - 1, 3, 4, '#5a3a20');
+    R(ctx, x - 5 * s, y - 3 * s, 10 * s, 8 * s, '#7a5230');
+    R(ctx, x - 5 * s, y - 6 * s, 10 * s, 3 * s, '#c2604a');
+    R(ctx, x - 1 * s, y - 1 * s, 3 * s, 5 * s, '#5a3a20');
     return;
   }
   if (type === 'gate' || type === 'post') {
-    R(ctx, x - 6, y - 2, 12, 7, type === 'gate' ? '#6a6258' : '#a5763f');
-    R(ctx, x - 4, y, 8, 5, type === 'gate' ? '#141018' : '#e8d8b8');
-    R(ctx, x - 6, y - 5, 2, 5, c);
-    R(ctx, x + 4, y - 5, 2, 5, c);
+    R(ctx, x - 7 * s, y - 2 * s, 14 * s, 8 * s, type === 'gate' ? '#6a6258' : '#a5763f');
+    R(ctx, x - 4 * s, y, 8 * s, 6 * s, type === 'gate' ? '#141018' : '#e8d8b8');
+    R(ctx, x - 7 * s, y - 6 * s, 2 * s, 6 * s, c);
+    R(ctx, x + 5 * s, y - 6 * s, 2 * s, 6 * s, c);
     return;
   }
   if (type === 'herb') {
-    R(ctx, x - 1, y + 1, 2, 5, '#3f7a34');
-    R(ctx, x - 4, y - 3, 4, 4, c);
-    R(ctx, x + 1, y - 4, 4, 4, c);
+    R(ctx, x - 1 * s, y + 1 * s, 2 * s, 5 * s, '#3f7a34');
+    R(ctx, x - 5 * s, y - 3 * s, 4 * s, 4 * s, c);
+    R(ctx, x + 1 * s, y - 4 * s, 4 * s, 4 * s, c);
     return;
   }
   if (type === 'ore') {
-    R(ctx, x - 5, y - 1, 10, 6, c);
-    R(ctx, x - 3, y - 3, 6, 3, shade(c, 0.1));
-    R(ctx, x + 1, y - 1, 2, 2, '#9be3ff');
+    R(ctx, x - 5 * s, y - 1 * s, 10 * s, 6 * s, c);
+    R(ctx, x - 3 * s, y - 3 * s, 6 * s, 3 * s, shade(c, 0.1));
+    R(ctx, x + 1 * s, y - 1 * s, 2 * s, 2 * s, '#9be3ff');
     return;
   }
   if (type === 'fish') {
-    R(ctx, x - 5, y - 2, 8, 5, c);
-    R(ctx, x + 3, y - 3, 3, 7, c);
-    R(ctx, x - 3, y - 1, 1, 1, '#2a2018');
+    R(ctx, x - 5 * s, y - 2 * s, 8 * s, 5 * s, c);
+    R(ctx, x + 3 * s, y - 3 * s, 3 * s, 7 * s, c);
+    R(ctx, x - 3 * s, y - 1 * s, 1 * s, 1 * s, '#2a2018');
     return;
   }
   if (type === 'camp') {
-    R(ctx, x - 3, y + 1, 7, 3, '#8a5a33');
-    R(ctx, x - 3, y - 4, 3, 5, '#ff9a4a');
-    R(ctx, x + 1, y - 5, 3, 6, '#ffd06a');
+    R(ctx, x - 3 * s, y + 2 * s, 7 * s, 3 * s, '#8a5a33');
+    R(ctx, x - 3 * s, y - 4 * s, 3 * s, 6 * s, '#ff9a4a');
+    R(ctx, x + 1 * s, y - 5 * s, 3 * s, 7 * s, '#ffd06a');
     return;
   }
   if (type === 'trader') {
-    R(ctx, x - 5, y - 2, 9, 6, '#b9884f');
-    R(ctx, x - 2, y - 4, 5, 3, c);
-    R(ctx, x - 6, y - 4, 12, 1, '#8a6030');
+    R(ctx, x - 5 * s, y - 2 * s, 9 * s, 6 * s, '#b9884f');
+    R(ctx, x - 2 * s, y - 4 * s, 5 * s, 3 * s, c);
+    R(ctx, x - 6 * s, y - 4 * s, 12 * s, 1 * s, '#8a6030');
     return;
   }
   if (type === 'fight') {
-    R(ctx, x - 1, y - 6, 2, 10, c);
-    R(ctx, x - 4, y + 2, 8, 2, '#c9a05a');
-    R(ctx, x - 1, y + 4, 2, 3, '#8a5a33');
+    R(ctx, x - 1 * s, y - 6 * s, 2 * s, 10 * s, c);
+    R(ctx, x - 4 * s, y + 2 * s, 8 * s, 2 * s, '#c9a05a');
+    R(ctx, x - 1 * s, y + 4 * s, 2 * s, 3 * s, '#8a5a33');
     return;
   }
   if (type === 'chest') {
-    R(ctx, x - 5, y - 1, 10, 5, '#c9862a');
-    R(ctx, x - 5, y + 1, 10, 1, '#f2c14e');
-    R(ctx, x - 1, y - 1, 2, 3, '#f2c14e');
+    R(ctx, x - 5 * s, y - 1 * s, 10 * s, 5 * s, '#c9862a');
+    R(ctx, x - 5 * s, y + 1 * s, 10 * s, 1 * s, '#f2c14e');
+    R(ctx, x - 1 * s, y - 1 * s, 2 * s, 3 * s, '#f2c14e');
     return;
   }
-  R(ctx, x - 2, y - 2, 5, 5, c);
+  R(ctx, x - 2 * s, y - 2 * s, 5 * s, 5 * s, c);
 }
 
 
