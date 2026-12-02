@@ -1663,6 +1663,12 @@ function buildTown() {
   addObj(objects, g, { t: 'crate', x: 24, y: 11 }, 'b');
   addObj(objects, g, { t: 'fence', x: 8, y: 13, w: 2, h: 1 }, 'b');
   addObj(objects, g, { t: 'fence', x: 24, y: 14, w: 2, h: 1 }, 'b');
+  /* 광장 곁 살림살이 */
+  addObj(objects, g, { t: 'crate', x: 10, y: 6 }, 'b');
+  addObj(objects, g, { t: 'barrel', x: 11, y: 6 }, 'b');
+  addObj(objects, g, { t: 'bench', x: 9, y: 17, w: 2, h: 1 }, 'b');
+  objects.push({ t: 'flowerbed', x: 8, y: 7, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 20, y: 10, w: 1, h: 2 });
 
   /* 남문 */
   put(g, 13, 18, 'E');
@@ -3446,6 +3452,17 @@ function buildBg(map) {
       if (!isP(up) && up !== '#' && up !== 'H' && up !== 'Q' && up !== 'b' && up !== 'D' && up !== 'x' && up !== 'M') {
         R(g, x * T, y * T, T, 1, 'rgba(80,60,30,0.18)');
       }
+    }
+  }
+  /* 우물 돌 테두리 */
+  if (map.id === 'town') {
+    const wx = (9 + 0.5) * T, wy = (9 + 0.5) * T;
+    g.strokeStyle = 'rgba(120,100,64,0.30)';
+    g.lineWidth = 2;
+    g.beginPath(); g.arc(wx, wy, 17, 0, Math.PI * 2); g.stroke();
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4;
+      R(g, wx + Math.cos(a) * 17 - 2, wy + Math.sin(a) * 17 - 1, 4, 2, 'rgba(150,132,96,0.5)');
     }
   }
   /* 마을 성장 장식 (바닥) */
