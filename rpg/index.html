@@ -3333,11 +3333,11 @@ function drawBattle(t) {
     R(ctx, x + 8, 44, 8, 10, shade(P.ground[3], -0.2));
   }
   ctx.globalAlpha = 1;
-  R(ctx, 0, 96, VIEW_W, 96, P.ground[1]);
-  R(ctx, 0, 96, VIEW_W, 3, shade(P.ground[1], 0.2));
+  R(ctx, 0, 78, VIEW_W, 114, P.ground[1]);
+  R(ctx, 0, 78, VIEW_W, 3, shade(P.ground[1], 0.2));
   for (let i = 0; i < 26; i++) {
     const x = hash(i, 3) * VIEW_W;
-    R(ctx, x, 100 + hash(i, 5) * 60, 4, 1, P.ground[3]);
+    R(ctx, x, 82 + hash(i, 5) * 40, 4, 1, P.ground[3]);
   }
   if (battle.region === 'ruin') {
     for (let i = 0; i < 5; i++) R(ctx, 8 + i * 52, 28 + (i % 2) * 12, 6, 52, 'rgba(15,10,20,0.45)');
@@ -3354,11 +3354,11 @@ function drawBattle(t) {
     const sc = e.art ? 1.2 : (e.boss ? 1.85 : 2.6);
     const w = spr.width * sc, h = spr.height * sc;
     const ex = VIEW_W / 2 + 14 - w / 2;
-    const ey = 118 - h + Math.sin(t * 2.2) * 2;
+    const ey = 84 - h + Math.sin(t * 2.2) * 2;
     ctx.globalAlpha = 0.3;
     ctx.fillStyle = '#000';
     ctx.beginPath();
-    ctx.ellipse(VIEW_W / 2 + 14, 120, w * 0.32, 6, 0, 0, Math.PI * 2);
+    ctx.ellipse(VIEW_W / 2 + 14, 86, w * 0.32, 6, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalAlpha = 1;
     if (e.hurt > 0) {
@@ -3371,7 +3371,7 @@ function drawBattle(t) {
       ctx.globalAlpha = 0.4;
       for (let i = 0; i < 6; i++) {
         const a = t * 1.4 + i;
-        R(ctx, VIEW_W / 2 + Math.cos(a) * 46, 114 + Math.sin(a) * 10, 2, 2, '#ffd88a');
+        R(ctx, VIEW_W / 2 + Math.cos(a) * 46, 80 + Math.sin(a) * 10, 2, 2, '#ffd88a');
       }
       ctx.globalAlpha = 1;
     }
@@ -3380,7 +3380,7 @@ function drawBattle(t) {
   /* 아군 (파티) */
   const allies = [{ pl: true, look: HERO_LOOK, dir: 'right', hp: partner.hp, maxHp: totals().maxHp, name: partner.name }]
     .concat(party.map(c => ({ pl: false, look: partyLook(c), dir: 'right', hp: c.hp, maxHp: c.maxHp, name: c.name, c })));
-  const slots = [ { x: 20, y: 126 }, { x: 58, y: 120 }, { x: 92, y: 127 } ];
+  const slots = [ { x: 14, y: 44 }, { x: 48, y: 40 }, { x: 80, y: 46 } ];
   allies.forEach((a, i) => {
     const s = slots[i] || slots[2];
     const down = a.hp <= 0;
@@ -3393,7 +3393,7 @@ function drawBattle(t) {
     ctx.restore();
     ctx.globalAlpha = 1;
     /* HP 바 */
-    const bw = 30, bx = s.x + 1, by = s.y - 8;
+    const bw = 30, bx = s.x + 1, by = s.y - 9;
     R(ctx, bx, by, bw, 4, 'rgba(10,8,12,0.7)');
     R(ctx, bx, by, Math.max(0, Math.round(bw * clamp(a.hp / a.maxHp, 0, 1))), 4,
       down ? '#6a4040' : (a.hp / a.maxHp < 0.3 ? '#e05a3a' : '#6ed05a'));
@@ -3408,7 +3408,7 @@ function drawBattle(t) {
     ctx.strokeStyle = '#9be3ff';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(36, 110, 26, 0, Math.PI * 2);
+    ctx.arc(30, 66, 22, 0, Math.PI * 2);
     ctx.stroke();
     ctx.globalAlpha = 1;
   }
@@ -5019,11 +5019,17 @@ function drawBoardNode(n, t) {
     R(ctx, x + 7, y + 7, 2, 4, '#8a5a33');
     R(ctx, x + 4, y + 7, 2, 2, '#c2604a');
   }
-  /* 이름표 */
+  /* 이름표 (아래쪽 거점은 위에 붙여 잘리지 않게) */
   ctx.fillStyle = '#fff2d6';
   ctx.font = 'bold 8px "Noto Sans KR", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(n.name, x + 8, y + 22);
+  if (n.y >= BH - 3) {
+    const tw = ctx.measureText(n.name).width;
+    R(ctx, x + 8 - tw / 2 - 2, y - 13, tw + 4, 10, 'rgba(20,16,24,0.72)');
+    ctx.fillText(n.name, x + 8, y - 5);
+  } else {
+    ctx.fillText(n.name, x + 8, y + 22);
+  }
   ctx.textAlign = 'left';
   /* 현재 위치 표시 */
   if (board.x === n.x && board.y === n.y) {
@@ -8204,7 +8210,7 @@ async function hurtAlly(target, dmg) {
   if (target.pl) {
     partner.hp = Math.max(0, partner.hp - dmg);
     battleShake = 5;
-    floaters.push({ x: 58, y: 84, text: '-' + dmg, color: '#ff9a8a', life: 1 });
+    floaters.push({ x: 24, y: 82, text: '-' + dmg, color: '#ff9a8a', life: 1 });
     AudioSys.sfx('hit');
     updateBattleUI();
     await sleep(420);
@@ -8212,7 +8218,7 @@ async function hurtAlly(target, dmg) {
     return;
   }
   target.hp = Math.max(0, target.hp - dmg);
-  floaters.push({ x: 52, y: 104, text: '-' + dmg, color: '#ff9a8a', life: 1 });
+  floaters.push({ x: 52, y: 74, text: '-' + dmg, color: '#ff9a8a', life: 1 });
   AudioSys.sfx('hit');
   updateBattleUI();
   await sleep(420);
@@ -8311,7 +8317,7 @@ async function playerMagic(key) {
   if (m.heal) {
     const before = partner.hp;
     partner.hp = Math.min(totals().maxHp, partner.hp + totals().maxHp * m.heal);
-    floaters.push({ x: 58, y: 84, text: '+' + Math.round(partner.hp - before), color: '#8ff0c6', life: 1 });
+    floaters.push({ x: 24, y: 82, text: '+' + Math.round(partner.hp - before), color: '#8ff0c6', life: 1 });
     AudioSys.sfx('heal');
     updateBattleUI();
     await sleep(380);
