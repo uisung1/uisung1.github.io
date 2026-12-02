@@ -5361,26 +5361,24 @@ function drawDungeonFloorTile(g, theme, x, y, ch, t) {
   const wc = dungeonWallColors(theme);
   const belowFloor = grid[y + 1] && (grid[y + 1][x] === '.' || grid[y + 1][x] === '~' || grid[y + 1][x] === 'v');
   if (ch === '#') {
-    const h = hash(x * 7 + 3, y * 11 + 5);
-    /* 벽: 어두운 바위 덩어리 */
     R(g, sx, sy, T, T, wc.side);
-    R(g, sx + (h > 0.5 ? 1 : 0), sy + 1, T - 2, T - 2, shade(wc.side, 0.06));
-    if (h > 0.7) R(g, sx + 3, sy + 4, 7, 4, shade(wc.side, 0.1));
-    if (h > 0.86) R(g, sx + 9, sy + 9, 4, 3, shade(wc.side, 0.14));
-    if (h < 0.16) R(g, sx + 5, sy + 2, 1, 7, 'rgba(0,0,0,0.45)');
-    if (theme === 'snow') {
-      R(g, sx, sy, T, 3, '#b8d4e8');
-      R(g, sx, sy + 3, T, 1, '#7f9cb4');
-    } else if (theme === 'volcano' && h > 0.72) {
-      R(g, sx + 6, sy + 6, 3, 1, '#ff6a30');
-    } else if (theme === 'forest' && h > 0.8) {
-      R(g, sx + 2, sy + 9, 3, 2, wc.moss);
+    /* 8px 바위 덩어리 (타일 격자가 아니라 암벽처럼) */
+    for (let k = 0; k < 4; k++) {
+      const ox = (k % 2) * 8, oy = Math.floor(k / 2) * 8;
+      const hh = hash(x * 11 + k * 5 + 2, y * 13 + k * 7 + 3);
+      const tone = shade(wc.side, (hh - 0.45) * 0.10);
+      R(g, sx + ox, sy + oy, 8, 8, tone);
+      if (hh > 0.78) R(g, sx + ox + 1, sy + oy + 2, 5, 2, shade(wc.side, 0.10));
+      if (hh < 0.14) R(g, sx + ox + 3, sy + oy + 1, 1, 5, 'rgba(0,0,0,0.35)');
+      if (theme === 'snow' && hh > 0.72) R(g, sx + ox + 1, sy + oy, 6, 2, '#bfd8ea');
+      if (theme === 'volcano' && hh > 0.86) R(g, sx + ox + 2, sy + oy + 3, 3, 1, '#c04a20');
+      if (theme === 'forest' && hh > 0.9) R(g, sx + ox + 4, sy + oy + 5, 3, 1, wc.moss);
     }
-    /* 아래가 바닥이면 벽 아랫면(턱) */
+    /* 바닥과 맞닿은 벽 턱 */
     if (belowFloor) {
-      R(g, sx, sy + T - 6, T, 3, shade(wc.side, 0.16));
-      R(g, sx, sy + T - 3, T, 1, shade(wc.side, -0.2));
-      if (theme === 'snow') R(g, sx, sy + T - 6, T, 1, '#e8f6ff');
+      R(g, sx, sy + T - 5, T, 3, shade(wc.top, -0.06));
+      R(g, sx, sy + T - 2, T, 2, wc.line);
+      if (theme === 'snow') R(g, sx, sy + T - 5, T, 1, '#e8f6ff');
     }
     return;
   }
