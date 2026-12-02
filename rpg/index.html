@@ -2592,10 +2592,12 @@ function respawnFieldMarks(force) {
   fieldMarks.symbols = [];
   const shapes = ['tri', 'sq', 'cir'];
   let n = 0;
-  for (let i = 0; i < 600 && n < 22; i++) {
+  const home = TOWN_DEFS.town.world;
+  for (let i = 0; i < 700 && n < 15; i++) {
     const x = 1 + Math.floor(hash(i * 7 + 3, clock.day + 5) * (FOG_W - 2));
     const y = 1 + Math.floor(hash(i * 11 + 5, clock.day + 9) * (FOG_H - 2));
     if (!isWorldWalkable(x, y) || worldBusy(x, y) || used.has(key(x, y))) continue;
+    if (Math.abs(x - home.x) + Math.abs(y - home.y) < 5) continue;
     if (!nearRoad(x, y, 1)) continue;
     if (nearRoad(x, y, 0)) continue;          /* 길 위는 피한다 */
     used.add(key(x, y));
@@ -5388,19 +5390,19 @@ function drawSymbolMark(sy, t) {
   R(ctx, x - 6, y + 6, 12, 2, '#000');
   ctx.globalAlpha = 1;
   /* 발광 */
-  const pulse = 0.18 + 0.12 * Math.sin(t * 3 + sy.y);
+  const pulse = 0.14 + 0.1 * Math.sin(t * 3 + sy.y);
   ctx.globalAlpha = pulse;
   ctx.fillStyle = sh.color;
   ctx.beginPath();
-  ctx.arc(x, y, 11, 0, Math.PI * 2);
+  ctx.arc(x, y, 8, 0, Math.PI * 2);
   ctx.fill();
   ctx.globalAlpha = 1;
   /* 본체 */
   ctx.fillStyle = '#1b2029';
-  symbolPath(x, y, sy.shape, 7.5);
+  symbolPath(x, y, sy.shape, 5.6);
   ctx.fill();
   ctx.fillStyle = sh.color;
-  symbolPath(x, y, sy.shape, 6);
+  symbolPath(x, y, sy.shape, 4.4);
   ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,0.8)';
   ctx.beginPath();
