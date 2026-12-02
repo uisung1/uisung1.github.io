@@ -651,7 +651,7 @@
   <div class="brand">
     <span class="logo">PIXEL TALE · v0.4</span>
     <span class="brandr">
-      <button id="menuBtn" aria-label="설정">⚙ 설정</button>
+      <button id="menuBtn" aria-label="메뉴">☰ 메뉴</button>
       <a class="home" href="../">← 홈</a>
     </span>
   </div>
@@ -1536,9 +1536,9 @@ const equip = { hat: null, neck: null, brace: null, ring: null, top: null, botto
   /* ---- 사막 ---- */
   rectSet(g, 27, 19, 12, 6, 'p');
   rectSet(g, 26, 20, 1, 4, 'p');
-  /* ---- 바다 (남서) ---- */
-  rectSet(g, 1, 18, 9, 7, '~');
-  rectSet(g, 1, 18, 9, 1, 'p');
+  /* ---- 바다 (남서) · 해변 ---- */
+  rectSet(g, 1, 18, 9, 2, 'p');
+  rectSet(g, 1, 20, 9, 6, '~');
   /* ---- 섬 ---- */
   rectSet(g, 3, 23, 6, 3, 'i');
   put(g, 2, 24, 'i'); put(g, 9, 24, 'i');
@@ -1630,6 +1630,18 @@ const WORLD_MARKS = {
 /* =========================================================
    10. 마을 맵 생성 (성장에 따라 크기 확장)
    ========================================================= */
+let builtTownTier = 0;
+function ensureTownSizes(force) {
+  const t = townGrowthTier();
+  if (!force && t === builtTownTier) return false;
+  builtTownTier = t;
+  townBuilder('town');
+  placeNpcs();
+  placeStations();
+  invalidateBg('town');
+  return true;
+}
+
 function townDims(id) {
   if (id === 'town') {
     const t = townGrowthTier();
@@ -7272,10 +7284,7 @@ function releaseSpirit(shape, silent) {
     setTimeout(() => {
       const grew = townGrowthTier() !== beforeTier;
       if (grew) {
-        townBuilder('town');
-        placeNpcs();
-        placeStations();
-        invalidateBg('town');
+        ensureTownSizes(true);
         if (mapId === 'town') {
           const m = MAPS.town;
           const cx = (m.w - 1) >> 1, cy = (m.h - 1) >> 1;
@@ -8408,6 +8417,7 @@ function bindUI() {
     if (mode === 'field') openMenu();
     else if (mode === 'menu') closeMenu();
   });
+  $('menuBtn').addEventListener('click', () => { AudioSys.unlock(); if (mode === 'field') openMenu(); else if (mode === 'menu') closeMenu(); });
   $('mnClose').addEventListener('click', closeMenu);
   document.querySelectorAll('#mnTabs button').forEach(b => {
     b.addEventListener('click', () => setMenuTab(b.dataset.tab));
@@ -8571,7 +8581,11 @@ function validateWorld() {
     for (let y = 0; y < m.h; y++) {
       if (m.g[y].length !== m.w) warn('map width mismatch ' + id + ' ' + y);
     }
-    if (m.exit && solidOn(id, m.exit.tx, m.exit.ty)) warn('exit lands on solid ' + id);
+    if (m.exit) {
+      const onWorld = m.exit.map === 'world';
+      const bad = onWorld ? !isWorldWalkable(m.exit.tx, m.exit.ty) : solidOn(m.exit.map, m.exit.tx, m.exit.ty);
+      if (bad) warn('exit lands on solid ' + id);
+    }
     if (m.gates) {
       for (const k of ['n', 's', 'w', 'e']) {
         const gt = m.gates[k];
@@ -8617,6 +8631,7 @@ function startGame() {
   if (started) return;
   started = true;
   const start = loadGame();
+  ensureTownSizes(true);
   if (start) {
     setMap(start.map, start.tx, start.ty, start.dir);
     if (start.migrated) setTimeout(() => showToast('이전 버전 저장을 이어받았습니다', 2600), 600);
