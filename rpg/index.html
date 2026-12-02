@@ -6145,11 +6145,16 @@ function buildCabin() {
 
 function enterCabin() {
   AudioSys.sfx('door');
+  board.active = false;
+  board.busy = false;
+  dungeon.active = false;
+  mode = 'field';
   fadeTo(() => setMap('cabin', 8, 9, 'up'));
 }
 
 function cabinExit() {
   AudioSys.sfx('door');
+  mode = 'field';
   fadeTo(() => setMap('town', 3, 5, 'down'));
 }
 
