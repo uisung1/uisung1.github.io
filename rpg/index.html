@@ -8362,7 +8362,7 @@ function gatherNode(node) {
   hungerDecay(0.4);
   AudioSys.sfx('craft');
   const nm = ITEMS[key].name;
-  showToast(def.name + ' — ' + nm + josa(nm, '을', '를') + ' 얻었다' + (extra ? ' · ' + ITEMS[extra].name : ''), 2200);
+  showToast(def.name + ' — ' + nm + josa(nm, '을', '를') + ' 얻었다' + (extra ? ' · ' + ITEMS[extra].name : ''), 3400);
   stats.gathered = (stats.gathered || 0) + 1;
   updateHud();
   scheduleSave();
