@@ -5350,10 +5350,10 @@ function dungeonFloorColors(theme, x, y) {
   return ['#3a2a28', '#342523', '#42302c'][Math.floor(h * 3)];
 }
 function dungeonWallColors(theme) {
-  if (theme === 'forest') return { top: '#3a5230', side: '#1a2618', line: '#0e160c', moss: '#5a7a3a' };
-  if (theme === 'coast') return { top: '#33565a', side: '#16292c', line: '#0c1a1c', moss: '#3f7a78' };
-  if (theme === 'snow') return { top: '#6f92aa', side: '#38536a', line: '#243a4c', moss: '#dff0ff' };
-  return { top: '#6a3226', side: '#1e1210', line: '#120a08', moss: '#a04a30' };
+  if (theme === 'forest') return { top: '#33482a', side: '#0f170d', line: '#080d07', moss: '#4f7034' };
+  if (theme === 'coast') return { top: '#2a4a4e', side: '#0b1719', line: '#060f10', moss: '#3f7a78' };
+  if (theme === 'snow') return { top: '#8fb2c8', side: '#24384a', line: '#16283a', moss: '#dff0ff' };
+  return { top: '#5a2a20', side: '#0e0806', line: '#070303', moss: '#a04a30' };
 }
 
 function drawDungeonFloorTile(g, theme, x, y, ch, t) {
