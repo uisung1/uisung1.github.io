@@ -5228,6 +5228,15 @@ function dungeonTarget() {
   const su = dungeon.map.stairsUp, sd = dungeon.map.stairsDown;
   if (su && su.x === px && su.y === py) return { kind: 'up', x: px, y: py, label: dungeon.floor > 1 ? '위층으로' : '미궁 밖으로', act: climbStairs };
   if (sd && sd.x === px && sd.y === py) return { kind: 'down', x: px, y: py, label: '아래층으로', act: descendStairs };
+  /* 밟고 선 거점도 조사할 수 있다 (통행 가능한 거점) */
+  const hereNode = dungeon.nodes.find(n => n.x === px && n.y === py && !n.gone);
+  if (hereNode) {
+    const def = NODE_DEFS[hereNode.kind];
+    const can = !def.tool || hasTool(def.tool);
+    return { kind: 'node', x: px, y: py, cue: def.cue, enabled: can,
+      label: def.name + ' · ' + (can ? def.label : (def.tool === 'tool_pick' ? '곡괭이 필요' : '낚싯대 필요')),
+      act: () => gatherNodeKind(hereNode.kind, 'dungeon', hereNode) };
+  }
   const cand = [[px + dx, py + dy]];
   for (const [x, y] of cand) {
     const s = dungeon.survivors.find(v => v.x === x && v.y === y);
