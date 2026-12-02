@@ -2135,7 +2135,7 @@ function townBuilder(id) {
     deco({ t: 'garden', x: cx + 4, y: cy + 2, w: 2, h: 2 });
   }
   if (!extra.inn) {
-    const h0 = objects.find(o => o.t === 'house');
+    const h0 = objects.find(o => o.t === 'house') || objects.find(o => o.t === 'tent');
     if (h0) { h0.inn = true; extra.inn = h0; }
   }
   /* 모든 마을 남문에 성문 아치 */
