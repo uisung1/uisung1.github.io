@@ -1513,7 +1513,7 @@ const equip = { hat: null, neck: null, brace: null, ring: null, top: null, botto
   gborder(g, '#');
 
   /* ---- 설원 (북쪽 띠) ---- */
-  rectSet(g, 2, 1, 32, 4, 'n');
+  rectSet(g, 2, 1, 30, 4, 'n');
   /* 설원 가장자리 눈더미 */
   for (let x = 2; x < 34; x++) {
     if (hash(x, 1) > 0.55) put(g, x, 1, 'I');
@@ -2344,8 +2344,8 @@ function nearRoad(x, y, r) {
   return false;
 }
 function worldRegionOf(x, y) {
-  if (y <= 5) return 'snow';
   if (x >= 32 && y <= 5) return 'magic';
+  if (y <= 5) return 'snow';
   if (x >= 31 && y <= 13) return 'canyon';
   if (x <= 9 && y >= 22) return 'island';
   if (x <= 10 && y >= 17) return 'coast';
