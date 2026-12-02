@@ -1381,7 +1381,7 @@ const QUESTS = [
    7. 지도 만들기 도구
    ========================================================= */
 const MAPS = {};
-const SOLID = '#^T~oAHCOMxWNGbKcLQFSIVU';
+const SOLID = '#^T~oAHCOMxWNGbKcLQFSIU';
 const WALK_TRIGGER = 'E';
 const WORLD_TRIGGERS = '123456789sRV';
 
@@ -1666,6 +1666,55 @@ function markSolid(g, x, y, w, h, ch) {
 }
 
 /* 마을 오브젝트 배치기 */
+/* 마을 소품 배치 (길가 등불 · 벤치 · 화분 · 표지판) */
+function scatterTownProps(id, g, objects, w, h, cx, cy) {
+  const used = (x, y) => objects.some(o => inRect(x, y, o.x, o.y, o.w || 1, o.h || 1));
+  const free = (x, y) => !!(g[y] && g[y][x] === '.' && !used(x, y));
+  const put2 = (x, y, t, extra) => {
+    if (!free(x, y)) return false;
+    objects.push(Object.assign({ t, x, y }, extra || {}));
+    return true;
+  };
+  for (let x = 3; x < w - 3; x += 6) {
+    if (Math.abs(x - cx) < 2) continue;
+    put2(x, cy - 2, 'lamp');
+    put2(x, cy + 2, 'lamp');
+  }
+  for (let y = 3; y < h - 3; y += 6) {
+    if (Math.abs(y - cy) < 2) continue;
+    put2(cx - 2, y, 'lamp');
+    put2(cx + 2, y, 'lamp');
+  }
+  put2(cx - 3, cy - 1, 'bench');
+  put2(cx + 3, cy + 1, 'bench');
+  put2(cx - 4, cy + 1, 'barrel');
+  put2(cx + 4, cy - 1, 'crate');
+  put2(cx - 4, cy - 1, 'flowerbed');
+  put2(cx + 4, cy + 1, 'flowerbed');
+  put2(cx + 1, h - 3, 'sign');
+  put2(cx - 1, 2, 'sign');
+  put2(2, cy + 1, 'sign');
+  put2(w - 3, cy - 1, 'sign');
+  objects.forEach(o => {
+    if (o.t !== 'house') return;
+    const dx = o.x + ((o.w || 4) >> 1);
+    put2(dx + 2, o.y + (o.h || 3), 'barrel');
+    put2(dx - 3, o.y + (o.h || 3), 'crate');
+  });
+  if (id === 'snow') {
+    put2(cx - 5, cy + 2, 'ice');
+    put2(cx + 5, cy - 2, 'ice');
+  } else if (id === 'desert') {
+    put2(cx - 5, cy - 2, 'cactus');
+    put2(cx + 5, cy + 2, 'cactus');
+  } else if (id === 'nomad') {
+    put2(cx - 3, cy + 2, 'fence', { w: 2 });
+    put2(cx + 2, cy + 2, 'fence', { w: 2 });
+  } else if (id === 'island') {
+    put2(cx - 4, cy + 1, 'crystal');
+  }
+}
+
 function townBuilder(id) {
   const def = TOWN_DEFS[id];
   const [w, h] = townDims(id);
@@ -1846,8 +1895,10 @@ function townBuilder(id) {
     }
   }
 
+  scatterTownProps(id, g, objects, w, h, cx, cy);
+
   /* 나무 · 바위 장식 */
-  const treeCount = Math.round(w * h / 34);
+  const treeCount = Math.round(w * h / 26);
   let placed = 0;
   for (let i = 0; i < 400 && placed < treeCount; i++) {
     const x = 1 + Math.floor(hash(i, w * 3 + 1) * (w - 2));
@@ -1855,6 +1906,7 @@ function townBuilder(id) {
     if (x === cx || y === cy) continue;
     if (Math.abs(x - cx) < 2 && Math.abs(y - cy) < 2) continue;
     if (g[y][x] !== '.') continue;
+    if (objects.some(o => inRect(x, y, o.x, o.y, o.w || 1, o.h || 1))) continue;
     g[y][x] = 'T';
     placed++;
   }
@@ -3628,64 +3680,72 @@ function getTreeSprite(theme, snow, v) {
   const key = theme + (snow ? 'S' : '') + v;
   if (treeSpr[key]) return treeSpr[key];
   const P = THEMES[theme] || THEMES.forest;
-  const W = 34, H = 38;
+  const W = 40, H = 46;
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d');
   g.imageSmoothingEnabled = false;
-  const bx = 17, by = H - 2;
+  const bx = 20, by = H - 2;
+  const leafA = P.leaf[0], leafB = P.leaf[1], leafC = P.leaf[2];
+
+  const lobe = (ex, ey, rx, ry, color) => {
+    for (let yy = -ry; yy <= ry; yy++) {
+      const w = Math.round(rx * Math.sqrt(Math.max(0, 1 - (yy * yy) / (ry * ry))));
+      if (w > 0) R(g, ex - w, ey + yy, w * 2, 1, color);
+    }
+  };
 
   if (theme === 'island') {
     /* 야자수 */
-    for (let i = 0; i < 18; i++) {
-      R(g, bx - 1 - Math.round(i * 0.18), by - i, 3, 1, i % 5 === 0 ? '#a5794a' : '#8a6136');
+    for (let i = 0; i < 26; i++) {
+      R(g, bx - 1 - Math.round(i * 0.16), by - i, 3, 1, i % 6 === 0 ? '#a5794a' : '#8a6136');
     }
-    for (let i = 0; i < 6; i++) {
-      const a = -Math.PI / 2 + (i - 2.5) * 0.5;
-      const len = 10 + (i % 2) * 4;
+    for (let i = 0; i < 7; i++) {
+      const a = -Math.PI / 2 + (i - 3) * 0.44;
+      const len = 12 + (i % 2) * 5;
       for (let j = 1; j <= len; j++) {
-        R(g, bx - 1 + Math.cos(a) * j + (j > len * 0.6 ? 1 : 0), by - 18 + Math.sin(a) * j * 0.7, 2, 2,
-          i % 2 ? P.leaf[1] : P.leaf[0]);
+        const fx = bx + Math.cos(a) * j;
+        const fy = by - 26 + Math.sin(a) * j * 0.75 + Math.round(j * j * 0.02);
+        R(g, fx - 1, fy, 2, 2, i % 2 ? leafB : leafA);
+        if (j > len - 3) R(g, fx - 1, fy + 2, 2, 1, leafC);
       }
     }
-    R(g, bx - 3, by - 20, 3, 3, '#c98a5a');
-    R(g, bx + 1, by - 20, 3, 3, '#a8764a');
+    R(g, bx - 3, by - 29, 3, 4, '#c98a5a');
+    R(g, bx + 2, by - 28, 3, 4, '#a8764a');
+    R(g, bx - 1, by - 30, 2, 2, '#e0b07a');
   } else if (snow) {
     /* 눈 덮인 전나무 */
-    for (let i = 0; i < 4; i++) {
-      const half = 11 - i * 2.2;
-      const yy = by - 6 - i * 5;
-      for (let r = 0; r < 6; r++) {
-        const hh = Math.round(half * (1 - r / 6));
-        R(g, bx - hh, yy + r, hh * 2, 1, r < 2 ? '#e8f4ff' : P.leaf[0]);
+    for (let i = 0; i < 5; i++) {
+      const half = 13 - i * 2.2;
+      const yy = by - 8 - i * 6;
+      for (let r = 0; r < 7; r++) {
+        const hh = Math.round(half * (1 - r / 7));
+        R(g, bx - hh, yy + r, hh * 2, 1, r < 2 ? '#eef7ff' : (r < 4 ? leafB : leafA));
       }
+      R(g, bx - Math.round(half * 0.5), yy + 1, Math.round(half), 1, '#ffffff');
     }
-    R(g, bx - 1, by - 8, 2, 8, '#4a3628');
-    R(g, bx - 2, by - 2, 4, 2, '#e8f4ff');
-    R(g, bx - 7, by - 24, 6, 2, '#ffffff');
-    R(g, bx + 1, by - 20, 5, 2, '#f4faff');
+    R(g, bx - 1, by - 9, 3, 9, '#4a3628');
+    R(g, bx - 3, by - 2, 6, 2, '#f4faff');
+    R(g, bx - 8, by - 30, 6, 2, '#ffffff');
+    R(g, bx + 2, by - 24, 5, 2, '#f4faff');
   } else {
     /* 둥근 활엽수 */
-    R(g, bx - 1, by - 10, 3, 10, '#6b4326');
-    R(g, bx - 1, by - 10, 1, 10, '#8a5a33');
-    const lobes = [[-5, -16, 6], [4, -17, 6], [0, -21, 7], [-2, -13, 6]];
-    for (const [dx, dy, rr] of lobes) {
-      for (let yy = -rr; yy <= rr; yy++) {
-        const w = Math.round(rr * Math.sqrt(Math.max(0, 1 - (yy * yy) / (rr * rr))));
-        if (w > 0) R(g, bx + dx - w, by + dy + yy, w * 2, 1, P.leaf[0]);
-      }
-    }
-    for (const [dx, dy, rr] of lobes) {
-      for (let yy = -rr; yy <= rr - 1; yy++) {
-        const w = Math.round(rr * 0.8 * Math.sqrt(Math.max(0, 1 - (yy * yy) / (rr * rr))));
-        if (w > 0) R(g, bx + dx - w - 1, by + dy + yy - 1, w * 2, 1, P.leaf[1]);
-      }
-    }
-    R(g, bx - 6, by - 19, 4, 3, P.leaf[2]);
-    R(g, bx + 2, by - 14, 3, 2, P.leaf[2]);
-    if (v === 1) R(g, bx + 3, by - 20, 2, 2, P.flower[0]);
-    if (v === 2) R(g, bx - 4, by - 24, 2, 2, P.flower[1]);
-    if (v === 3) R(g, bx + 1, by - 25, 2, 2, '#e8f0b0');
+    g.globalAlpha = 0.18;
+    R(g, bx - 12, by - 2, 24, 3, '#000');
+    g.globalAlpha = 1;
+    R(g, bx - 2, by - 14, 5, 14, '#6b4326');
+    R(g, bx - 2, by - 14, 2, 14, '#8a5a33');
+    R(g, bx - 5, by - 2, 4, 2, '#5a3a20');
+    R(g, bx + 2, by - 2, 4, 2, '#5a3a20');
+    const lobes = [[-7, -24, 9], [7, -25, 9], [0, -31, 10], [-1, -19, 9]];
+    for (const [dx, dy, rr] of lobes) lobe(bx + dx, by + dy, rr, rr - 1, leafA);
+    for (const [dx, dy, rr] of lobes) lobe(bx + dx - 1, by + dy - 2, rr - 2, rr - 3, leafB);
+    lobe(bx - 6, by - 30, 3, 2, leafC);
+    lobe(bx + 4, by - 33, 3, 2, leafC);
+    lobe(bx - 10, by - 21, 2, 2, leafC);
+    if (v === 1) { R(g, bx + 4, by - 30, 2, 2, P.flower[0]); R(g, bx - 6, by - 22, 2, 2, P.flower[1]); }
+    if (v === 2) { R(g, bx - 3, by - 35, 2, 2, P.flower[0]); R(g, bx + 7, by - 24, 2, 2, P.flower[2]); }
+    if (v === 3) { R(g, bx + 1, by - 21, 2, 2, '#e8f0b0'); R(g, bx - 9, by - 29, 2, 2, P.flower[1]); }
   }
   treeSpr[key] = { c, ax: bx, ay: by };
   return treeSpr[key];
@@ -4048,14 +4108,14 @@ function paintAtlasDecor(g, map, P) {
       const ch = map.g[y][x];
       if (ch !== '.' && ch !== 'n' && ch !== 'i' && ch !== 'p') continue;
       const h = r(x, y);
-      if (h < 0.9) continue;
+      if (h < 0.945) continue;
       const sx = x * T, sy = y * T;
       const pick2 = Math.floor(h * 1000) % 4;
       if (map.theme === 'forest') {
         if (pick2 === 0) drawAtlas(g, 'town', 6, sx + 1, sy + 2);
         else if (pick2 === 1) drawAtlas(g, 'town', 29, sx + 2, sy + 3);
-        else if (pick2 === 2) drawAtlas(g, 'town', 21, sx + 1, sy + 4);
-        else drawAtlas(g, 'town', 22, sx + 1, sy + 3);
+        else if (pick2 === 2) drawAtlas(g, 'town', 22, sx + 1, sy + 3);
+        else drawAtlas(g, 'town', 28, sx + 2, sy + 3);
       } else if (map.theme === 'snow') {
         if (pick2 === 0) drawAtlas(g, 'ski', 58, sx + 1, sy + 2);
         else if (pick2 === 1) drawAtlas(g, 'ski', 81, sx + 1, sy + 3);
@@ -4067,10 +4127,10 @@ function paintAtlasDecor(g, map, P) {
         else drawAtlas(g, 'town', 21, sx + 1, sy + 4);
       } else if (map.theme === 'island') {
         if (pick2 === 0) drawAtlas(g, 'town', 29, sx + 2, sy + 3);
-        else if (pick2 === 1) drawAtlas(g, 'town', 21, sx + 1, sy + 4);
+        else if (pick2 === 1) drawAtlas(g, 'town', 28, sx + 2, sy + 3);
         else drawAtlas(g, 'town', 22, sx + 1, sy + 3);
       } else if (map.theme === 'plains') {
-        if (pick2 === 0) drawAtlas(g, 'town', 21, sx + 1, sy + 4);
+        if (pick2 === 0) drawAtlas(g, 'town', 28, sx + 2, sy + 3);
         else if (pick2 === 1) drawAtlas(g, 'town', 6, sx + 1, sy + 2);
         else drawAtlas(g, 'town', 29, sx + 2, sy + 3);
       } else if (map.theme === 'canyon') {
