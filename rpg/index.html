@@ -4568,16 +4568,12 @@ function drawRouteScreen(t) {
   ctx.font = 'bold 9px "Noto Sans KR", sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText('주사위 길 · 새벽골 → ' + dest.name, 8, 11);
+  const remain = route.nodes.length - 1 - route.pos;
   ctx.fillStyle = '#c9b48a';
   ctx.font = '7px "Noto Sans KR", sans-serif';
-  ctx.fillText(route.last || 'A로 주사위를 굴린다', 8, 21);
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#ffe6b0';
-  ctx.font = 'bold 8px "Noto Sans KR", sans-serif';
-  const remain = route.nodes.length - 1 - route.pos;
-  ctx.fillText('남은 ' + remain + '칸', VIEW_W - 10, 15);
-  R(ctx, VIEW_W - 64, 19, 54, 3, '#3a3028');
-  R(ctx, VIEW_W - 64, 19, Math.max(2, 54 * (route.pos / Math.max(1, route.nodes.length - 1))), 3, '#ffd06a');
+  ctx.fillText('남은 ' + remain + '칸 · ' + (route.last || 'A로 주사위를 굴린다'), 8, 21);
+  R(ctx, VIEW_W - 64, 8, 54, 3, '#3a3028');
+  R(ctx, VIEW_W - 64, 8, Math.max(2, 54 * (route.pos / Math.max(1, route.nodes.length - 1))), 3, '#ffd06a');
 
   const total = route.nodes.length;
   const pts = routePositions(total);
