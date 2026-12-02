@@ -5353,7 +5353,7 @@ function dungeonWallColors(theme) {
   if (theme === 'forest') return { top: '#33482a', side: '#0f170d', line: '#080d07', moss: '#4f7034' };
   if (theme === 'coast') return { top: '#2a4a4e', side: '#0b1719', line: '#060f10', moss: '#3f7a78' };
   if (theme === 'snow') return { top: '#8fb2c8', side: '#24384a', line: '#16283a', moss: '#dff0ff' };
-  return { top: '#5a2a20', side: '#0e0806', line: '#070303', moss: '#a04a30' };
+  return { top: '#4a231c', side: '#0a0605', line: '#050202', moss: '#a04a30' };
 }
 
 function drawDungeonFloorTile(g, theme, x, y, ch, t) {
@@ -5410,7 +5410,7 @@ function drawDungeonFloorTile(g, theme, x, y, ch, t) {
   const tones = theme === 'forest' ? ['#33422f', '#2f3d2c', '#37472f', '#2c3a2a']
     : theme === 'coast' ? ['#3a5457', '#344c50', '#405a5c', '#304649']
     : theme === 'snow' ? ['#6f889e', '#698196', '#758ea4', '#647d93']
-    : ['#3d2c28', '#372623', '#43312c', '#332421'];
+    : ['#3d3230', '#382e2b', '#433734', '#342b28'];
   for (let k = 0; k < 4; k++) {
     const ox = (k % 2) * 8, oy = Math.floor(k / 2) * 8;
     const hh = hash(x * 13 + k * 7 + 1, y * 17 + k * 3 + 2);
