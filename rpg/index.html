@@ -5021,9 +5021,11 @@ function drawBoardNode(n, t) {
   const lx = clamp(x + 8, tw / 2 + 2, BW * T - tw / 2 - 2);
   if (n.y >= BH - 3) {
     R(ctx, lx - tw / 2 - 2, y - 14, tw + 4, 11, 'rgba(20,16,24,0.72)');
+    ctx.fillStyle = '#fff2d6';
     ctx.fillText(n.name, lx, y - 5);
   } else {
     R(ctx, lx - tw / 2 - 2, y + 16, tw + 4, 11, 'rgba(20,16,24,0.42)');
+    ctx.fillStyle = '#fff2d6';
     ctx.fillText(n.name, lx, y + 24);
   }
   ctx.textAlign = 'left';
