@@ -156,11 +156,11 @@
   .ctxline.off { opacity: .45; }
 
   /* ---------- HUD 배고픔 ---------- */
-  .bar.food { flex: 0 0 auto; width: 40px; }
+  .bar.food { flex: 0 0 auto; width: 34px; }
   .bar.food > i { background: linear-gradient(#ffd98a, #e0882e); }
   .bar.food.low > i { background: linear-gradient(#ff9a7a, #cf3d34); }
   .bar.food.empty > i { background: #7a2a20; }
-  .hud .foodval { color: #ffd39a; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hud .foodval { color: #ffd39a; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 9px; }
   .hud .foodval.low { color: #ff9a7a; }
 
   /* ---------- 메뉴 드로어 ---------- */
@@ -526,7 +526,7 @@
   .mapwrap { padding: 4px 6px 0; background: #1b2029; display: flex; justify-content: center; align-items: center; }
   .mapwrap canvas {
     display: block; width: auto; height: auto;
-    max-width: 100%; max-height: clamp(130px, calc(75vw - 132px), 220px);
+    max-width: 100%; max-height: clamp(160px, calc(88vw - 120px), 268px);
     image-rendering: pixelated;
     border: 1px solid #4a4030;
   }
@@ -1310,7 +1310,7 @@ const NPCS = [
   { id: 'guide', map: 'town', kind: 'guide', ax: 0.42, ay: 0.58, name: '마을 안내인 루나', hat: 'band', hair: '#5a3c2a', cloth: '#3f8a72', prop: 'staff', station: 'shrine' },
   { id: 'girl', map: 'town', kind: 'girl', ax: 0.22, ay: 0.52, name: '약초 소녀 이슬', hat: 'none', hair: '#7a4a2a', cloth: '#7fc264', prop: 'basket', station: 'herbs' },
   { id: 'innkeep', map: 'town', kind: 'woman', ax: 0.74, ay: 0.34, name: '여관지기 솔잎', hat: 'none', hair: '#4a3020', cloth: '#c98a5a', prop: 'lantern', inn: true },
-  { id: 'boy', map: 'town', kind: 'boy', ax: 0.66, ay: 0.40, name: '돌 소년 돌돌', hat: 'cap', hair: '#33241a', cloth: '#e8a24a', prop: 'stone', station: 'stones', req: { returned: 2 } },
+  { id: 'boy', map: 'town', kind: 'boy', ax: 0.66, ay: 0.40, name: '돌 소년 돌돌', hat: 'cap', hair: '#33241a', cloth: '#e8a24a', prop: 'stone', station: 'stones', req: { quest: 'town0' } },
   { id: 'woman', map: 'town', kind: 'woman', ax: 0.80, ay: 0.60, name: '옷 여인 실비', hat: 'none', hair: '#2f2a38', cloth: '#8f7fc0', prop: 'cloth', station: 'loom', req: { quest: 'town1' } },
   { id: 'gardener', map: 'town', kind: 'girl', ax: 0.30, ay: 0.28, name: '정원지기 새순', hat: 'straw', hair: '#4a3a22', cloth: '#8bbf5a', prop: 'basket', station: 'garden', req: { quest: 'town2' } },
 
@@ -1918,7 +1918,7 @@ function townBuilder(id) {
     deco({ t: 'bench', x: cx + 3, y: cy - 3 });
   } else if (id === 'coast') {
     rectSet(g, 1, h - 3, w - 2, 2, '~');
-    rectSet(g, cx - 1, cy, 3, h - 1 - cy, 'w');
+    rectSet(g, cx - 1, cy, 2, h - 1 - cy, 'w');
     put(g, cx, h - 1, 'E');
     house(2, 2, 4, 3, { roof: '#3f8fa8', wall: '#f7e9c8' });
     house(w - 6, 2, 4, 3, { roof: '#c76b4a', wall: '#f7e9c8' });
@@ -2064,8 +2064,8 @@ function townBuilder(id) {
   } else if (id === 'coast') {
     /* 등대와 부두 · 그물 */
     deco({ t: 'lighthouse', x: 2, y: 6 });
-    deco({ t: 'dock', x: cx - 1, y: cy + 1, w: 3 });
-    deco({ t: 'dock', x: cx - 1, y: cy + 3, w: 3 });
+    deco({ t: 'dock', x: cx - 1, y: cy + 2, w: 2 });
+    deco({ t: 'dock', x: cx - 1, y: cy + 5, w: 2 });
     deco({ t: 'boat', x: cx + 2, y: h - 3, w: 2 });
     deco({ t: 'boat', x: cx - 4, y: h - 4, w: 2 });
     deco({ t: 'crate', x: cx + 4, y: cy + 3 });
@@ -2076,7 +2076,7 @@ function townBuilder(id) {
     /* 오아시스 · 야자수 · 천막 */
     rectSet(g, 3, 9, 3, 2, '~');
     palm(2, 8); palm(6, 8); palm(4, 12);
-    deco({ t: 'tent', x: cx - 7, y: h - 6, w: 3, h: 2 });
+    deco({ t: 'tent', x: w - 8, y: h - 7, w: 3, h: 2 });
     deco({ t: 'pot', x: cx + 5, y: cy + 3 });
     station('kiln', cx + 6, cy - 2);
     extra.inn = innTry(w - 7, h - 6, 4, 3) || innTry(15, 10, 4, 3);
@@ -2653,7 +2653,8 @@ function respawnNodes() {
   const base = TOWN_DEFS.town.world;
   const near = [
     ['herb', base.x + 2, base.y - 1], ['herb', base.x - 2, base.y + 2],
-    ['ore', base.x - 3, base.y - 3], ['fish', 16, 21]
+    ['ore', 12, 9], ['ore', base.x + 4, base.y - 2],
+    ['fish', 17, 17], ['fish', 24, 20]
   ];
   for (const [kind, x, y] of near) {
     if (!isWorldWalkable(x, y) || used.has(key(x, y))) continue;
@@ -4123,6 +4124,18 @@ function getTreeSprite(theme, snow, v) {
     R(g, bx - 4, crownY + 1, 3, 3, '#c98a5a');
     R(g, bx + 2, crownY + 2, 3, 3, '#a8764a');
     R(g, bx - 1, crownY - 1, 2, 2, '#e0b07a');
+  } else if (theme === 'desert') {
+    /* 선인장 */
+    const cx0 = bx, by0 = by;
+    R(g, cx0 - 3, by0 - 22, 6, 22, '#5f9a4a');
+    R(g, cx0 - 3, by0 - 22, 2, 22, '#7ab85a');
+    R(g, cx0 - 8, by0 - 17, 5, 4, '#5f9a4a');
+    R(g, cx0 - 8, by0 - 17, 2, 9, '#5f9a4a');
+    R(g, cx0 + 3, by0 - 14, 5, 4, '#5f9a4a');
+    R(g, cx0 + 6, by0 - 14, 2, 7, '#5f9a4a');
+    for (let i = 0; i < 6; i++) R(g, cx0 - 1 + (i % 2), by0 - 20 + i * 3, 1, 1, '#d8e8b0');
+    R(g, cx0 - 4, by0 - 1, 8, 2, '#a8895c');
+    if (v === 1) { R(g, cx0 - 2, by0 - 25, 2, 2, '#f0a0b0'); R(g, cx0 + 1, by0 - 24, 1, 1, '#ffe0a0'); }
   } else if (snow) {
     /* 눈 덮인 전나무 */
     for (let i = 0; i < 5; i++) {
@@ -5391,8 +5404,7 @@ function drawField(t) {
     if (e.y * T < camY - 170 || e.y * T > camY + VIEW_H + 100) continue;
     ents.push({ depth: e.depth, draw: () => drawTall(map, e, t) });
   }
-  NPCS.forEach(n => {
-    if (n.map !== mapId) return;
+  NPCsOnMap().forEach(n => {
     if (!inView(n.tx, n.ty, 32)) return;
     ents.push({ depth: n.ty * T + T, draw: () => drawNpcWorld(n, t) });
   });
@@ -8686,7 +8698,8 @@ function tryMove(d) {
   const [dx, dy] = DIRS[d];
   const nx = player.tx + dx, ny = player.ty + dy;
   const npc = NPCsOnMap().find(n => n.tx === nx && n.ty === ny);
-  if (solidAt(nx, ny) || npc) {
+  const nd = mapId === 'world' ? nodeAt(nx, ny) : null;
+  if (solidAt(nx, ny) || npc || nd) {
     AudioSys.sfx('ui');
     return;
   }
@@ -9542,6 +9555,8 @@ function update(dt, t) {
     updateHud();
   }
   updateCtxLine();
+  /* 화면 상태와 대화 오버레이가 어긋나지 않게 */
+  if (mode !== 'dialog' && !dlg.open && $('ovDialog') && !$('ovDialog').hidden) $('ovDialog').hidden = true;
 }
 
 function render(t) {
@@ -9555,10 +9570,12 @@ function render(t) {
   }
 }
 
+let fpsAcc = 0, fpsN = 0;
 function loop(ts) {
   const dt = Math.min(0.06, (ts - lastTs) / 1000 || 0);
   lastTs = ts;
   const t = ts / 1000;
+  if (dt > 0) { fpsAcc += 1 / dt; fpsN++; if (fpsN >= 30) { window.__fps = fpsAcc / fpsN; fpsAcc = 0; fpsN = 0; } }
   update(dt, t);
   render(t);
   requestAnimationFrame(loop);
@@ -9690,7 +9707,14 @@ window.__PT = {
       battle: battle.active ? { enemy: battle.enemy && battle.enemy.name, menu: battle.menu, busy: battle.busy } : null,
       dungeon: dungeon.active ? { floor: dungeon.floor, pos: dungeon.pos } : null,
       tall: (MAPS[mapId] && MAPS[mapId].tall || []).length,
-      fog: fogPercent(), visited: [...visitedTowns], errs: window.__errs.slice()
+      fog: fogPercent(), visited: [...visitedTowns], errs: window.__errs.slice(),
+      hunger: Math.round(hunger), hungerTier: hungerTier(),
+      tools: { pick: hasTool('tool_pick'), rod: hasTool('tool_rod') },
+      nodes: (fieldMarks.nodes || []).map(n => ({ kind: n.kind, x: n.x, y: n.y, gone: !!n.gone })),
+      inn: MAPS[mapId] && MAPS[mapId].inn ? { x: MAPS[mapId].inn.x, y: MAPS[mapId].inn.y } : null,
+      trial: !!(MAPS[mapId] && MAPS[mapId].trial),
+      npcCount: NPCsOnMap().length, npcAll: NPCS.filter(n => n.map === mapId).length,
+      fps: Math.round(window.__fps || 0)
     };
   },
   setMap, giveItem, openBag, closeBag, openMenu, closeMenu, openWorldMap, closeWorldMap,
@@ -9709,6 +9733,18 @@ window.__PT = {
   revealAll() { for (let y = 0; y < FOG_H; y++) for (let x = 0; x < FOG_W; x++) fog[y][x] = true; },
   addReturned(n) { for (let i = 0; i < (n || 1); i++) releaseSpirit(pick(['tri', 'sq', 'cir']), true); },
   save: () => saveGame(),
+  setHunger: (v) => { hunger = clamp(v, 0, 100); updateHud(); return hunger; },
+  eatKey: (k) => { const it = ITEMS[k]; if (!it) return null; return applyItemEffect(it); },
+  sleep: () => sleepAction(),
+  innSleep: (cost) => restAtInn(cost == null ? 20 : cost),
+  campSleep: () => campSleep(),
+  face: (d) => { player.dir = d; },
+  questKill: (region, shape, n) => { for (let i = 0; i < (n || 1); i++) questKill(region, shape); return { ...quests.kills }; },
+  questDone: (id) => { const q = QUESTS.find(x => x.id === id); if (!q) return null; quests.active[id] = true; quests.done[id] = true; return q.title; },
+  setGold: (n) => { gold = n; updateHud(); return gold; },
+  journey: (id, x, y) => { setMap(id, x, y, 'down'); return { map: mapId, w: MW, h: MH }; },
+  sleepState: () => ({ mode, phase: phaseNow(), inn: MAPS[mapId] && MAPS[mapId].inn, hunger }),
+  hurtMaster: (n) => { partner.hp = Math.max(0, partner.hp - n); updateHud(); },
   refresh: () => { invalidateBg(); },
   dump: (id) => { const m = MAPS[id || mapId]; return m ? m.g.map(r => r.join('')) : null; },
   warns: () => window.__warns || []
