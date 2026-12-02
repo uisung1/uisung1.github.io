@@ -7841,8 +7841,12 @@ function scheduleSave() {
 function saveGame() {
   if (!saveReady) return;
   try {
-    const safeMap = MAPS[surfaceMap] ? surfaceMap : 'town';
-    const spos = surfacePos;
+    const isDungeon = dungeon.active;
+    const safeMap = isDungeon
+      ? (MAPS[surfaceMap] ? surfaceMap : 'town')
+      : (MAPS[mapId] ? mapId : 'town');
+    const spos = isDungeon ? surfacePos
+      : { map: safeMap, tx: player.tx, ty: player.ty, dir: player.dir };
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       v: 6, map: safeMap,
       tx: spos.tx, ty: spos.ty, dir: spos.dir,
