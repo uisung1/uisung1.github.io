@@ -1,4 +1,4 @@
-# 리소스 출처 (v0.5)
+# 리소스 출처 (v0.6)
 
 v0.5부터 이 게임은 **직접 그린 도트 그래픽만** 사용합니다.
 v0.4에서 쓰던 외부 CC0 스프라이트(Kenney Tiny Town · Tiny Ski · Tiny Dungeon)는
