@@ -5017,12 +5017,14 @@ function drawBoardNode(n, t) {
   ctx.fillStyle = '#fff2d6';
   ctx.font = 'bold 10px "Noto Sans KR", sans-serif';
   ctx.textAlign = 'center';
+  const tw = ctx.measureText(n.name).width;
+  const lx = clamp(x + 8, tw / 2 + 2, BW * T - tw / 2 - 2);
   if (n.y >= BH - 3) {
-    const tw = ctx.measureText(n.name).width;
-    R(ctx, x + 8 - tw / 2 - 2, y - 14, tw + 4, 11, 'rgba(20,16,24,0.72)');
-    ctx.fillText(n.name, x + 8, y - 5);
+    R(ctx, lx - tw / 2 - 2, y - 14, tw + 4, 11, 'rgba(20,16,24,0.72)');
+    ctx.fillText(n.name, lx, y - 5);
   } else {
-    ctx.fillText(n.name, x + 8, y + 22);
+    R(ctx, lx - tw / 2 - 2, y + 16, tw + 4, 11, 'rgba(20,16,24,0.42)');
+    ctx.fillText(n.name, lx, y + 24);
   }
   ctx.textAlign = 'left';
   /* 현재 위치 표시 */
