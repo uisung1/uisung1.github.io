@@ -4723,7 +4723,19 @@ function resetBoardEvents() {
 function boardInteract() {
   if (!board.active || board.busy) return;
   const node = boardNodeAt(board.x, board.y);
-  if (node) { boardEnterNode(node); return; }
+  if (node) {
+    if (board.steps > 0) { boardEnterNode(node); return; }
+    /* 걸음이 없을 때는 들어가기 / 주사위 굴리기 중에 고른다 */
+    openDialog({
+      name: '대륙 여정',
+      pages: [node.name + ' 앞에 서 있다. 들어갈까, 아니면 주사위를 굴려 다시 길을 나설까?'],
+      choices: [
+        { label: node.name + ' 들어가기', fn: () => { closeDialog(); boardEnterNode(node); } },
+        { label: '🎲 주사위를 굴린다', cost: phaseNow(), fn: () => { closeDialog(); rollBoardDice(); } }
+      ]
+    });
+    return;
+  }
   const ev = boardEventAt(board.x, board.y);
   if (ev && !ev.used) { resolveBoardEvent(ev); return; }
   if (board.steps > 0) {
@@ -7317,7 +7329,7 @@ function bankDialog() {
   });
 }
 function bankDepositMenu() {
-  const opts = [50, 100, 300].filter(v => v <= gold);
+  const opts = [10, 30, 50, 100, 300].filter(v => v <= gold);
   const choices = opts.map(v => ({
     label: won(v) + ' 입금', cost: '남는 골드 ' + won(gold - v),
     fn: () => {
@@ -7346,7 +7358,7 @@ function bankDepositMenu() {
   openDialog({ name: '은행 · 입금', pages: ['얼마를 맡길까? (가진 골드 ' + won(gold) + ')'], choices });
 }
 function bankWithdrawMenu() {
-  const opts = [50, 100, 300].filter(v => v <= bank.gold);
+  const opts = [10, 30, 50, 100, 300].filter(v => v <= bank.gold);
   const choices = opts.map(v => ({
     label: won(v) + ' 출금', cost: '은행 잔액 ' + won(bank.gold - v),
     fn: () => {
