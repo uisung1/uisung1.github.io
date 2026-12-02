@@ -3642,18 +3642,28 @@ function shade(hex, amt) {
 function drawBoard(g, o) {
   const x = o.x * T, y = o.y * T;
   R(g, x + 1, y + 15, 14, 1, 'rgba(0,0,0,0.18)');
-  R(g, x + 2, y + 6, 2, 9, '#7a5230');
-  R(g, x + 12, y + 6, 2, 9, '#7a5230');
-  R(g, x, y + 1, 16, 8, '#c99a5a');
+  /* 게시판 지붕 */
+  R(g, x - 1, y - 3, 18, 4, '#b8433a');
+  R(g, x - 1, y - 3, 18, 1, '#d9654a');
+  R(g, x - 1, y + 1, 18, 1, '#8f2f2a');
+  R(g, x + 2, y - 5, 2, 3, '#8a6030');
+  R(g, x + 12, y - 5, 2, 3, '#8a6030');
+  /* 기둥과 판 */
+  R(g, x + 2, y + 5, 2, 10, '#7a5230');
+  R(g, x + 12, y + 5, 2, 10, '#7a5230');
+  R(g, x, y + 1, 16, 7, '#c99a5a');
   R(g, x, y + 1, 16, 1, '#e8c088');
-  R(g, x, y + 8, 16, 2, '#8a6030');
-  R(g, x + 2, y + 3, 4, 5, '#f8f0d8');
-  R(g, x + 7, y + 2, 4, 6, '#fff8e4');
-  R(g, x + 12, y + 4, 2, 4, '#f8f0d8');
-  R(g, x + 3, y + 3, 1, 1, '#d9553f');
+  R(g, x, y + 7, 16, 2, '#8a6030');
+  R(g, x + 2, y + 2, 4, 5, '#f8f0d8');
+  R(g, x + 7, y + 2, 4, 5, '#fff8e4');
+  R(g, x + 12, y + 3, 2, 4, '#f8f0d8');
+  R(g, x + 3, y + 2, 1, 1, '#d9553f');
   R(g, x + 8, y + 2, 1, 1, '#4f93d6');
-  R(g, x + 12, y + 4, 1, 1, '#d9553f');
-  R(g, x + 7, y - 1, 2, 3, '#d9553f');
+  R(g, x + 12, y + 3, 1, 1, '#d9553f');
+  R(g, x + 13, y + 5, 1, 1, '#c9a23c');
+  /* 깃발 */
+  R(g, x + 14, y - 8, 1, 6, '#6b4322');
+  R(g, x + 15, y - 8, 4, 3, '#f2b83c');
 }
 
 function drawAltar(g, o) {
@@ -5471,6 +5481,14 @@ function drawPlayer() {
   R(ctx, x + 14, y + 8, 1, 9, '#c9ccd4');
   R(ctx, x + 14, y + 7, 1, 2, '#e8ecf4');
   R(ctx, x + 13, y + 15, 3, 1, '#8a5a33');
+  /* 배고픔 표시 */
+  const ht = hungerTier();
+  if (ht >= 1) {
+    const bob = Math.round(Math.sin(performance.now() / 240) * 1);
+    R(ctx, x + 4, y - 16 + bob, 9, 9, ht === 2 ? '#cf3d34' : '#e08a2a');
+    R(ctx, x + 7, y - 14 + bob, 2, 4, '#fff6e0');
+    R(ctx, x + 7, y - 9 + bob, 2, 2, '#fff6e0');
+  }
 }
 
 function drawNpcWorld(npc, t) {
