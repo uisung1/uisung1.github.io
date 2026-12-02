@@ -5253,71 +5253,75 @@ function dungeonWallColors(theme) {
 function drawDungeonFloorTile(g, theme, x, y, ch, t) {
   const sx = x * T, sy = y * T;
   const wc = dungeonWallColors(theme);
+  const belowFloor = grid[y + 1] && (grid[y + 1][x] === '.' || grid[y + 1][x] === '~' || grid[y + 1][x] === 'v');
   if (ch === '#') {
-    const h = hash(x * 3 + 7, y * 5 + 2);
+    const h = hash(x * 7 + 3, y * 11 + 5);
+    /* 벽: 어두운 바위 덩어리 */
     R(g, sx, sy, T, T, wc.side);
-    R(g, sx, sy, T, 5, wc.top);
-    R(g, sx, sy + 4, T, 1, shade(wc.top, 0.12));
-    R(g, sx, sy + 13, T, 3, wc.line);
+    R(g, sx + (h > 0.5 ? 1 : 0), sy + 1, T - 2, T - 2, shade(wc.side, 0.06));
+    if (h > 0.7) R(g, sx + 3, sy + 4, 7, 4, shade(wc.side, 0.1));
+    if (h > 0.86) R(g, sx + 9, sy + 9, 4, 3, shade(wc.side, 0.14));
+    if (h < 0.16) R(g, sx + 5, sy + 2, 1, 7, 'rgba(0,0,0,0.45)');
     if (theme === 'snow') {
-      R(g, sx, sy, T, 2, '#d8ecf8');
-      if (h > 0.5) R(g, sx + 3, sy + 6, 4, 3, '#8fb0c8');
-    } else {
-      if (h > 0.45) R(g, sx + 2, sy + 5, 5, 2, shade(wc.top, -0.08));
-      if (h > 0.72) R(g, sx + 9, sy + 8, 2, 2, wc.moss);
-      if (h < 0.2) R(g, sx + 5, sy + 8, 1, 4, wc.line);
+      R(g, sx, sy, T, 3, '#cfe4f4');
+      R(g, sx, sy + 3, T, 1, '#8fb0c8');
+    } else if (theme === 'volcano' && h > 0.72) {
+      R(g, sx + 6, sy + 6, 3, 1, '#ff6a30');
+    } else if (theme === 'forest' && h > 0.8) {
+      R(g, sx + 2, sy + 9, 3, 2, wc.moss);
+    }
+    /* 아래가 바닥이면 벽 아랫면(턱) */
+    if (belowFloor) {
+      R(g, sx, sy + T - 6, T, 3, shade(wc.side, 0.16));
+      R(g, sx, sy + T - 3, T, 1, shade(wc.side, -0.2));
+      if (theme === 'snow') R(g, sx, sy + T - 6, T, 1, '#e8f6ff');
     }
     return;
   }
   if (ch === '~') {
     if (theme === 'snow') {
-      R(g, sx, sy, T, T, '#6fb0d0');
-      R(g, sx, sy + 2, T, 3, '#bfe8ff');
+      R(g, sx, sy, T, T, '#5f9ac0');
+      R(g, sx + 1, sy + 2, T - 2, 8, '#9fd4ee');
       const ph = Math.sin(t * 1.5 + x) * 2;
-      R(g, sx + 4 + ph, sy + 9, 6, 1, 'rgba(255,255,255,0.5)');
+      R(g, sx + 4 + ph, sy + 8, 6, 1, 'rgba(255,255,255,0.6)');
     } else {
-      R(g, sx, sy, T, T, '#1f4452');
-      R(g, sx, sy + 3, T, 2, '#2f6a7a');
+      R(g, sx, sy, T, T, '#1b3a48');
+      R(g, sx + 1, sy + 3, T - 2, 7, '#2a5f70');
       const ph = Math.sin(t * 1.6 + x + y) * 2;
-      R(g, sx + 3 + ph, sy + 9, 5, 1, 'rgba(220,245,255,0.4)');
+      R(g, sx + 3 + ph, sy + 8, 5, 1, 'rgba(200,240,255,0.4)');
     }
-    R(g, sx, sy, T, 2, 'rgba(0,0,0,0.35)');
+    if (grid[y - 1] && grid[y - 1][x] === '#') R(g, sx, sy, T, 3, 'rgba(0,0,0,0.45)');
     return;
   }
   if (ch === 'v') {
-    R(g, sx, sy, T, T, '#4a1810');
+    R(g, sx, sy, T, T, '#3f140e');
     R(g, sx + 1, sy + 3, 14, 10, '#d04a20');
     R(g, sx + 2, sy + 4, 12, 5, '#ff9a3a');
     const ph = Math.sin(t * 3 + x) * 1;
     R(g, sx + 4, sy + 6 + ph, 6, 1, '#ffe08a');
-    R(g, sx, sy, T, 2, 'rgba(0,0,0,0.35)');
+    if (grid[y - 1] && grid[y - 1][x] === '#') R(g, sx, sy, T, 3, 'rgba(0,0,0,0.45)');
     return;
   }
-  /* 바닥 */
-  const base = dungeonFloorColors(theme, x, y);
-  R(g, sx, sy, T, T, base);
-  const h = hash(x * 2 + 9, y * 3 + 5);
-  if (theme === 'forest') {
-    if (h > 0.62) R(g, sx + 3, sy + 5, 5, 1, 'rgba(20,32,18,0.35)');
-    if (h > 0.86) R(g, sx + 9, sy + 10, 3, 2, 'rgba(90,120,60,0.28)');
-    if (h < 0.1) R(g, sx + 2, sy + 11, 4, 1, 'rgba(120,150,70,0.25)');
-  } else if (theme === 'coast') {
-    if (h > 0.6) R(g, sx + 2, sy + 6, 6, 1, 'rgba(10,24,28,0.3)');
-    if (h > 0.87) R(g, sx + 10, sy + 9, 3, 2, 'rgba(150,220,230,0.22)');
-  } else if (theme === 'snow') {
-    if (h > 0.62) R(g, sx + 1, sy + 1, 5, 1, 'rgba(255,255,255,0.35)');
-    if (h > 0.85) R(g, sx + 8, sy + 9, 4, 2, 'rgba(200,230,250,0.35)');
-    if (h < 0.12) R(g, sx + 5, sy + 12, 6, 1, 'rgba(80,110,140,0.35)');
-  } else {
-    if (h > 0.66) R(g, sx + 3, sy + 7, 6, 1, 'rgba(10,6,6,0.4)');
-    if (h > 0.9) R(g, sx + 9, sy + 3, 2, 2, 'rgba(255,110,50,0.5)');
-    if (h < 0.08) R(g, sx + 4, sy + 4, 4, 2, 'rgba(255,160,80,0.22)');
+  /* 바닥: 8px 판석 4개를 이어 붙인 느낌 */
+  const tones = theme === 'forest' ? ['#33422f', '#2f3d2c', '#37472f', '#2c3a2a']
+    : theme === 'coast' ? ['#2d4245', '#293d41', '#31474a', '#273a3e']
+    : theme === 'snow' ? ['#839db2', '#7b95aa', '#8aa4b8', '#7590a6']
+    : ['#3d2c28', '#372623', '#43312c', '#332421'];
+  for (let k = 0; k < 4; k++) {
+    const ox = (k % 2) * 8, oy = Math.floor(k / 2) * 8;
+    const hh = hash(x * 13 + k * 7 + 1, y * 17 + k * 3 + 2);
+    R(g, sx + ox, sy + oy, 8, 8, tones[Math.floor(hh * 4)]);
+    if (hh > 0.9) R(g, sx + ox + 1, sy + oy + 1, 6, 1, 'rgba(255,255,255,0.05)');
+    if (hh < 0.12) R(g, sx + ox + 2, sy + oy + 3, 1, 4, 'rgba(0,0,0,0.22)');
+    if (theme === 'forest' && hh > 0.82) R(g, sx + ox + 2, sy + oy + 5, 4, 1, 'rgba(90,130,60,0.28)');
+    if (theme === 'snow' && hh > 0.84) R(g, sx + ox + 1, sy + oy + 2, 5, 2, 'rgba(255,255,255,0.4)');
+    if (theme === 'volcano' && hh > 0.9) R(g, sx + ox + 3, sy + oy + 4, 3, 1, 'rgba(255,120,60,0.35)');
   }
   /* 벽 그늘 */
   const up = grid[y - 1] && grid[y - 1][x] === '#';
   const left = grid[y] && grid[y][x - 1] === '#';
-  if (up) { R(g, sx, sy, T, 3, 'rgba(0,0,0,0.35)'); R(g, sx, sy, 1, T, 'rgba(0,0,0,0.12)'); }
-  if (left) R(g, sx, sy, 2, T, 'rgba(0,0,0,0.22)');
+  if (up) R(g, sx, sy, T, 4, 'rgba(0,0,0,0.34)');
+  if (left) R(g, sx, sy, 2, T, 'rgba(0,0,0,0.2)');
 }
 
 function drawStairsMark(x, y, up, t) {
