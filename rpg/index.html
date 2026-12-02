@@ -2325,12 +2325,11 @@ function isWorldWalkable(x, y) {
   return true;
 }
 function worldBusy(x, y) {
-  if (WORLD_MARKS.town[0] === x && WORLD_MARKS.town[1] === y) return true;
   for (const k in WORLD_MARKS) {
     const m = WORLD_MARKS[k];
-    if (m[0] === x && m[1] === y) return true;
+    if (Math.abs(m[0] - x) <= 2 && Math.abs(m[1] - y) <= 2) return true;
   }
-  if (nomadCamp.x === x && nomadCamp.y === y) return true;
+  if (Math.abs(nomadCamp.x - x) <= 2 && Math.abs(nomadCamp.y - y) <= 2) return true;
   return false;
 }
 function nearRoad(x, y, r) {
@@ -7983,8 +7982,8 @@ function useGate(gate) {
     return;
   }
   if (to.map === 'world') {
-    const wt = { x: to.tx, y: to.ty };
-    const spot = worldSpawnNear(wt, to.dir);
+    let spot = { x: to.tx, y: to.ty };
+    if (!isWorldWalkable(spot.x, spot.y)) spot = worldSpawnNear(spot, to.dir);
     fadeTo(() => setMap('world', spot.x, spot.y, to.dir));
     return;
   }
