@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽숲 마을 v0.4</title>
-<meta name="description" content="정령을 되돌려 세계수를 키우는 도트 RPG v0.4. 자라나는 마을, 설원·섬·유목민 마을, 거대 문어와 붉은 용." />
+<title>도트 RPG · 새벽숲 마을 v0.5</title>
+<meta name="description" content="정령을 되돌려 세계수를 키우는 레트로 도트 RPG v0.5. 넓어진 아스텔 대륙, 채광·낚시·채집, 배고픔과 야영, 마을별 개성." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽숲 마을 v0.4" />
+<meta property="og:title" content="도트 RPG · 새벽숲 마을 v0.5" />
 <meta property="og:description" content="세계수를 키우고, 도형 몬스터의 정령을 되돌리는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b241c" />
@@ -140,27 +140,28 @@
     padding: 2px 5px; border-radius: 4px; cursor: pointer;
   }
 
-  /* ---------- 화면 우하단 2버튼 ---------- */
-  .qbtns {
-    position: absolute; right: 6px; bottom: 6px;
-    display: flex; gap: 6px; z-index: 7;
+  /* ---------- A 버튼 안내 띠 (화면 밖) ---------- */
+  .ctxline {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    height: 15px; margin-top: -2px;
+    font-size: 9px; font-weight: 800; color: #6b5a3c; letter-spacing: .01em;
   }
-  .qbtn {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 246, 224, .85);
-    color: #fff8e8;
-    font: inherit; font-size: 8px; font-weight: 900; letter-spacing: .02em;
-    cursor: pointer; touch-action: manipulation;
-    box-shadow: 0 3px 0 rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .35);
-    text-shadow: 0 1px 1px rgba(0, 0, 0, .45);
-    opacity: .92;
+  .ctxline .akey {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 13px; height: 13px; border-radius: 50%;
+    background: radial-gradient(circle at 36% 28%, #ff9a8a, #cf3d34 72%);
+    color: #fff; font-size: 8px; font-weight: 900;
+    box-shadow: inset 0 -1px 0 rgba(0,0,0,.3);
   }
-  .qbtn span { font-size: 14px; line-height: 1; }
-  .qbtn.act { background: radial-gradient(circle at 36% 28%, #ffc97a, #c8812a 72%); }
-  .qbtn.menu { background: radial-gradient(circle at 36% 28%, #9fd0f8, #3f6f9c 72%); }
-  .qbtn:active { filter: brightness(1.2); transform: translateY(1px); }
+  .ctxline.off { opacity: .45; }
+
+  /* ---------- HUD 배고픔 ---------- */
+  .bar.food { flex: 0 0 auto; width: 40px; }
+  .bar.food > i { background: linear-gradient(#ffd98a, #e0882e); }
+  .bar.food.low > i { background: linear-gradient(#ff9a7a, #cf3d34); }
+  .bar.food.empty > i { background: #7a2a20; }
+  .hud .foodval { color: #ffd39a; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hud .foodval.low { color: #ff9a7a; }
 
   /* ---------- 메뉴 드로어 ---------- */
   #ovMenu { padding: 6px; }
@@ -615,6 +616,27 @@
     background: #1e2431; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6);
   }
 
+  /* SELECT · START — 게임보이식 하단 셸 버튼 */
+  .shellkeys {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 0 2px; transform: translateY(2px);
+  }
+  .shellkeys .skey {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 62px; height: 20px; padding: 0;
+    border-radius: 10px;
+    border: 1px solid #8a7a5c;
+    background: linear-gradient(#efe3c6, #cbb98f 70%, #b8a476);
+    color: #574833; cursor: pointer; touch-action: manipulation;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 2px 0 rgba(0,0,0,.22);
+  }
+  .shellkeys .skey span { font-size: 8px; font-weight: 900; letter-spacing: .14em; line-height: 1; }
+  .shellkeys .skey i { font-style: normal; font-size: 7px; font-weight: 700; color: #8a6f47; line-height: 1.1; margin-top: 1px; }
+  .shellkeys .skey:active, .shellkeys .skey.on {
+    background: linear-gradient(#d9c89c, #b7a274);
+    box-shadow: inset 0 2px 3px rgba(0,0,0,.25); transform: translateY(1px);
+  }
+
   .ab { display: flex; align-items: center; gap: 10px; padding-right: 2px; }
   .ab button {
     width: 52px; height: 52px; border-radius: 50%;
@@ -647,10 +669,15 @@
     .dpad { grid-template-columns: repeat(3, 36px); grid-template-rows: repeat(3, 36px); }
     .ab button { width: 46px; height: 46px; font-size: 15px; }
     .hud { font-size: 9.2px; padding: 4px 6px; gap: 3px; }
+    .shellkeys .skey { width: 54px; height: 18px; }
+    .ctxline { height: 13px; font-size: 8.5px; }
   }
   @media (max-height: 580px) {
     .dpad { grid-template-columns: repeat(3, 31px); grid-template-rows: repeat(3, 31px); }
     .ab button { width: 40px; height: 40px; font-size: 14px; }
+    .shellkeys .skey { width: 48px; height: 16px; }
+    .shellkeys .skey span { font-size: 7px; }
+    .ctxline { display: none; }
   }
 </style>
 </head>
@@ -658,9 +685,8 @@
 
 <div class="device">
   <div class="brand">
-    <span class="logo">PIXEL TALE · v0.4</span>
+    <span class="logo">PIXEL TALE · v0.5</span>
     <span class="brandr">
-      <button id="menuBtn" aria-label="메뉴">☰ 메뉴</button>
       <a class="home" href="../">← 홈</a>
     </span>
   </div>
@@ -676,6 +702,8 @@
     </div>
     <div class="hud-row">
       <span class="clock" id="hudClock">1일째 아침</span>
+      <div class="bar food" id="hudFoodBar" aria-label="배고픔"><i></i></div>
+      <span class="foodval" id="hudFoodTxt">🍖 100</span>
       <div class="bar exp"><i id="hudExpBar"></i></div>
       <span class="sp" id="hudSpirits">✦ 0</span>
       <span class="sp" id="hudQuest" style="display:none">📜 0</span>
@@ -770,14 +798,19 @@
           <div class="mapwrap"><canvas id="mapcv" width="360" height="234"></canvas></div>
           <div class="mapinfo" id="mapInfo">탐험 0%</div>
           <div class="maplegend">
-            <span>🌳 새벽숲(성장)</span>
+            <span>🌳 새벽숲</span>
             <span>🏰 왕도</span>
             <span>⛵ 해안</span>
-            <span>🏝 섬</span>
+            <span>🏜 사막</span>
+            <span>⛏ 협곡</span>
+            <span>🔮 마법</span>
             <span>❄ 설원</span>
+            <span>🏝 섬</span>
             <span>⛺ 유목민(이동)</span>
+            <span>🕯 유적</span>
             <span>🌋 화산</span>
             <span>🔺 지금 위치</span>
+            <span>❗ 의뢰 있음</span>
           </div>
           <div class="mapfoot"><button id="mapClose">지도 접기</button></div>
         </div>
@@ -828,16 +861,13 @@
 
       <!-- 알림 -->
       <div class="overlay" id="ovToast" hidden><span id="toastText"></span></div>
-
-      <!-- 우하단 2버튼: 행동 · 메뉴 -->
-      <div class="qbtns" id="qbtns">
-        <button class="qbtn act" id="btnAction" aria-label="행동"><span>✋</span>행동</button>
-        <button class="qbtn menu" id="btnMenu" aria-label="메뉴"><span>☰</span>메뉴</button>
-      </div>
     </div>
   </div>
 
-  <!-- 조작부 -->
+  <!-- A 버튼 안내 -->
+  <div class="ctxline off" id="ctxLine"><span class="akey">A</span><span id="ctxLabel">둘러보기</span></div>
+
+  <!-- 조작부 (하단 셸): 십자키 · SELECT/START · A/B -->
   <div class="pad">
     <div class="dpad" id="dpad">
       <button class="up" data-dir="up" aria-label="위">▲</button>
@@ -845,6 +875,10 @@
       <div class="hub"></div>
       <button class="right" data-dir="right" aria-label="오른쪽">▶</button>
       <button class="down" data-dir="down" aria-label="아래">▼</button>
+    </div>
+    <div class="shellkeys">
+      <button id="btnSelect" class="skey" aria-label="SELECT 지도"><span>SELECT</span><i>지도</i></button>
+      <button id="btnStart" class="skey" aria-label="START 메뉴"><span>START</span><i>메뉴</i></button>
     </div>
     <div class="ab">
       <button id="btnB" aria-label="B 취소">B</button>
@@ -1000,6 +1034,10 @@ const GRID_W = 6, GRID_H = 5;
 
 const ITEMS = {
   potion: { name: '회복약', short: '회복약', desc: 'HP 30 회복', color: '#f08a86', heal: 30, shape: '1x2', value: 24 },
+  berry:    { name: '들딸기', short: '딸기', desc: 'HP 4 · 배고픔 16 회복', color: '#e8697a', heal: 4, food: 16, shape: '1x1', value: 6 },
+  mushroom: { name: '숲버섯', short: '버섯', desc: 'HP 6 · 배고픔 20 회복', color: '#c98a5a', heal: 6, food: 20, shape: '1x1', value: 8 },
+  root:     { name: '들뿌리', short: '뿌리', desc: 'HP 2 · 배고픔 26 회복', color: '#d8b878', heal: 2, food: 26, shape: '1x1', value: 7 },
+  hat_leaf: { name: '잎 모자', short: '잎모자', desc: '모자 · DEF +1 최대 HP +2', color: '#8fce7a', equip: 'hat', stats: { def: 1, maxHp: 2 }, shape: '2x1', value: 40 },
   ball:   { name: '포획구', short: '포획구', desc: '야생 몬스터를 잡아 본다', color: '#f2c14e', shape: '1x1', value: 14 },
   tonic:  { name: '강화약', short: '강화약', desc: 'ATK +2 (사용)', color: '#9be3ff', atk: 2, shape: '1x1', value: 30 },
 
@@ -1014,35 +1052,35 @@ const ITEMS = {
   shell:     { name: '조개껍질', short: '조개', desc: '해안의 재료', color: '#ffc9d8', material: true, shape: '1x1', value: 14 },
   sand_glass:{ name: '모래 유리', short: '모래유리', desc: '사막의 재료', color: '#bfe8f0', material: true, shape: '1x2', value: 22 },
 
-  herb_tea: { name: '숲의 탕약', short: '탕약', desc: 'HP 20 회복', color: '#8fe0a8', heal: 20, shape: '1x2', value: 16 },
-  dew:      { name: '이슬 약초', short: '이슬', desc: 'HP 12 회복 · 최대 HP +1', color: '#a8f0ff', heal: 12, hp: 1, shape: '1x1', value: 18 },
-  vital:    { name: '활력 잎', short: '활력', desc: 'HP 8 · ST 6 회복', color: '#b6f07a', heal: 8, st: 6, shape: '1x2', value: 14 },
+  herb_tea: { name: '숲의 탕약', short: '탕약', desc: 'HP 20 · 배고픔 12 회복', color: '#8fe0a8', heal: 20, food: 12, shape: '1x2', value: 16 },
+  dew:      { name: '이슬 약초', short: '이슬', desc: 'HP 12 · 최대 HP +1 · 배고픔 6 회복', color: '#a8f0ff', heal: 12, hp: 1, food: 6, shape: '1x1', value: 18 },
+  vital:    { name: '활력 잎', short: '활력', desc: 'HP 8 · ST 6 · 배고픔 8 회복', color: '#b6f07a', heal: 8, st: 6, food: 8, shape: '1x2', value: 14 },
   flint:    { name: '부싯돌', short: '부싯돌', desc: 'ATK +1', color: '#ffb36b', atk: 1, shape: '1x1', value: 15 },
   pebble:   { name: '단단한 조약돌', short: '조약돌', desc: 'ATK +2', color: '#c9c3b8', atk: 2, shape: '1x1', value: 26 },
   reson:    { name: '공명석', short: '공명석', desc: 'ATK +1 · SPD +1', color: '#d0b3ff', atk: 1, spd: 1, shape: '1x1', value: 40 },
   light_potion: { name: '빛의 물약', short: '빛물약', desc: 'HP 60 회복', color: '#ffe08a', heal: 60, shape: '1x2', value: 44 },
-  star_tea:     { name: '별의 차', short: '별차', desc: 'ST 12 · MP 5 회복', color: '#b8a8ff', st: 12, mp: 5, shape: '1x2', value: 34 },
+  star_tea:     { name: '별의 차', short: '별차', desc: 'ST 12 · MP 5 · 배고픔 8 회복', color: '#b8a8ff', st: 12, mp: 5, food: 8, shape: '1x2', value: 34 },
   rune_stone:   { name: '룬 조약돌', short: '룬돌', desc: 'ATK +3', color: '#9be3ff', atk: 3, shape: '1x1', value: 55 },
-  sea_salt:     { name: '바다 소금', short: '소금', desc: 'HP 10 · ST 4 회복', color: '#eaf6ff', heal: 10, st: 4, shape: '1x1', value: 12 },
-  cactus_water: { name: '선인장 물', short: '선인장물', desc: 'HP 25 · ST 6 회복', color: '#c8f0a0', heal: 25, st: 6, shape: '1x1', value: 20 },
+  sea_salt:     { name: '바다 소금', short: '소금', desc: 'HP 10 · ST 4 · 배고픔 8 회복', color: '#eaf6ff', heal: 10, st: 4, food: 8, shape: '1x1', value: 12 },
+  cactus_water: { name: '선인장 물', short: '선인장물', desc: 'HP 25 · ST 6 · 배고픔 10 회복', color: '#c8f0a0', heal: 25, st: 6, food: 10, shape: '1x1', value: 20 },
 
-  fish:        { name: '생선', short: '생선', desc: 'HP 15 회복', color: '#9fd8ff', heal: 15, shape: '2x1', value: 12 },
-  smoked_fish: { name: '훈제 생선', short: '훈제', desc: 'HP 35 · ST 4 회복', color: '#ffcf8a', heal: 35, st: 4, shape: '2x1', value: 26 },
-  stew:        { name: '버섯 스튜', short: '스튜', desc: 'HP 40 · ST 8 회복', color: '#ffb98a', heal: 40, st: 8, shape: '2x2', value: 40 },
-  elixir:      { name: '만능약', short: '만능약', desc: 'HP 50 · ST 10 · MP 5 회복', color: '#c9ffe4', heal: 50, st: 10, mp: 5, shape: '1x2', value: 60 },
+  fish:        { name: '생선', short: '생선', desc: 'HP 15 · 배고픔 30 회복', color: '#9fd8ff', heal: 15, food: 30, shape: '2x1', value: 12 },
+  smoked_fish: { name: '훈제 생선', short: '훈제', desc: 'HP 35 · ST 4 · 배고픔 45 회복', color: '#ffcf8a', heal: 35, st: 4, food: 45, shape: '2x1', value: 26 },
+  stew:        { name: '버섯 스튜', short: '스튜', desc: 'HP 40 · ST 8 · 배고픔 60 회복', color: '#ffb98a', heal: 40, st: 8, food: 60, shape: '2x2', value: 40 },
+  elixir:      { name: '만능약', short: '만능약', desc: 'HP 50 · ST 10 · MP 5 · 배고픔 20 회복', color: '#c9ffe4', heal: 50, st: 10, mp: 5, food: 20, shape: '1x2', value: 60 },
 
   /* --- v0.4 신규 지역 재료 · 아이템 --- */
   ice_shard:   { name: '얼음 결정', short: '얼음', desc: '설원의 재료', color: '#bfe8ff', material: true, shape: '1x1', value: 26 },
-  snow_bun:    { name: '눈송이 만두', short: '눈만두', desc: 'HP 35 · ST 8 회복', color: '#eaf6ff', heal: 35, st: 8, shape: '1x2', value: 30 },
+  snow_bun:    { name: '눈송이 만두', short: '눈만두', desc: 'HP 35 · ST 8 · 배고픔 40 회복', color: '#eaf6ff', heal: 35, st: 8, food: 40, shape: '1x2', value: 30 },
   fur_hat:     { name: '모피 모자', short: '모피모', desc: '모자 · DEF +2 최대 HP +3', color: '#e0c8a0', equip: 'hat', stats: { def: 2, maxHp: 3 }, shape: '2x1', value: 96 },
   pearl:       { name: '진주', short: '진주', desc: '섬의 보석 · 재료', color: '#f6f0ff', material: true, shape: '1x1', value: 48 },
-  pearl_tea:   { name: '진주 차', short: '진주차', desc: 'MP 8 · ST 6 회복', color: '#e8dcff', st: 6, mp: 8, shape: '1x2', value: 42 },
+  pearl_tea:   { name: '진주 차', short: '진주차', desc: 'MP 8 · ST 6 · 배고픔 10 회복', color: '#e8dcff', st: 6, mp: 8, food: 10, shape: '1x2', value: 42 },
   tool_icepick:{ name: '얼음 곡괭이', short: '얼음곡', desc: '도구 · ATK +2 SPD +1', color: '#bfe8ff', equip: 'tool', stats: { atk: 2, spd: 1 }, shape: '3x1', value: 74 },
   lava_core:   { name: '용암 핵', short: '용암핵', desc: '화산의 재료', color: '#ff8a4a', material: true, shape: '1x1', value: 60 },
   dragon_scale:{ name: '붉은 비늘', short: '용비늘', desc: '붉은 용의 비늘 · 재료', color: '#e05a3a', material: true, shape: '2x1', value: 130 },
   magma_tonic: { name: '용암 강화약', short: '용암약', desc: 'ATK +3 (사용)', color: '#ff9a5a', atk: 3, shape: '1x1', value: 70 },
   wool:        { name: '양털', short: '양털', desc: '유목민의 재료', color: '#f4efe2', material: true, shape: '2x1', value: 22 },
-  nomad_bread: { name: '유목민 빵', short: '빵', desc: 'HP 25 · ST 10 회복', color: '#e8c890', heal: 25, st: 10, shape: '1x2', value: 24 },
+  nomad_bread: { name: '유목민 빵', short: '빵', desc: 'HP 25 · ST 10 · 배고픔 40 회복', color: '#e8c890', heal: 25, st: 10, food: 40, shape: '1x2', value: 24 },
   hat_ancient: { name: '고대의 투구', short: '투구', desc: '모자 · DEF +2 최대 HP +3', color: '#cfd6de', equip: 'hat', stats: { def: 2, maxHp: 3 }, shape: '2x1', value: 80 },
   neck_bead:   { name: '구슬 목걸이', short: '구슬목', desc: '목걸이 · 최대 MP +3', color: '#7fe6ff', equip: 'neck', stats: { maxMp: 3 }, shape: '1x1', value: 36 },
   neck_rune:   { name: '룬 목걸이', short: '룬목', desc: '목걸이 · ATK +1 최대 MP +5', color: '#9be3ff', equip: 'neck', stats: { atk: 1, maxMp: 5 }, shape: '2x1', value: 78 },
@@ -1060,8 +1098,8 @@ const ITEMS = {
   shoes_moss:  { name: '이끼 신발', short: '이끼신', desc: '신발 · SPD +1', color: '#8fd7a0', equip: 'shoes', stats: { spd: 1 }, shape: '1x2', value: 26 },
   shoes_wind:  { name: '바람 신발', short: '바람신', desc: '신발 · SPD +2', color: '#9fd8ff', equip: 'shoes', stats: { spd: 2 }, shape: '1x2', value: 58 },
   shoes_snow:  { name: '설원 장화', short: '설원화', desc: '신발 · SPD +1 DEF +1', color: '#dfeaf6', equip: 'shoes', stats: { spd: 1, def: 1 }, shape: '1x2', value: 62 },
-  tool_rod:    { name: '낚싯대', short: '낚싯대', desc: '도구 · SPD +1 최대 ST +2', color: '#c98d55', equip: 'tool', stats: { spd: 1, maxSt: 2 }, shape: '3x1', value: 40 },
-  tool_pick:   { name: '곡괭이', short: '곡괭이', desc: '도구 · ATK +2', color: '#b9c2cc', equip: 'tool', stats: { atk: 2 }, shape: '3x1', value: 52 },
+  tool_rod:    { name: '낚싯대', short: '낚싯대', desc: '도구 · 찌를 드리우면 생선을 낚는다', color: '#c98d55', equip: 'tool', stats: { spd: 1, maxSt: 2 }, shape: '3x1', value: 40 },
+  tool_pick:   { name: '곡괭이', short: '곡괭이', desc: '도구 · 광맥을 캐 광석을 얻는다', color: '#b9c2cc', equip: 'tool', stats: { atk: 2 }, shape: '3x1', value: 52 },
   tool_hammer: { name: '대장 망치', short: '망치', desc: '도구 · ATK +3', color: '#a87b4c', equip: 'tool', stats: { atk: 3 }, shape: '3x1', value: 66 },
 
   recipe_book: { name: '고대 조합서', short: '조합서', desc: '사용하면 새 조합법이 열린다', color: '#ffcf70', book: true, shape: '2x2', value: 100 }
@@ -1222,93 +1260,101 @@ const BOSS_MAGIC = {
 const TOWN_DEFS = {
   town: {
     name: '새벽숲 마을', theme: 'forest', region: 'forest', bgm: 'town_forest',
-    world: { x: 8, y: 12 }, border: 'T', tree: true,
+    world: { x: 8, y: 20 }, border: 'T', tree: true, inn: true,
     desc: '세계수가 자라는 시작 마을'
   },
   coast: {
     name: '해안 마을', theme: 'coast', region: 'coast', bgm: 'town_coast',
-    world: { x: 6, y: 19 }, border: '#', water: 'south',
+    world: { x: 7, y: 30 }, border: '#', water: 'south', size: [22, 16], inn: true,
     desc: '바다와 배, 거대 문어의 전설'
   },
   desert: {
     name: '사막 마을', theme: 'desert', region: 'desert', bgm: 'town_desert',
-    world: { x: 33, y: 22 }, border: '^', flat: true,
+    world: { x: 45, y: 29 }, border: '^', flat: true, size: [22, 16], inn: true,
     desc: '모래와 유적의 마을'
   },
   canyon: {
     name: '협곡 마을', theme: 'canyon', region: 'canyon', bgm: 'town_canyon',
-    world: { x: 35, y: 9 }, border: '^',
+    world: { x: 46, y: 15 }, border: '^', size: [22, 16], inn: true,
     desc: '광산과 석공의 마을'
   },
   capital: {
     name: '왕도 아스텔', theme: 'capital', region: 'capital', bgm: 'town_capital',
-    world: { x: 24, y: 13 }, border: '#', size: [35, 25], capital: true,
+    world: { x: 30, y: 16 }, border: '#', size: [35, 25], capital: true, inn: true,
     desc: '성과 기사단이 있는 큰 도시'
   },
   magic: {
     name: '마법사의 마을', theme: 'magic', region: 'magic', bgm: 'town_magic',
-    world: { x: 36, y: 3 }, border: '^', size: [23, 16],
+    world: { x: 48, y: 4 }, border: '^', size: [23, 16], inn: true,
     desc: '룬과 마법이 흐르는 곳'
   },
   snow: {
     name: '설원 마을', theme: 'snow', region: 'snow', bgm: 'town_snow',
-    world: { x: 9, y: 3 }, border: 'T', size: [23, 16], snow: true,
+    world: { x: 11, y: 4 }, border: 'T', size: [24, 17], snow: true, inn: true,
     desc: '눈과 얼음의 북쪽 마을'
   },
   island: {
     name: '섬 마을', theme: 'island', region: 'island', bgm: 'town_island',
-    world: { x: 5, y: 24 }, border: '#', size: [20, 14], island: true,
+    world: { x: 5, y: 34 }, border: '#', size: [20, 15], island: true, inn: true,
     desc: '배로만 닿는 남쪽 섬'
   },
   nomad: {
     name: '유목민 마을', theme: 'plains', region: 'plains', bgm: 'town_nomad',
-    world: { x: 22, y: 8 }, border: 'T', size: [18, 13], nomad: true,
+    world: { x: 27, y: 12 }, border: 'T', size: [19, 14], nomad: true, inn: true,
     desc: '초원을 떠도는 원주민 마을'
   }
 };
 
-/* NPC: ax·ay는 마을 크기에 대한 비율 위치 */
+/* NPC: ax·ay는 마을 크기에 대한 비율 위치. req가 있으면 조건을 채워야 이사 온다 */
 const NPCS = [
   { id: 'guide', map: 'town', kind: 'guide', ax: 0.42, ay: 0.58, name: '마을 안내인 루나', hat: 'band', hair: '#5a3c2a', cloth: '#3f8a72', prop: 'staff', station: 'shrine' },
   { id: 'girl', map: 'town', kind: 'girl', ax: 0.22, ay: 0.52, name: '약초 소녀 이슬', hat: 'none', hair: '#7a4a2a', cloth: '#7fc264', prop: 'basket', station: 'herbs' },
-  { id: 'boy', map: 'town', kind: 'boy', ax: 0.66, ay: 0.40, name: '돌 소년 돌돌', hat: 'cap', hair: '#33241a', cloth: '#e8a24a', prop: 'stone', station: 'stones' },
-  { id: 'woman', map: 'town', kind: 'woman', ax: 0.80, ay: 0.60, name: '옷 여인 실비', hat: 'none', hair: '#2f2a38', cloth: '#8f7fc0', prop: 'cloth', station: 'loom' },
-  { id: 'gardener', map: 'town', kind: 'girl', ax: 0.30, ay: 0.28, name: '정원지기 새순', hat: 'straw', hair: '#4a3a22', cloth: '#8bbf5a', prop: 'basket', station: 'garden' },
+  { id: 'innkeep', map: 'town', kind: 'woman', ax: 0.74, ay: 0.34, name: '여관지기 솔잎', hat: 'none', hair: '#4a3020', cloth: '#c98a5a', prop: 'lantern', inn: true },
+  { id: 'boy', map: 'town', kind: 'boy', ax: 0.66, ay: 0.40, name: '돌 소년 돌돌', hat: 'cap', hair: '#33241a', cloth: '#e8a24a', prop: 'stone', station: 'stones', req: { returned: 2 } },
+  { id: 'woman', map: 'town', kind: 'woman', ax: 0.80, ay: 0.60, name: '옷 여인 실비', hat: 'none', hair: '#2f2a38', cloth: '#8f7fc0', prop: 'cloth', station: 'loom', req: { quest: 'town1' } },
+  { id: 'gardener', map: 'town', kind: 'girl', ax: 0.30, ay: 0.28, name: '정원지기 새순', hat: 'straw', hair: '#4a3a22', cloth: '#8bbf5a', prop: 'basket', station: 'garden', req: { quest: 'town2' } },
 
   { id: 'fisher', map: 'coast', kind: 'fisher', ax: 0.22, ay: 0.52, name: '낚시꾼 파도', hat: 'straw', hair: '#8a7a68', cloth: '#4a7fa8', prop: 'rod', station: 'net' },
-  { id: 'fishmonger', map: 'coast', kind: 'fishmonger', ax: 0.50, ay: 0.32, name: '해산물 상인 해랑', hat: 'bandana', hair: '#3a2a1e', cloth: '#3f8fa8', prop: 'fish', station: 'fishstall' },
   { id: 'boatman', map: 'coast', kind: 'boatman', ax: 0.50, ay: 0.86, name: '뱃사공 노울', hat: 'captain', hair: '#4a3a2a', cloth: '#2f4a6a', prop: 'oar', station: 'boat' },
+  { id: 'innkeep', map: 'coast', kind: 'woman', ax: 0.22, ay: 0.72, name: '여관지기 조류', hat: 'bandana', hair: '#5a3a2a', cloth: '#c76b4a', prop: 'lantern', inn: true },
+  { id: 'fishmonger', map: 'coast', kind: 'fishmonger', ax: 0.50, ay: 0.32, name: '해산물 상인 해랑', hat: 'bandana', hair: '#3a2a1e', cloth: '#3f8fa8', prop: 'fish', station: 'fishstall', req: { quest: 'coast1' } },
 
   { id: 'explorer', map: 'desert', kind: 'explorer', ax: 0.34, ay: 0.56, name: '유적 탐험가 노을', hat: 'wide', hair: '#6a4a2a', cloth: '#b09a6a', prop: 'map', station: 'telescope' },
   { id: 'caravaneer', map: 'desert', kind: 'caravaneer', ax: 0.62, ay: 0.30, name: '대상 상인 바람', hat: 'turban', hair: '#2a201a', cloth: '#a05a4a', prop: 'bag', station: 'cart' },
-  { id: 'potter', map: 'desert', kind: 'potter', ax: 0.58, ay: 0.66, name: '도기 장인 흙손', hat: 'band', hair: '#6a5340', cloth: '#c98a5a', prop: 'pot', station: 'kiln' },
+  { id: 'innkeep', map: 'desert', kind: 'woman', ax: 0.68, ay: 0.40, name: '여관지기 모래꽃', hat: 'turban', hair: '#3a2a1a', cloth: '#c98a5a', prop: 'lantern', inn: true },
+  { id: 'potter', map: 'desert', kind: 'potter', ax: 0.58, ay: 0.66, name: '도기 장인 흙손', hat: 'band', hair: '#6a5340', cloth: '#c98a5a', prop: 'pot', station: 'kiln', req: { quest: 'desert1' } },
 
   { id: 'miner', map: 'canyon', kind: 'miner', ax: 0.26, ay: 0.56, name: '광부 두더', hat: 'helmet', hair: '#5a4a3a', cloth: '#6b7079', prop: 'pick', station: 'minecart' },
-  { id: 'mason', map: 'canyon', kind: 'mason', ax: 0.70, ay: 0.56, name: '석공 단단', hat: 'cap', hair: '#7a6a5a', cloth: '#9c8a72', prop: 'chisel', station: 'stones' },
   { id: 'foreman', map: 'canyon', kind: 'foreman', ax: 0.50, ay: 0.28, name: '광산 감독관 곡괭', hat: 'helmet', hair: '#3a3028', cloth: '#8a5a3a', prop: 'lantern', station: 'lantern' },
+  { id: 'innkeep', map: 'canyon', kind: 'woman', ax: 0.24, ay: 0.72, name: '여관지기 돌순', hat: 'band', hair: '#4a3a2a', cloth: '#9c7a5a', prop: 'lantern', inn: true },
+  { id: 'mason', map: 'canyon', kind: 'mason', ax: 0.70, ay: 0.56, name: '석공 단단', hat: 'cap', hair: '#7a6a5a', cloth: '#9c8a72', prop: 'chisel', station: 'stones', req: { quest: 'canyon1' } },
 
-  { id: 'smith', map: 'capital', kind: 'smith', ax: 0.20, ay: 0.62, name: '대장장이 쇠돌', hat: 'band', hair: '#3b2a1e', cloth: '#5c6b7a', prop: 'hammer', station: 'forge' },
-  { id: 'cook', map: 'capital', kind: 'cook', ax: 0.76, ay: 0.62, name: '요리사 보글', hat: 'chef', hair: '#5a4028', cloth: '#f0ead8', prop: 'ladle', station: 'pot' },
   { id: 'steward', map: 'capital', kind: 'steward', ax: 0.50, ay: 0.26, name: '왕실 시종장 시온', hat: 'plume', hair: '#8a8070', cloth: '#3f5f9c', prop: 'scroll', station: 'banner' },
-  { id: 'knight', map: 'capital', kind: 'knight', ax: 0.30, ay: 0.34, name: '기사단장 강철', hat: 'helmet', hair: '#4a4038', cloth: '#8f2f2f', prop: 'sword', station: 'dummy' },
-  { id: 'royalmage', map: 'capital', kind: 'mage', ax: 0.66, ay: 0.30, name: '궁정 마법사 별하', hat: 'wizard', hair: '#d8d0e8', cloth: '#4a5a9c', prop: 'book', station: 'books' },
+  { id: 'knight', map: 'capital', kind: 'knight', ax: 0.32, ay: 0.40, name: '기사단장 강철', hat: 'helmet', hair: '#4a4038', cloth: '#8f2f2f', prop: 'sword', station: 'dummy' },
+  { id: 'innkeep', map: 'capital', kind: 'woman', ax: 0.80, ay: 0.30, name: '여관지기 은빛', hat: 'band', hair: '#6a5060', cloth: '#8f7fc0', prop: 'lantern', inn: true },
+  { id: 'smith', map: 'capital', kind: 'smith', ax: 0.20, ay: 0.62, name: '대장장이 쇠돌', hat: 'band', hair: '#3b2a1e', cloth: '#5c6b7a', prop: 'hammer', station: 'forge', req: { quest: 'capital1' } },
+  { id: 'cook', map: 'capital', kind: 'cook', ax: 0.76, ay: 0.62, name: '요리사 보글', hat: 'chef', hair: '#5a4028', cloth: '#f0ead8', prop: 'ladle', station: 'pot', req: { quest: 'capital2' } },
+  { id: 'royalmage', map: 'capital', kind: 'mage', ax: 0.66, ay: 0.34, name: '궁정 마법사 별하', hat: 'wizard', hair: '#d8d0e8', cloth: '#4a5a9c', prop: 'book', station: 'books', req: { returned: 9 } },
 
   { id: 'mage', map: 'magic', kind: 'mage', ax: 0.50, ay: 0.40, name: '마법 스승 별', hat: 'wizard', hair: '#e8e8f0', cloth: '#5b4a9c', prop: 'staff', station: 'orbs' },
-  { id: 'alchemist', map: 'magic', kind: 'alchemist', ax: 0.22, ay: 0.58, name: '연금술사 라벤', hat: 'hood', hair: '#3f8f88', cloth: '#3f8f88', prop: 'flask', station: 'cauldron' },
-  { id: 'runescribe', map: 'magic', kind: 'runescribe', ax: 0.76, ay: 0.58, name: '룬 학자 글자', hat: 'circlet', hair: '#b8b8d0', cloth: '#4a4a8a', prop: 'book', station: 'desk' },
+  { id: 'innkeep', map: 'magic', kind: 'woman', ax: 0.80, ay: 0.32, name: '여관지기 달무리', hat: 'circlet', hair: '#b8b8d0', cloth: '#6a5aa8', prop: 'lantern', inn: true },
+  { id: 'alchemist', map: 'magic', kind: 'alchemist', ax: 0.22, ay: 0.58, name: '연금술사 라벤', hat: 'hood', hair: '#3f8f88', cloth: '#3f8f88', prop: 'flask', station: 'cauldron', req: { quest: 'magic1' } },
+  { id: 'runescribe', map: 'magic', kind: 'runescribe', ax: 0.76, ay: 0.58, name: '룬 학자 글자', hat: 'circlet', hair: '#b8b8d0', cloth: '#4a4a8a', prop: 'book', station: 'desk', req: { quest: 'magic2' } },
 
-  { id: 'snowkid', map: 'snow', kind: 'boy', ax: 0.30, ay: 0.42, name: '눈사람 소년 송이', hat: 'cap', hair: '#2f2620', cloth: '#dfeaf6', prop: 'stone', station: 'snowman' },
+  { id: 'snowguide', map: 'snow', kind: 'guide', ax: 0.56, ay: 0.30, name: '설원 안내인 설랑', hat: 'band', hair: '#3a4a5a', cloth: '#5f8fb8', prop: 'lantern', station: 'sled' },
   { id: 'icefisher', map: 'snow', kind: 'fisher', ax: 0.72, ay: 0.56, name: '얼음 낚시꾼 고드름', hat: 'straw', hair: '#9aa8b8', cloth: '#4a6f9c', prop: 'rod', station: 'icehole' },
-  { id: 'furrier', map: 'snow', kind: 'woman', ax: 0.24, ay: 0.66, name: '모피 상인 눈여우', hat: 'hood', hair: '#c8a060', cloth: '#b0865a', prop: 'cloth', station: 'furs' },
-  { id: 'snowguide', map: 'snow', kind: 'guide', ax: 0.56, ay: 0.28, name: '설원 안내인 설랑', hat: 'band', hair: '#3a4a5a', cloth: '#5f8fb8', prop: 'lantern', station: 'sled' },
+  { id: 'innkeep', map: 'snow', kind: 'woman', ax: 0.24, ay: 0.70, name: '여관지기 눈송', hat: 'hood', hair: '#c8a060', cloth: '#b0865a', prop: 'lantern', inn: true },
+  { id: 'snowkid', map: 'snow', kind: 'boy', ax: 0.32, ay: 0.42, name: '눈사람 소년 송이', hat: 'cap', hair: '#2f2620', cloth: '#dfeaf6', prop: 'stone', station: 'snowman', req: { quest: 'snow1' } },
+  { id: 'furrier', map: 'snow', kind: 'woman', ax: 0.30, ay: 0.60, name: '모피 상인 눈여우', hat: 'hood', hair: '#c8a060', cloth: '#b0865a', prop: 'cloth', station: 'furs', req: { quest: 'snow2' } },
 
   { id: 'islander', map: 'island', kind: 'woman', ax: 0.34, ay: 0.52, name: '섬 주민 모래', hat: 'none', hair: '#3a2a1a', cloth: '#3f9a8a', prop: 'basket', station: 'shells' },
   { id: 'pearldiver', map: 'island', kind: 'fisher', ax: 0.66, ay: 0.52, name: '진주 잡이 파랑', hat: 'bandana', hair: '#2a3a4a', cloth: '#2f7fa8', prop: 'oar', station: 'pearls' },
-  { id: 'keeper', map: 'island', kind: 'guide', ax: 0.80, ay: 0.30, name: '등대지기 불꽃', hat: 'captain', hair: '#8a7a68', cloth: '#8f5a3a', prop: 'lantern', station: 'lighthouse' },
+  { id: 'innkeep', map: 'island', kind: 'woman', ax: 0.28, ay: 0.72, name: '여관지기 야자', hat: 'bandana', hair: '#3a2a1a', cloth: '#c9884a', prop: 'lantern', inn: true },
+  { id: 'keeper', map: 'island', kind: 'guide', ax: 0.80, ay: 0.30, name: '등대지기 불꽃', hat: 'captain', hair: '#8a7a68', cloth: '#8f5a3a', prop: 'lantern', station: 'lighthouse', req: { quest: 'island1' } },
 
-  { id: 'chief', map: 'nomad', kind: 'guide', ax: 0.46, ay: 0.46, name: '유목민 족장 바람결', hat: 'turban', hair: '#5a4a3a', cloth: '#b0863f', prop: 'staff', station: 'totem' },
+  { id: 'chief', map: 'nomad', kind: 'guide', ax: 0.46, ay: 0.46, name: '유목민 족장 바람결', hat: 'turban', hair: '#5a4a3a', cloth: '#b0863f', prop: 'staff', station: 'totem', inn: true },
   { id: 'shepherd', map: 'nomad', kind: 'boy', ax: 0.22, ay: 0.62, name: '양치기 풀잎', hat: 'wide', hair: '#3a2a1a', cloth: '#a8bf62', prop: 'staff', station: 'sheep' },
-  { id: 'shaman', map: 'nomad', kind: 'mage', ax: 0.74, ay: 0.56, name: '주술사 노을바람', hat: 'hood', hair: '#d8c8a8', cloth: '#8f6a3a', prop: 'staff', station: 'bonfire' },
+  { id: 'shaman', map: 'nomad', kind: 'mage', ax: 0.74, ay: 0.56, name: '주술사 노을바람', hat: 'hood', hair: '#d8c8a8', cloth: '#8f6a3a', prop: 'staff', station: 'bonfire', req: { quest: 'nomad1' } },
 
   { id: 'dragon', map: 'volcano', kind: 'dragon', ax: 0.50, ay: 0.30, name: '붉은 용 이그니스', hat: 'none', hair: '#c03a2a', cloth: '#c03a2a', prop: 'none', station: 'dragonperch' },
 
@@ -1319,6 +1365,9 @@ const NPCS = [
    6. 퀘스트 · 게시판
    ========================================================= */
 const QUESTS = [
+  { id: 'town0', town: 'town', title: '숲의 들딸기', desc: '들판에서 들딸기 3개를 채집해 온다',
+    need: { type: 'collect', item: 'berry', count: 3 },
+    reward: { gold: 50, exp: 12, items: ['mushroom', 'mushroom'] } },
   { id: 'town1', town: 'town', title: '숲의 세모 정령', desc: '새벽숲 들판에서 세모 정령을 3번 되돌린다',
     need: { type: 'kill', region: 'forest', shape: 'tri', count: 3 },
     reward: { gold: 90, exp: 24, items: ['potion'] } },
@@ -1329,6 +1378,9 @@ const QUESTS = [
     need: { type: 'collect', item: 'cube', count: 2 },
     reward: { gold: 120, exp: 30, recipe: true } },
 
+  { id: 'coast0', town: 'coast', title: '바다의 생선', desc: '낚시터에서 생선 2마리를 잡아 온다',
+    need: { type: 'collect', item: 'fish', count: 2 },
+    reward: { gold: 80, exp: 20, items: ['smoked_fish'] } },
   { id: 'coast1', town: 'coast', title: '바다의 산호', desc: '푸른 해안에서 ○ 정령을 3번 되돌린다',
     need: { type: 'kill', region: 'coast', shape: 'cir', count: 3 },
     reward: { gold: 140, exp: 40, items: ['smoked_fish'] } },
@@ -1438,8 +1490,8 @@ const PHASE_TINT = ['rgba(255,208,120,0.10)', 'rgba(255,248,214,0.03)',
 
 const learnedSkills = { leaf: true };
 const learnedMagic = {};
-const flags = { recipes: false, ruinCleared: false, guideGift: false, relicTurned: 0, octopus: false, volcanoTrial: false, dragonMet: false, islandUnlocked: false };
-const stats = { battles: 0, wins: 0, spirits: 0, chests: 0, dungeon: 0, towns: 0, quests: 0, symbols: 0 };
+const flags = { recipes: false, ruinCleared: false, guideGift: false, relicTurned: 0, octopus: false, volcanoTrial: false, dragonMet: false, islandUnlocked: false, starterChest: false };
+const stats = { battles: 0, wins: 0, spirits: 0, chests: 0, dungeon: 0, towns: 0, quests: 0, symbols: 0, gathered: 0, sleeps: 0 };
 let encounterAcc = 0;
 const visitedTowns = new Set();
 
@@ -1457,6 +1509,11 @@ const partner = {
   atk: 8, def: 2, spd: 5, exp: 0, expNext: 20
 };
 
+/* v0.5: 배고픔 (0~100). 하루에 한 끼는 꼭 먹어야 한다 */
+let hunger = 100;
+let hungerWarnedDay = 0;
+function hungerTier() { return hunger <= 0 ? 2 : hunger < 30 ? 1 : 0; }
+
 /* 퀘스트 진행 */
 const quests = { active: {}, done: {}, kills: {}, flags: {} };
 
@@ -1464,7 +1521,7 @@ const quests = { active: {}, done: {}, kills: {}, flags: {} };
 const nomadCamp = { x: 22, y: 8, timer: 0, home: { x: 22, y: 8 } };
 
 /* 필드 보물상자 · 도형 표식 */
-const fieldMarks = { chests: [], symbols: [], day: 0 };
+const fieldMarks = { chests: [], symbols: [], nodes: [], day: 0 };
 
 /* 도감 */
 const codex = { monsters: {}, shapes: {} };
@@ -1506,91 +1563,124 @@ let confirmCb = null;
 const equip = { hat: null, neck: null, brace: null, ring: null, top: null, bottom: null, shoes: null, tool: null };
 
 /* =========================================================
-   9. 월드맵 40×26
+   9. 월드맵 56×36 (v0.5 확장 · 마을 간 거리 확보)
    ========================================================= */
-(function buildWorldMap() {
-  const w = 40, h = 26, g = makeGrid(w, h, '.');
+function buildWorldMap() {
+  const w = 56, h = 36, g = makeGrid(w, h, '.');
   gborder(g, '#');
 
   /* ---- 설원 (북쪽 띠) ---- */
-  rectSet(g, 2, 1, 30, 4, 'n');
-  /* 설원 가장자리 눈더미 */
-  for (let x = 2; x < 34; x++) {
-    if (hash(x, 1) > 0.55) put(g, x, 1, 'I');
+  rectSet(g, 2, 1, 37, 6, 'n');
+  for (let x = 2; x < 39; x++) if (hash(x, 1) > 0.62) put(g, x, 1, 'I');
+  rectSet(g, 39, 1, 2, 3, 'n');
+
+  /* ---- 마법 지대 (북동) ---- */
+  rectSet(g, 42, 1, 12, 7, 'u');
+  put(g, 48, 8, 'u');
+
+  /* ---- 산맥 (설원과 초원 경계, 통로 둘) ---- */
+  for (let x = 2; x <= 40; x++) {
+    if (x === 8 || x === 14) continue;
+    put(g, x, 7, '^');
   }
+  rectSet(g, 40, 7, 2, 1, '^');
+  rectSet(g, 52, 8, 2, 1, '^');
 
   /* ---- 숲 (서쪽) ---- */
-  rectSet(g, 2, 6, 15, 12, 'T');
-  rectSet(g, 5, 9, 7, 6, '.');      /* 마을 주변 빈터 */
-  rectSet(g, 2, 15, 4, 3, '.');
-  rectSet(g, 12, 15, 4, 2, '.');
-
-  /* ---- 산맥 (숲과 초원 사이, 눈과 초원 경계) ---- */
-  for (let x = 12; x <= 31; x++) {
-    if (x !== 17 && x !== 24) put(g, x, 5, '^');
-  }
-  rectSet(g, 30, 6, 2, 1, '^');
-  rectSet(g, 18, 6, 1, 1, '^');
+  rectSet(g, 2, 9, 18, 16, 'T');
+  rectSet(g, 5, 17, 9, 7, '.');      /* 새벽숲 마을 주변 빈터 */
+  rectSet(g, 3, 11, 5, 5, '.');      /* 숲속 쉼터 */
+  rectSet(g, 12, 9, 6, 4, '.');      /* 유적 주변 */
+  rectSet(g, 2, 24, 6, 2, '.');
 
   /* ---- 초원 ---- */
-  rectSet(g, 17, 7, 15, 10, '.');
+  rectSet(g, 21, 8, 17, 14, '.');
+
   /* ---- 협곡 ---- */
-  rectSet(g, 32, 6, 7, 7, 'g');
-  rectSet(g, 32, 5, 7, 1, '^');
-  rectSet(g, 31, 7, 1, 6, '^');
-  rectSet(g, 38, 7, 1, 6, '^');
-  /* ---- 마법 지대 ---- */
-  rectSet(g, 32, 1, 7, 4, 'u');
-  put(g, 36, 5, 'u');
+  rectSet(g, 41, 10, 12, 11, 'g');
+  rectSet(g, 41, 8, 12, 2, '^');
+  rectSet(g, 40, 10, 1, 11, '^');
+  rectSet(g, 53, 10, 1, 11, '^');
+
   /* ---- 사막 ---- */
-  rectSet(g, 27, 19, 12, 6, 'p');
-  rectSet(g, 26, 20, 1, 4, 'p');
+  rectSet(g, 37, 24, 17, 10, 'p');
+  rectSet(g, 36, 26, 1, 6, 'p');
+
   /* ---- 바다 (남서) · 해변 ---- */
-  rectSet(g, 1, 18, 9, 2, 'p');
-  rectSet(g, 1, 20, 9, 6, '~');
+  rectSet(g, 1, 26, 14, 7, 'p');
+  rectSet(g, 1, 33, 10, 3, '~');
+  rectSet(g, 11, 33, 4, 3, '~');
+
   /* ---- 섬 ---- */
-  rectSet(g, 3, 23, 6, 3, 'i');
-  put(g, 2, 24, 'i'); put(g, 9, 24, 'i');
-  /* ---- 호수 ---- */
-  rectSet(g, 13, 15, 3, 2, '~');
+  rectSet(g, 3, 34, 6, 2, 'i');
+  put(g, 2, 34, 'i'); put(g, 9, 34, 'i');
+
+  /* ---- 화산 (남동 끝) ---- */
+  rectSet(g, 47, 33, 6, 2, 'V');
+  put(g, 47, 32, 'o'); put(g, 52, 32, 'o'); put(g, 53, 34, 'o');
+
+  /* ---- 호수 · 강 ---- */
+  rectSet(g, 16, 15, 3, 2, '~');
+  rectSet(g, 16, 18, 1, 8, '~');
+  rectSet(g, 24, 18, 2, 2, '~');
+  rectSet(g, 44, 22, 3, 1, '~');
 
   /* ---- 길 ---- */
-  const road = (x, y) => { if (g[y] && g[y][x] !== undefined) g[y][x] = ','; };
-  /* 새벽숲 마을 → 북쪽 설원 */
-  for (let y = 4; y <= 11; y++) road(8, y);
-  road(9, 4); road(9, 3);
-  /* 새벽숲 → 동쪽 왕도 */
-  for (let x = 8; x <= 24; x++) road(x, 13);
-  /* 왕도 → 남쪽 사막 */
-  for (let y = 14; y <= 18; y++) road(24, y);
-  for (let x = 24; x <= 33; x++) road(x, 18);
-  for (let y = 19; y <= 22; y++) road(33, y);
-  /* 왕도 → 동쪽 협곡 */
-  for (let x = 24; x <= 35; x++) road(x, 12);
-  for (let y = 9; y <= 12; y++) road(35, y);
-  /* 협곡 → 마법사의 마을 */
-  for (let y = 5; y <= 8; y++) road(35, y);
-  road(35, 4); road(35, 3); road(36, 3);
-  /* 새벽숲 → 남쪽 해안 */
-  for (let y = 11; y <= 17; y++) road(8, y);
-  road(7, 18); road(7, 19); road(6, 19);
-  /* 숲속 쉼터 입구 */
-  road(4, 9); road(4, 8);
+  const road = (x, y, ch) => { if (g[y] && g[y][x] !== undefined) g[y][x] = ch || ','; };
+  const vroad = (x, y0, y1, ch) => { for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) road(x, y, ch); };
+  const hroad = (y, x0, x1, ch) => { for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) road(x, y, ch); };
+
+  /* 새벽숲(8,20) → 북쪽 설원(11,4) */
+  vroad(8, 9, 19);
+  road(8, 8); road(8, 7); road(9, 6); road(10, 6); road(11, 6);
+  vroad(11, 4, 6);
+  /* 새벽숲 → 동쪽 왕도(30,16) */
+  hroad(20, 8, 26);
+  vroad(26, 17, 20);
+  hroad(16, 26, 30);
+  /* 왕도 → 동쪽 협곡(46,15) */
+  hroad(16, 30, 44);
+  road(45, 16); road(45, 15); road(46, 15);
+  /* 왕도 → 남쪽 사막(45,29) */
+  vroad(30, 16, 26);
+  hroad(26, 30, 44);
+  vroad(45, 26, 29);
+  /* 사막 → 화산 */
+  hroad(29, 46, 49);
+  vroad(50, 30, 32);
+  /* 새벽숲 → 남쪽 해안(7,30) */
+  vroad(8, 21, 28);
+  road(7, 29); road(7, 30);
+  /* 협곡 → 마법사의 마을(48,4) */
+  vroad(46, 9, 14);
+  hroad(8, 46, 48);
+  vroad(48, 5, 7);
+  /* 숲속 쉼터(4,12) */
+  hroad(13, 4, 8);
+  road(4, 12);
+  /* 잊혀진 고대유적(14,10) */
+  hroad(14, 8, 14);
+  vroad(14, 11, 13);
+  /* 협곡 → 사막 지름길 */
+  vroad(46, 17, 24);
+  /* 강을 건너는 다리 */
+  put(g, 16, 20, 'B');
 
   /* ---- 마을 · 시설 표식 ---- */
-  const marks = { '1': [8, 12], '2': [6, 19], '3': [33, 22], '4': [35, 9], '5': [24, 13], '6': [36, 3], '7': [9, 3], '8': [5, 24], 's': [4, 8], 'R': [13, 7] };
+  const marks = { '1': [8, 20], '2': [7, 30], '3': [45, 29], '4': [46, 15], '5': [30, 16], '6': [48, 4], '7': [11, 4], '8': [5, 34], 's': [4, 12], 'R': [14, 10] };
   for (const ch in marks) {
     const [x, y] = marks[ch];
     put(g, x, y, ch);
-    /* 네 방향 접근로 확보 */
     [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(([dx, dy]) => {
       const nx = x + dx, ny = y + dy;
       if (!g[ny] || g[ny][nx] === undefined) return;
       if (SOLID.includes(g[ny][nx]) && !'^~'.includes(g[ny][nx])) road(nx, ny);
     });
   }
-  /* 왕도 주변 넓은 길 */
-  rectSet(g, 22, 13, 5, 1, ',');
+  /* 왕도 주변 넓은 광장 · 사막·해안 진입로 */
+  rectSet(g, 28, 16, 5, 1, ',');
+  rectSet(g, 44, 28, 3, 1, ',');
+  rectSet(g, 6, 29, 3, 1, ',');
   /* 유목민 마을 자리 */
   put(g, nomadCamp.x, nomadCamp.y, '9');
 
@@ -1602,39 +1692,42 @@ const equip = { hat: null, neck: null, brace: null, ring: null, top: null, botto
       const hh = hash(x, y);
       const nearPath = [[0, -1], [0, 1], [-1, 0], [1, 0]].some(([dx, dy]) => {
         const c = g[y + dy] && g[y + dy][x + dx];
-        return c === ',' || c === '1' || c === '2' || c === '3' || c === '4' || c === '5' || c === '6' || c === '7' || c === '8' || c === '9' || c === 's' || c === 'R' || c === 'V';
+        return c === ',' || c === '1' || c === '2' || c === '3' || c === '4' || c === '5' || c === '6' || c === '7' || c === '8' || c === '9' || c === 's' || c === 'R' || c === 'V' || c === 'B';
       });
       if (nearPath) continue;
       if (ch === 'n') {
-        if (hh > 0.80) g[y][x] = 'I';
+        if (hh > 0.84) g[y][x] = 'I';
       } else if (ch === 'i') {
-        if (hh > 0.90) g[y][x] = 'I';
+        if (hh > 0.92) g[y][x] = 'I';
       } else if (ch === 'g') {
-        if (hh > 0.86) g[y][x] = 'o';
+        if (hh > 0.90) g[y][x] = 'o';
       } else {
-        if (hh > 0.80) g[y][x] = 'T';
-        else if (hh > 0.74) g[y][x] = 'o';
+        if (hh > 0.84) g[y][x] = 'T';
+        else if (hh > 0.78) g[y][x] = 'o';
       }
     }
   }
   /* 표식은 다시 찍는다 */
   for (const ch in marks) put(g, marks[ch][0], marks[ch][1], ch);
   put(g, nomadCamp.x, nomadCamp.y, '9');
-  put(g, 7, 24, 'V');
+  put(g, 50, 33, 'V');
+  put(g, 16, 20, 'B');
 
   MAPS.world = {
     id: 'world', name: '아스텔 대륙', w, h, g, objects: [],
     theme: 'forest', bgm: 'world', outdoor: true, world: true,
-    spawn: { tx: 8, ty: 13, dir: 'down' }
+    spawn: { tx: 8, ty: 21, dir: 'down' }
   };
-})();
+}
+buildWorldMap();
 
 /* 지명 → 좌표 */
-const WORLD_MARKS = {
-  town: [8, 12], coast: [6, 19], desert: [33, 22], canyon: [35, 9],
-  capital: [24, 13], magic: [36, 3], snow: [9, 3], island: [5, 24],
-  shelter: [4, 8], ruin: [13, 7], volcano: [7, 24]
-};
+const WORLD_MARKS = (() => {
+  const o = {};
+  for (const k of Object.keys(TOWN_DEFS)) o[k] = [TOWN_DEFS[k].world.x, TOWN_DEFS[k].world.y];
+  o.shelter = [4, 12]; o.ruin = [14, 10]; o.volcano = [50, 33];
+  return o;
+})();
 
 /* =========================================================
    10. 마을 맵 생성 (성장에 따라 크기 확장)
@@ -1675,30 +1768,6 @@ function markSolid(g, x, y, w, h, ch) {
 }
 
 /* 마을 오브젝트 배치기 */
-/* CC0 리소스 마을 주민 (분위기용) */
-const VILLAGER_TILES = {
-  snow: [['ski', 70], ['ski', 71], ['ski', 82], ['ski', 83]],
-  default: [['dungeon', 85], ['dungeon', 98], ['dungeon', 99], ['dungeon', 100]]
-};
-function placeVillagers(id, g, objects, w, h, cx, cy) {
-  const list = VILLAGER_TILES[id === 'snow' ? 'snow' : 'default'];
-  const out = [];
-  const used = (x, y) => objects.some(o => inRect(x, y, o.x, o.y, o.w || 1, o.h || 1)) ||
-    NPCS.some(n => n.map === id && n.tx === x && n.ty === y);
-  let tries = 0;
-  while (out.length < 3 && tries < 60) {
-    const x = clamp(cx - 4 + Math.floor(hash(tries * 3 + 1, w) * 9), 1, w - 2);
-    const y = clamp(cy - 3 + Math.floor(hash(tries * 7 + 5, h) * 7), 1, h - 2);
-    tries++;
-    if (!g[y] || g[y][x] !== '.') continue;
-    if (used(x, y)) continue;
-    if (out.some(v => Math.abs(v.x - x) + Math.abs(v.y - y) < 2)) continue;
-    const t = list[(tries + out.length) % list.length];
-    out.push({ x, y, sheet: t[0], tile: t[1] });
-  }
-  return out;
-}
-
 /* 마을 소품 배치 (길가 등불 · 벤치 · 화분 · 표지판) */
 function scatterTownProps(id, g, objects, w, h, cx, cy) {
   const used = (x, y) => objects.some(o => inRect(x, y, o.x, o.y, o.w || 1, o.h || 1));
@@ -1783,6 +1852,25 @@ function townBuilder(id) {
     }
   };
   const house = (x, y, ww, hh, opts) => add(Object.assign({ t: 'house', x, y, w: ww, h: hh }, opts || {}), 'H');
+
+  /* v0.5: 여관 · 시련의 문 · 시작 보물상자 */
+  const extra = { inn: null, trial: null, starter: null };
+  const innTry = (x, y, ww, hh) => {
+    if (!canPlace(g, x, y, ww, hh)) return null;
+    markSolid(g, x, y, ww, hh, 'H');
+    const o = { t: 'inn', x, y, w: ww, h: hh };
+    objects.push(o);
+    return o;
+  };
+  const putObj = (t, x, y, ww, hh, ch) => {
+    if (!canPlace(g, x, y, ww, hh)) return null;
+    markSolid(g, x, y, ww, hh, ch || 'b');
+    const o = { t, x, y, w: ww, h: hh };
+    objects.push(o);
+    return o;
+  };
+  const station = (st, x, y) => { objects.push({ t: 'station', st, x, y }); };
+  const palm = (x, y) => { if (g[y] && g[y][x] === '.') put(g, x, y, 'T'); };
 
   /* ---- 마을별 기본 배치 ---- */
   if (id === 'capital') {
@@ -1957,6 +2045,94 @@ function townBuilder(id) {
     }
   }
 
+  /* ---------- v0.5 마을별 개성 · 시설 ---------- */
+  if (id === 'capital') {
+    /* 성문 앞 성벽 · 망루 */
+    for (let x = cx - 9; x <= cx + 9; x++) {
+      if (Math.abs(x - cx) <= 1) continue;
+      deco({ t: 'battlement', x, y: Math.max(2, cy - 4) });
+    }
+    /* 훈련장: 서쪽 광장 곁 울타리와 허수아비 */
+    deco({ t: 'fence', x: cx - 8, y: cy + 1, w: 3 });
+    station('dummy', cx - 8, cy + 3);
+    station('dummy', cx - 6, cy + 3);
+    deco({ t: 'bench', x: cx - 9, y: cy + 4 });
+    /* 시장 거리 등불 · 성문 아치 */
+    deco({ t: 'arch', x: cx - 1, y: h - 4 });
+    extra.inn = innTry(w - 9, cy + 1, 5, 3);
+    if (!extra.inn) extra.inn = innTry(2, cy + 6, 5, 3);
+  } else if (id === 'coast') {
+    /* 등대와 부두 · 그물 */
+    deco({ t: 'lighthouse', x: 2, y: 6 });
+    deco({ t: 'dock', x: cx - 1, y: cy + 1, w: 3 });
+    deco({ t: 'dock', x: cx - 1, y: cy + 3, w: 3 });
+    deco({ t: 'boat', x: cx + 2, y: h - 3, w: 2 });
+    deco({ t: 'boat', x: cx - 4, y: h - 4, w: 2 });
+    deco({ t: 'crate', x: cx + 4, y: cy + 3 });
+    deco({ t: 'barrel', x: cx - 5, y: cy + 3 });
+    palm(3, h - 7); palm(w - 4, h - 8); palm(cx + 5, 3);
+    extra.inn = innTry(w - 6, h - 8, 4, 3) || innTry(2, h - 8, 4, 3);
+  } else if (id === 'desert') {
+    /* 오아시스 · 야자수 · 천막 */
+    rectSet(g, 3, 9, 3, 2, '~');
+    palm(2, 8); palm(6, 8); palm(4, 12);
+    deco({ t: 'tent', x: cx - 7, y: h - 6, w: 3, h: 2 });
+    deco({ t: 'pot', x: cx + 5, y: cy + 3 });
+    station('kiln', cx + 6, cy - 2);
+    extra.inn = innTry(w - 7, h - 6, 4, 3) || innTry(15, 10, 4, 3);
+  } else if (id === 'canyon') {
+    /* 광산 입구 · 광석 더미 · 레일 */
+    deco({ t: 'oreRock', x: 3, y: 4 });
+    deco({ t: 'oreRock', x: w - 4, y: 6 });
+    deco({ t: 'oreRock', x: cx + 5, y: cy + 3 });
+    deco({ t: 'crate', x: cx - 3, y: 4 });
+    station('minecart', cx + 3, 3);
+    extra.inn = innTry(w - 7, h - 6, 4, 3) || innTry(2, h - 6, 4, 3);
+  } else if (id === 'snow') {
+    /* 설원 산장 · 눈사람 · 썰매장 */
+    station('snowman', cx + 2, cy + 3);
+    station('sled', cx - 4, cy + 3);
+    station('icehole', cx + 5, cy - 2);
+    deco({ t: 'ice', x: cx - 6, y: cy - 3 });
+    deco({ t: 'ice', x: cx + 6, y: cy + 3 });
+    palm(cx - 5, cy - 4);
+    extra.inn = innTry(w - 9, h - 8, 6, 4) || innTry(2, h - 8, 5, 3);
+  } else if (id === 'island') {
+    /* 항구 부두 · 등대 · 야자수 */
+    deco({ t: 'lighthouse', x: 2, y: 7 });
+    deco({ t: 'dock', x: cx - 1, y: h - 4, w: 3 });
+    deco({ t: 'boat', x: 1, y: h - 3, w: 2 });
+    deco({ t: 'totem', x: cx - 3, y: cy + 3 });
+    extra.inn = innTry(w - 7, 8, 4, 3) || innTry(2, h - 7, 4, 3);
+    palm(4, 5); palm(w - 4, 4); palm(cx + 4, cy - 2);
+  } else if (id === 'nomad') {
+    /* 양 울타리 · 토템 · 큰 모닥불 */
+    deco({ t: 'fence', x: 2, y: h - 6, w: 5 });
+    deco({ t: 'fence', x: 2, y: h - 3, w: 5 });
+    station('sheep', 3, h - 5);
+    station('sheep', 5, h - 4);
+    station('totem', cx - 3, cy - 2);
+    station('bonfire', cx, cy + 2);
+    extra.inn = innTry(w - 6, h - 5, 3, 2) || innTry(cx + 3, h - 5, 3, 2);
+  } else if (id === 'magic') {
+    deco({ t: 'arch', x: cx - 1, y: h - 4 });
+    deco({ t: 'crystal', x: cx - 6, y: cy + 2 });
+    extra.inn = innTry(w - 8, cy + 2, 4, 3) || innTry(2, h - 6, 4, 3);
+  } else {
+    /* 새벽숲: 세계수 곁 시련의 문 · 시작 보물상자 */
+    extra.trial = putObj('trialgate', cx - 4, 3, 2, 2, 'b');
+    extra.starter = putObj('starterchest', cx - 1, 11, 1, 1, 'b');
+    if (!extra.starter) extra.starter = putObj('starterchest', cx + 1, 11, 1, 1, 'b');
+    extra.inn = innTry(2, h - 5, 4, 3) || innTry(w - 6, h - 6, 4, 3);
+    deco({ t: 'arch', x: cx - 1, y: h - 3 });
+    deco({ t: 'flowerbed', x: cx - 6, y: cy + 2, w: 2 });
+    deco({ t: 'garden', x: cx + 4, y: cy + 2, w: 2, h: 2 });
+  }
+  if (!extra.inn) {
+    const h0 = objects.find(o => o.t === 'house');
+    if (h0) { h0.inn = true; extra.inn = h0; }
+  }
+
   scatterTownProps(id, g, objects, w, h, cx, cy);
 
   /* 나무 · 바위 장식 */
@@ -1992,15 +2168,15 @@ function townBuilder(id) {
   }
   if (id === 'island') {
     gates.s.to = { map: 'coast', tx: 0, ty: 0, dir: 'up', boat: true };
-    gates.n.to = { map: 'world', tx: 5, ty: 23, dir: 'up' };
+    gates.n.to = { map: 'world', tx: 5, ty: 32, dir: 'up' };
   }
 
-  const villagers = placeVillagers(id, g, objects, w, h, cx, cy);
   MAPS[id] = {
-    id, name: def.name, w, h, g, objects, gates, villagers,
+    id, name: def.name, w, h, g, objects, gates,
     theme: def.theme, bgm: def.bgm, outdoor: true,
     spawn: { tx: cx, ty: h - 2, dir: 'up' },
     worldTile: { x: wt.x, y: wt.y },
+    inn: extra.inn, trial: extra.trial, starter: extra.starter,
     tall: [], trees: []
   };
 }
@@ -2049,8 +2225,8 @@ function gateDirAt(map, tx, ty) {
     id: 'shelter', name: '숲속 쉼터', w, h, g, objects,
     theme: 'forest', bgm: 'shelter', outdoor: true,
     spawn: { tx: 6, ty: 10, dir: 'up' },
-    exit: { map: 'world', tx: 4, ty: 9, dir: 'down' },
-    worldTile: { x: 4, y: 8 },
+    exit: { map: 'world', tx: 4, ty: 13, dir: 'down' },
+    worldTile: { x: 4, y: 12 },
     tall: [], trees: []
   };
 })();
@@ -2100,8 +2276,8 @@ function gateDirAt(map, tx, ty) {
     id: 'volcano', name: '화산 제단', w, h, g, objects,
     theme: 'volcano', bgm: 'volcano', outdoor: false,
     spawn: { tx: 9, ty: h - 2, dir: 'up' },
-    exit: { map: 'world', tx: 7, ty: 25, dir: 'down' },
-    worldTile: { x: 7, y: 24 },
+    exit: { map: 'world', tx: 50, ty: 32, dir: 'down' },
+    worldTile: { x: 50, y: 33 },
     tall: [], trees: []
   };
 })();
@@ -2186,7 +2362,7 @@ function tileAt(x, y) {
 /* =========================================================
    13. 안개 지도
    ========================================================= */
-const FOG_W = 40, FOG_H = 26;
+const FOG_W = 56, FOG_H = 36;
 let fog = Array.from({ length: FOG_H }, () => new Array(FOG_W).fill(false));
 
 function revealFog(cx, cy, r) {
@@ -2282,7 +2458,7 @@ function giveItem(key) {
   return false;
 }
 function itemIsUsable(it) {
-  return !!(it.heal || it.st || it.mp || it.atk || it.def || it.spd || it.hp || it.book);
+  return !!(it.heal || it.st || it.mp || it.atk || it.def || it.spd || it.hp || it.food || it.book);
 }
 function applyItemEffect(it) {
   const parts = [];
@@ -2305,6 +2481,11 @@ function applyItemEffect(it) {
   if (it.def) { partner.def += it.def; parts.push('DEF +' + it.def); }
   if (it.spd) { partner.spd += it.spd; parts.push('SPD +' + it.spd); }
   if (it.hp) { partner.maxHp += it.hp; partner.hp += it.hp; parts.push('최대 HP +' + it.hp); }
+  if (it.food) {
+    const b = hunger;
+    hunger = Math.min(100, hunger + it.food);
+    parts.push('배고픔 +' + Math.round(hunger - b));
+  }
   updateHud();
   return parts.join(' · ');
 }
@@ -2329,6 +2510,11 @@ function totals() {
     if (s.maxSt) t.maxSt += s.maxSt;
     if (s.maxMp) t.maxMp += s.maxMp;
   }
+  /* 배고픔 디버프 */
+  const ht = hungerTier();
+  if (ht === 1) { t.atk = Math.max(1, t.atk - 2); t.spd = Math.max(1, t.spd - 1); }
+  else if (ht === 2) { t.atk = Math.max(1, t.atk - 4); t.spd = Math.max(1, t.spd - 3); }
+  t.hungerTier = ht;
   return t;
 }
 function clampVitals() {
@@ -2362,19 +2548,20 @@ function nearRoad(x, y, r) {
   for (let dy = -r; dy <= r; dy++) {
     for (let dx = -r; dx <= r; dx++) {
       const c = g[y + dy] && g[y + dy][x + dx];
-      if (c === ',' || '123456789sRV'.includes(c)) return true;
+      if (c === ',' || c === 'B' || '123456789sRV'.includes(c)) return true;
     }
   }
   return false;
 }
 function worldRegionOf(x, y) {
-  if (x >= 32 && y <= 5) return 'magic';
-  if (y <= 5) return 'snow';
-  if (x >= 31 && y <= 13) return 'canyon';
-  if (x <= 9 && y >= 22) return 'island';
-  if (x <= 10 && y >= 17) return 'coast';
-  if (y >= 19 && x >= 26) return 'desert';
-  if (x >= 17) return 'plains';
+  if (x >= 42 && y <= 8) return 'magic';
+  if (y <= 7) return 'snow';
+  if (x >= 40 && y >= 9 && y <= 21) return 'canyon';
+  if (x <= 9 && y >= 33) return 'island';
+  if (x <= 14 && y >= 26) return 'coast';
+  if (y >= 31 && x >= 46) return 'volcano';
+  if (y >= 23 && x >= 36) return 'desert';
+  if (x >= 20) return 'plains';
   return 'forest';
 }
 
@@ -2384,9 +2571,9 @@ function respawnFieldMarks(force) {
   fieldMarks.chests = [];
   const used = new Set();
   const key = (x, y) => x + ',' + y;
-  for (let i = 0; i < 200 && fieldMarks.chests.length < 7; i++) {
-    const x = 1 + Math.floor(hash(i * 3 + clock.day, 11) * 38);
-    const y = 1 + Math.floor(hash(i * 5 + 7, clock.day + 3) * 24);
+  for (let i = 0; i < 400 && fieldMarks.chests.length < 12; i++) {
+    const x = 1 + Math.floor(hash(i * 3 + clock.day, 11) * (FOG_W - 2));
+    const y = 1 + Math.floor(hash(i * 5 + 7, clock.day + 3) * (FOG_H - 2));
     if (!isWorldWalkable(x, y) || worldBusy(x, y) || used.has(key(x, y))) continue;
     if (!nearRoad(x, y, 2)) continue;         /* 길에서 떨어진 한적한 곳 */
     if (MAPS.world.g[y][x] === '^' || MAPS.world.g[y][x] === '~') continue;
@@ -2397,9 +2584,9 @@ function respawnFieldMarks(force) {
   fieldMarks.symbols = [];
   const shapes = ['tri', 'sq', 'cir'];
   let n = 0;
-  for (let i = 0; i < 300 && n < 14; i++) {
-    const x = 1 + Math.floor(hash(i * 7 + 3, clock.day + 5) * 38);
-    const y = 1 + Math.floor(hash(i * 11 + 5, clock.day + 9) * 24);
+  for (let i = 0; i < 600 && n < 22; i++) {
+    const x = 1 + Math.floor(hash(i * 7 + 3, clock.day + 5) * (FOG_W - 2));
+    const y = 1 + Math.floor(hash(i * 11 + 5, clock.day + 9) * (FOG_H - 2));
     if (!isWorldWalkable(x, y) || worldBusy(x, y) || used.has(key(x, y))) continue;
     if (!nearRoad(x, y, 1)) continue;
     if (nearRoad(x, y, 0)) continue;          /* 길 위는 피한다 */
@@ -2407,13 +2594,78 @@ function respawnFieldMarks(force) {
     fieldMarks.symbols.push({ x, y, shape: shapes[n % 3], gone: 0 });
     n++;
   }
+  /* v0.5 채집 · 채광 · 낚시 거점 */
+  respawnNodes();
+}
+
+/* =========================================================
+   15-b. 월드 채집 거점 (광맥 · 낚시터 · 약초밭)
+   ========================================================= */
+const NODE_DEFS = {
+  ore:  { name: '광맥', cue: 'pick', tool: 'tool_pick', label: '곡괭이로 캐기' },
+  fish: { name: '낚시터', cue: 'rod', tool: 'tool_rod', label: '낚싯대를 드리우기' },
+  herb: { name: '약초밭', cue: 'leaf', tool: null, label: '채집하기' }
+};
+function respawnNodes() {
+  fieldMarks.nodes = [];
+  const used = new Set();
+  const key = (x, y) => x + ',' + y;
+  const busy = (x, y) => used.has(key(x, y)) || worldBusy(x, y) || nearRoad(x, y, 0);
+  const nearTile = (x, y, chs, r) => {
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      const c = MAPS.world.g[y + dy] && MAPS.world.g[y + dy][x + dx];
+      if (c && chs.includes(c)) return true;
+    }
+    return false;
+  };
+  const putNode = (kind, x, y) => { used.add(key(x, y)); fieldMarks.nodes.push({ kind, x, y, gone: 0 }); };
+  /* 광맥: 산 · 바위 가까운 곳 */
+  let ore = 0;
+  for (let i = 0; i < 500 && ore < 10; i++) {
+    const x = 1 + Math.floor(hash(i * 13 + 5, clock.day + 17) * (FOG_W - 2));
+    const y = 1 + Math.floor(hash(i * 19 + 9, clock.day + 23) * (FOG_H - 2));
+    if (!isWorldWalkable(x, y) || busy(x, y)) continue;
+    if (!nearTile(x, y, '^o', 1)) continue;
+    putNode('ore', x, y); ore++;
+  }
+  /* 낚시터: 물가 땅 */
+  let fish = 0;
+  for (let i = 0; i < 600 && fish < 10; i++) {
+    const x = 1 + Math.floor(hash(i * 23 + 3, clock.day + 29) * (FOG_W - 2));
+    const y = 1 + Math.floor(hash(i * 29 + 7, clock.day + 31) * (FOG_H - 2));
+    if (!isWorldWalkable(x, y) || busy(x, y)) continue;
+    if (!nearTile(x, y, '~wB', 1)) continue;
+    putNode('fish', x, y); fish++;
+  }
+  /* 약초밭: 숲 · 초원 */
+  let herb = 0;
+  for (let i = 0; i < 600 && herb < 12; i++) {
+    const x = 1 + Math.floor(hash(i * 31 + 11, clock.day + 37) * (FOG_W - 2));
+    const y = 1 + Math.floor(hash(i * 37 + 13, clock.day + 41) * (FOG_H - 2));
+    if (!isWorldWalkable(x, y) || busy(x, y)) continue;
+    const rg = worldRegionOf(x, y);
+    if (rg !== 'forest' && rg !== 'plains') continue;
+    const c = MAPS.world.g[y][x];
+    if (c !== '.' && c !== 'T') continue;
+    putNode('herb', x, y); herb++;
+  }
+  /* 시작 마을 근처에 연습용 거점 보장 */
+  const base = TOWN_DEFS.town.world;
+  const near = [
+    ['herb', base.x + 2, base.y - 1], ['herb', base.x - 2, base.y + 2],
+    ['ore', base.x - 3, base.y - 3], ['fish', 16, 21]
+  ];
+  for (const [kind, x, y] of near) {
+    if (!isWorldWalkable(x, y) || used.has(key(x, y))) continue;
+    putNode(kind, x, y);
+  }
 }
 
 /* =========================================================
    16. 저장 · 불러오기
    ========================================================= */
-const SAVE_KEY = 'pixelTale.save.v4';
-const OLD_KEYS = ['pixelTale.save.v3', 'pixelTale2.save.v2'];
+const SAVE_KEY = 'pixelTale.save.v5';
+const OLD_KEYS = ['pixelTale.save.v4', 'pixelTale.save.v3', 'pixelTale2.save.v2'];
 let saveReady = false;
 let saveTimer = null;
 
@@ -2426,7 +2678,8 @@ function saveGame() {
   if (!saveReady) return;
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
-      v: 4, map: mapId, tx: player.tx, ty: player.ty, dir: player.dir,
+      v: 5, map: mapId, tx: player.tx, ty: player.ty, dir: player.dir,
+      hunger,
       returned, stage, gold, day: clock.day, tick: clock.tick,
       lv: partner.lv, hp: partner.hp, maxHp: partner.maxHp,
       st: partner.st, maxSt: partner.maxSt, mp: partner.mp, maxMp: partner.maxMp,
@@ -2512,11 +2765,12 @@ function applySave(d, legacy) {
     if (d.codex.shapes) Object.assign(codex.shapes, d.codex.shapes);
   }
   if (d.nomad) {
-    nomadCamp.x = clamp(d.nomad.x || nomadCamp.x, 17, 31);
-    nomadCamp.y = clamp(d.nomad.y || nomadCamp.y, 7, 16);
+    nomadCamp.x = clamp(d.nomad.x || nomadCamp.x, 22, 35);
+    nomadCamp.y = clamp(d.nomad.y || nomadCamp.y, 9, 20);
     nomadCamp.timer = d.nomad.timer || 0;
   }
   (d.towns || []).forEach(t => visitedTowns.add(t));
+  hunger = d.hunger == null ? 100 : clamp(d.hunger, 0, 100);
   fogFromSave(d.fog);
   clampVitals();
 }
@@ -2567,41 +2821,10 @@ function resetSave() {
 const bgCache = {};
 const waterTiles = {};
 
-/* =========================================================
-   CC0 오픈소스 도트 리소스 (Kenney Tiny Town · Tiny Ski · Tiny Dungeon)
-   전부 CC0 1.0. rpg/assets/ 에 저장해 두고 직접 그린다(외부 링크 없음).
-   ========================================================= */
-const ATLAS = {
-  town: { src: 'assets/kenney-tinytown.png' },
-  ski: { src: 'assets/kenney-tinyski.png' },
-  dungeon: { src: 'assets/kenney-tinydungeon.png' }
-};
-const atlasImg = {};
-let atlasTried = false;
-function loadAtlas(cb) {
-  if (atlasTried) { cb(); return; }
-  atlasTried = true;
-  const keys = Object.keys(ATLAS);
-  let left = keys.length;
-  let finished = false;
-  const finish = () => { if (!finished) { finished = true; cb(); } };
-  setTimeout(finish, 2600);            /* 로딩 실패해도 게임은 시작 */
-  keys.forEach(k => {
-    const img = new Image();
-    img.onload = () => { atlasImg[k] = img; if (--left <= 0) finish(); };
-    img.onerror = () => { if (--left <= 0) finish(); };
-    img.src = ATLAS[k].src;
-  });
-}
-function drawAtlas(g, k, idx, dx, dy, scale) {
-  const img = atlasImg[k];
-  if (!img) return false;
-  scale = scale || 1;
-  const c = idx % 12, r = Math.floor(idx / 12);
-  g.drawImage(img, c * 16, r * 16, 16, 16,
-    Math.round(dx), Math.round(dy), Math.round(16 * scale), Math.round(16 * scale));
-  return true;
-}
+/* v0.5: 외부 오픈소스 리소스를 걷어내고 직접 그린 도트만 사용한다.
+   drawAtlas는 예전 호출부를 안전하게 비켜 가는 자리표시자. */
+function drawAtlas() { return false; }
+function loadAtlas(cb) { cb(); }
 
 /* ---------- v0.4 신규 지형 ---------- */
 function snowGround(g, sx, sy, P, x, y) {
@@ -3496,6 +3719,112 @@ function drawLighthouse(g, o) {
   g.globalAlpha = 1;
 }
 
+/* ---------- v0.5 마을 시설 ---------- */
+function drawInn(g, o, pal) {
+  drawHouse(g, o, pal);
+  const x = o.x * T, y = o.y * T, w = (o.w || 4) * T, h = (o.h || 3) * T;
+  /* 처마 밑 차양 */
+  R(g, x + 2, y + h - 26, w - 4, 5, '#b8433a');
+  R(g, x + 2, y + h - 26, w - 4, 1, '#d9654a');
+  for (let i = 0; i < (w - 6) / 6; i++) R(g, x + 4 + i * 6, y + h - 21, 4, 2, '#f2e2c0');
+  /* 매달린 간판 (침대 그림) */
+  const sx = x + Math.round(w / 2) - 8, sy = y + h - 22;
+  R(g, sx, sy, 17, 12, '#8a5a33');
+  R(g, sx + 2, sy + 2, 13, 8, '#f8ecd0');
+  R(g, sx + 3, sy + 8, 11, 1, '#8a5a33');
+  R(g, sx + 3, sy + 5, 4, 3, '#e8e2d0');
+  R(g, sx + 7, sy + 6, 7, 2, '#4f93d6');
+  R(g, sx + 3, sy + 3, 2, 2, '#d9553f');
+  /* 따뜻한 창문 빛 */
+  g.globalAlpha = 0.25;
+  R(g, x + 4, y + h - 18, w - 8, 6, '#ffd08a');
+  g.globalAlpha = 1;
+}
+
+function drawTrialGate(g, o) {
+  const x = o.x * T, y = o.y * T, w = (o.w || 2) * T, h = (o.h || 2) * T;
+  /* 뿌리로 얽힌 고대 석문 */
+  R(g, x - 2, y + h - 4, w + 4, 4, 'rgba(0,0,0,0.25)');
+  R(g, x + 1, y + 2, 5, h - 2, '#9aa1a9');
+  R(g, x + w - 6, y + 2, 5, h - 2, '#9aa1a9');
+  R(g, x + 1, y + 2, 5, 2, '#c6cdd4');
+  R(g, x + w - 6, y + 2, 5, 2, '#c6cdd4');
+  R(g, x + 1, y, w - 2, 5, '#818891');
+  R(g, x + 1, y, w - 2, 2, '#bcc3ca');
+  /* 어두운 입구 */
+  R(g, x + 6, y + 6, w - 12, h - 8, '#141a20');
+  R(g, x + 8, y + 8, w - 16, h - 12, '#0b0f14');
+  /* 타고 오른 뿌리 */
+  R(g, x - 1, y + h - 12, 3, 3, '#5a7a3a');
+  R(g, x - 1, y + h - 18, 2, 6, '#4a6b30');
+  R(g, x + w - 2, y + h - 10, 3, 3, '#5a7a3a');
+  R(g, x + w - 1, y + h - 20, 2, 8, '#4a6b30');
+  /* 룬빛 */
+  R(g, x + 2, y + 4, 1, 2, '#8fe6b0');
+  R(g, x + w - 3, y + 4, 1, 2, '#8fe6b0');
+  g.globalAlpha = 0.22;
+  R(g, x + 3, y + 5, w - 6, h - 6, '#8fe6b0');
+  g.globalAlpha = 1;
+}
+
+function drawStarterChest(g, o, p, t) {
+  const x = o.x * T, y = o.y * T;
+  if (flags.starterChest) {
+    R(g, x + 1, y + 8, 14, 6, '#8a5a33');
+    R(g, x + 1, y + 8, 14, 1, '#c98a4a');
+    R(g, x + 2, y + 4, 12, 5, '#6b4322');
+    R(g, x + 3, y + 5, 10, 3, '#3f2a18');
+    return;
+  }
+  R(g, x + 1, y + 3, 14, 11, '#8a5a33');
+  R(g, x + 1, y + 3, 14, 3, '#c98a4a');
+  R(g, x + 1, y + 9, 14, 1, '#f2c14e');
+  R(g, x + 6, y + 8, 4, 4, '#f2c14e');
+  R(g, x + 7, y + 9, 2, 2, '#6b4322');
+  const tw = Math.sin((t || 0) * 2.4) * 0.5 + 0.5;
+  g.globalAlpha = 0.35 + tw * 0.5;
+  R(g, x + 12, y, 1, 3, '#fff6c8');
+  R(g, x + 11, y + 1, 3, 1, '#fff6c8');
+  g.globalAlpha = 1;
+}
+
+function drawArch(g, o) {
+  const x = o.x * T, y = o.y * T;
+  R(g, x, y + 2, 4, 14, '#b9b2a0');
+  R(g, x + 12, y + 2, 4, 14, '#b9b2a0');
+  R(g, x, y + 2, 4, 2, '#d6cfbc');
+  R(g, x + 12, y + 2, 4, 2, '#d6cfbc');
+  R(g, x, y - 4, 16, 7, '#a8a08c');
+  R(g, x, y - 4, 16, 2, '#cfc7b2');
+  R(g, x + 2, y - 6, 3, 3, '#b9b2a0');
+  R(g, x + 7, y - 7, 3, 4, '#b9b2a0');
+  R(g, x + 12, y - 6, 3, 3, '#b9b2a0');
+  R(g, x + 6, y + 2, 4, 3, '#8a7a5a');
+}
+
+function drawBattlement(g, o) {
+  const x = o.x * T, y = o.y * T;
+  R(g, x, y + 6, 16, 10, '#d8d0bc');
+  R(g, x, y + 6, 16, 1, '#efe8d4');
+  R(g, x, y + 15, 16, 1, '#b0a68e');
+  R(g, x + 2, y + 3, 4, 4, '#d8d0bc');
+  R(g, x + 9, y + 3, 4, 4, '#d8d0bc');
+  R(g, x + 2, y + 3, 4, 1, '#efe8d4');
+  R(g, x + 9, y + 3, 4, 1, '#efe8d4');
+  R(g, x + 6, y + 9, 3, 4, '#3a3a42');
+}
+
+function drawOreRock(g, o) {
+  const x = o.x * T, y = o.y * T;
+  R(g, x + 2, y + 6, 12, 8, '#7d7567');
+  R(g, x + 3, y + 5, 9, 3, '#948c7e');
+  R(g, x + 2, y + 12, 12, 2, '#5f5a50');
+  R(g, x + 5, y + 8, 2, 2, '#c9d4de');
+  R(g, x + 9, y + 9, 2, 1, '#9be3ff');
+  R(g, x + 4, y + 10, 1, 2, '#e8f4ff');
+  R(g, x + 10, y + 6, 2, 2, '#f2c14e');
+}
+
 function drawTotem(g, o) {
   const x = o.x * T, y = o.y * T;
   R(g, x + 5, y + 2, 6, 14, '#a5763f');
@@ -3876,7 +4205,10 @@ const OBJ_DRAWERS = {
   ice: (g, o) => drawIce(g, o), garden: (g, o) => drawGarden(g, o),
   flowerbed: (g, o) => drawFlowerBed(g, o), lighthouse: (g, o) => drawLighthouse(g, o),
   totem: (g, o) => drawTotem(g, o), sheep: (g, o) => drawSheep(g, o),
-  dragonperch: (g, o) => drawDragonPerch(g, o)
+  dragonperch: (g, o) => drawDragonPerch(g, o),
+  inn: (g, o, p) => drawInn(g, o, p), trialgate: (g, o) => drawTrialGate(g, o),
+  starterchest: drawStarterChest, arch: (g, o) => drawArch(g, o),
+  battlement: (g, o) => drawBattlement(g, o), oreRock: (g, o) => drawOreRock(g, o)
 };
 
 function drawObject(g, o, P, t) {
@@ -4014,7 +4346,6 @@ function buildBg(id) {
   }
 
   paintThemeDecor(g, map, P);
-  paintAtlasDecor(g, map, P);
   paintTownGrowth(g, P, map);
 
   waterTiles[id] = waters;
@@ -4064,7 +4395,14 @@ function drawTall(map, e, t) {
     ctx.globalAlpha = 1;
     return;
   }
-  if (o.t === 'station') { drawStation(ctx, o, t); return; }
+  if (o.t === 'station') {
+    if (o.npc) {
+      const n = NPCS.find(x => x.id === o.npc && x.map === mapId);
+      if (n && !npcUnlocked(n)) return;
+    }
+    drawStation(ctx, o, t);
+    return;
+  }
   const s = objectSprite(map, o, pal(map));
   ctx.drawImage(s.c, Math.round(s.ox), Math.round(s.oy));
 }
@@ -4194,50 +4532,6 @@ function paintThemeDecor(g, map, P) {
 }
 
 /* CC0 리소스(작은 소품)를 지형에 흩뿌린다 */
-function paintAtlasDecor(g, map, P) {
-  if (!atlasImg.town && !atlasImg.ski && !atlasImg.dungeon) return;
-  const r = (x, y) => hash(x * 31 + 7, y * 17 + map.id.length);
-  for (let y = 1; y < map.h - 1; y++) {
-    for (let x = 1; x < map.w - 1; x++) {
-      const ch = map.g[y][x];
-      if (ch !== '.' && ch !== 'n' && ch !== 'i' && ch !== 'p') continue;
-      const h = r(x, y);
-      if (h < 0.945) continue;
-      const sx = x * T, sy = y * T;
-      const pick2 = Math.floor(h * 1000) % 4;
-      if (map.theme === 'forest') {
-        if (pick2 === 0) drawAtlas(g, 'town', 6, sx + 1, sy + 2);
-        else if (pick2 === 1) drawAtlas(g, 'town', 29, sx + 2, sy + 3);
-        else if (pick2 === 2) drawAtlas(g, 'town', 22, sx + 1, sy + 3);
-        else drawAtlas(g, 'town', 28, sx + 2, sy + 3);
-      } else if (map.theme === 'snow') {
-        if (pick2 === 0) drawAtlas(g, 'ski', 58, sx + 1, sy + 2);
-        else if (pick2 === 1) drawAtlas(g, 'ski', 81, sx + 1, sy + 3);
-        else if (pick2 === 2) drawAtlas(g, 'ski', 59, sx + 1, sy + 3);
-        else drawAtlas(g, 'town', 6, sx + 1, sy + 2);
-      } else if (map.theme === 'desert') {
-        if (pick2 === 0) drawAtlas(g, 'town', 33, sx + 1, sy + 1);
-        else if (pick2 === 1) drawAtlas(g, 'town', 10, sx + 2, sy + 2);
-        else drawAtlas(g, 'town', 21, sx + 1, sy + 4);
-      } else if (map.theme === 'island') {
-        if (pick2 === 0) drawAtlas(g, 'town', 29, sx + 2, sy + 3);
-        else if (pick2 === 1) drawAtlas(g, 'town', 28, sx + 2, sy + 3);
-        else drawAtlas(g, 'town', 22, sx + 1, sy + 3);
-      } else if (map.theme === 'plains') {
-        if (pick2 === 0) drawAtlas(g, 'town', 28, sx + 2, sy + 3);
-        else if (pick2 === 1) drawAtlas(g, 'town', 6, sx + 1, sy + 2);
-        else drawAtlas(g, 'town', 29, sx + 2, sy + 3);
-      } else if (map.theme === 'canyon') {
-        if (pick2 === 0) drawAtlas(g, 'dungeon', 25, sx, sy + 2);
-        else if (pick2 === 1) drawAtlas(g, 'town', 33, sx + 1, sy + 1);
-      } else if (map.theme === 'volcano') {
-        if (pick2 === 0) drawAtlas(g, 'dungeon', 123, sx + 1, sy + 2);
-        else if (pick2 === 1) drawAtlas(g, 'dungeon', 59, sx, sy + 2);
-      }
-    }
-  }
-}
-
 function drawCampfireBase(g, o) {
   const x = o.x * T, y = o.y * T;
   for (let i = 0; i < 6; i++) {
@@ -4981,6 +5275,47 @@ function drawSnowfall(t) {
   }
 }
 
+/* v0.5 채집 거점 */
+function drawNode(n, t) {
+  const x = n.x * T, y = n.y * T;
+  if (n.kind === 'ore') {
+    ctx.globalAlpha = 0.25;
+    R(ctx, x + 2, y + 13, 12, 2, '#000');
+    ctx.globalAlpha = 1;
+    R(ctx, x + 2, y + 6, 12, 8, '#7d7567');
+    R(ctx, x + 3, y + 5, 9, 3, '#9c9486');
+    R(ctx, x + 2, y + 12, 12, 2, '#5f5a50');
+    R(ctx, x + 5, y + 8, 2, 2, '#c9d4de');
+    R(ctx, x + 9, y + 9, 2, 1, '#9be3ff');
+    R(ctx, x + 10, y + 7, 2, 2, '#f2c14e');
+    const sp = 0.5 + 0.5 * Math.sin(t * 3 + n.x);
+    ctx.globalAlpha = 0.3 + sp * 0.5;
+    R(ctx, x + 12, y + 3, 1, 3, '#fff6c8');
+    R(ctx, x + 11, y + 4, 3, 1, '#fff6c8');
+    ctx.globalAlpha = 1;
+    return;
+  }
+  if (n.kind === 'fish') {
+    const ph = Math.sin(t * 2 + n.x) * 1.5;
+    ctx.globalAlpha = 0.55;
+    R(ctx, x + 2, y + 9, 6, 1, '#dff4ff');
+    R(ctx, x + 9, y + 11, 5, 1, '#dff4ff');
+    ctx.globalAlpha = 1;
+    R(ctx, x + 5, y + 7, 1, 4, '#8a5a33');
+    R(ctx, x + 5, y + 6 + ph, 3, 3, '#e04a3a');
+    R(ctx, x + 6, y + 7 + ph, 1, 1, '#fff2d6');
+    return;
+  }
+  /* herb */
+  R(ctx, x + 4, y + 9, 8, 4, '#4c9553');
+  R(ctx, x + 3, y + 6, 4, 5, '#5fae5b');
+  R(ctx, x + 8, y + 5, 4, 5, '#5fae5b');
+  R(ctx, x + 6, y + 3, 3, 4, '#74c26a');
+  R(ctx, x + 4, y + 6, 1, 1, '#e8697a');
+  R(ctx, x + 9, y + 5, 1, 1, '#e8697a');
+  R(ctx, x + 6, y + 2, 1, 1, '#f6c94e');
+}
+
 /* 보물상자 표식 */
 function drawChestMark(ch, t) {
   const x = ch.x * T, y = ch.y * T;
@@ -5060,16 +5395,6 @@ function drawField(t) {
     if (!inView(n.tx, n.ty, 32)) return;
     ents.push({ depth: n.ty * T + T, draw: () => drawNpcWorld(n, t) });
   });
-  (MAPS[mapId].villagers || []).forEach((v, i) => {
-    if (!inView(v.x, v.y, 32)) return;
-    ents.push({
-      depth: v.y * T + T,
-      draw: () => {
-        const bob = Math.round(Math.sin(t * 1.6 + i) * 0.8);
-        drawAtlas(ctx, v.sheet, v.tile, v.x * T, v.y * T + 1 + bob);
-      }
-    });
-  });
   if (map.world) {
     fieldMarks.chests.forEach(c => {
       if (c.open || !inView(c.x, c.y, 32)) return;
@@ -5078,6 +5403,10 @@ function drawField(t) {
     fieldMarks.symbols.forEach(s => {
       if (s.gone > 0 || !inView(s.x, s.y, 32)) return;
       ents.push({ depth: s.y * T + T - 3, draw: () => drawSymbolMark(s, t) });
+    });
+    (fieldMarks.nodes || []).forEach(n => {
+      if (n.gone || !inView(n.x, n.y, 32)) return;
+      ents.push({ depth: n.y * T + T - 2, draw: () => drawNode(n, t) });
     });
   }
   followers.forEach((f, i) => {
@@ -5097,6 +5426,7 @@ function drawField(t) {
   drawPetals(t);
   drawFireflies(t);
   drawSnowfall(t);
+  drawInteractCues(t);
 
   /* 시간 색조 */
   const ph = phaseIndex();
@@ -5772,6 +6102,11 @@ function showToast(text, ms) {
 
 function updateHud() {
   const t = totals();
+  const sig = [partner.lv, Math.ceil(partner.hp), t.maxHp, Math.round(partner.st), Math.round(partner.mp),
+    gold, clock.day, phaseNow(), returned,
+    Object.keys(quests.active).length, Math.round(hunger)].join('|');
+  if (sig === updateHud._sig) return;
+  updateHud._sig = sig;
   $('hudLv').textContent = 'Lv.' + partner.lv;
   $('hudName').textContent = partner.name;
   $('hudHpBar').style.width = clamp(partner.hp / t.maxHp * 100, 0, 100) + '%';
@@ -5789,7 +6124,16 @@ function updateHud() {
     $('hudQuest').textContent = qn ? '📜 ' + qn : '';
     $('hudQuest').style.display = qn ? '' : 'none';
   }
-  if ($('qbtns')) $('qbtns').hidden = mode !== 'field';
+  /* 배고픔 게이지 */
+  const fb = $('hudFoodBar'), ft = $('hudFoodTxt');
+  if (fb && ft) {
+    const ht = hungerTier();
+    fb.firstElementChild.style.width = clamp(hunger, 0, 100) + '%';
+    fb.classList.toggle('low', ht === 1);
+    fb.classList.toggle('empty', ht === 2);
+    ft.textContent = (ht === 2 ? '🍖 0!' : '🍖 ' + Math.round(hunger));
+    ft.classList.toggle('low', ht >= 1);
+  }
 }
 
 function showConfirm(text, cb) {
@@ -6008,7 +6352,9 @@ function renderMenuBody() {
       ['세계수', STAGES[stage].name + ' (정령 ' + returned + '마리)'],
       ['마을 크기', ['작은 마을', '자란 마을', '큰 마을'][townGrowthTier()]],
       ['축복', 'ATK +' + blessBonus.atk + ' · DEF +' + blessBonus.def + ' · SPD +' + blessBonus.spd + ' · HP +' + blessBonus.hp],
-      ['기록', '전투 ' + stats.wins + '승 · 상자 ' + stats.chests + ' · 퀘스트 ' + stats.quests + ' · 탐험 ' + fogPercent() + '%'],
+      ['배고픔', (hungerTier() === 2 ? '바닥! ATK·SPD 크게 감소' : hungerTier() === 1 ? '배고픔 · ATK·SPD 감소' : '든든함') + ' (' + Math.round(hunger) + '/100)'],
+      ['도구', (hasTool('tool_pick') ? '곡괭이 ✓ ' : '곡괭이 ✗ ') + (hasTool('tool_rod') ? '낚싯대 ✓' : '낚싯대 ✗')],
+      ['기록', '전투 ' + stats.wins + '승 · 상자 ' + stats.chests + ' · 채집 ' + (stats.gathered || 0) + ' · 퀘스트 ' + stats.quests + ' · 탐험 ' + fogPercent() + '%'],
       ['날짜', clock.day + '일째 ' + phaseNow() + ' (하루 ' + DAY_TICKS + '걸음)']
     ];
     rows.forEach(([k, v]) => {
@@ -6017,6 +6363,18 @@ function renderMenuBody() {
       d.innerHTML = '<b>' + k + '</b><span>' + v + '</span>';
       body.appendChild(d);
     });
+    const srow = document.createElement('div');
+    srow.className = 'mnrow';
+    const sb = document.createElement('button');
+    const hereInn = MAPS[mapId] && MAPS[mapId].inn;
+    sb.textContent = hereInn ? '🛌 여관에서 잠자기' : (mapId === 'world' ? '⛺ 밤에 야영하기' : '🛌 잠자기');
+    sb.onclick = () => { closeMenu(); setTimeout(sleepAction, 60); };
+    srow.appendChild(sb);
+    const eb = document.createElement('button');
+    eb.textContent = '🍖 음식은 가방에서';
+    eb.onclick = () => { closeMenu(); setTimeout(openBag, 60); };
+    srow.appendChild(eb);
+    body.appendChild(srow);
     return;
   }
   if (menuTab === 'skill') {
@@ -6191,13 +6549,17 @@ function questBoard(townId) {
       label = '📜 ' + q.title + ' — 보고하기';
       cost = '보상 받기';
       fn = () => {
+        const before = npcSetNow();
         const parts = questReward(q);
         quests.done[q.id] = true;
         delete quests.active[q.id];
         AudioSys.sfx('bless');
+        const arrivals = announceArrivals(before);
+        knownNpcsNow = npcSetNow();
         openDialog({
           name: '게시판',
-          pages: ['의뢰를 완료했습니다!\n' + (parts || '보상') + '을(를) 받았습니다.'],
+          pages: ['의뢰를 완료했습니다!\n' + (parts || '보상') + '을(를) 받았습니다.']
+            .concat(arrivals ? ['주변 소문이 퍼졌다. 새 이웃이 마을에 이사 왔다 — ' + arrivals + '.\n마을을 둘러보면 만날 수 있다.'] : []),
           choices: [{ label: '다른 의뢰 보기', fn: () => questBoard(townId) }, { label: '닫기', fn: closeDialog }]
         });
       };
@@ -6259,8 +6621,10 @@ function talkTo(npc) {
         pages: [
           '어서 와요, 모찌. 세계수가 힘을 잃어서 마을이 잿빛이 됐어요.',
           '숲 너머의 사물 몬스터를 쓰러뜨리면 가끔 정령이 나와요. 그 정령을 세계수로 돌려보내면 나무도 마을도 조금씩 자라요.',
-          '정령을 2마리, 5마리, 9마리 돌려보낼 때마다 마을의 담장이 넓어지고 새 건물이 들어선답니다.',
-          '지도는 메뉴에서 열 수 있어요. 걸어간 곳만 지도에 밝혀져요.'
+          '남쪽 길가의 여행자 보물상자에 곡괭이와 낚싯대가 있어요. 들판의 광맥·낚시터·약초밭을 찾아 써 보세요.',
+          '배가 고프면 힘이 빠져요. 하루에 한 끼는 꼭 챙기고, 밤에는 여관에서 묵거나 들판에서 야영하세요. (야영은 기습을 조심!)',
+          '처음엔 아는 사람이 별로 없어요. 게시판 의뢰를 마치면 새 이웃이 마을로 이사 온답니다.',
+          'SELECT는 지도, START는 메뉴예요. 걸어간 곳만 지도에 밝혀져요.'
         ],
         choices: [
           {
@@ -6268,14 +6632,15 @@ function talkTo(npc) {
             fn: () => {
               if (!flags.guideGift) {
                 flags.guideGift = true;
-                giveItem('potion'); giveItem('potion');
-                showToast('회복약 2개를 받았다');
+                giveItem('potion'); giveItem('potion'); giveItem('nomad_bread');
+                showToast('회복약 2개와 빵을 받았다');
                 AudioSys.sfx('bless');
               }
               openDialog({
                 name,
                 pages: ['마을 사람들에게 말을 걸면 재료로 물건을 만들어 줘요.',
-                  '게시판에서 의뢰를 받으면 골드와 아이템을 받을 수 있어요.'],
+                  '게시판에서 의뢰를 받으면 골드와 아이템을 받을 수 있어요.',
+                  '배고플 때는 가방의 음식을 사용하면 돼요. 들판에서 채집한 열매도 좋아요.'],
                 choices: [{ label: '고마워요', fn: closeDialog }]
               });
             }
@@ -6291,6 +6656,10 @@ function talkTo(npc) {
           { label: '그만두기', fn: closeDialog }
         ]
       });
+      break;
+
+    case 'innkeep':
+      innRestDialog();
       break;
 
     case 'girl':
@@ -6903,7 +7272,7 @@ function bagUse() {
     bagMsg = it.material ? '조합 재료예요. 제작자에게 가져가 보세요.' : '지금은 쓸 수 없어요.';
     renderBag(); return;
   }
-  const onlyHeal = it.heal && !it.atk && !it.def && !it.spd && !it.hp && !it.st && !it.mp;
+  const onlyHeal = it.heal && !it.food && !it.atk && !it.def && !it.spd && !it.hp && !it.st && !it.mp;
   if (onlyHeal && partner.hp >= totals().maxHp) { bagMsg = 'HP가 가득 차 있어요.'; renderBag(); return; }
   if (held) held = null; else inv.splice(selectedItemIndex(), 1);
   const msg = applyItemEffect(it);
@@ -7671,7 +8040,7 @@ function enterDungeon() {
   AudioSys.setScene('dungeon');
   dungeonLog('잊혀진 고대유적에 들어섰다.', 'hi');
   dungeonLog('주사위를 굴려 한 줄 발판을 밟아라. 마지막 발판에 수호자가 있다.');
-  revealFog(13, 7, 4);
+  if (mapId === 'world') revealFog(player.tx, player.ty, 4);
   updateHud();
 }
 
@@ -7795,7 +8164,7 @@ function onBossWin() {
     dungeonLog('수호자를 물리쳤다! ' + won(bonus) + '를 얻고 아래층으로 내려간다.', 'good');
     buildFloor(dungeon.floor + 1);
     dungeonLog('── ' + dungeon.floor + '층 ──', 'hi');
-    revealFog(13, 7, 4);
+    if (mapId === 'world') revealFog(player.tx, player.ty, 4);
     updateHud();
   } else {
     flags.ruinCleared = true;
@@ -7836,6 +8205,405 @@ function reallyLeaveDungeon() {
   AudioSys.setScene(sceneForMap());
   updateHud();
   scheduleSave();
+}
+
+/* =========================================================
+   23-b. v0.5 생존 · 채집 · 잠 · 안내
+   ========================================================= */
+function hungerDecay(n) {
+  const before = hungerTier();
+  hunger = Math.max(0, hunger - n);
+  const after = hungerTier();
+  if (after > before) {
+    if (after === 2) showToast('배가 몹시 고프다! ATK -4 · SPD -3 (음식을 먹자)', 2800);
+    else showToast('배고파지기 시작했다. 음식을 먹어야 한다 (메뉴 → 상태)', 2600);
+    AudioSys.sfx('ui');
+  }
+}
+
+function hasTool(key) {
+  return equip.tool === key || bagCount(key) > 0;
+}
+function nodeAt(x, y) {
+  return (fieldMarks.nodes || []).find(n => n.x === x && n.y === y && !n.gone);
+}
+
+function gatherNode(node) {
+  const def = NODE_DEFS[node.kind];
+  if (!def) return;
+  if (def.tool && !hasTool(def.tool)) {
+    AudioSys.sfx('ui');
+    openDialog({
+      name: def.name,
+      pages: [def.tool === 'tool_pick'
+        ? '단단한 광맥이다. 곡괭이 없이는 캐낼 수 없겠다.\n(가방에 곡괭이가 있어야 한다)'
+        : '물고기가 노니는 자리다. 낚싯대가 있어야 낚을 수 있겠다.\n(가방에 낚싯대가 있어야 한다)'],
+      choices: [{ label: '알겠다', fn: closeDialog }]
+    });
+    return;
+  }
+  let key = null, extra = null;
+  if (node.kind === 'ore') {
+    if (Math.random() < 0.16) key = 'gem';
+    else if (Math.random() < 0.22) key = 'flint';
+    else key = 'ore';
+    if (Math.random() < 0.2) extra = 'ore';
+  } else if (node.kind === 'fish') {
+    key = Math.random() < 0.14 ? 'smoked_fish' : 'fish';
+    if (Math.random() < 0.18) extra = 'sea_salt';
+  } else {
+    key = pick(['berry', 'berry', 'mushroom', 'root', 'herb_tea']);
+  }
+  node.gone = clock.day;
+  giveItem(key);
+  if (extra) giveItem(extra);
+  hungerDecay(0.4);
+  AudioSys.sfx('craft');
+  const nm = ITEMS[key].name;
+  showToast(def.name + ' — ' + nm + josa(nm, '을', '를') + ' 얻었다' + (extra ? ' · ' + ITEMS[extra].name : ''), 2200);
+  stats.gathered = (stats.gathered || 0) + 1;
+  updateHud();
+  scheduleSave();
+}
+
+/* ---------- 잠 (여관 · 야영) ---------- */
+function sleepAction() {
+  if (mode !== 'field' || trans.active) return;
+  const m = MAPS[mapId];
+  if (m && m.inn) { innRestDialog(); return; }
+  if (mapId === 'world') { campDialog(); return; }
+  showToast('여기에는 잠잘 곳이 없다. 마을 여관이나 들판에서 잠들 수 있다');
+}
+
+function innRestDialog() {
+  const town = MAPS[mapId];
+  const cost = 20;
+  AudioSys.sfx('ui');
+  openDialog({
+    name: town.inn && town.inn.t === 'inn' ? '여관' : '여관',
+    pages: ['따뜻한 방이 있다. 하룻밤 묵으면 HP·ST·MP가 모두 회복되고, 기습당할 걱정도 없다.',
+      '숙박비 ' + cost + 'G (가지고 있는 골드 ' + won(gold) + ')'],
+    choices: [
+      { label: cost + 'G 내고 묵기', fn: () => { closeDialog(); restAtInn(cost); } },
+      { label: '그냥 나가기', fn: closeDialog }
+    ]
+  });
+}
+
+function restAtInn(cost) {
+  const pay = Math.min(cost, gold);
+  gold -= pay;
+  const t = totals();
+  partner.hp = t.maxHp;
+  partner.st = t.maxSt;
+  partner.mp = t.maxMp;
+  hunger = Math.max(0, hunger - 8);
+  stats.sleeps = (stats.sleeps || 0) + 1;
+  clock.day++;
+  clock.tick = 0;
+  onNewDay();
+  updateHud();
+  scheduleSave();
+  AudioSys.sfx('bless');
+  openDialog({
+    name: '여관',
+    pages: ['푹 잤다. HP·ST·MP가 가득 찼다.' + (pay ? ' 숙박비 ' + won(pay) + '을 냈다.' : ' 여관지기가 오늘은 그냥 재워 주었다.'),
+      clock.day + '일째 아침. 오늘도 한 끼는 챙겨 먹자.'],
+    choices: [{ label: '일어난다', fn: closeDialog }]
+  });
+}
+
+function campDialog() {
+  if (phaseIndex() !== 3) {
+    showToast('밤이 되어야 들판에서 잠들 수 있다 (지금은 ' + phaseNow() + ')');
+    AudioSys.sfx('ui');
+    return;
+  }
+  openDialog({
+    name: '야영',
+    pages: ['들판에 불을 피우고 하룻밤을 보낸다.',
+      '여관보다 회복이 적고, 밤이라 몬스터의 기습을 받을 수 있다.'],
+    choices: [
+      { label: '잠든다 (기습 위험)', fn: () => { closeDialog(); campSleep(); } },
+      { label: '그만두기', fn: closeDialog }
+    ]
+  });
+}
+
+function campSleep() {
+  const t = totals();
+  partner.hp = Math.min(t.maxHp, partner.hp + t.maxHp * 0.45);
+  partner.st = Math.min(t.maxSt, partner.st + t.maxSt * 0.6);
+  partner.mp = Math.min(t.maxMp, partner.mp + t.maxMp * 0.5);
+  hunger = Math.max(0, hunger - 12);
+  stats.sleeps = (stats.sleeps || 0) + 1;
+  const region = worldRegion(player.tx, player.ty);
+  const ambushChance = 0.45;
+  const ambushed = Math.random() < ambushChance;
+  clock.day++;
+  clock.tick = 0;
+  onNewDay();
+  updateHud();
+  scheduleSave();
+  if (ambushed) {
+    AudioSys.sfx('trap');
+    openDialog({
+      name: '야간 기습',
+      pages: ['잠든 사이 풀숲이 흔들린다...\n' + REGIONS[region].name + '의 사물 몬스터가 덮쳐 왔다!'],
+      choices: [{ label: '일어나 싸운다', fn: () => {
+        closeDialog();
+        const shape = pick(['tri', 'sq', 'cir']);
+        startBattle(region, shape, { intro: '야영지를 습격한 ' + REGIONS[region].names[shape] + '!' });
+      } }]
+    });
+  } else {
+    openDialog({
+      name: '야영',
+      pages: ['불가에 몸을 녹이며 잠들었다. 크게 회복하지는 못했지만 아침이 밝았다.',
+        clock.day + '일째 아침. ' + phaseNow() + '.'],
+      choices: [{ label: '일어난다', fn: closeDialog }]
+    });
+  }
+}
+
+/* ---------- 상호작용 대상 · 안내 표시 ---------- */
+function objHitAt(o, tx, ty) {
+  return tx >= o.x && tx < o.x + (o.w || 1) && ty >= o.y && ty < o.y + (o.h || 1);
+}
+function townBoardAvailable(townId) {
+  return QUESTS.some(q => q.town === townId && !quests.done[q.id]);
+}
+function facingTarget() {
+  if (mode !== 'field' || trans.active) return null;
+  const [dx, dy] = DIRS[player.dir];
+  const tx = player.tx + dx, ty = player.ty + dy;
+  const npc = NPCsOnMap().find(n => n.tx === tx && n.ty === ty);
+  if (npc) return { kind: 'npc', cue: 'talk', tx, ty, label: npc.name + '에게 말 걸기', act: () => talkTo(npc) };
+
+  const map = MAPS[mapId];
+  const objs = (map && map.objects) || [];
+  const findObj = (pred) => objs.find(o => pred(o) && objHitAt(o, tx, ty));
+  const board = findObj(o => o.t === 'board');
+  if (board) return { kind: 'board', cue: 'quest', tx, ty, label: '게시판 열기', act: () => questBoard(TOWN_DEFS[mapId] ? mapId : 'town') };
+  const inn = findObj(o => o.t === 'inn' || o.inn);
+  if (inn) return { kind: 'inn', cue: 'bed', tx, ty, label: '여관에서 묵기', act: innRestDialog };
+  const trial = findObj(o => o.t === 'trialgate');
+  if (trial) return { kind: 'trial', cue: 'sword', tx, ty, label: '시련의 문 (던전 입장)', act: trialGateDialog };
+  const chest = findObj(o => o.t === 'starterchest');
+  if (chest) return { kind: 'starter', cue: 'gift', tx, ty, label: '보물상자 열기', act: openStarterChest };
+  const tree = findObj(o => o.t === 'treeoflife');
+  if (tree) return { kind: 'tree', cue: 'leaf', tx, ty, label: '세계수 살펴보기', act: () => inspectTree() };
+
+  const ch = tileAt(tx, ty);
+  if (map.gates && gateDirAt(map, tx, ty)) {
+    return { kind: 'gate', cue: 'door', tx, ty, label: '마을 밖으로 나가기', act: () => useGate(map.gates[gateDirAt(map, tx, ty)]) };
+  }
+  if (ch === 'E') return { kind: 'gate', cue: 'door', tx, ty, label: '길을 따라 나가기', act: () => { if (map.exit) useGate({ to: map.exit }); } };
+
+  if (mapId === 'world') {
+    const node = nodeAt(tx, ty);
+    if (node) {
+      const def = NODE_DEFS[node.kind];
+      const can = !def.tool || hasTool(def.tool);
+      return { kind: 'node', cue: def.cue, tx, ty, enabled: can,
+        label: def.name + ' · ' + (can ? def.label : (def.tool === 'tool_pick' ? '곡괭이 필요' : '낚싯대 필요')),
+        act: () => gatherNode(node) };
+    }
+    const fc = fieldMarks.chests.find(c => c.x === tx && c.y === ty && !c.open);
+    if (fc) return { kind: 'chest', cue: 'gift', tx, ty, label: '보물상자 열기', act: () => openFieldChestMark(fc) };
+    const sym = fieldMarks.symbols.find(s2 => s2.x === tx && s2.y === ty && s2.gone <= 0);
+    if (sym) return { kind: 'symbol', cue: 'sword', tx, ty, label: '도형 표식 조사', act: () => triggerSymbol(sym) };
+    if (ch === 'R') return { kind: 'ruin', cue: 'sword', tx, ty, label: '고대유적 입장', act: enterDungeon };
+    if (ch === 'V') return { kind: 'volcano', cue: 'fire', tx, ty, label: '화산 제단으로', act: () => fadeTo(() => setMap('volcano', MAPS.volcano.spawn.tx, MAPS.volcano.spawn.ty, 'up')) };
+  }
+  if (mapId === 'volcano' && ch === 'Q') return { kind: 'altar', cue: 'fire', tx, ty, label: '화산 제단 조사', act: () => interactRaw() };
+  if (ch === 'S') return { kind: 'sign', cue: 'talk', tx, ty, label: '안내판 읽기', act: () => interactRaw() };
+  return null;
+}
+
+function inspectTree() {
+  openDialog({
+    name: '세계수',
+    pages: [
+      STAGES[stage].name + ' — ' + STAGES[stage].desc + '.',
+      '돌려보낸 정령 ' + returned + '마리. 마을 등급: ' + ['작은 마을', '자란 마을', '큰 마을'][townGrowthTier()] + '.',
+      '축복: ATK +' + blessBonus.atk + ' · DEF +' + blessBonus.def + ' · SPD +' + blessBonus.spd + ' · HP +' + blessBonus.hp
+    ],
+    choices: [{ label: '닫기', fn: closeDialog }]
+  });
+}
+
+function trialGateDialog() {
+  AudioSys.sfx('door');
+  openDialog({
+    name: '시련의 문',
+    pages: ['세계수 뿌리 아래, 고대 시련의 문이 열려 있다.',
+      '던전에 들어가 주사위를 굴리며 시험해 볼 수 있다. (언제든 나올 수 있다)'],
+    choices: [
+      { label: '들어간다', fn: () => { closeDialog(); enterDungeon(); } },
+      { label: '나중에', fn: closeDialog }
+    ]
+  });
+}
+
+function openStarterChest() {
+  if (flags.starterChest) { showToast('빈 상자다'); return; }
+  flags.starterChest = true;
+  const got = ['tool_pick', 'tool_rod', 'berry', 'mushroom'];
+  got.forEach(k => giveItem(k));
+  AudioSys.sfx('chest');
+  stats.chests++;
+  openDialog({
+    name: '여행자의 보물상자',
+    pages: ['낡은 상자 안에 여행자의 도구가 들어 있다.',
+      '곡괭이 · 낚싯대 · 들딸기 · 숲버섯을 얻었다!',
+      '들판의 광맥은 곡괭이로, 물가의 낚시터는 낚싯대로 조사해 보자. (가방에 넣어 두면 된다)'],
+    choices: [{ label: '고맙다!', fn: closeDialog }]
+  });
+  updateHud();
+  scheduleSave();
+}
+
+/* 안내 표시 그리기 */
+function drawCueIcon(icon, x, y, t) {
+  const bob = Math.round(Math.sin(t * 3 + x * 0.1) * 1.5);
+  const yy = y + bob;
+  if (icon === 'talk') {
+    R(ctx, x - 6, yy - 9, 12, 8, '#f8f2e0');
+    R(ctx, x - 5, yy - 8, 10, 6, '#fffdf4');
+    R(ctx, x - 2, yy - 6, 1, 1, '#3a2716');
+    R(ctx, x + 1, yy - 6, 1, 1, '#3a2716');
+    R(ctx, x - 3, yy - 1, 2, 2, '#f8f2e0');
+    return;
+  }
+  if (icon === 'quest' || icon === 'gift') {
+    if (icon === 'gift') {
+      R(ctx, x - 5, yy - 7, 10, 7, '#c9862a');
+      R(ctx, x - 5, yy - 3, 10, 2, '#f2c14e');
+      R(ctx, x - 1, yy - 7, 2, 7, '#f2c14e');
+      R(ctx, x - 6, yy - 9, 12, 3, '#6b4322');
+      return;
+    }
+    R(ctx, x - 3, yy - 12, 6, 10, '#f2b83c');
+    R(ctx, x - 1, yy - 10, 2, 4, '#3a2716');
+    R(ctx, x - 1, yy - 5, 2, 2, '#3a2716');
+    return;
+  }
+  if (icon === 'pick') {
+    R(ctx, x - 1, yy - 11, 2, 10, '#8a5a33');
+    R(ctx, x - 6, yy - 12, 5, 2, '#c9d4de');
+    R(ctx, x + 2, yy - 12, 5, 2, '#c9d4de');
+    R(ctx, x - 7, yy - 10, 2, 2, '#9aa1a9');
+    R(ctx, x + 6, yy - 10, 2, 2, '#9aa1a9');
+    return;
+  }
+  if (icon === 'rod') {
+    R(ctx, x - 5, yy - 12, 1, 12, '#c98d55');
+    R(ctx, x - 5, yy - 12, 8, 1, '#c98d55');
+    R(ctx, x + 3, yy - 11, 1, 4, '#e8e2d0');
+    R(ctx, x + 2, yy - 7, 3, 2, '#d9553f');
+    return;
+  }
+  if (icon === 'leaf') {
+    R(ctx, x - 4, yy - 8, 8, 5, '#5cba4e');
+    R(ctx, x + 2, yy - 10, 4, 4, '#8fe07a');
+    R(ctx, x - 5, yy - 5, 2, 4, '#3f8f3a');
+    return;
+  }
+  if (icon === 'bed') {
+    R(ctx, x - 7, yy - 7, 14, 4, '#f0e6d0');
+    R(ctx, x - 7, yy - 3, 14, 3, '#8f6a4a');
+    R(ctx, x - 7, yy - 9, 4, 3, '#e8e2d0');
+    R(ctx, x - 2, yy - 6, 8, 2, '#4f93d6');
+    return;
+  }
+  if (icon === 'sword') {
+    R(ctx, x - 1, yy - 12, 2, 9, '#e8ecf4');
+    R(ctx, x - 4, yy - 4, 8, 2, '#c9a05a');
+    R(ctx, x - 1, yy - 2, 2, 4, '#8a5a33');
+    return;
+  }
+  if (icon === 'door') {
+    R(ctx, x - 5, yy - 10, 10, 11, '#a5763f');
+    R(ctx, x - 3, yy - 8, 6, 9, '#5a3a20');
+    R(ctx, x + 1, yy - 5, 1, 2, '#f2c14e');
+    return;
+  }
+  if (icon === 'fire') {
+    R(ctx, x - 4, yy - 8, 8, 6, '#e05a2a');
+    R(ctx, x - 2, yy - 11, 4, 6, '#ffb04a');
+    R(ctx, x - 1, yy - 6, 2, 3, '#fff0b0');
+    return;
+  }
+  R(ctx, x - 3, yy - 9, 6, 6, '#f2b83c');
+}
+
+function drawInteractCues(t) {
+  const map = MAPS[mapId];
+  if (!map) return;
+  /* 게시판 의뢰 표시 */
+  (map.objects || []).forEach(o => {
+    if (o.t !== 'board') return;
+    if (!inView(o.x, o.y, 32)) return;
+    const townId = TOWN_DEFS[mapId] ? mapId : 'town';
+    if (!townBoardAvailable(townId)) return;
+    const x = (o.x + 0.5) * T - Math.round(camX);
+    const y = o.y * T - 12 - Math.round(camY);
+    drawCueIcon('quest', x, y, t);
+  });
+  /* 시련의 문 · 시작 상자 표시 */
+  (map.objects || []).forEach(o => {
+    if (o.t === 'trialgate' || o.t === 'starterchest') {
+      if (o.t === 'starterchest' && flags.starterChest) return;
+      if (!inView(o.x, o.y, 32)) return;
+      const x = (o.x + (o.w || 1) / 2) * T - Math.round(camX);
+      const y = o.y * T - 14 - Math.round(camY);
+      drawCueIcon(o.t === 'trialgate' ? 'sword' : 'gift', x, y, t);
+    }
+  });
+  /* 월드 거점 표시 */
+  if (map.world) {
+    (fieldMarks.nodes || []).forEach(n => {
+      if (n.gone || !inView(n.x, n.y, 24)) return;
+      const def = NODE_DEFS[n.kind];
+      const x = (n.x + 0.5) * T - Math.round(camX);
+      const y = n.y * T - 10 - Math.round(camY);
+      drawCueIcon(def.cue, x, y, t);
+    });
+  }
+  /* 바라보는 대상 · A 안내 */
+  const tgt = facingTarget();
+  if (tgt) {
+    const x = (tgt.tx + 0.5) * T - Math.round(camX);
+    const y = tgt.ty * T - 6 - Math.round(camY);
+    const pulse = 0.55 + 0.45 * Math.sin(t * 6);
+    ctx.globalAlpha = pulse;
+    ctx.strokeStyle = '#fff6d0';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x - 7, y - 12, 14, 14);
+    ctx.globalAlpha = 1;
+    /* 플레이어 위 A 버튼 */
+    const px = player.px + 8 - Math.round(camX), py = player.py - 22 - Math.round(camY);
+    R(ctx, px - 5, py - 6, 11, 10, '#c63a32');
+    R(ctx, px - 5, py - 6, 11, 1, '#ff8a7a');
+    ctx.fillStyle = '#fff8e8';
+    ctx.font = 'bold 7px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('A', px + 0.5, py + 2);
+  }
+}
+function updateCtxLine() {
+  const el = $('ctxLine'), lb = $('ctxLabel');
+  if (!el || !lb) return;
+  const tgt = mode === 'field' ? facingTarget() : null;
+  let text = '', enabled = true;
+  if (tgt) { text = tgt.label; enabled = tgt.enabled !== false; }
+  else if (mode === 'field') { text = '둘러보기'; enabled = false; }
+  else text = '';
+  if (text === updateCtxLine._t && enabled === updateCtxLine._e) return;
+  updateCtxLine._t = text; updateCtxLine._e = enabled;
+  lb.textContent = text;
+  el.classList.toggle('off', !enabled || !text);
 }
 
 /* =========================================================
@@ -7929,8 +8697,26 @@ function tryMove(d) {
   player.walk = 0;
 }
 
+function npcUnlocked(n) {
+  const r = n.req;
+  if (!r) return true;
+  if (r.returned && returned < r.returned) return false;
+  if (r.quest && !quests.done[r.quest]) return false;
+  if (r.quests && Object.keys(quests.done).length < r.quests) return false;
+  return true;
+}
 function NPCsOnMap() {
-  return NPCS.filter(n => n.map === mapId);
+  return NPCS.filter(n => n.map === mapId && npcUnlocked(n));
+}
+function npcKeyOf(n) { return n.map + ':' + n.id; }
+function npcSetNow() { return new Set(NPCS.filter(npcUnlocked).map(npcKeyOf)); }
+function announceArrivals(before) {
+  const now = npcSetNow();
+  const fresh = NPCS.filter(n => now.has(npcKeyOf(n)) && !before.has(npcKeyOf(n)));
+  if (!fresh.length) return '';
+  const names = fresh.map(n => n.name).join(', ');
+  setTimeout(() => showToast('새 이웃이 이사 왔다 — ' + names, 3200), 900);
+  return names;
 }
 
 function boardAt(tx, ty) {
@@ -7954,6 +8740,7 @@ function finishStep() {
     clock.day++;
     onNewDay();
   }
+  hungerDecay(0.13);
   updateHud();
 
   const ch = tileAt(player.tx, player.ty);
@@ -8032,7 +8819,7 @@ function worldSpawnNear(wt, dir) {
   const deltas = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   const [dx, dy] = deltas[dir] || [0, 1];
   for (let k = 1; k <= 3; k++) {
-    const x = clamp(wt.x + dx * k, 1, 38), y = clamp(wt.y + dy * k, 1, 24);
+    const x = clamp(wt.x + dx * k, 1, FOG_W - 2), y = clamp(wt.y + dy * k, 1, FOG_H - 2);
     if (isWorldWalkable(x, y)) return { x, y };
   }
   return { x: wt.x, y: wt.y };
@@ -8047,9 +8834,9 @@ function worldTriggerAt(x, y) {
     }
     if (d.world.x === x && d.world.y === y) return { town: key };
   }
-  if (x === 4 && y === 8) return { shelter: true };
-  if (x === 13 && y === 7) return { dungeon: true };
-  if (x === 7 && y === 24) return { volcano: true };
+  if (x === 4 && y === 12) return { shelter: true };
+  if (x === 14 && y === 10) return { dungeon: true };
+  if (x === 50 && y === 33) return { volcano: true };
   return null;
 }
 
@@ -8111,8 +8898,8 @@ function maybeMoveNomad(dayChange) {
   if (Math.random() > 0.55) return;
   const g = MAPS.world.g;
   const old = { x: nomadCamp.x, y: nomadCamp.y };
-  for (let i = 0; i < 120; i++) {
-    const nx = irand(17, 30), ny = irand(7, 15);
+  for (let i = 0; i < 160; i++) {
+    const nx = irand(22, 35), ny = irand(9, 20);
     if (nx === old.x && ny === old.y) continue;
     if (!isWorldWalkable(nx, ny)) continue;
     if (nearRoad(nx, ny, 0)) continue;
@@ -8130,31 +8917,26 @@ function maybeMoveNomad(dayChange) {
 
 /* ---------- 상호작용 ---------- */
 function interact() {
+  const tgt = facingTarget();
+  if (tgt) {
+    AudioSys.sfx('ui');
+    if (tgt.enabled === false) { showToast(tgt.label, 2200); return; }
+    tgt.act();
+    return;
+  }
+  if (mapId === 'world' && tileAt(player.tx + DIRS[player.dir][0], player.ty + DIRS[player.dir][1]) === 'R') {
+    enterDungeon();
+    return;
+  }
+  showToast('아무것도 없다');
+}
+
+/* 예전 상호작용(안내판 · 제단 등) — facingTarget이 부른다 */
+function interactRaw() {
   const [dx, dy] = DIRS[player.dir];
   const tx = player.tx + dx, ty = player.ty + dy;
-  const npc = NPCsOnMap().find(n => n.tx === tx && n.ty === ty);
-  if (npc) { talkTo(npc); return; }
-
-  const board = boardAt(tx, ty);
-  if (board) {
-    const townId = TOWN_DEFS[mapId] ? mapId : 'town';
-    questBoard(townId);
-    return;
-  }
-
   const ch = tileAt(tx, ty);
-  if (mapId === 'town' && (ch === 'A' || nearTreeOfLife(tx, ty))) {
-    openDialog({
-      name: '세계수',
-      pages: [
-        STAGES[stage].name + ' — ' + STAGES[stage].desc + '.',
-        '돌려보낸 정령 ' + returned + '마리. 마을 등급: ' + ['작은 마을', '자란 마을', '큰 마을'][townGrowthTier()] + '.',
-        '축복: ATK +' + blessBonus.atk + ' · DEF +' + blessBonus.def + ' · SPD +' + blessBonus.spd + ' · HP +' + blessBonus.hp
-      ],
-      choices: [{ label: '닫기', fn: closeDialog }]
-    });
-    return;
-  }
+  if (mapId === 'town' && (ch === 'A' || nearTreeOfLife(tx, ty))) { inspectTree(); return; }
   if (ch === 'Q' && mapId === 'volcano') {
     startSpecialBoss('volcano', {
       intro: '제단에서 화산의 기운이 솟아올랐다!',
@@ -8174,15 +8956,6 @@ function interact() {
     showToast('안내판: ' + MAPS[mapId].name + ' · 길을 따라 걸어 보세요');
     return;
   }
-  if (mapId === 'world' && ch === 'R') { enterDungeon(); return; }
-  /* 앞 칸의 보물상자 · 표식 */
-  if (mapId === 'world') {
-    const chest = fieldMarks.chests.find(c => c.x === tx && c.y === ty && !c.open);
-    if (chest) { openFieldChestMark(chest); return; }
-    const sym = fieldMarks.symbols.find(s => s.x === tx && s.y === ty && s.gone <= 0);
-    if (sym) { triggerSymbol(sym); return; }
-  }
-  showToast('아무것도 없다');
 }
 
 function nearTreeOfLife(tx, ty) {
@@ -8391,12 +9164,12 @@ function drawTownIcon(kind, cx, cy, stageN) {
 
 function drawWorldMap() {
   if (!mapctx) return;
-  const s = 9;
-  const W = 40 * s, H = 26 * s;
+  const s = Math.max(4, Math.min(9, Math.floor(340 / FOG_W), Math.floor(238 / FOG_H)));
+  const W = FOG_W * s, H = FOG_H * s;
   if (mapcv.width !== W || mapcv.height !== H) { mapcv.width = W; mapcv.height = H; }
   mapctx.fillStyle = '#12151c';
   mapctx.fillRect(0, 0, W, H);
-  mapctx.font = 'bold 9px "Noto Sans KR", sans-serif';
+  mapctx.font = 'bold ' + (s + 2) + 'px "Noto Sans KR", sans-serif';
   mapctx.textAlign = 'center';
 
   for (let y = 0; y < FOG_H; y++) {
@@ -8418,37 +9191,57 @@ function drawWorldMap() {
   for (let y = 0; y < FOG_H; y++) {
     for (let x = 0; x < FOG_W; x++) {
       if (fog[y][x]) continue;
-      if ((x + y) % 3 === 0) mapctx.fillRect(x * s + 2, y * s + 4, 2, 1);
+      if ((x + y) % 3 === 0) mapctx.fillRect(x * s + 2, y * s + 3, 2, 1);
     }
   }
 
-  const marks = [
-    { x: 8, y: 12, kind: 'town', name: '새벽숲', dy: -12 },
-    { x: 24, y: 13, kind: 'capital', name: '왕도', dy: 15 },
-    { x: 6, y: 19, kind: 'coast', name: '해안', dy: 15 },
-    { x: 33, y: 22, kind: 'desert', name: '사막', dy: -12 },
-    { x: 35, y: 9, kind: 'canyon', name: '협곡', dy: -12 },
-    { x: 36, y: 3, kind: 'magic', name: '마법', dy: -12 },
-    { x: 9, y: 3, kind: 'snow', name: '설원', dy: 15 },
-    { x: 5, y: 24, kind: 'island', name: '섬', dy: -12 },
-    { x: nomadCamp.x, y: nomadCamp.y, kind: 'nomad', name: '유목민', dy: -12 },
-    { x: 4, y: 8, kind: 'shelter', name: '쉼터', dy: 15 },
-    { x: 13, y: 7, kind: 'ruin', name: '유적', dy: -12 },
-    { x: 7, y: 24, kind: 'volcano', name: '화산', dy: 15 }
-  ];
+  const NAME = { town: '새벽숲', capital: '왕도', coast: '해안', desert: '사막', canyon: '협곡', magic: '마법', snow: '설원', island: '섬' };
+  const marks = [];
+  for (const k of Object.keys(TOWN_DEFS)) {
+    const d = TOWN_DEFS[k];
+    if (k === 'nomad') { marks.push({ x: nomadCamp.x, y: nomadCamp.y, kind: 'nomad', name: '유목민' }); continue; }
+    marks.push({ x: d.world.x, y: d.world.y, kind: k, name: NAME[k] || d.name });
+  }
+  marks.push({ x: 4, y: 12, kind: 'shelter', name: '쉼터' });
+  marks.push({ x: 14, y: 10, kind: 'ruin', name: '유적' });
+  marks.push({ x: 50, y: 33, kind: 'volcano', name: '화산' });
 
+  /* 라벨 겹침 방지: 위 · 아래를 번갈아 두고, 겹치면 더 띄운다 */
+  const placed = [];
+  const hits = (r) => placed.some(o => r.x0 < o.x1 && r.x1 > o.x0 && r.y0 < o.y1 && r.y1 > o.y0);
   for (const m of marks) {
-    if (!fog[m.y] || !fog[m.y][m.x]) continue;
+    if (!fog[m.y] || !fog[m.y][m.x]) { m.skip = true; continue; }
     const cx = m.x * s + s / 2, cy = m.y * s + s / 2;
     mapctx.fillStyle = 'rgba(0,0,0,0.55)';
-    mapctx.fillRect(cx - 7, cy - 7, 14, 14);
+    mapctx.fillRect(cx - s - 1, cy - s - 1, s * 2 + 2, s * 2 + 2);
     drawTownIcon(m.kind, cx, cy, m.kind === 'town' ? stage : 0);
-    const ly = cy + (m.dy || -12);
     const tw = mapctx.measureText(m.name).width;
-    mapctx.fillStyle = 'rgba(24,18,10,0.78)';
-    mapctx.fillRect(cx - tw / 2 - 2, ly - 8, tw + 4, 11);
+    let ly = cy - s - 2;
+    let dir = -1;
+    const box = (y) => ({ x0: cx - tw / 2 - 2, x1: cx + tw / 2 + 2, y0: y - s - 1, y1: y + 1 });
+    for (let k = 0; k < 6; k++) {
+      if (!hits(box(ly))) break;
+      dir = dir === -1 ? 1 : -1;
+      ly = dir === 1 ? cy + s + 6 + Math.floor(k / 2) * (s + 8) : cy - s - 2 - Math.floor(k / 2) * (s + 8);
+    }
+    placed.push(box(ly));
+    mapctx.fillStyle = 'rgba(24,18,10,0.82)';
+    mapctx.fillRect(cx - tw / 2 - 2, ly - s - 1, tw + 4, s + 4);
     mapctx.fillStyle = m.kind === 'nomad' ? '#ffe08a' : '#ffe9b0';
     mapctx.fillText(m.name, cx, ly);
+    /* 게시판 의뢰 표시 */
+    if (TOWN_DEFS[m.kind] && m.kind !== 'nomad') {
+      const open = QUESTS.some(q => q.town === m.kind && !quests.done[q.id]);
+      if (open) {
+        const bx = cx + s + 2, by = cy - s - 2;
+        mapctx.fillStyle = '#e8b53a';
+        mapctx.fillRect(bx, by, 7, 8);
+        mapctx.fillStyle = '#3a2716';
+        mapctx.font = 'bold 8px sans-serif';
+        mapctx.fillText('!', bx + 3.5, by + 7);
+        mapctx.font = 'bold ' + (s + 2) + 'px "Noto Sans KR", sans-serif';
+      }
+    }
   }
 
   /* 플레이어 핀 */
@@ -8457,21 +9250,21 @@ function drawWorldMap() {
   mapctx.strokeStyle = 'rgba(255,255,255,0.65)';
   mapctx.lineWidth = 1;
   mapctx.beginPath();
-  mapctx.arc(px, py, 7, 0, Math.PI * 2);
+  mapctx.arc(px, py, Math.max(5, s), 0, Math.PI * 2);
   mapctx.stroke();
   mapctx.fillStyle = '#ffffff';
   mapctx.beginPath();
-  mapctx.moveTo(px, py - 14);
-  mapctx.lineTo(px + 7, py - 4);
+  mapctx.moveTo(px, py - 13);
+  mapctx.lineTo(px + 6, py - 4);
   mapctx.lineTo(px + 2, py - 4);
   mapctx.lineTo(px, py);
   mapctx.lineTo(px - 2, py - 4);
-  mapctx.lineTo(px - 7, py - 4);
+  mapctx.lineTo(px - 6, py - 4);
   mapctx.closePath();
   mapctx.fill();
   mapctx.fillStyle = '#d9553f';
   mapctx.beginPath();
-  mapctx.moveTo(px, py - 12);
+  mapctx.moveTo(px, py - 11);
   mapctx.lineTo(px + 5, py - 5);
   mapctx.lineTo(px - 5, py - 5);
   mapctx.closePath();
@@ -8483,6 +9276,7 @@ function drawWorldMap() {
 
   $('mapInfo').textContent = '탐험 ' + fogPercent() + '% · ' + clock.day + '일째 ' + phaseNow() + ' · 표식 ' + stats.symbols + '회';
 }
+
 /* =========================================================
    26. 입력
    ========================================================= */
@@ -8603,18 +9397,19 @@ function bindUI() {
   $('btnB').addEventListener('pointerdown', e => { e.preventDefault(); AudioSys.unlock(); pressB(); $('btnB').classList.add('on'); });
   $('btnB').addEventListener('pointerup', () => $('btnB').classList.remove('on'));
 
-  /* 하단 우측 2버튼 */
-  $('btnAction').addEventListener('click', () => {
+  /* 하단 셸: SELECT(지도) · START(메뉴) */
+  const selBtn = $('btnSelect'), startBtn = $('btnStart');
+  if (selBtn) selBtn.addEventListener('click', () => {
     AudioSys.unlock();
-    if (mode === 'field') interact();
+    if (mode === 'map') closeWorldMap();
+    else if (mode === 'field') openWorldMap();
+  });
+  if (startBtn) startBtn.addEventListener('click', () => {
+    AudioSys.unlock();
+    if (mode === 'menu') closeMenu();
+    else if (mode === 'field') openMenu();
     else if (mode === 'dialog') advanceDialog();
   });
-  $('btnMenu').addEventListener('click', () => {
-    AudioSys.unlock();
-    if (mode === 'field') openMenu();
-    else if (mode === 'menu') closeMenu();
-  });
-  $('menuBtn').addEventListener('click', () => { AudioSys.unlock(); if (mode === 'field') openMenu(); else if (mode === 'menu') closeMenu(); });
   $('mnClose').addEventListener('click', closeMenu);
   document.querySelectorAll('#mnTabs button').forEach(b => {
     b.addEventListener('click', () => setMenuTab(b.dataset.tab));
@@ -8675,6 +9470,7 @@ function advanceClock() {
     clock.day++;
     onNewDay();
   }
+  hungerDecay(0.13);
 }
 
 function update(dt, t) {
@@ -8736,6 +9532,7 @@ function update(dt, t) {
     lastTickShown = tickNow;
     updateHud();
   }
+  updateCtxLine();
 }
 
 function render(t) {
@@ -8807,7 +9604,7 @@ function validateWorld() {
     if (!MAPS[key]) warn('missing town map ' + key);
     if (key !== 'nomad' && !isWorldWalkable(d.world.x, d.world.y)) warn('town tile not walkable ' + key);
   }
-  if (!isWorldWalkable(4, 8) || !isWorldWalkable(13, 7) || !isWorldWalkable(7, 24)) warn('world landmark solid');
+  if (!isWorldWalkable(4, 12) || !isWorldWalkable(14, 10) || !isWorldWalkable(50, 33)) warn('world landmark solid');
 }
 
 function fit() {
@@ -8824,6 +9621,7 @@ function fit() {
 }
 
 let started = false;
+let knownNpcsNow = new Set();
 function startGame() {
   if (started) return;
   started = true;
@@ -8839,14 +9637,16 @@ function startGame() {
         name: '새벽숲 마을',
         pages: [
           '세계수가 잠들어 마을이 잿빛이 되었다.\n사물 몬스터를 쓰러뜨려 정령을 세계수로 돌려보내자.',
-          '오른쪽 아래 [행동]으로 말을 걸고, [메뉴]에서 가방·장비·지도·스킬·퀘스트를 연다.',
-          '들판에 보이는 ○ △ □ 표식을 밟으면 그 도형의 몬스터가 나온다.\n길에서 벗어난 곳에는 보물상자가 숨어 있다.'
+          'A로 말을 걸고 조사한다. 화면 아래 SELECT는 지도, START는 메뉴다.\nA 버튼 위 안내 띠가 지금 무엇을 할 수 있는지 알려 준다.',
+          '마을 남쪽 길가의 여행자 보물상자에 곡괭이와 낚싯대가 있다.\n들판의 ⛏광맥 · 🎣낚시터 · 🌿약초밭을 찾아 써 보자.',
+          '하루에 한 끼는 꼭 먹어야 한다. 배고프면 ATK·SPD가 떨어진다.\n밤에는 들판에서 야영하거나(기습 위험) 마을 여관에서 묵을 수 있다.'
         ],
         choices: [{ label: '모험을 시작한다', fn: closeDialog }]
       });
     }, 700);
   }
   saveReady = true;
+  knownNpcsNow = npcSetNow();
   updateHud();
   validateWorld();
   requestAnimationFrame(loop);
