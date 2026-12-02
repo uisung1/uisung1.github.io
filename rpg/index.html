@@ -1416,14 +1416,14 @@ const RESIDENT_SPOTS = [[8, 12], [21, 13], [8, 16], [19, 16], [10, 9], [22, 9], 
 
 /* ---------- 여정 (2D 대륙 보드 고정 거점) ---------- */
 const BOARD_NODES = [
-  { id: 'town', type: 'town', map: 'town', name: '새벽골', x: 4, y: 8 },
-  { id: 'forest', type: 'dungeon', dungeon: 'forest', name: '새벽숲 미궁', x: 2, y: 3 },
+  { id: 'town', type: 'town', map: 'town', name: '새벽골', x: 4, y: 7 },
+  { id: 'forest', type: 'dungeon', dungeon: 'forest', name: '새벽숲 미궁', x: 2, y: 2 },
   { id: 'snowpost', type: 'post', map: 'snowpost', name: '눈길 초소', x: 8, y: 2 },
   { id: 'frost', type: 'dungeon', dungeon: 'frost', name: '얼음 동굴', x: 12, y: 2 },
   { id: 'volcanopost', type: 'post', map: 'volcanopost', name: '잿빛 초소', x: 18, y: 4 },
   { id: 'volcano', type: 'dungeon', dungeon: 'volcano', name: '화산 심층부', x: 21, y: 2 },
-  { id: 'coastpost', type: 'post', map: 'coastpost', name: '물빛 초소', x: 18, y: 12 },
-  { id: 'coast', type: 'dungeon', dungeon: 'coast', name: '해저 동굴', x: 21, y: 13 }
+  { id: 'coastpost', type: 'post', map: 'coastpost', name: '물빛 초소', x: 18, y: 10 },
+  { id: 'coast', type: 'dungeon', dungeon: 'coast', name: '해저 동굴', x: 21, y: 11 }
 ];
 
 /* ---------- 동료 후보 (여관에서 영입) ---------- */
@@ -4341,7 +4341,7 @@ function finishStep() {
    v0.7 2D 대륙 보드 — 주사위를 굴리고, 나온 수만큼 직접 걸어간다
    아침 → 점심 → 저녁 → 밤 (주사위를 굴릴 때마다 한 때가 지난다)
    ========================================================= */
-const BW = 23, BH = 15;
+const BW = 23, BH = 13;
 const board = {
   active: false, x: 4, y: 8, steps: 0, dice: 0, busy: false,
   tiles: null, events: [], nodes: [], seed: 0, last: '',
@@ -4353,33 +4353,31 @@ const BOARD_PASS = 'PFRDTAS';
 
 function boardGen() {
   if (board.tiles) return;
-  const rng = mulberry32(seedOf('continent:v7'));
+  const rng = mulberry32(seedOf('continent:v7b'));
   const g = Array.from({ length: BH }, () => new Array(BW).fill('P'));
   /* 바깥 테두리는 험한 산 · 바다 */
   for (let x = 0; x < BW; x++) { g[0][x] = 'M'; g[BH - 1][x] = x > 15 ? 'S' : 'M'; }
   for (let y = 0; y < BH; y++) { g[y][0] = 'M'; g[y][BW - 1] = 'S'; }
 
-  /* 지역 땅빛 : 북서 숲, 동쪽 바다, 북동 설원, 남동 화산 */
+  /* 지역 땅빛 : 북서 숲, 동쪽 바다, 남쪽 모래 · 잿더미 */
   for (let y = 1; y < BH - 1; y++) {
     for (let x = 1; x < BW - 1; x++) {
       const h = rng();
-      if (y <= 4) g[y][x] = h < 0.45 ? 'F' : (x > 14 ? 'A' : 'P');
-      else if (y >= 10) g[y][x] = x > 12 ? 'A' : (h < 0.3 ? 'F' : 'D');
-      else if (x >= 17) g[y][x] = h < 0.35 ? 'S' : 'D';
-      else g[y][x] = h < 0.22 ? 'F' : 'P';
+      if (y <= 3) g[y][x] = h < 0.5 ? 'F' : 'P';
+      else if (y >= 9) g[y][x] = x > 12 ? 'A' : (h < 0.28 ? 'F' : 'D');
+      else if (x >= 17) g[y][x] = h < 0.4 ? 'S' : 'D';
+      else g[y][x] = h < 0.2 ? 'F' : 'P';
     }
   }
   /* 중앙 호수 */
-  for (let y = 6; y <= 8; y++) for (let x = 10; x <= 13; x++) {
-    if (rng() < 0.8) g[y][x] = 'W';
+  for (let y = 5; y <= 6; y++) for (let x = 10; x <= 12; x++) {
+    if (rng() < 0.85) g[y][x] = 'W';
   }
   /* 북쪽 산줄기 */
-  for (let x = 6; x <= 16; x++) if (rng() < 0.65) g[1][x] = 'M';
-  for (let x = 20; x <= 21; x++) g[1][x] = 'M';
+  for (let x = 5; x <= 15; x++) if (rng() < 0.5) g[1][x] = 'M';
 
   board.tiles = g;
   board.nodes = BOARD_NODES.map(n => Object.assign({}, n));
-  /* 거점 자리는 반드시 평지 */
   board.nodes.forEach(n => { g[n.y][n.x] = 'P'; });
 
   /* 거점을 잇는 길 (L자) — 걸어서 갈 수 있게 보장 */
@@ -4391,31 +4389,28 @@ function boardGen() {
     while (x !== B.x) { x += Math.sign(B.x - x); if (g[y][x] !== 'R') g[y][x] = 'R'; }
     while (y !== B.y) { y += Math.sign(B.y - y); if (g[y][x] !== 'R') g[y][x] = 'R'; }
   };
-  const links = [
-    ['town', 'forest'], ['town', 'snowpost'], ['snowpost', 'frost'], ['snowpost', 'volcanopost'],
-    ['volcanopost', 'volcano'], ['volcanopost', 'coastpost'], ['town', 'coastpost'],
-    ['coastpost', 'coast'], ['frost', 'volcanopost'], ['town', 'volcanopost'], ['coastpost', 'volcano']
-  ];
-  links.forEach(([a, b]) => link(a, b));
+  [['town', 'forest'], ['town', 'snowpost'], ['snowpost', 'frost'], ['snowpost', 'volcanopost'],
+   ['volcanopost', 'volcano'], ['volcanopost', 'coastpost'], ['town', 'coastpost'],
+   ['coastpost', 'coast'], ['frost', 'volcanopost'], ['town', 'volcanopost'], ['coastpost', 'volcano']
+  ].forEach(([a, b]) => link(a, b));
 
-  /* 이벤트 자리 (고정) — 길에서 가까운 곳에 둔다 */
+  /* 이벤트 자리 (고정) */
   const spots = [
-    ['herb', 3, 6], ['herb', 6, 9], ['herb', 9, 4], ['herb', 5, 12],
-    ['ore', 8, 1], ['ore', 15, 3], ['ore', 13, 5], ['ore', 10, 11],
-    ['fish', 16, 11], ['fish', 19, 13], ['fish', 12, 9],
-    ['chest', 7, 7], ['chest', 14, 7], ['chest', 17, 9], ['chest', 11, 13],
-    ['camp', 5, 5], ['camp', 10, 7], ['camp', 16, 6], ['camp', 14, 12],
-    ['trader', 9, 9], ['trader', 17, 7], ['trader', 12, 11],
-    ['fight', 6, 11], ['fight', 9, 6], ['fight', 13, 3], ['fight', 16, 5],
-    ['fight', 11, 10], ['fight', 15, 9], ['fight', 8, 13], ['fight', 18, 10],
-    ['fight', 4, 4], ['fight', 12, 6]
+    ['herb', 3, 5], ['herb', 6, 8], ['herb', 9, 4], ['herb', 5, 10],
+    ['ore', 7, 1], ['ore', 15, 2], ['ore', 13, 4], ['ore', 10, 9],
+    ['fish', 16, 8], ['fish', 19, 11], ['fish', 14, 10],
+    ['chest', 7, 6], ['chest', 14, 6], ['chest', 17, 7], ['chest', 11, 10],
+    ['camp', 5, 4], ['camp', 10, 7], ['camp', 16, 5], ['camp', 14, 9],
+    ['trader', 9, 7], ['trader', 17, 5], ['trader', 12, 8],
+    ['fight', 6, 9], ['fight', 8, 5], ['fight', 13, 2], ['fight', 16, 4],
+    ['fight', 11, 8], ['fight', 15, 8], ['fight', 8, 11], ['fight', 18, 8],
+    ['fight', 4, 3], ['fight', 12, 5]
   ];
   const used = new Set(board.nodes.map(n => n.x + ',' + n.y));
   board.events = [];
   spots.forEach(([type, x, y]) => {
     if (x < 1 || x >= BW - 1 || y < 1 || y >= BH - 1) return;
     if (BOARD_BLOCK.includes(g[y][x])) {
-      /* 막힌 땅이면 가까운 통행 칸으로 옮긴다 */
       let found = null;
       for (let r = 1; r <= 4 && !found; r++) {
         for (let dy = -r; dy <= r && !found; dy++) for (let dx = -r; dx <= r && !found; dx++) {
@@ -4432,7 +4427,6 @@ function boardGen() {
     used.add(x + ',' + y);
     board.events.push({ type, x, y, used: 0 });
   });
-  /* 길이 아닌 통행 칸도 걸을 수 있게 (숲 · 들 · 모래 · 잿더미) */
   board.seed = 1;
 }
 
