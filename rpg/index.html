@@ -2143,14 +2143,15 @@ function townBuilder(id) {
 
   scatterTownProps(id, g, objects, w, h, cx, cy);
 
-  /* 나무 · 바위 장식 */
-  const treeCount = Math.round(w * h / 26);
+  /* 나무 · 바위 장식 (길과 남문 앞은 비워 둔다) */
+  const treeCount = Math.max(4, Math.round(w * h / 40));
   let placed = 0;
   for (let i = 0; i < 400 && placed < treeCount; i++) {
     const x = 1 + Math.floor(hash(i, w * 3 + 1) * (w - 2));
     const y = 1 + Math.floor(hash(i * 7 + 3, h * 5 + 2) * (h - 2));
     if (x === cx || y === cy) continue;
-    if (Math.abs(x - cx) < 2 && Math.abs(y - cy) < 2) continue;
+    if (y > h - 4) continue;
+    if (Math.abs(x - cx) < 2 && Math.abs(y - cy) < 3) continue;
     if (g[y][x] !== '.') continue;
     if (objects.some(o => inRect(x, y, o.x, o.y, o.w || 1, o.h || 1))) continue;
     g[y][x] = 'T';
