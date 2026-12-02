@@ -1518,7 +1518,7 @@ function hungerTier() { return hunger <= 0 ? 2 : hunger < 30 ? 1 : 0; }
 const quests = { active: {}, done: {}, kills: {}, flags: {} };
 
 /* 유목민 마을 위치 (초원을 떠돈다) */
-const nomadCamp = { x: 22, y: 8, timer: 0, home: { x: 22, y: 8 } };
+const nomadCamp = { x: 27, y: 12, timer: 0, home: { x: 27, y: 12 } };
 
 /* 필드 보물상자 · 도형 표식 */
 const fieldMarks = { chests: [], symbols: [], nodes: [], day: 0 };
@@ -2769,6 +2769,7 @@ function applySave(d, legacy) {
     nomadCamp.y = clamp(d.nomad.y || nomadCamp.y, 9, 20);
     nomadCamp.timer = d.nomad.timer || 0;
   }
+  syncNomadTile();
   (d.towns || []).forEach(t => visitedTowns.add(t));
   hunger = d.hunger == null ? 100 : clamp(d.hunger, 0, 100);
   fogFromSave(d.fog);
@@ -8808,6 +8809,7 @@ function useGate(gate) {
   }
   if (to.map === 'world') {
     let spot = { x: to.tx, y: to.ty };
+    if (mapId === 'nomad') spot = { x: nomadCamp.x, y: nomadCamp.y };
     if (!isWorldWalkable(spot.x, spot.y)) spot = worldSpawnNear(spot, to.dir);
     fadeTo(() => setMap('world', spot.x, spot.y, to.dir));
     return;
@@ -8913,6 +8915,13 @@ function maybeMoveNomad(dayChange) {
     if (fog[ny] && fog[ny][nx]) showToast('유목민 마을이 초원의 다른 곳으로 옮겨 갔다', 2600);
     return;
   }
+}
+
+function syncNomadTile() {
+  const g = MAPS.world && MAPS.world.g;
+  if (!g) return;
+  for (let y = 0; y < g.length; y++) for (let x = 0; x < g[y].length; x++) if (g[y][x] === '9') g[y][x] = '.';
+  if (g[nomadCamp.y] && g[nomadCamp.y][nomadCamp.x] !== undefined) g[nomadCamp.y][nomadCamp.x] = '9';
 }
 
 /* ---------- 상호작용 ---------- */
@@ -9586,7 +9595,7 @@ function validateWorld() {
         if (!gt) continue;
         if (m.g[gt.ty][gt.tx] !== 'E') warn('gate not on E tile ' + id + ' ' + k + ' ' + m.g[gt.ty][gt.tx]);
         const to = gt.to;
-        if (to && to.map === 'world' && !isWorldWalkable(to.tx, to.ty)) {
+        if (to && to.map === 'world' && id !== 'nomad' && !isWorldWalkable(to.tx, to.ty)) {
           warn('gate world tile not walkable ' + id + ' ' + k);
         }
       }
@@ -9603,6 +9612,7 @@ function validateWorld() {
     const d = TOWN_DEFS[key];
     if (!MAPS[key]) warn('missing town map ' + key);
     if (key !== 'nomad' && !isWorldWalkable(d.world.x, d.world.y)) warn('town tile not walkable ' + key);
+    if (key === 'nomad' && !isWorldWalkable(nomadCamp.x, nomadCamp.y)) warn('nomad camp not walkable');
   }
   if (!isWorldWalkable(4, 12) || !isWorldWalkable(14, 10) || !isWorldWalkable(50, 33)) warn('world landmark solid');
 }
