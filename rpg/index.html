@@ -9187,7 +9187,7 @@ function update(dt, t) {
 
 function render(t) {
   if (battle.active || mode === 'battle') { drawBattle(t); return; }
-  if (mode === 'board' && board.active) { drawBoard(t); return; }
+  if (board.active) { drawBoard(t); return; }
   if (dungeon.active) { drawDungeon(t); return; }
   drawField(t);
 }
