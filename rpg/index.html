@@ -3090,6 +3090,211 @@ function drawFieldMonster(g, m, t) {
 }
 
 
+/* ======================== draw_dragon.js ======================== */
+
+/* 붉은 용 */
+function drawDragon(g, x, y, t) {
+  const breathe = Math.sin(t * 1.6) * 1;
+  const body = '#c0402a', dark = '#8a2618', light = '#e86a4a', wing = '#a83020';
+  /* 그림자 */
+  g.globalAlpha = 0.22;
+  g.fillStyle = '#000';
+  g.beginPath();
+  g.ellipse(x + 24, y + 40, 26, 5, 0, 0, Math.PI * 2);
+  g.fill();
+  g.globalAlpha = 1;
+  /* 날개 */
+  for (const dir of [-1, 1]) {
+    g.fillStyle = wing;
+    g.beginPath();
+    g.moveTo(x + 24 + dir * 6, y + 14);
+    g.lineTo(x + 24 + dir * 30, y + 2 - breathe);
+    g.lineTo(x + 24 + dir * 26, y + 18);
+    g.lineTo(x + 24 + dir * 14, y + 24);
+    g.closePath();
+    g.fill();
+    g.fillStyle = dark;
+    g.fillRect(x + 24 + dir * 22, y + 8, 2, 8);
+  }
+  /* 몸통 */
+  R(g, x + 10, y + 18, 28, 16, body);
+  R(g, x + 10, y + 18, 28, 3, light);
+  R(g, x + 10, y + 31, 28, 3, dark);
+  /* 꼬리 */
+  for (let i = 0; i < 16; i++) {
+    R(g, x - 4 + i, y + 34 - Math.floor(i * 0.5), 4, 4 - Math.floor(i / 8), i % 3 ? body : dark);
+  }
+  R(g, x - 10, y + 26, 7, 4, light);
+  R(g, x - 13, y + 24, 4, 3, '#ff8a4a');
+  /* 다리 */
+  R(g, x + 13, y + 33, 4, 6, dark);
+  R(g, x + 29, y + 33, 4, 6, dark);
+  R(g, x + 12, y + 38, 6, 2, light);
+  R(g, x + 28, y + 38, 6, 2, light);
+  /* 목 · 머리 */
+  R(g, x + 30, y + 6, 8, 14, body);
+  R(g, x + 30, y + 6, 8, 2, light);
+  R(g, x + 33, y + 2, 10, 9, body);
+  R(g, x + 33, y + 2, 10, 2, light);
+  R(g, x + 36, y + 4, 3, 3, '#ffe08a');
+  R(g, x + 37, y + 5, 1, 2, '#20242e');
+  R(g, x + 41, y + 8, 5, 3, body);
+  R(g, x + 45, y + 8, 1, 1, '#20242e');
+  /* 뿔 */
+  R(g, x + 34, y - 3, 2, 5, '#f2e8d8');
+  R(g, x + 40, y - 2, 2, 4, '#f2e8d8');
+  /* 등가시 */
+  for (let i = 0; i < 4; i++) R(g, x + 15 + i * 6, y + 15 - (i % 2), 3, 4, '#ffe08a');
+  /* 불티 */
+  for (let i = 0; i < 4; i++) {
+    const a = t * 2 + i * 1.7;
+    g.globalAlpha = 0.5 + 0.3 * Math.sin(a);
+    R(g, x + 36 + Math.cos(a) * 12, y + 6 + Math.sin(a) * 6, 2, 2, '#ff9a3a');
+    g.globalAlpha = 1;
+  }
+}
+
+
+/* ======================== battle_view.js ======================== */
+/* =========================================================
+   16. 전투 화면
+   ========================================================= */
+let battleShake = 0;
+let floaters = [];
+
+const BATTLE_SKY = {
+  forest: ['#31586a', '#83b47c'],
+  coast: ['#3f7fa8', '#bcd8c8'],
+  desert: ['#b5763a', '#e8c88e'],
+  canyon: ['#6b3f34', '#c09468'],
+  capital: ['#4a6a9a', '#9fc27f'],
+  magic: ['#3a2a5c', '#6f5fa8'],
+  ruin: ['#241c30', '#4a3550'],
+  snow: ['#5f86b0', '#dfeaf6'],
+  island: ['#3f9ab8', '#e8d9a8'],
+  plains: ['#6f9ac0', '#bcd075'],
+  volcano: ['#3a1c18', '#8a3a20']
+};
+
+function drawBattle(t) {
+  const region = battle.region || 'forest';
+  const P = THEMES[region === 'ruin' ? 'canyon' : region] || THEMES.forest;
+  /* 하늘 */
+  const grad = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+  const sky = battle.boss ? ['#241a2e', '#3a2440'] : (BATTLE_SKY[region] || BATTLE_SKY.forest);
+  grad.addColorStop(0, sky[0]);
+  grad.addColorStop(1, sky[1]);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+  /* 해 · 구름 */
+  if (!battle.boss) {
+    ctx.globalAlpha = 0.35;
+    ctx.fillStyle = '#fff6d0';
+    ctx.beginPath();
+    ctx.arc(206, 26, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 0.25;
+    R(ctx, 24, 20, 26, 4, '#ffffff');
+    R(ctx, 32, 17, 16, 4, '#ffffff');
+    R(ctx, 130, 34, 22, 3, '#ffffff');
+    ctx.globalAlpha = 1;
+  }
+
+  /* 먼 풍경 */
+  ctx.globalAlpha = 0.4;
+  for (let i = 0; i < 9; i++) {
+    const x = (i * 34 - 8 + Math.sin(i) * 5);
+    const hh = 24 + (i % 4) * 9;
+    R(ctx, x, 96 - hh, 30, hh, shade(P.ground[3], -0.12));
+  }
+  ctx.globalAlpha = 0.22;
+  for (let i = 0; i < 6; i++) {
+    const x = (i * 50 + 10);
+    R(ctx, x, 52, 22, 16, shade(P.ground[3], -0.2));
+    R(ctx, x + 8, 44, 8, 10, shade(P.ground[3], -0.2));
+  }
+  ctx.globalAlpha = 1;
+  R(ctx, 0, 96, VIEW_W, 96, P.ground[1]);
+  R(ctx, 0, 96, VIEW_W, 3, shade(P.ground[1], 0.2));
+  for (let i = 0; i < 26; i++) {
+    const x = hash(i, 3) * VIEW_W;
+    R(ctx, x, 100 + hash(i, 5) * 60, 4, 1, P.ground[3]);
+  }
+  if (battle.region === 'ruin') {
+    for (let i = 0; i < 5; i++) R(ctx, 8 + i * 52, 28 + (i % 2) * 12, 6, 52, 'rgba(15,10,20,0.45)');
+  }
+
+  const sx = Math.sin(t * 30) * battleShake;
+  ctx.save();
+  ctx.translate(sx, 0);
+
+  /* 적 */
+  const e = battle.enemy;
+  if (e) {
+    const spr = e.art ? specialSprite(e.art) : monsterSprite(e.region, e.shape, e.boss);
+    const sc = e.art ? 1.2 : (e.boss ? 1.85 : 2.6);
+    const w = spr.width * sc, h = spr.height * sc;
+    const ex = VIEW_W / 2 + 14 - w / 2;
+    const ey = 118 - h + Math.sin(t * 2.2) * 2;
+    ctx.globalAlpha = 0.3;
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.ellipse(VIEW_W / 2 + 14, 120, w * 0.32, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    if (e.hurt > 0) {
+      ctx.globalAlpha = 0.55 + Math.sin(t * 40) * 0.3;
+    }
+    ctx.drawImage(spr, Math.round(ex), Math.round(ey), Math.round(w), Math.round(h));
+    ctx.globalAlpha = 1;
+    /* 그림자 링 */
+    if (e.boss) {
+      ctx.globalAlpha = 0.4;
+      for (let i = 0; i < 6; i++) {
+        const a = t * 1.4 + i;
+        R(ctx, VIEW_W / 2 + Math.cos(a) * 46, 114 + Math.sin(a) * 10, 2, 2, '#ffd88a');
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  /* 아군 */
+  const px = 42, py = 120;
+  ctx.globalAlpha = 0.25;
+  ctx.fillStyle = '#000';
+  ctx.beginPath();
+  ctx.ellipse(px + 16, py + 2, 16, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.save();
+  ctx.translate(px - 8, py - 44);
+  ctx.scale(2, 2);
+  drawFigure(ctx, 0, 0, HERO_LOOK, 'right', 0, 0);
+  ctx.restore();
+  if (battle.guard) {
+    ctx.globalAlpha = 0.5 + Math.sin(t * 6) * 0.2;
+    ctx.strokeStyle = '#9be3ff';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(px + 16, py - 16, 26, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+
+  /* 떠오르는 숫자 */
+  for (const f of floaters) {
+    ctx.globalAlpha = clamp(f.life, 0, 1);
+    ctx.font = 'bold 12px monospace';
+    ctx.fillStyle = f.color;
+    ctx.fillText(f.text, f.x, f.y);
+    ctx.globalAlpha = 1;
+  }
+}
+
+
+
 /* ======================== field.js ======================== */
 /* =========================================================
    4. 필드 렌더 · 오브젝트 · 상호작용
