@@ -2144,13 +2144,14 @@ function townBuilder(id) {
   scatterTownProps(id, g, objects, w, h, cx, cy);
 
   /* 나무 · 바위 장식 (길과 남문 앞은 비워 둔다) */
-  const treeCount = Math.max(4, Math.round(w * h / 40));
+  const treeCount = Math.max(3, Math.round(w * h / 46));
   let placed = 0;
   for (let i = 0; i < 400 && placed < treeCount; i++) {
     const x = 1 + Math.floor(hash(i, w * 3 + 1) * (w - 2));
     const y = 1 + Math.floor(hash(i * 7 + 3, h * 5 + 2) * (h - 2));
     if (x === cx || y === cy) continue;
-    if (y > h - 4) continue;
+    if (y > h - 5) continue;
+    if (Math.abs(x - cx) < 4) continue;
     if (Math.abs(x - cx) < 2 && Math.abs(y - cy) < 3) continue;
     if (g[y][x] !== '.') continue;
     if (objects.some(o => inRect(x, y, o.x, o.y, o.w || 1, o.h || 1))) continue;
@@ -3878,6 +3879,31 @@ function drawOreRock(g, o) {
   R(g, x + 10, y + 6, 2, 2, '#f2c14e');
 }
 
+function drawBench(g, o) {
+  const x = o.x * T, y = o.y * T, w = (o.w || 1) * T;
+  R(g, x + 1, y + 13, w - 2, 2, '#5a3a20');
+  R(g, x + 1, y + 8, w - 2, 3, '#b07f4a');
+  R(g, x + 1, y + 8, w - 2, 1, '#d8a86a');
+  R(g, x + 1, y + 4, w - 2, 2, '#a5763f');
+  R(g, x + 2, y + 11, 2, 4, '#7a5230');
+  R(g, x + w - 4, y + 11, 2, 4, '#7a5230');
+  R(g, x + 2, y + 6, 2, 2, '#7a5230');
+  R(g, x + w - 4, y + 6, 2, 2, '#7a5230');
+}
+
+function drawCrate(g, o) {
+  const x = o.x * T, y = o.y * T;
+  R(g, x + 2, y + 5, 12, 10, '#b9884f');
+  R(g, x + 2, y + 5, 12, 1, '#d8a86a');
+  R(g, x + 2, y + 14, 12, 1, '#8a6030');
+  R(g, x + 2, y + 5, 1, 10, '#8a6030');
+  R(g, x + 13, y + 5, 1, 10, '#8a6030');
+  R(g, x + 3, y + 6, 10, 1, '#9c7040');
+  R(g, x + 4, y + 7, 8, 6, 'rgba(0,0,0,0.12)');
+  R(g, x + 4, y + 8, 8, 1, '#c99a5a');
+  R(g, x + 7, y + 5, 2, 10, '#8a6030');
+}
+
 function drawTotem(g, o) {
   const x = o.x * T, y = o.y * T;
   R(g, x + 5, y + 2, 6, 14, '#a5763f');
@@ -4265,7 +4291,7 @@ const OBJ_DRAWERS = {
   mine: (g, o) => drawMine(g, o), boat: (g, o) => drawBoat(g, o),
   dock: (g, o) => drawDock(g, o), sign: (g, o) => drawSign(g, o),
   fence: (g, o) => drawFence(g, o), barrel: (g, o) => drawBarrel(g, o),
-  crate: (g, o) => drawBarrel(g, o), bench: (g, o) => drawBarrel(g, o),
+  crate: (g, o) => drawCrate(g, o), bench: (g, o) => drawBench(g, o),
   crystal: (g, o) => drawCrystal(g, o), cactus: (g, o) => drawCactus(g, o),
   statue: (g, o) => drawStatue(g, o), banner: (g, o) => drawBanner(g, o),
   lamp: (g, o) => drawLamp(g, o), campfire: (g, o) => drawCampfireBase(g, o),
