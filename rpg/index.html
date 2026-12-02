@@ -3711,7 +3711,7 @@ function getTreeSprite(theme, snow, v) {
     }
   };
 
-  if (theme === 'island') {
+  if (theme === 'island' || theme === 'coast') {
     /* 야자수 */
     for (let i = 0; i < 26; i++) {
       R(g, bx - 1 - Math.round(i * 0.16), by - i, 3, 1, i % 6 === 0 ? '#a5794a' : '#8a6136');
@@ -8765,6 +8765,8 @@ window.__PT = {
       skills: { ...learnedSkills }, magic: { ...learnedMagic },
       nomad: { x: nomadCamp.x, y: nomadCamp.y },
       marks: { chests: fieldMarks.chests.length, symbols: fieldMarks.symbols.length },
+      marksList: { chests: fieldMarks.chests.map(c => ({ x: c.x, y: c.y, open: c.open })), symbols: fieldMarks.symbols.map(s2 => ({ x: s2.x, y: s2.y, shape: s2.shape, gone: s2.gone })) },
+      npcs: NPCS.filter(n => n.map === mapId).map(n => ({ id: n.id, name: n.name, tx: n.tx, ty: n.ty })),
       battle: battle.active ? { enemy: battle.enemy && battle.enemy.name, menu: battle.menu, busy: battle.busy } : null,
       dungeon: dungeon.active ? { floor: dungeon.floor, pos: dungeon.pos } : null,
       tall: (MAPS[mapId] && MAPS[mapId].tall || []).length,
@@ -8780,6 +8782,8 @@ window.__PT = {
     camY = clamp(player.py + 8 - VIEW_H / 2, 0, Math.max(0, MH * T - VIEW_H));
   },
   pressDir, pressA, pressB,
+  setClock: (day, tick) => { clock.day = day; clock.tick = tick; updateHud(); },
+  npcPos: (id) => { const n = NPCS.find(x => x.id === id); return n ? { map: n.map, tx: n.tx, ty: n.ty } : null; },
   revealAll() { for (let y = 0; y < FOG_H; y++) for (let x = 0; x < FOG_W; x++) fog[y][x] = true; },
   addReturned(n) { for (let i = 0; i < (n || 1); i++) releaseSpirit(pick(['tri', 'sq', 'cir']), true); },
   save: () => saveGame(),
