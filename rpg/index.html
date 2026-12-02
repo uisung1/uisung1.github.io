@@ -7022,7 +7022,7 @@ function updateCtxLine() {
   } else if (mode === 'board') {
     const node = boardNodeAt(board.x, board.y);
     const ev = boardEventAt(board.x, board.y);
-    if (node) text = 'A · ' + node.name + ' 들어가기 · B · 여정 접기';
+    if (node) text = board.steps > 0 ? 'A · ' + node.name + ' 들어가기 · B · 여정 접기' : 'A · ' + node.name + ' 들어가기 / 주사위';
     else if (ev && !ev.used) text = 'A · ' + boardEventName(ev.type) + ' 조사';
     else if (board.steps > 0) text = '방향키로 ' + board.steps + '칸 이동 · A 이동 마침';
     else text = 'A · 주사위 굴리기 (' + phaseNow() + ')';
