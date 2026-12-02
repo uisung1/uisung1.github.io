@@ -5336,7 +5336,7 @@ function dungeonFloorColors(theme, x, y) {
 function dungeonWallColors(theme) {
   if (theme === 'forest') return { top: '#3a5230', side: '#1a2618', line: '#0e160c', moss: '#5a7a3a' };
   if (theme === 'coast') return { top: '#33565a', side: '#16292c', line: '#0c1a1c', moss: '#3f7a78' };
-  if (theme === 'snow') return { top: '#a8c4d8', side: '#5a7488', line: '#3f586c', moss: '#e8f6ff' };
+  if (theme === 'snow') return { top: '#6f92aa', side: '#38536a', line: '#243a4c', moss: '#dff0ff' };
   return { top: '#6a3226', side: '#1e1210', line: '#120a08', moss: '#a04a30' };
 }
 
@@ -5353,8 +5353,8 @@ function drawDungeonFloorTile(g, theme, x, y, ch, t) {
     if (h > 0.86) R(g, sx + 9, sy + 9, 4, 3, shade(wc.side, 0.14));
     if (h < 0.16) R(g, sx + 5, sy + 2, 1, 7, 'rgba(0,0,0,0.45)');
     if (theme === 'snow') {
-      R(g, sx, sy, T, 3, '#cfe4f4');
-      R(g, sx, sy + 3, T, 1, '#8fb0c8');
+      R(g, sx, sy, T, 3, '#b8d4e8');
+      R(g, sx, sy + 3, T, 1, '#7f9cb4');
     } else if (theme === 'volcano' && h > 0.72) {
       R(g, sx + 6, sy + 6, 3, 1, '#ff6a30');
     } else if (theme === 'forest' && h > 0.8) {
@@ -5395,7 +5395,7 @@ function drawDungeonFloorTile(g, theme, x, y, ch, t) {
   /* 바닥: 8px 판석 4개를 이어 붙인 느낌 */
   const tones = theme === 'forest' ? ['#33422f', '#2f3d2c', '#37472f', '#2c3a2a']
     : theme === 'coast' ? ['#3a5457', '#344c50', '#405a5c', '#304649']
-    : theme === 'snow' ? ['#839db2', '#7b95aa', '#8aa4b8', '#7590a6']
+    : theme === 'snow' ? ['#6f889e', '#698196', '#758ea4', '#647d93']
     : ['#3d2c28', '#372623', '#43312c', '#332421'];
   for (let k = 0; k < 4; k++) {
     const ox = (k % 2) * 8, oy = Math.floor(k / 2) * 8;
@@ -5404,7 +5404,7 @@ function drawDungeonFloorTile(g, theme, x, y, ch, t) {
     if (hh > 0.9) R(g, sx + ox + 1, sy + oy + 1, 6, 1, 'rgba(255,255,255,0.05)');
     if (hh < 0.12) R(g, sx + ox + 2, sy + oy + 3, 1, 4, 'rgba(0,0,0,0.22)');
     if (theme === 'forest' && hh > 0.82) R(g, sx + ox + 2, sy + oy + 5, 4, 1, 'rgba(90,130,60,0.28)');
-    if (theme === 'snow' && hh > 0.84) R(g, sx + ox + 1, sy + oy + 2, 5, 2, 'rgba(255,255,255,0.4)');
+    if (theme === 'snow' && hh > 0.88) R(g, sx + ox + 1, sy + oy + 2, 5, 1, 'rgba(240,250,255,0.35)');
     if (theme === 'volcano' && hh > 0.9) R(g, sx + ox + 3, sy + oy + 4, 3, 1, 'rgba(255,120,60,0.35)');
   }
   /* 벽 그늘 */
@@ -5568,7 +5568,7 @@ function drawDungeonLight(t) {
   R(ctx, px - 36, py - 36, 72, 72, theme === 'volcano' ? '#ff9a4a' : '#ffe0a0');
   ctx.globalAlpha = 1;
   /* 기본 환경광 */
-  ctx.globalAlpha = theme === 'snow' ? 0.10 : 0.06;
+  ctx.globalAlpha = theme === 'snow' ? 0.04 : 0.06;
   R(ctx, 0, 0, VIEW_W, VIEW_H, theme === 'snow' ? '#dff0ff' : theme === 'volcano' ? '#ff8a5a' : '#b8d8c0');
   ctx.globalAlpha = 1;
   /* 용암 · 물빛 */
