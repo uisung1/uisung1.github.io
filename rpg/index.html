@@ -1707,6 +1707,12 @@ function buildWorldMap() {
       }
     }
   }
+  /* 새벽숲 연습터: 마을 남쪽 작은 못과 빈터 (채집·채광·낚시를 바로 시험) */
+  rectSet(g, 9, 21, 6, 4, '.');
+  rectSet(g, 12, 22, 2, 2, '~');
+  put(g, 14, 21, 'o');
+  put(g, 15, 23, 'T');
+
   /* 표식은 다시 찍는다 */
   for (const ch in marks) put(g, marks[ch][0], marks[ch][1], ch);
   put(g, nomadCamp.x, nomadCamp.y, '9');
@@ -2132,6 +2138,8 @@ function townBuilder(id) {
     const h0 = objects.find(o => o.t === 'house');
     if (h0) { h0.inn = true; extra.inn = h0; }
   }
+  /* 모든 마을 남문에 성문 아치 */
+  if (!['capital', 'town', 'magic'].includes(id)) deco({ t: 'arch', x: cx - 1, y: h - 4 });
 
   scatterTownProps(id, g, objects, w, h, cx, cy);
 
@@ -2652,8 +2660,10 @@ function respawnNodes() {
   /* 시작 마을 근처에 연습용 거점 보장 */
   const base = TOWN_DEFS.town.world;
   const near = [
-    ['herb', base.x + 2, base.y - 1], ['herb', base.x - 2, base.y + 2],
-    ['ore', 12, 9], ['ore', base.x + 4, base.y - 2],
+    ['herb', 10, 24], ['herb', 11, 21],
+    ['ore', 9, 22],
+    ['fish', 11, 22], ['fish', 14, 22],
+    ['herb', base.x + 2, base.y - 1], ['ore', 12, 9],
     ['fish', 17, 17], ['fish', 24, 20]
   ];
   for (const [kind, x, y] of near) {
@@ -9742,6 +9752,8 @@ window.__PT = {
   questKill: (region, shape, n) => { for (let i = 0; i < (n || 1); i++) questKill(region, shape); return { ...quests.kills }; },
   questDone: (id) => { const q = QUESTS.find(x => x.id === id); if (!q) return null; quests.active[id] = true; quests.done[id] = true; return q.title; },
   setGold: (n) => { gold = n; updateHud(); return gold; },
+  takeAll: (key) => { let n = 0; for (let i = inv.length - 1; i >= 0; i--) if (inv[i].key === key) { inv.splice(i, 1); n++; } if (equip.tool === key) equip.tool = null; updateHud(); return n; },
+  addItem: (key) => giveItem(key),
   journey: (id, x, y) => { setMap(id, x, y, 'down'); return { map: mapId, w: MW, h: MH }; },
   sleepState: () => ({ mode, phase: phaseNow(), inn: MAPS[mapId] && MAPS[mapId].inn, hunger }),
   hurtMaster: (n) => { partner.hp = Math.max(0, partner.hp - n); updateHud(); },
