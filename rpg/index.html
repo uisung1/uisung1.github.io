@@ -2728,12 +2728,21 @@ function drawFigure(g, x, y, look, dir, walk, t) {
   R(g, x + 9, by + 18 + (step < 0 ? 1 : 0), 2, 2, boot);
 
   /* 망토/몸통 */
+  R(g, x + 3, by + 9, 10, 6, clothD);        /* 망토 자락 (뒤) */
   R(g, x + 4, by + 8, 8, 8, cloth);
+  R(g, x + 3, by + 9, 1, 4, clothL);         /* 어깨 */
+  R(g, x + 12, by + 9, 1, 4, clothL);
   R(g, x + 4, by + 8, 8, 1, clothL);
-  R(g, x + 3, by + 12, 10, 4, cloth);       /* 옷자락 */
-  R(g, x + 4, by + 15, 8, 1, clothD);
-  R(g, x + 7, by + 9, 2, 5, clothD);        /* 여밈 */
-  R(g, x + 4, by + 11, 8, 1, accent);       /* 허리띠 */
+  R(g, x + 2, by + 12, 12, 4, cloth);        /* 옷자락 */
+  R(g, x + 2, by + 15, 3, 1, clothD);
+  R(g, x + 7, by + 15, 3, 1, clothD);
+  R(g, x + 11, by + 15, 3, 1, clothD);
+  R(g, x + 7, by + 9, 2, 5, clothD);         /* 여밈 */
+  R(g, x + 4, by + 11, 8, 1, accent);        /* 허리띠 */
+  /* 목도리 */
+  R(g, x + 4, by + 8, 8, 1, accent);
+  R(g, x + 3, by + 9, 2, 1, shade(accent, -0.1));
+  R(g, x + 3, by + 10, 1, 3, accent);
 
   /* 팔 */
   R(g, x + 3, by + 9, 1, 5, cloth);
@@ -2753,13 +2762,14 @@ function drawFigure(g, x, y, look, dir, walk, t) {
     R(g, headX, headY, 8, 8, hair);
     R(g, headX, headY, 8, 1, shade(hair, 0.1));
   } else if (hat === 'hood') {
-    R(g, headX - 1, headY - 1, 10, 6, cloth);
-    R(g, headX - 1, headY - 1, 10, 1, clothL);
-    R(g, headX + 1, headY + 3, 6, 4, shade(cloth, -0.28));
+    R(g, headX - 1, headY - 2, 10, 7, cloth);
+    R(g, headX - 1, headY - 2, 10, 1, clothL);
+    R(g, headX + 1, headY + 3, 6, 4, shade(cloth, -0.3));
     R(g, headX + 2, headY + 4, 4, 3, skin);
     R(g, headX + 2, headY + 6, 4, 1, skinD);
-    R(g, headX - 1, headY + 5, 2, 4, shade(cloth, -0.1));
-    R(g, headX + 7, headY + 5, 2, 4, shade(cloth, -0.1));
+    R(g, headX - 2, headY + 4, 2, 5, shade(cloth, -0.12));
+    R(g, headX + 8, headY + 4, 2, 5, shade(cloth, -0.12));
+    R(g, headX + 3, headY - 4, 4, 3, shade(cloth, -0.06));   /* 고깔 */
   } else {
     R(g, headX, headY, 8, 3, hair);
     R(g, headX, headY + 2, 1, 5, hair);
@@ -3299,12 +3309,12 @@ function paintGroundTile(g, map, x, y, ch, T2) {
   const th = map.theme;
   const grass = th === 'snow' ? ['#dbe8f2', '#cfdeea', '#e8f2fa']
     : th === 'coast' ? ['#c9bd93', '#bfb287', '#d6caa0']
-    : th === 'volcano' ? ['#4a3430', '#3f2b28', '#553a34']
-    : ['#5f9a52', '#559047', '#6aa85a'];
+    : th === 'volcano' ? ['#46322f', '#42302c', '#4a3532']
+    : ['#5f9a52', '#5c9550', '#639c56'];
   const path = th === 'snow' ? ['#c8d6e2', '#bccbda', '#d4e2ee']
     : th === 'coast' ? ['#d8c9a0', '#cdbd92', '#e2d4ae']
-    : th === 'volcano' ? ['#3a2a2a', '#332423', '#453130']
-    : ['#c9a875', '#bd9c69', '#d4b482'];
+    : th === 'volcano' ? ['#3a2a28', '#372826', '#3d2c2a']
+    : ['#c9a875', '#c5a370', '#cdac7a'];
   const stone = th === 'snow' ? ['#c0d0dc', '#b3c4d2', '#cddbe6']
     : th === 'volcano' ? ['#45322e', '#3c2a27', '#503832']
     : ['#cbb78f', '#c0aa80', '#d6c49e'];
@@ -3627,25 +3637,30 @@ function drawStarterChest(g, o) {
 }
 
 function drawDungeonMouth(g, o, t) {
-  const x = o.x * T, y = o.y * T, w = 2 * T, h = 2 * T;
-  /* 바위 아치 */
-  R(g, x - 1, y + 10, w + 2, h - 8, '#6a6258');
-  R(g, x, y + 4, w, 12, '#7a7268');
-  R(g, x + 2, y + 2, 3, 6, '#8a8278');
-  R(g, x + w - 5, y + 1, 3, 7, '#8a8278');
-  R(g, x + 4, y + 9, w - 8, h - 8, '#141018');
-  R(g, x + 5, y + 11, w - 10, h - 10, '#1e1824');
-  R(g, x + 6, y + 13, 2, 2, '#2a2232');
+  const x = o.x * T - 6, y = o.y * T - 6, w = 2 * T + 12, h = 2 * T + 12;
+  /* 바위 언덕 */
+  R(g, x - 4, y + h - 12, w + 8, 12, '#5a5248');
+  R(g, x, y + 8, w, 14, '#6a6258');
+  R(g, x + 4, y + 2, w - 8, 10, '#7a7268');
+  R(g, x + 10, y - 2, 12, 6, '#8a8278');
+  R(g, x + 3, y + 4, 5, 5, '#8a8278');
+  R(g, x + w - 9, y + 3, 6, 6, '#8a8278');
+  /* 입구 */
+  R(g, x + 12, y + 12, w - 24, h - 12, '#141018');
+  R(g, x + 14, y + 14, w - 28, h - 14, '#201a26');
+  R(g, x + 17, y + 18, 5, 4, '#2a2232');
+  R(g, x + w - 22, y + 17, 4, 3, '#2a2232');
   /* 룬빛 */
   const gl = 0.4 + 0.3 * Math.sin(t * 2.4);
   g.globalAlpha = gl;
-  R(g, x + 5, y + 6, 2, 2, '#9be3ff');
-  R(g, x + w - 7, y + 5, 2, 2, '#9be3ff');
-  R(g, x + 1, y + 14, 2, 3, '#7fc8e8');
+  R(g, x + 11, y + 9, 2, 2, '#9be3ff');
+  R(g, x + w - 13, y + 9, 2, 2, '#9be3ff');
+  R(g, x + 8, y + 22, 2, 4, '#7fc8e8');
+  R(g, x + w - 10, y + 21, 2, 4, '#7fc8e8');
   g.globalAlpha = 1;
-  /* 발밑 자갈 */
-  R(g, x + 2, y + h - 4, 4, 2, '#5a5248');
-  R(g, x + w - 7, y + h - 5, 3, 2, '#6a6258');
+  /* 자갈 */
+  R(g, x + 2, y + h - 6, 5, 2, '#5a5248');
+  R(g, x + w - 8, y + h - 7, 4, 2, '#6a6258');
 }
 
 /* ---------- 오브젝트 렌더 디스패치 ---------- */
@@ -3802,12 +3817,12 @@ function drawAmbient(t) {
     }
     ctx.globalAlpha = 1;
   } else if (th === 'volcano') {
-    for (let i = 0; i < 14; i++) {
-      const a = (t * 0.6 + i * 0.9) % 1;
+    for (let i = 0; i < 7; i++) {
+      const a = (t * 0.5 + i * 0.9) % 1;
       const x = (hash(i, 3) * VIEW_W + Math.sin(t + i) * 10) % VIEW_W;
-      const y = VIEW_H - a * (VIEW_H + 20);
-      ctx.globalAlpha = 0.5 * (1 - a);
-      R(ctx, x, y, 2, 2, i % 3 ? '#ff8a4a' : '#ffd06a');
+      const y = 140 - a * 120;
+      ctx.globalAlpha = 0.35 * (1 - a);
+      R(ctx, x, y, 1, 1, i % 3 ? '#ff8a4a' : '#ffd06a');
     }
     ctx.globalAlpha = 1;
   } else if (th === 'coast') {
@@ -5250,9 +5265,9 @@ function leaveDungeonToSurface(reason) {
   const m = MAPS[back] || MAPS.town;
   setMap(back, m.spawn.tx, m.spawn.ty, 'up');
   AudioSys.setScene(m.bgm);
-  if (reason === 'escape') showToast('미궁에서 빠져나왔다. ' + m.name + '이다.', 2600);
-  else if (reason === 'stairs') showToast(def.name + '을 나와 ' + m.name + '으로 돌아왔다.', 2400);
-  else showToast(def.name + '을 정화했다! ' + m.name + '으로 돌아왔다.', 3200);
+  if (reason === 'escape') showToast('미궁에서 빠져나와 ' + m.name + josa(m.name, '으로', '로') + ' 돌아왔다.', 2600);
+  else if (reason === 'stairs') showToast(def.name + josa(def.name, '을', '를') + ' 나와 ' + m.name + josa(m.name, '으로', '로') + ' 돌아왔다.', 2400);
+  else showToast(def.name + josa(def.name, '을', '를') + ' 정화했다! ' + m.name + josa(m.name, '으로', '로') + ' 돌아왔다.', 3200);
   updateHud();
   scheduleSave();
 }
@@ -6187,6 +6202,7 @@ function questBoard() {
           const parts = questReward(q);
           quests.done[q.id] = true;
           delete quests.active[q.id];
+          updateHud();
           AudioSys.sfx('bless');
           openDialog({
             name: '게시판',
