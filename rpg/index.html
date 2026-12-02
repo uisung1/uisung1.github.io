@@ -2621,7 +2621,8 @@ function respawnNodes() {
   fieldMarks.nodes = [];
   const used = new Set();
   const key = (x, y) => x + ',' + y;
-  const busy = (x, y) => used.has(key(x, y)) || worldBusy(x, y) || nearRoad(x, y, 0);
+  const busy = (x, y) => used.has(key(x, y)) || worldBusy(x, y) || nearRoad(x, y, 0) ||
+    (mapId === 'world' && x === player.tx && y === player.ty);
   const nearTile = (x, y, chs, r) => {
     for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
       const c = MAPS.world.g[y + dy] && MAPS.world.g[y + dy][x + dx];
