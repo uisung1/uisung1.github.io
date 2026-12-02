@@ -163,19 +163,28 @@
   .qbtn:active { filter: brightness(1.2); transform: translateY(1px); }
 
   /* ---------- 메뉴 드로어 ---------- */
-  .mnbox { max-width: 340px; }
-  .mntabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 7px 8px 4px; }
+  #ovMenu { padding: 6px; }
+  .mnbox {
+    max-width: 344px; max-height: 100%;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .mntabs {
+    display: flex; flex-wrap: wrap; gap: 3px;
+    padding: 5px 6px 3px; flex: 0 0 auto;
+  }
   .mntabs button {
-    flex: 1 1 28%; padding: 5px 2px;
-    border-radius: 6px; border: 2px solid #c39a63;
+    flex: 1 1 22%; padding: 4px 1px;
+    border-radius: 5px; border: 2px solid #c39a63;
     background: #fff8e7; color: #8a6a3f;
-    font: inherit; font-size: 9.5px; font-weight: 900; cursor: pointer;
+    font: inherit; font-size: 8.5px; font-weight: 900; cursor: pointer;
+    white-space: nowrap;
   }
   .mntabs button.on { background: #ffe1a1; border-color: #a8752f; color: var(--ink); }
   .mnbody {
-    min-height: 120px; max-height: min(46vh, 240px); overflow-y: auto;
-    padding: 4px 8px 6px;
+    flex: 1 1 auto; min-height: 0; overflow-y: auto;
+    padding: 2px 8px 4px;
   }
+  .mnfoot { flex: 0 0 auto; padding: 0 8px 7px; }
   .mnrow2 {
     display: flex; justify-content: space-between; gap: 8px;
     padding: 4px 2px; border-bottom: 1px dashed #e0c89a;
@@ -800,7 +809,7 @@
             <button data-tab="set">설정</button>
           </div>
           <div class="mnbody" id="mnBody"></div>
-          <div style="padding:0 8px 8px">
+          <div class="mnfoot">
             <button class="mnclose" id="mnClose">닫기</button>
           </div>
         </div>
@@ -1741,7 +1750,14 @@ function townBuilder(id) {
     objects.push(o);
     return true;
   };
-  const deco = (o) => { objects.push(o); };
+  const deco = (o) => {
+    objects.push(o);
+    if (o.t === 'board' || o.t === 'altar') {
+      for (let j = o.y; j < o.y + (o.h || 1); j++)
+        for (let i = o.x; i < o.x + (o.w || 1); i++)
+          if (g[j] && g[j][i] === '.') g[j][i] = 'S';
+    }
+  };
   const house = (x, y, ww, hh, opts) => add(Object.assign({ t: 'house', x, y, w: ww, h: hh }, opts || {}), 'H');
 
   /* ---- 마을별 기본 배치 ---- */
@@ -3956,10 +3972,18 @@ function buildTallList(map) {
   return list;
 }
 
+function playerBehind(x0, y0, x1, y1) {
+  return player.py + T <= y1 + 6 && player.py + T > y0 - 4 &&
+         player.px + T > x0 && player.px < x1;
+}
+
 function drawTall(map, e, t) {
   if (e.kind === 'tree' || e.kind === 'pine') {
     const s = getTreeSprite(map.theme, e.kind === 'pine' || map.theme === 'snow', e.v);
+    const hidden = playerBehind(e.x * T - 8, e.y * T - 24, e.x * T + T + 8, e.y * T + T);
+    if (hidden) ctx.globalAlpha = 0.6;
     ctx.drawImage(s.c, Math.round(e.x * T + T / 2 - s.ax), Math.round(e.y * T + T - s.ay));
+    ctx.globalAlpha = 1;
     return;
   }
   const o = e.o;
@@ -3967,7 +3991,10 @@ function drawTall(map, e, t) {
     const s = getTreeOfLifeSprite(stage);
     const cxp = (o.x + (o.w || 1) / 2) * T;
     const baseY = (o.y + (o.h || 1)) * T + 6;
+    const hidden = playerBehind(o.x * T - 20, baseY - 100, (o.x + (o.w || 1)) * T + 20, baseY);
+    if (hidden) ctx.globalAlpha = 0.55;
     ctx.drawImage(s.c, Math.round(cxp - s.ax), Math.round(baseY - s.ay));
+    ctx.globalAlpha = 1;
     return;
   }
   if (o.t === 'station') { drawStation(ctx, o, t); return; }
