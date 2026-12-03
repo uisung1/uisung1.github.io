@@ -5067,22 +5067,25 @@ function drawWoodTree(g, o, t) {
   R(g, x + 5, y + 7, 6, 11, '#6b4526');
   R(g, x + 6, y + 7, 2, 11, '#8a5a33');
   R(g, x + 4, y + 14, 8, 2, '#5e3f22');
-  /* 수관 : 살짝 밝은 테두리로 다른 나무와 구분 */
+  /* 수관 : 연한 테두리로 숲 속에서도 한눈에 구분 */
+  g.fillStyle = '#cfe8a8';
+  g.beginPath(); g.arc(x + 8, y + 5 + sway, 10.5, 0, Math.PI * 2); g.fill();
   g.fillStyle = '#86c46e';
-  g.beginPath(); g.arc(x + 8, y + 5 + sway, 9.5, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(x + 8, y + 5 + sway, 9.2, 0, Math.PI * 2); g.fill();
   g.fillStyle = '#4f9a4c';
-  g.beginPath(); g.arc(x + 8, y + 5 + sway, 8.5, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(x + 8, y + 5 + sway, 8, 0, Math.PI * 2); g.fill();
   g.fillStyle = '#6fb85e';
   g.beginPath(); g.arc(x + 7, y + 3 + sway, 5, 0, Math.PI * 2); g.fill();
   g.fillStyle = '#8fd070';
   g.beginPath(); g.arc(x + 5, y + 2 + sway, 2.5, 0, Math.PI * 2); g.fill();
   /* 도끼 자국 : 밝은 홈 + 박힌 도끼 */
-  R(g, x + 5, y + 11, 6, 4, '#f0d4a0');
-  R(g, x + 6, y + 12, 4, 3, '#c99a5a');
-  R(g, x + 12, y + 8, 2, 7, '#8a5a33');
-  R(g, x + 10, y + 6, 7, 4, '#c8d0d8');
-  R(g, x + 10, y + 6, 7, 1, '#e8f0f8');
-  R(g, x + 9, y + 7, 2, 2, '#9aa8b8');
+  R(g, x + 4, y + 10, 8, 5, '#f4dcae');
+  R(g, x + 5, y + 11, 6, 3, '#c99a5a');
+  R(g, x + 4, y + 10, 8, 1, '#fff0c8');
+  R(g, x + 12, y + 7, 2, 8, '#8a5a33');
+  R(g, x + 9, y + 5, 8, 5, '#c8d0d8');
+  R(g, x + 9, y + 5, 8, 1, '#eef4fa');
+  R(g, x + 8, y + 6, 2, 3, '#9aa8b8');
 }
 
 function drawGreenhouse(g, o, t) {
