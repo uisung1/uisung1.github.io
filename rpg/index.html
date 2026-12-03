@@ -4928,6 +4928,7 @@ function monsterCanStand(m, x, y) {
   if (inTownArea(x, y)) return false;              /* 몬스터는 마을에 들어오지 않는다 */
   const ch = tileAt(x, y);
   if (SOLID.includes(ch) || ch === 'E') return false;
+  if (ch === ',' || ch === 'S') return false;      /* 몬스터는 길로 나오지 않는다 */
   if (wildMonsters.some(o => o !== m && o.gone <= 0 && o.x === x && o.y === y)) return false;
   if (npcAt(mapId, x, y)) return false;
   return true;
@@ -4962,7 +4963,8 @@ function updateWildMonsters(dt) {
     m.cd = 1.1 + Math.random() * 1.0;
     const dist = Math.abs(m.x - player.tx) + Math.abs(m.y - player.ty);
     m.alert = dist <= 3 ? 1 : 0;
-    if (dist <= 3 && !safe && !inTownArea(player.tx, player.ty)) {
+    const onRoad = (c) => c === ',' || c === 'S';
+    if (dist <= 3 && !safe && !inTownArea(player.tx, player.ty) && !onRoad(tileAt(player.tx, player.ty))) {
       const dx = Math.sign(player.tx - m.x), dy = Math.sign(player.ty - m.y);
       const steps = Math.abs(player.tx - m.x) >= Math.abs(player.ty - m.y)
         ? [[dx, 0], [0, dy]] : [[0, dy], [dx, 0]];
