@@ -4893,9 +4893,9 @@ function drawSpiritTree(g, o, t) {
   R(g, x - Math.round(trunkW / 2) + 2, y - 4, 3, 4, '#8a5a33');
   R(g, x - Math.round(trunkW / 2) + 1, y - trunkH + 3, 2, trunkH - 8, '#8a5a33');
   R(g, x + Math.round(trunkW / 2) - 3, y - trunkH + 5, 2, trunkH - 10, '#57371c');
-  /* 나뭇결 · 옹이 */
-  R(g, x - 3, y - Math.round(trunkH * 0.58), 3, 6, '#57371c');
-  R(g, x - 2, y - Math.round(trunkH * 0.52), 2, 3, '#8a5a33');
+  /* 나뭇결 · 작은 옹이 */
+  R(g, x - 2, y - Math.round(trunkH * 0.58), 2, 3, '#57371c');
+  R(g, x - 2, y - Math.round(trunkH * 0.56), 1, 1, '#8a5a33');
   R(g, x + 3, y - Math.round(trunkH * 0.3), 1, 8, '#57371c');
   /* 가지 */
   R(g, x - 16, y - 38 - st * 4, 10, 3, '#5e3f22');
@@ -7881,11 +7881,11 @@ function fitDialog() {
   const text = $('dText');
   const ch = $('dChoices');
   if (!box || !text || !ch) return;
-  const maxH = Math.max(120, (ov.clientHeight || window.innerHeight || 240) - 10);
+  const maxH = Math.max(120, (ov.clientHeight || window.innerHeight || 240) - 42);
   box.style.maxHeight = maxH + 'px';
   text.style.maxHeight = '';
   ch.style.maxHeight = '';
-  const room = maxH - 34;   /* 이름표 · 여백 */
+  const room = Math.max(90, maxH - 28);   /* 테두리 · 여백 */
   const txNat = text.scrollHeight || 0;
   const chNat = ch.hidden ? 0 : (ch.scrollHeight || 0);
   if (ch.hidden) {
@@ -7895,7 +7895,7 @@ function fitDialog() {
   if (txNat + chNat <= room) return;
   const textMax = Math.max(34, Math.min(txNat, Math.floor(room * 0.38)));
   text.style.maxHeight = textMax + 'px';
-  ch.style.maxHeight = Math.max(46, room - textMax) + 'px';
+  ch.style.maxHeight = Math.max(46, room - textMax - 6) + 'px';
 }
 
 function highlightChoice() {
