@@ -2353,7 +2353,7 @@ function buildWorld() {
   rectSet(g, 15, 34, 2, 24, ',');       /* 바위 지대 세로길 */
   rectSet(g, 60, 36, 2, 4, ',');        /* 호수 북쪽 길 */
   rectSet(g, 74, 10, 2, 4, ',');        /* 유적 공터 진입로 */
-  rectSet(g, 27, 9, 10, 5, 'S');        /* 중앙 돌광장 (v0.9 크기) */
+  rectSet(g, 26, 8, 12, 6, 'S');        /* 중앙 돌광장 (v0.9보다 한 뼘 넓게) */
 
   /* ===== 고대 유적 (게이트는 마을 곁으로 옮기고, 여기엔 잊힌 제단만) ===== */
   rectSet(g, 70, 3, 10, 9, 'S');
@@ -4630,35 +4630,35 @@ function buildBg(map) {
   }
   /* 작은 광장 모자이크 · 정령 나무 자리 */
   if (map.id === 'town') {
-    const px = 32 * T, py = 11.5 * T;
+    const px = 32 * T, py = 11 * T;
     /* 광장 가장자리 짙은 테두리 */
     g.strokeStyle = 'rgba(96,88,74,0.30)';
     g.lineWidth = 3;
-    g.beginPath(); g.arc(px, py, 44, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(px, py, 40, 0, Math.PI * 2); g.stroke();
     /* 안쪽 원 */
     g.strokeStyle = 'rgba(255,250,236,0.32)';
     g.lineWidth = 2;
-    g.beginPath(); g.arc(px, py, 34, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(px, py, 31, 0, Math.PI * 2); g.stroke();
     /* 8방향 방사선 */
     g.strokeStyle = 'rgba(96,88,74,0.16)';
     g.lineWidth = 2;
     for (let i = 0; i < 8; i++) {
       const a = i * Math.PI / 4 + Math.PI / 8;
       g.beginPath();
-      g.moveTo(px + Math.cos(a) * 20, py + Math.sin(a) * 20);
-      g.lineTo(px + Math.cos(a) * 42, py + Math.sin(a) * 42);
+      g.moveTo(px + Math.cos(a) * 19, py + Math.sin(a) * 19);
+      g.lineTo(px + Math.cos(a) * 38, py + Math.sin(a) * 38);
       g.stroke();
     }
     for (let i = 0; i < 14; i++) {
       const a = i * Math.PI / 7;
-      R(g, px + Math.cos(a) * 34 - 1.5, py + Math.sin(a) * 34 - 1.5, 3, 3, 'rgba(255,250,236,0.4)');
+      R(g, px + Math.cos(a) * 31 - 1.5, py + Math.sin(a) * 31 - 1.5, 3, 3, 'rgba(255,250,236,0.4)');
     }
     /* 나무 아래 이끼 · 돌 테두리 */
     g.strokeStyle = 'rgba(96,88,74,0.34)';
     g.lineWidth = 3;
-    g.beginPath(); g.arc(px, py + 4, 27, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(px, py + 4, 25, 0, Math.PI * 2); g.stroke();
     g.fillStyle = 'rgba(83,138,70,0.18)';
-    g.beginPath(); g.arc(px, py + 4, 25, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(px, py + 4, 23, 0, Math.PI * 2); g.fill();
   }
   /* 정령 나무 성장에 따른 바닥 꽃 (v1.1) */
   if (map.id === 'town') {
@@ -4867,39 +4867,41 @@ function drawSpiritTree(g, o, t) {
   const st = (typeof spiritTree !== 'undefined') ? spiritTree.lv : 0;
   const x = (o.x + (o.w || 3) / 2) * T;
   const y = (o.y + (o.h || 3)) * T;
-  const big = 1 + st * 0.16;
-  const rx = 24 * big, ry = 18 * big;
+  const big = 1 + st * 0.15;
+  const rx = 29 * big, ry = 22 * big;
   /* 뿌리 둔덕 · 이끼 */
-  R(g, x - 20, y - 6, 40, 6, 'rgba(96,74,48,0.55)');
-  R(g, x - 16, y - 8, 32, 3, 'rgba(126,98,62,0.6)');
-  for (let i = 0; i < 7; i++) R(g, x - 18 + i * 5, y - 7 + (i % 2), 4, 2, i % 2 ? '#8fae6a' : '#6f9a52');
+  R(g, x - 23, y - 7, 46, 7, 'rgba(96,74,48,0.55)');
+  R(g, x - 19, y - 9, 38, 3, 'rgba(126,98,62,0.6)');
+  for (let i = 0; i < 8; i++) R(g, x - 21 + i * 5, y - 8 + (i % 2), 4, 2, i % 2 ? '#8fae6a' : '#6f9a52');
   g.globalAlpha = 0.22;
   g.fillStyle = '#000';
-  g.beginPath(); g.ellipse(x, y, 24, 4, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(x, y, 27, 4, 0, 0, Math.PI * 2); g.fill();
   g.globalAlpha = 1;
   /* 뿌리 */
-  R(g, x - 14, y - 5, 9, 5, '#5e3f22');
-  R(g, x + 5, y - 5, 9, 5, '#5e3f22');
-  R(g, x - 9, y - 4, 5, 3, '#6b4526');
-  R(g, x + 4, y - 3, 6, 3, '#6b4526');
-  /* 줄기 */
-  const trunkW = 7 + st;
-  R(g, x - Math.round(trunkW / 2), y - 36 - st * 4, trunkW, 36 + st * 4, '#6b4526');
-  R(g, x - Math.round(trunkW / 2) + 1, y - 36 - st * 4, 2, 36 + st * 4, '#8a5a33');
-  R(g, x - Math.round(trunkW / 2), y - 36 - st * 4, trunkW, 2, '#9a6a3e');
+  R(g, x - 17, y - 6, 11, 6, '#5e3f22');
+  R(g, x + 6, y - 6, 11, 6, '#5e3f22');
+  R(g, x - 11, y - 5, 6, 4, '#6b4526');
+  R(g, x + 5, y - 4, 7, 4, '#6b4526');
+  /* 줄기 (굵고 높게) */
+  const trunkW = 9 + st * 2;
+  const trunkH = 46 + st * 5;
+  R(g, x - Math.round(trunkW / 2), y - trunkH, trunkW, trunkH, '#6b4526');
+  R(g, x - Math.round(trunkW / 2) + 2, y - trunkH, 3, trunkH, '#8a5a33');
+  R(g, x - Math.round(trunkW / 2), y - trunkH, trunkW, 2, '#9a6a3e');
+  R(g, x - Math.round(trunkW / 2) + trunkW - 2, y - trunkH + 3, 2, trunkH - 6, '#57371c');
   /* 가지 */
-  R(g, x - 12, y - 30 - st * 3, 8, 3, '#5e3f22');
-  R(g, x + 5, y - 27 - st * 3, 8, 3, '#5e3f22');
-  R(g, x - 15, y - 38 - st * 3, 6, 2, '#6b4526');
-  R(g, x + 9, y - 40 - st * 3, 6, 2, '#6b4526');
+  R(g, x - 16, y - 38 - st * 4, 10, 3, '#5e3f22');
+  R(g, x + 6, y - 34 - st * 4, 10, 3, '#5e3f22');
+  R(g, x - 19, y - 47 - st * 4, 7, 2, '#6b4526');
+  R(g, x + 12, y - 49 - st * 4, 7, 2, '#6b4526');
   /* 수관 : 단계마다 더 무성하고 밝게 */
   const dark = st >= 3 ? '#2c7040' : st >= 1 ? '#2f6b3c' : '#356b40';
   const mid = st >= 3 ? '#4f9f58' : st >= 1 ? '#44964e' : '#4a8a4a';
   const light = st >= 4 ? '#9fe07c' : st >= 2 ? '#7fd06a' : '#68b868';
-  const cy = y - 50 - st * 5;
+  const cy = y - 62 - st * 6;
   const blobs = [
-    [0, 0, 20 * big], [-13 * big, 8, 12 * big], [13 * big, 7, 12 * big],
-    [-6 * big, -11 * big, 12 * big], [7 * big, -12 * big, 11 * big], [0, 14, 13 * big]
+    [0, 0, 25 * big], [-16 * big, 10, 15 * big], [16 * big, 9, 15 * big],
+    [-8 * big, -14 * big, 15 * big], [9 * big, -15 * big, 14 * big], [0, 18, 16 * big]
   ];
   blobs.forEach(([dx, dy, r]) => {
     g.fillStyle = dark;
@@ -4957,26 +4959,29 @@ function drawTreeSpirits(t) {
   const tree = (m.objects || []).find(o => o.t === 'treeoflife');
   if (!tree) return;
   const st = (typeof spiritTree !== 'undefined') ? spiritTree.lv : 0;
-  const n = 3 + st;
+  const n = 4 + st;
   const cx = (tree.x + (tree.w || 3) / 2) * T - Math.round(camX);
-  const cy = (tree.y + (tree.h || 3)) * T - 52 - st * 5 - Math.round(camY);
+  const cy = (tree.y + (tree.h || 3)) * T - 64 - st * 6 - Math.round(camY);
   if (cx < -60 || cx > VIEW_W + 60 || cy < -60 || cy > VIEW_H + 60) return;
   for (let i = 0; i < n; i++) {
     const a = t * (0.55 + i * 0.05) + i * (Math.PI * 2 / n);
-    const r = 26 + st * 3 + Math.sin(t * 1.7 + i) * 4;
+    const r = 32 + st * 4 + Math.sin(t * 1.7 + i) * 5;
     const sx = cx + Math.cos(a) * r;
     const sy = cy + Math.sin(a) * r * 0.55 + Math.sin(t * 2.2 + i * 2) * 3;
-    const flick = 0.55 + 0.35 * Math.sin(t * 6 + i);
+    const flick = 0.6 + 0.35 * Math.sin(t * 6 + i);
     const col = i % 3 === 0 ? '#d8ffd0' : i % 3 === 1 ? '#fff0b0' : '#bfe8ff';
     /* 꼬리 */
-    for (let k = 3; k >= 1; k--) {
+    for (let k = 4; k >= 1; k--) {
       const aa = a - k * 0.12;
-      g.globalAlpha = flick * (0.08 + (3 - k) * 0.05);
-      R(g, cx + Math.cos(aa) * r - 1, cy + Math.sin(aa) * r * 0.55 + Math.sin(t * 2.2 + i * 2) * 3, 2 + k, 2, col);
+      g.globalAlpha = flick * (0.07 + (4 - k) * 0.05);
+      R(g, cx + Math.cos(aa) * r - 2, cy + Math.sin(aa) * r * 0.55 + Math.sin(t * 2.2 + i * 2) * 3, 3 + k, 3, col);
     }
+    /* 빛무리 */
+    g.globalAlpha = flick * 0.18;
+    R(g, sx - 7, sy - 7, 14, 14, col);
     g.globalAlpha = flick;
-    R(g, sx - 2, sy - 2, 4, 4, col);
-    R(g, sx - 1, sy - 1, 2, 2, '#ffffff');
+    R(g, sx - 3, sy - 3, 6, 6, col);
+    R(g, sx - 1, sy - 1, 3, 3, '#ffffff');
     g.globalAlpha = 1;
   }
 }
