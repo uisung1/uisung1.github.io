@@ -3696,7 +3696,7 @@ function drawBattle(t) {
     ctx.restore();
     ctx.globalAlpha = 1;
     /* HP 바 */
-    const bw = 30, bx = s.x + 1, by = s.y - 9;
+    const bw = 30, bx = s.x + 1, by = s.y - 17;
     R(ctx, bx, by, bw, 4, 'rgba(10,8,12,0.7)');
     R(ctx, bx, by, Math.max(0, Math.round(bw * clamp(a.hp / a.maxHp, 0, 1))), 4,
       down ? '#6a4040' : (a.hp / a.maxHp < 0.3 ? '#e05a3a' : '#6ed05a'));
@@ -5380,7 +5380,11 @@ function resolveSpace(node) {
       enemy.trait = '⚔ ' + (enemy.trait || '강적');
     }
     dgLog((elite ? '강적 ' : '') + enemy.name + josa(enemy.name, '이', '가') + ' 덤벼든다!', 'bad');
-    const back = () => { syncDungeonUI(); updateHud(); };
+    const back = () => {
+      dgLog(enemy.name + josa(enemy.name, '을', '를') + ' 물리쳤다!', 'good');
+      syncDungeonUI();
+      updateHud();
+    };
     startBattle(dungeon.region, shape, {
       enemy,
       intro: (elite ? '디딤돌을 지키는 ' : '길을 막은 ') + enemy.name + josa(enemy.name, '이', '가') + ' 덤벼든다!',
@@ -5532,13 +5536,13 @@ function syncDungeonUI() {
   if (sig === dgSig) return;
   dgSig = sig;
   if ($('dgName')) $('dgName').textContent = (dungeon.def && dungeon.def.gate ? '🌌 ' : '🕯 ') + nm;
-  if ($('dgSub')) $('dgSub').textContent = '1층 · ' + (dungeon.pos + 1) + '/' + TRACK_LEN + ' · 주사위 ' + dungeon.rolls + '번';
+  if ($('dgSub')) $('dgSub').textContent = '1층 · ' + (dungeon.pos + 1) + '/' + TRACK_LEN;
   const roll = $('dgRoll');
   if (roll) {
     roll.disabled = dungeon.busy || dungeon.pos >= TRACK_LEN - 1 || dungeon.bossDefeated;
     roll.textContent = dungeon.pos >= TRACK_LEN - 1 ? '⚔ 수호자와 싸운다' : '🎲 주사위 굴리기';
   }
-  if ($('dgFine')) $('dgFine').textContent = 'A: 주사위 · B: 나가기' + (dungeon.msg ? ' · ' + dungeon.msg : '');
+  if ($('dgFine')) $('dgFine').textContent = 'A: 주사위 · B: 나가기 · 주사위 ' + dungeon.rolls + '번' + (dungeon.msg ? ' · ' + dungeon.msg : '');
   renderDungeonLog();
 }
 
@@ -5664,19 +5668,26 @@ function drawDungeonRow(t) {
   }
   g.globalAlpha = 1;
 
-  /* 횃불 (월드 좌표 고정) */
+  /* 횃불 (월드 좌표 고정) — 벽에 걸린 작은 횃불과 부드러운 불빛 */
   for (let i = 0; i < TRACK_LEN; i++) {
-    const wx = 34 + i * (TRACK_TILE_W + TRACK_GAP) * 1.0;
+    const wx = 14 + i * (TRACK_TILE_W + TRACK_GAP) + TRACK_TILE_W / 2;
     const sx = wx - cam;
-    if (sx < -20 || sx > W + 20) continue;
-    const fl = Math.round(Math.sin(t * 8 + i) * 1);
-    R(g, sx - 1, 8, 2, 12, '#5a4632');
-    R(g, sx - 3, 6 + fl, 7, 5, '#3a2a20');
-    R(g, sx - 2, 7 + fl, 5, 3, c.torch);
-    R(g, sx - 1, 8 + fl, 3, 2, '#fff0b0');
-    g.globalAlpha = 0.22 + 0.08 * Math.sin(t * 6 + i);
-    R(g, sx - 16, -4, 32, 30, c.torch);
-    g.globalAlpha = 1;
+    if (sx < -24 || sx > W + 24) continue;
+    const fl = Math.round(Math.sin(t * 8 + i * 1.7) * 1);
+    /* 불빛 */
+    const glow = g.createRadialGradient(sx, 16 + fl, 2, sx, 16 + fl, 22);
+    glow.addColorStop(0, 'rgba(255,190,110,' + (0.34 + 0.08 * Math.sin(t * 5 + i)) + ')');
+    glow.addColorStop(0.5, 'rgba(255,150,70,0.12)');
+    glow.addColorStop(1, 'rgba(255,140,60,0)');
+    g.fillStyle = glow;
+    g.fillRect(sx - 24, -8, 48, 48);
+    /* 쇠 받침 */
+    R(g, sx - 4, 15, 9, 2, '#3f3324');
+    R(g, sx - 1, 10, 2, 6, '#5a4632');
+    /* 불꽃 */
+    R(g, sx - 2, 12 + fl, 5, 4, '#e8823a');
+    R(g, sx - 1, 10 + fl, 3, 5, c.torch);
+    R(g, sx, 11 + fl, 1, 3, '#fff0b0');
   }
 
   /* 바닥 */
@@ -5708,7 +5719,9 @@ function drawDungeonRow(t) {
     R(g, sx + 2, y + node.h - 2, node.w - 4, 5, 'rgba(0,0,0,0.45)');
     /* 돌 몸체 */
     R(g, sx, y, node.w, node.h, isBoss ? '#2c2036' : c.tile);
+    R(g, sx + 1, y + 2, node.w - 2, 1, 'rgba(255,255,255,0.10)');
     R(g, sx, y, node.w, 3, used ? '#6a6a6a' : c.edge);
+    R(g, sx + 2, y + node.h - 6, node.w - 4, 1, 'rgba(0,0,0,0.25)');
     R(g, sx, y + node.h - 3, node.w, 3, 'rgba(0,0,0,0.4)');
     R(g, sx, y, 2, node.h, 'rgba(255,255,255,0.12)');
     R(g, sx + node.w - 2, y, 2, node.h, 'rgba(0,0,0,0.25)');
