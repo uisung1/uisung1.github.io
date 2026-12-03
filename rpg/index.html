@@ -5509,8 +5509,6 @@ function drawWoodTree(g, o, t) {
   R(g, x + 9, y + 5, 8, 5, '#c8d0d8');
   R(g, x + 9, y + 5, 8, 1, '#eef4fa');
   R(g, x + 8, y + 6, 2, 3, '#9aa8b8');
-  /* 도끼 + 장작 표식 : 한눈에 벌목 나무임을 알린다 */
-  drawWoodcutBadge(g, x + 8, y + 1, t);
 }
 
 function drawGreenhouse(g, o, t) {
@@ -6594,7 +6592,8 @@ function drawFieldCues(t) {
       drawCueIcon('rod', (o.x + 0.5) * T - Math.round(camX), o.y * T - 4 - Math.round(camY), t);
     }
     if (o.t === 'woodtree' && !o.gone) {
-      /* 표시는 나무 몸통의 도끼 자국으로 한다 (떠 있는 아이콘 없음) */
+      /* 도끼 + 장작 팻말을 나무 위에 띄워 한눈에 벌목 나무임을 알린다 */
+      drawWoodcutBadge(ctx, (o.x + 1) * T + 4 - Math.round(camX), o.y * T - 14 - Math.round(camY), t);
     }
     if (o.t === 'cache' && !o.gone) {
       drawCueIcon('gift', (o.x + 0.5) * T - Math.round(camX), o.y * T - 8 - Math.round(camY), t);
