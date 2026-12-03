@@ -5842,7 +5842,7 @@ function drawTransitionMarks(t) {
     if (m.doorTile) mark(m.doorTile.x, m.doorTile.y, 'rgba(255,206,120,0.85)', '🚪 오두막', m.doorTile.y * T - 16 - Math.round(camY));
     (m.objects || []).forEach(o => {
       if (o.t === 'dungeonmouth') {
-        mark(o.x + Math.floor(o.w / 2), o.y + o.h, 'rgba(150,220,255,0.8)', '🕳 동굴 입구', (o.y + o.h) * T - 12 - Math.round(camY));
+        mark(o.x + Math.floor(o.w / 2), o.y + o.h, 'rgba(150,220,255,0.8)', '🕳 동굴 입구', o.y * T - 16 - Math.round(camY));
       }
       if (o.t === 'gatearch') {
         mark(o.x + Math.floor(o.w / 2), o.y + o.h, 'rgba(150,210,255,0.9)', null);
@@ -7042,7 +7042,7 @@ function gateDialog(fromNotice) {
   const region = gateRegion();
   const boss = DUNGEONS[region].boss.name;
   const pages = [];
-  pages.push('새벽골 북동쪽, 고대 유적 공터에 서 있는 푸른 게이트.\n무너진 기둥과 석비가 둘러싸고 있고, ' + GATE_CYCLE + '일마다 크게 열린다. 지금은 ' + gateLabel() + '.');
+  pages.push('남문 바로 바깥, 빛나는 돌길 끝에 서 있는 푸른 게이트.\n장승과 돌탑이 길을 지키고 있고, ' + GATE_CYCLE + '일마다 크게 열린다. 지금은 ' + gateLabel() + '.');
   pages.push('게이트 안에는 한 줄로 이어진 16개의 디딤돌이 있다.\n주사위를 굴려 몬스터 · 보물 · 쉼터를 지나, 끝의 수호자 「' + boss + '」' + josa(boss, '을', '를') + ' 물리치면 마을이 안전해진다.');
   pages.push('수호자를 물리치면 유적의 보물과 넉넉한 골드를 얻는다.\n게이트가 잦아들면 다음 개방까지 유적은 조용해진다.');
   const choices = [];
@@ -7598,7 +7598,7 @@ function cabinSleep() {
   AudioSys.sfx('bless');
   openDialog({
     name: '오두막',
-    pages: ['푹 잤다. HP·ST·MP가 가득 찼고 배고픔도 조금 채워졌다.\n' + clock.day + '일째 아침이다.' + (gateOpenToday() ? '\n🌌 오늘 새벽 게이트가 열린다! 북동쪽 고대 유적으로 가자.' : '')],
+    pages: ['푹 잤다. HP·ST·MP가 가득 찼고 배고픔도 조금 채워졌다.\n' + clock.day + '일째 아침이다.' + (gateOpenToday() ? '\n🌌 오늘 새벽 게이트가 열린다! 남문 밖 빛나는 돌길로 가자.' : '')],
     choices: [{ label: '일어난다', fn: closeDialog }]
   });
 }
