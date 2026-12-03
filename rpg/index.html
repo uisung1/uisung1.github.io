@@ -5638,14 +5638,17 @@ function resolveSpace(node) {
 /* ---------- 수호자 전투 ---------- */
 function makeGateBoss() {
   const b = dungeon.def.boss;
-  const s = 1 + Math.max(0, partner.lv - 1) * 0.06;
-  const hp = Math.round(b.hp * s);
+  /* 주사위 길은 짧다 : 수호자 수치를 짧은 길과 현재 레벨에 맞춰 조정한다.
+     (4층 미궁 때의 수치는 이 짧은 길에서 너무 무거웠다) */
+  const lv = Math.max(1, partner.lv);
+  const tier = Math.max(0, DUNGEON_ORDER.indexOf(dungeon.region));
+  const hp = Math.round((30 + lv * 9) * (1 + tier * 0.1));
   return {
     name: b.name, shape: b.shape, region: dungeon.region, art: b.art || null,
-    trait: b.trait, lv: partner.lv + 3, maxHp: hp, hp,
-    atk: Math.round(b.atk * (1 + Math.max(0, partner.lv - 1) * 0.04)),
-    def: Math.round(b.def * (1 + Math.max(0, partner.lv - 1) * 0.03)),
-    spd: b.spd, magic: b.magic,
+    trait: b.trait, lv: lv + 1, maxHp: hp, hp,
+    atk: Math.max(4, Math.round((4 + lv * 0.7) * (1 + tier * 0.06))),
+    def: Math.max(0, Math.round((1 + lv * 0.5) * (1 + tier * 0.08))),
+    spd: Math.max(2, Math.round(b.spd * 0.75)), magic: b.magic,
     mat: dungeon.region === 'coast' ? 'pearl' : dungeon.region === 'volcano' ? 'lava_core' : 'gem',
     spirit: 0, gold: b.gold.slice(), exp: b.exp, boss: true, hurt: 0
   };
