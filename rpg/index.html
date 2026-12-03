@@ -4300,39 +4300,113 @@ function drawRock(g, o) {
 /* ---------- v0.9 들판 오브젝트 ---------- */
 function drawGateArch(g, o, t) {
   const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
-  const on = gateOpenToday();
-  const done = gateClearedToday();
   const cx = x + w / 2;
-  /* 바닥 돌그림자 */
-  R(g, x - 3, y + h - 7, w + 6, 7, 'rgba(60,56,50,0.30)');
-  /* 기둥 */
-  R(g, x + 2, y + 5, 8, h - 8, '#7a7488');
-  R(g, x + w - 10, y + 5, 8, h - 8, '#7a7488');
-  R(g, x + 2, y + 5, 2, h - 8, '#aaa4ba');
-  R(g, x + w - 10, y + 5, 2, h - 8, '#aaa4ba');
-  R(g, x + 2, y + h - 5, 8, 2, '#5f5a6c');
-  R(g, x + w - 10, y + h - 5, 8, 2, '#5f5a6c');
-  /* 아치 */
-  R(g, x - 2, y - 2, w + 4, 8, '#8a8498');
-  R(g, x - 2, y - 2, w + 4, 3, '#bab4ca');
-  for (let i = 0; i < 5; i++) R(g, x + 5 + i * 9, y - 9, 3, 8, '#9a94a8');
-  /* 차원문 */
-  const gl = 0.5 + 0.35 * Math.sin(t * 2.2);
-  const px = x + 11, py = y + 12, pw = w - 22, ph = h - 18;
-  R(g, px, py, pw, ph, '#0e1730');
-  g.globalAlpha = on || done ? 0.92 : 0.55;
-  R(g, px + 1, py + 1, pw - 2, ph - 2, on ? '#3f6fd0' : done ? '#2f5a8c' : '#26304e');
+  const on = gateOpenToday(), done = gateClearedToday();
+  const baseY = y + h - 7;
+  const topY = y + 22;
+  const outerR = w / 2 - 2;
+  const innerR = w / 2 - 9;
+  const glow = 0.45 + 0.35 * Math.sin(t * 2.2);
+
+  /* 계단 */
+  R(g, x - 4, baseY + 4, w + 8, 5, '#7f7a6c');
+  R(g, x - 4, baseY + 4, w + 8, 1, '#a8a294');
+  R(g, x - 1, baseY, w + 2, 4, '#a8a294');
+  R(g, x - 1, baseY, w + 2, 1, '#c8c2b2');
+
+  /* 바깥 아치 (돌) */
+  g.fillStyle = '#8b8698';
+  g.beginPath();
+  g.moveTo(x + 2, baseY);
+  g.lineTo(x + 2, topY);
+  g.arc(cx, topY, outerR, Math.PI, 0);
+  g.lineTo(x + w - 2, baseY);
+  g.closePath();
+  g.fill();
+  /* 돌 테두리 하이라이트 */
+  g.strokeStyle = '#b8b3c6';
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(x + 2, baseY);
+  g.lineTo(x + 2, topY);
+  g.arc(cx, topY, outerR, Math.PI, 0);
+  g.lineTo(x + w - 2, baseY);
+  g.stroke();
+  /* 벽돌 결 */
+  for (let i = 0; i < 3; i++) {
+    R(g, x + 2, topY + 6 + i * 8, 8, 1, '#6f6a7e');
+    R(g, x + w - 10, topY + 6 + i * 8, 8, 1, '#6f6a7e');
+  }
+  /* 쐐기돌 */
+  R(g, cx - 5, topY - outerR - 2, 10, 6, '#9a95a8');
+  R(g, cx - 3, topY - outerR - 1, 6, 1, '#c6c1d4');
+
+  /* 안쪽 차원문 */
+  const portalBottom = baseY - 1;
+  const portalTop = topY + 2;
+  g.fillStyle = '#0b1224';
+  g.beginPath();
+  g.moveTo(cx - innerR, portalBottom);
+  g.lineTo(cx - innerR, portalTop);
+  g.arc(cx, portalTop, innerR, Math.PI, 0);
+  g.lineTo(cx + innerR, portalBottom);
+  g.closePath();
+  g.fill();
+
+  const deep = on ? '#2b4fb0' : done ? '#28506f' : '#1f2844';
+  const mid = on ? '#4f86e8' : done ? '#3f7a9c' : '#2c3a5e';
+  g.fillStyle = deep;
+  g.beginPath();
+  g.moveTo(cx - innerR + 2, portalBottom);
+  g.lineTo(cx - innerR + 2, portalTop + 1);
+  g.arc(cx, portalTop + 1, innerR - 2, Math.PI, 0);
+  g.lineTo(cx + innerR - 2, portalBottom);
+  g.closePath();
+  g.fill();
+  g.globalAlpha = on ? 0.85 : 0.5;
+  g.fillStyle = mid;
+  g.beginPath();
+  g.moveTo(cx - innerR + 5, portalBottom);
+  g.lineTo(cx - innerR + 5, portalTop + 3);
+  g.arc(cx, portalTop + 3, innerR - 5, Math.PI, 0);
+  g.lineTo(cx + innerR - 5, portalBottom);
+  g.closePath();
+  g.fill();
   g.globalAlpha = 1;
-  if (on) {
-    g.globalAlpha = gl;
-    R(g, px - 4, py - 4, pw + 8, ph + 8, '#8fd8ff');
+
+  /* 소용돌이 · 별빛 */
+  for (let i = 0; i < 3; i++) {
+    const a = t * 0.9 + i * 2.1;
+    const rx = innerR * (0.35 + 0.2 * Math.sin(t + i));
+    const ry = 12 + 2 * Math.cos(t * 0.8 + i);
+    g.globalAlpha = on ? 0.55 : 0.25;
+    R(g, cx + Math.cos(a) * rx - 1, portalTop + 9 + Math.sin(a) * ry, 2, 2, '#cfe8ff');
     g.globalAlpha = 1;
   }
-  for (let i = 0; i < 3; i++) {
-    const a = t * 0.8 + i * 2.1;
-    R(g, px + 2 + Math.cos(a) * (pw / 2 - 3), py + 3 + Math.abs(Math.sin(a)) * (ph - 7), 1, 2, '#d8f0ff');
+  if (on) {
+    g.globalAlpha = glow;
+    R(g, x - 2, topY - outerR - 4, w + 4, h - 6, '#8fd8ff');
+    g.globalAlpha = 1;
+    g.globalAlpha = 0.6 + 0.3 * Math.sin(t * 3.1);
+    R(g, cx - 1, portalTop + 4, 2, 2, '#ffffff');
+    g.globalAlpha = 1;
   }
-  void cx;
+
+  /* 기둥 횃불 */
+  for (const px of [x + 5, x + w - 8]) {
+    R(g, px, baseY - 16, 2, 8, '#5a4632');
+    R(g, px - 2, baseY - 20, 6, 4, '#3a2a20');
+    const fl = Math.round(Math.sin(t * 8 + px) * 1);
+    R(g, px - 1, baseY - 19 + fl, 4, 3, '#ffb04a');
+    R(g, px, baseY - 18 + fl, 2, 2, '#fff0b0');
+    g.globalAlpha = 0.18;
+    R(g, px - 9, baseY - 28, 20, 18, '#ffb04a');
+    g.globalAlpha = 1;
+  }
+  /* 이끼 · 덩굴 */
+  R(g, x + 3, baseY - 6, 3, 4, '#4f7a3c');
+  R(g, x + w - 6, baseY - 10, 2, 6, '#4f7a3c');
+  R(g, x + w - 8, baseY - 12, 4, 2, '#6f9a52');
 }
 
 /* 월드 위 작은 이름표 */
@@ -4657,7 +4731,9 @@ function drawField(t) {
   if (phaseIndex() === 3) {
     (map.objects || []).forEach(o => {
       if (o.t !== 'lamp' && o.t !== 'campfire' && o.t !== 'forge' && o.t !== 'tavern' && o.t !== 'bank' && o.t !== 'gatearch') return;
-      const x = (o.x + 0.5) * T - cx, y = (o.y + 0.5) * T - cy;
+      const gw = o.t === 'gatearch' ? (o.w || 2) / 2 : 0.5;
+      const gh = o.t === 'gatearch' ? (o.h || 2) * 0.6 : 0.5;
+      const x = (o.x + gw) * T - cx, y = (o.y + gh) * T - cy;
       if (x < -40 || y < -40 || x > VIEW_W + 40 || y > VIEW_H + 40) return;
       const grd = ctx.createRadialGradient(x, y, 2, x, y, 30);
       grd.addColorStop(0, 'rgba(255,214,120,0.30)');
