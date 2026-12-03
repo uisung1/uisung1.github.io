@@ -10728,6 +10728,7 @@ function startGame() {
       });
     }, 700);
   }
+  rollDailyQuests();
   saveReady = true;
   updateHud();
   validateWorld();
@@ -10792,7 +10793,7 @@ window.__PT = {
       itemPlus: { ...itemPlus }, storageMax, bonuses: { ...bonuses },
       daily: { day: dailyQuest.day, list: dailyQuest.list.map(q => ({ id: q.id, title: q.title, count: q.count, prog: dailyProgress(q), done: !!dailyQuest.done[q.id] })) },
       skills: { ...learnedSkills }, magic: { ...learnedMagic },
-      tools: { pick: hasTool('tool_pick'), rod: hasTool('tool_rod') },
+      tools: { pick: hasTool('tool_pick'), rod: hasTool('tool_rod'), axe: hasTool('tool_axe') },
       party: party.map(c => ({ uid: c.uid, id: c.id, name: c.name, hp: c.hp, maxHp: c.maxHp, atk: c.atk, def: c.def, role: c.role })),
       npcs: npcsOnMap().map(n => ({ id: n.id, name: n.name, role: n.role, tx: n.tx, ty: n.ty })),
       target: (() => {
