@@ -1303,7 +1303,7 @@ const ITEMS = {
   tool_hammer: { name: '대장 망치', short: '망치', desc: '도구 · ATK +3', color: '#a87b4c', equip: 'tool', stats: { atk: 3 }, value: 66 },
 
   /* --- v1.0 벌목 재료 --- */
-  wood:        { name: '목재', short: '목재', desc: '벌목한 나무 · 제작과 마을 가꾸기의 기본 재료', color: '#c99a5a', material: true, value: 9 },
+  wood:        { name: '목재', short: '목재', desc: '벌목한 나무 · 제작과 창고 확장의 기본 재료', color: '#c99a5a', material: true, value: 9 },
   hardwood:    { name: '단단한 통나무', short: '통나무', desc: '오래된 나무의 단단한 결 · 귀한 제작 재료', color: '#a8743f', material: true, value: 30 },
   sap:         { name: '수지', short: '수지', desc: '나무가 흘린 진한 액 · 접착과 조합 재료', color: '#e8c060', material: true, value: 16 },
   bark:        { name: '나무껍질', short: '껍질', desc: '두꺼운 껍질 · 가벼운 방어구 재료', color: '#8a6038', material: true, value: 11 },
@@ -2640,7 +2640,7 @@ function buildWorld() {
   MAPS.town = {
     id: 'town', name: '새벽골', w, h, g, objects,
     theme: 'hub', pal: 'hub', bgm: 'town_forest', outdoor: true,
-    spawn: { tx: 31, ty: 8, dir: 'down' },
+    spawn: { tx: 31, ty: 14, dir: 'up' },
     gates: {},
     doorTile: { x: 22, y: 5, to: 'cabin' },
     desc: '정령 나무와 작은 돌광장이 있는 아담한 마을'
@@ -2714,7 +2714,7 @@ function carveNodeAccess(g, objects, w, h) {
   }
 }
 
-function townSpawn() { return (MAPS.town && MAPS.town.spawn) || { tx: 31, ty: 8, dir: 'down' }; }
+function townSpawn() { return (MAPS.town && MAPS.town.spawn) || { tx: 31, ty: 14, dir: 'up' }; }
 
 function buildMaps() {
   buildWorld();
@@ -4985,17 +4985,17 @@ function drawTreeSpirits(t) {
       R(g, cx + Math.cos(aa) * r - 2, cy + Math.sin(aa) * r * 0.6 + Math.sin(t * 2.2 + i * 2) * 3, 4 + k, 4, col);
     }
     /* 빛무리 */
-    g.globalAlpha = flick * 0.22;
-    R(g, sx - 10, sy - 10, 20, 20, col);
-    g.globalAlpha = flick * 0.45;
-    R(g, sx - 6, sy - 6, 12, 12, col);
+    g.globalAlpha = flick * 0.14;
+    R(g, sx - 9, sy - 9, 18, 18, col);
+    g.globalAlpha = flick * 0.3;
+    R(g, sx - 5, sy - 5, 10, 10, col);
     g.globalAlpha = Math.min(1, flick + 0.15);
     R(g, sx - 4, sy - 4, 8, 8, col);
     R(g, sx - 2, sy - 2, 4, 4, '#ffffff');
     /* 십자 반짝임 */
-    g.globalAlpha = flick * 0.8;
-    R(g, sx - 7, sy, 14, 1, col);
-    R(g, sx, sy - 7, 1, 14, col);
+    g.globalAlpha = flick * 0.4;
+    R(g, sx - 5, sy, 10, 1, col);
+    R(g, sx, sy - 5, 1, 10, col);
     g.globalAlpha = 1;
   }
 }
@@ -5064,23 +5064,25 @@ function drawWoodTree(g, o, t) {
   }
   const sway = Math.round(Math.sin((t || 0) * 1.2 + o.x) * 1);
   /* 줄기 */
-  R(g, x + 6, y + 8, 4, 10, '#6b4526');
-  R(g, x + 7, y + 8, 1, 10, '#8a5a33');
-  R(g, x + 5, y + 13, 6, 2, '#5e3f22');
-  /* 수관 */
-  g.fillStyle = '#3f7a3c';
-  g.beginPath(); g.arc(x + 8, y + 6 + sway, 8, 0, Math.PI * 2); g.fill();
+  R(g, x + 5, y + 7, 6, 11, '#6b4526');
+  R(g, x + 6, y + 7, 2, 11, '#8a5a33');
+  R(g, x + 4, y + 14, 8, 2, '#5e3f22');
+  /* 수관 : 살짝 밝은 테두리로 다른 나무와 구분 */
+  g.fillStyle = '#86c46e';
+  g.beginPath(); g.arc(x + 8, y + 5 + sway, 9.5, 0, Math.PI * 2); g.fill();
   g.fillStyle = '#4f9a4c';
-  g.beginPath(); g.arc(x + 8, y + 5 + sway, 7, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(x + 8, y + 5 + sway, 8.5, 0, Math.PI * 2); g.fill();
   g.fillStyle = '#6fb85e';
-  g.beginPath(); g.arc(x + 6, y + 3 + sway, 4, 0, Math.PI * 2); g.fill();
-  /* 도끼 자국 : 작은 밝은 홈 + 박힌 도끼 */
-  R(g, x + 5, y + 11, 5, 4, '#e8c48a');
-  R(g, x + 6, y + 12, 3, 3, '#b98a55');
-  R(g, x + 13, y + 9, 2, 6, '#8a5a33');
-  R(g, x + 11, y + 7, 6, 3, '#c8d0d8');
-  R(g, x + 11, y + 7, 6, 1, '#e8f0f8');
-  R(g, x + 10, y + 8, 2, 2, '#9aa8b8');
+  g.beginPath(); g.arc(x + 7, y + 3 + sway, 5, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#8fd070';
+  g.beginPath(); g.arc(x + 5, y + 2 + sway, 2.5, 0, Math.PI * 2); g.fill();
+  /* 도끼 자국 : 밝은 홈 + 박힌 도끼 */
+  R(g, x + 5, y + 11, 6, 4, '#f0d4a0');
+  R(g, x + 6, y + 12, 4, 3, '#c99a5a');
+  R(g, x + 12, y + 8, 2, 7, '#8a5a33');
+  R(g, x + 10, y + 6, 7, 4, '#c8d0d8');
+  R(g, x + 10, y + 6, 7, 1, '#e8f0f8');
+  R(g, x + 9, y + 7, 2, 2, '#9aa8b8');
 }
 
 function drawGreenhouse(g, o, t) {
@@ -6136,7 +6138,7 @@ function drawFieldCues(t) {
       drawCueIcon('rod', (o.x + 0.5) * T - Math.round(camX), o.y * T - 4 - Math.round(camY), t);
     }
     if (o.t === 'woodtree' && !o.gone) {
-      drawCueIcon('axe', (o.x + 0.5) * T - Math.round(camX), o.y * T - 8 - Math.round(camY), t);
+      /* 표시는 나무 몸통의 도끼 자국으로 한다 (떠 있는 아이콘 없음) */
     }
     if (o.t === 'cache' && !o.gone) {
       drawCueIcon('gift', (o.x + 0.5) * T - Math.round(camX), o.y * T - 8 - Math.round(camY), t);
@@ -8810,7 +8812,7 @@ function renderMenuBody() {
   const t = totals();
   if (menuTab === 'status') {
     const rows = [
-      ['위치', (mode === 'dungeon' ? dungeon.def.name + ' · ' + (dungeon.pos + 1) + '/' + TRACK_LEN : (currentMap ? (inTownArea(player.tx, player.ty) ? '새벽골' : '새벽 들판') : '새벽골'))],
+      ['위치', (mode === 'dungeon' ? dungeon.def.name + ' · ' + (dungeon.pos + 1) + '/' + TRACK_LEN : (currentMap ? (mapId === 'cabin' ? currentMap.name : worldZone(player.tx, player.ty)) : '새벽골'))],
       ['레벨', 'Lv.' + partner.lv + ' · ' + partner.name],
       ['HP / ST / MP', Math.ceil(partner.hp) + '/' + t.maxHp + ' · ' + Math.round(partner.st) + '/' + t.maxSt + ' · ' + Math.round(partner.mp) + '/' + t.maxMp],
       ['공격 · 방어 · 속도', t.atk + ' · ' + t.def + ' · ' + t.spd + (forge.atk + forge.def ? ' (연마 +' + (forge.atk + forge.def) + ')' : '')],
@@ -10524,7 +10526,7 @@ const AudioSys = (function () {
   }
 
   /* 장구 : 가는 채의 '딱' + 북통의 '덩' */
-  function janggu(when, accent) {
+  function janggu(when, accent, dest) {
     if (!ac || muted) return;
     try {
       const t0 = when == null ? ac.currentTime : when;
@@ -10535,7 +10537,7 @@ const AudioSys = (function () {
       o.frequency.setValueAtTime(accent ? 1180 : 1500, t0);
       o.frequency.exponentialRampToValueAtTime(accent ? 740 : 980, t0 + 0.035);
       envTo(g, t0, 0.002, 0.055, v, 0.05);
-      o.connect(g); g.connect(sfxGain || master);
+      o.connect(g); g.connect(dest || musicGain);
       o.start(t0); o.stop(t0 + 0.07);
       const o2 = ac.createOscillator();
       const g2 = ac.createGain();
@@ -10543,11 +10545,11 @@ const AudioSys = (function () {
       o2.frequency.setValueAtTime(accent ? 190 : 210, t0);
       o2.frequency.exponentialRampToValueAtTime(120, t0 + 0.08);
       envTo(g2, t0, 0.003, 0.11, accent ? 0.055 : 0.03, 0.15);
-      o2.connect(g2); g2.connect(sfxGain || master);
+      o2.connect(g2); g2.connect(dest || musicGain);
       o2.start(t0); o2.stop(t0 + 0.13);
     } catch (e) { /* 오디오 오류는 게임을 막지 않는다 */ }
   }
-  function buk(when, accent) {
+  function buk(when, accent, dest) {
     if (!ac || muted) return;
     try {
       const t0 = when == null ? ac.currentTime : when;
@@ -10557,7 +10559,7 @@ const AudioSys = (function () {
       o.frequency.setValueAtTime(accent ? 86 : 74, t0);
       o.frequency.exponentialRampToValueAtTime(48, t0 + 0.26);
       envTo(g, t0, 0.006, 0.34, accent ? 0.075 : 0.05, 0.35);
-      o.connect(g); g.connect(sfxGain || master);
+      o.connect(g); g.connect(dest || musicGain);
       o.start(t0); o.stop(t0 + 0.36);
     } catch (e) { /* 오디오 오류는 게임을 막지 않는다 */ }
   }
@@ -10645,7 +10647,7 @@ const AudioSys = (function () {
       case 'bless': [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.36, 'sine', 0.040, t + i * 0.1, 0.01, 0.5, sf)); break;
       case 'craft': tone(500, 0.07, 'triangle', 0.045, t, 0.004, 0.4, sf); tone(750, 0.10, 'triangle', 0.035, t + 0.07, 0.004, 0.4, sf); break;
       case 'chest': [660, 880, 1046].forEach((f, i) => tone(f, 0.18, 'triangle', 0.045, t + i * 0.08, 0.006, 0.4, sf)); break;
-      case 'dice': for (let i = 0; i < 5; i++) { janggu(t + i * 0.07, i % 2 === 0); } break;
+      case 'dice': for (let i = 0; i < 5; i++) { janggu(t + i * 0.07, i % 2 === 0, sf); } break;
       case 'levelup': [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.3, 'sine', 0.045, t + i * 0.09, 0.01, 0.5, sf)); break;
       case 'door': tone(240, 0.16, 'sine', 0.045, t, 0.01, 0.4, sf); tone(190, 0.2, 'sine', 0.035, t + 0.1, 0.01, 0.4, sf); break;
       case 'buy': tone(880, 0.06, 'triangle', 0.035, t, 0.005, 0.4, sf); tone(1174, 0.1, 'triangle', 0.028, t + 0.05, 0.005, 0.4, sf); break;
@@ -11061,6 +11063,11 @@ function pressDir(d) {
   if (mode === 'bag' || mode === 'storage') { bagMove(d); return; }
   if (mode === 'battle') { battleNav(d); return; }
   if (mode === 'dialog') { dialogMove(d); return; }
+  if (mode === 'menu') {
+    const body = $('mnBody');
+    if (body) body.scrollTop += (d === 'up' || d === 'left') ? -52 : 52;
+    return;
+  }
 }
 function interact() {
   if (trans.active) return;
