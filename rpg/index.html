@@ -1766,6 +1766,11 @@ function plusBonusText(slot) {
 
 /* ---------- 대장간 조합법 (재료 → 장비) ---------- */
 const CRAFT_RECIPES = [
+  /* 채집 재료로 만드는 물약 · 훈제 */
+  { give: 'light_potion', need: { herb: 4, dew: 1 } },
+  { give: 'herb_tea', need: { herb: 2, wood: 1 } },
+  { give: 'star_tea', need: { star_dust: 2, herb: 2 } },
+  { give: 'smoked_fish', need: { fish: 2, wood: 1 } },
   { give: 'tool_axe', need: { wood: 2, ore: 1 } },
   { give: 'club', need: { wood: 3, sap: 1 } },
   { give: 'sword_wood', need: { wood: 5, sap: 1 } },
