@@ -1737,9 +1737,11 @@ function buildWorld() {
   put(g, 40, 16, ',');
   rectSet(g, 23, 17, 9, 1, ',');         /* 집 앞 길 */
   rectSet(g, 32, 17, 9, 1, ',');
+  rectSet(g, 22, 10, 1, 1, ',');         /* 수련장 문 앞 */
+  rectSet(g, 40, 10, 1, 1, ',');         /* 여관 문 앞 */
 
   /* 세계수 · 게시판 · 상자 · 안내 */
-  addObj(objects, g, { t: 'treeoflife', x: 25, y: 8, w: 2, h: 2 }, 'Q');
+  addObj(objects, g, { t: 'treeoflife', x: 34, y: 15, w: 2, h: 2 }, 'Q');
   addObj(objects, g, { t: 'board', x: 29, y: 7, w: 1, h: 1 }, 'b');
   addObj(objects, g, { t: 'starterchest', x: 33, y: 8, w: 1, h: 1 }, 'b');
   addObj(objects, g, { t: 'well', x: 37, y: 7, w: 1, h: 1 }, 'b');
@@ -1888,6 +1890,26 @@ function buildWorld() {
     objects.push({ t: kind === 'herb' ? 'herbpatch' : kind === 'ore' ? 'orerock' : 'fishspot',
       x: tx, y: ty, kind, gone: false, day: 0 });
   });
+
+  /* 남문 길가 울타리 */
+  addObj(objects, g, { t: 'fence', x: 28, y: 26, w: 2, h: 1 }, 'b');
+  addObj(objects, g, { t: 'fence', x: 33, y: 26, w: 2, h: 1 }, 'b');
+  addObj(objects, g, { t: 'fence', x: 28, y: 32, w: 2, h: 1 }, 'b');
+  addObj(objects, g, { t: 'fence', x: 33, y: 32, w: 2, h: 1 }, 'b');
+
+  /* 들판 장식 : 덤불 · 그루터기 · 작은 돌 (통행에 지장 없음) */
+  for (let i = 0; i < 220; i++) {
+    const x = 2 + Math.floor(hash(i * 17 + 3, 101) * (w - 4));
+    const y = 2 + Math.floor(hash(i * 29 + 7, 103) * (h - 4));
+    const ch = g[y][x];
+    if (ch !== '.' && ch !== 'f' && ch !== 'r' && ch !== 'm') continue;
+    if (busy(x, y) || nearPath(x, y)) continue;
+    if (inTownArea(x, y)) continue;
+    const r = hash(i, 107);
+    if (r < 0.34) objects.push({ t: 'bush', x, y, v: i % 3 });
+    else if (r < 0.5) objects.push({ t: 'stump', x, y });
+    else if (r < 0.62) objects.push({ t: 'pebble', x, y });
+  }
 
   /* 들판 표지판 */
   addObj(objects, g, { t: 'sign', x: 33, y: 26, w: 1, h: 1, label: '숲 ↔ 새벽골 ↔ 강' }, 'b');
@@ -4221,6 +4243,9 @@ function drawTownObject(o, t) {
     case 'orerock': drawWildOre(ctx, o, t); break;
     case 'fishspot': drawFishSpot(ctx, o, t); break;
     case 'bridge': drawBridge(ctx, o, t); break;
+    case 'bush': drawBush(ctx, o, t); break;
+    case 'stump': drawStump(ctx, o); break;
+    case 'pebble': drawPebble(ctx, o); break;
     case 'campfire': {
       drawCampfireBase(ctx, o);
       const fx = o.x * T + 8, fy = o.y * T + 9;
@@ -4305,15 +4330,19 @@ function drawGateArch(g, o, t) {
     const a = t * 0.8 + i * 2.1;
     R(g, px + 2 + Math.cos(a) * (pw / 2 - 3), py + 3 + Math.abs(Math.sin(a)) * (ph - 7), 1, 2, '#d8f0ff');
   }
-  /* 개방 표시 */
-  const chip = on ? '열림!' : done ? '방어 완료' : 'D-' + gateNextIn();
-  g.font = 'bold 6px "Noto Sans KR", sans-serif';
-  g.textAlign = 'center';
-  const cw = (g.measureText ? g.measureText(chip).width : 20) + 6;
-  R(g, cx - cw / 2, y - 20, cw, 10, 'rgba(20,16,24,0.78)');
-  g.fillStyle = on ? '#a8e0ff' : done ? '#9df3d0' : '#c9d8f0';
-  g.fillText(chip, cx, y - 12);
-  g.textAlign = 'left';
+  void cx;
+}
+
+/* 월드 위 작은 이름표 */
+function drawWorldChip(text, x, y, color) {
+  ctx.font = 'bold 7px "Noto Sans KR", sans-serif';
+  ctx.textAlign = 'center';
+  const cw = ctx.measureText(text).width + 8;
+  R(ctx, x - cw / 2, y - 8, cw, 11, 'rgba(20,16,24,0.8)');
+  R(ctx, x - cw / 2, y - 8, cw, 1, 'rgba(255,255,255,0.18)');
+  ctx.fillStyle = color || '#ffe6b0';
+  ctx.fillText(text, x, y);
+  ctx.textAlign = 'left';
 }
 
 function drawHerbPatch(g, o, t) {
@@ -4361,6 +4390,36 @@ function drawFishSpot(g, o, t) {
   g.globalAlpha = gl;
   R(g, x + 5, y + 6 + fy, 8, 5, '#d8f4ff');
   g.globalAlpha = 1;
+}
+
+function drawBush(g, o, t) {
+  const x = o.x * T, y = o.y * T;
+  const v = o.v || 0;
+  const dark = v === 1 ? '#3a6b34' : v === 2 ? '#4a6b3a' : '#2f6b34';
+  const mid = v === 1 ? '#4f8a44' : v === 2 ? '#5f8a4a' : '#44964a';
+  g.fillStyle = dark;
+  g.beginPath(); g.ellipse(x + 8, y + 12, 7, 4, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = mid;
+  g.beginPath(); g.ellipse(x + 7, y + 10, 5, 4, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(x + 11, y + 11, 4, 3, 0, 0, Math.PI * 2); g.fill();
+  R(g, x + 5, y + 10, 2, 1, '#7fc26a');
+  if (v === 2) R(g, x + 9, y + 9, 2, 2, '#e8697a');
+  R(g, x + 4, y + 15, 8, 1, 'rgba(20,40,20,0.22)');
+}
+function drawStump(g, o) {
+  const x = o.x * T, y = o.y * T;
+  R(g, x + 4, y + 8, 8, 6, '#6b4526');
+  R(g, x + 4, y + 8, 8, 1, '#8a5a33');
+  R(g, x + 5, y + 6, 6, 3, '#a5763f');
+  R(g, x + 6, y + 7, 4, 1, '#c99a5a');
+  R(g, x + 3, y + 14, 10, 1, 'rgba(30,20,10,0.25)');
+  R(g, x + 11, y + 10, 2, 2, '#7fce6a');
+}
+function drawPebble(g, o) {
+  const x = o.x * T, y = o.y * T;
+  R(g, x + 5, y + 11, 6, 2, '#a8a294');
+  R(g, x + 6, y + 10, 4, 1, '#c0baac');
+  R(g, x + 12, y + 12, 2, 1, '#8f8a7c');
 }
 
 function drawBridge(g, o, t) {
@@ -4725,7 +4784,12 @@ function drawFieldCues(t) {
       drawCueIcon('sword', (o.x + 0.5) * T - Math.round(camX), o.y * T - 10 - Math.round(camY), t);
     }
     if (o.t === 'gatearch') {
-      drawCueIcon('sword', (o.x + (o.w || 2) / 2) * T - Math.round(camX), o.y * T - 16 - Math.round(camY), t);
+      const on = gateOpenToday(), done = gateClearedToday();
+      const gx = (o.x + (o.w || 2) / 2) * T - Math.round(camX);
+      const gy = o.y * T - 14 - Math.round(camY);
+      drawWorldChip('🌌 ' + (on ? '열림!' : done ? '방어 완료' : 'D-' + gateNextIn()), gx, gy,
+        on ? '#a8e0ff' : done ? '#9df3d0' : '#c9d8f0');
+      drawCueIcon('sword', gx, o.y * T - 2 - Math.round(camY), t);
     }
     if (o.t === 'herbpatch' && !o.gone) {
       drawCueIcon('leaf', (o.x + 0.5) * T - Math.round(camX), o.y * T - 4 - Math.round(camY), t);
@@ -4805,10 +4869,10 @@ function updateWildMonsters(dt) {
     m.py += (ty - m.py) * Math.min(1, dt * 8);
     m.cd -= dt;
     if (m.cd > 0) continue;
-    m.cd = 0.9 + Math.random() * 0.8;
+    m.cd = 1.1 + Math.random() * 1.0;
     const dist = Math.abs(m.x - player.tx) + Math.abs(m.y - player.ty);
     m.alert = dist <= 3 ? 1 : 0;
-    if (dist <= 5 && !inTownArea(player.tx, player.ty)) {
+    if (dist <= 4 && !inTownArea(player.tx, player.ty)) {
       const dx = Math.sign(player.tx - m.x), dy = Math.sign(player.ty - m.y);
       const steps = Math.abs(player.tx - m.x) >= Math.abs(player.ty - m.y)
         ? [[dx, 0], [0, dy]] : [[0, dy], [dx, 0]];
@@ -8908,7 +8972,11 @@ function update(dt, t) {
 
 function render(t) {
   if (battle.active || mode === 'battle') { drawBattle(t); return; }
-  if (dungeon.active || mode === 'dungeon') { drawDungeonBackdrop(t); return; }
+  if (dungeon.active || mode === 'dungeon') {
+    drawDungeonBackdrop(t);
+    if (dungeon.active) drawDungeonRow(t);
+    return;
+  }
   drawField(t);
 }
 
