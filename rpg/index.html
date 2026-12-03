@@ -2482,15 +2482,11 @@ function buildWorld() {
   wall(30, 31, 1, 8); wall(30, 41, 1, 8);
   wall(49, 31, 1, 8); wall(49, 41, 1, 8);
   wall(30, 30, 1, 1); wall(49, 30, 1, 1); wall(30, 49, 1, 1); wall(49, 49, 1, 1);
-  /* 사방 문의 장승 */
-  addObj(objects, g, { t: 'jangseung', x: 38, y: 28, w: 1, h: 1 }, 'b');
-  addObj(objects, g, { t: 'jangseung', x: 41, y: 28, w: 1, h: 1, v: 1 }, 'b');
-  addObj(objects, g, { t: 'jangseung', x: 38, y: 51, w: 1, h: 1, v: 1 }, 'b');
-  addObj(objects, g, { t: 'jangseung', x: 41, y: 51, w: 1, h: 1 }, 'b');
-  addObj(objects, g, { t: 'jangseung', x: 28, y: 38, w: 1, h: 1 }, 'b');
-  addObj(objects, g, { t: 'jangseung', x: 28, y: 41, w: 1, h: 1, v: 1 }, 'b');
-  addObj(objects, g, { t: 'jangseung', x: 51, y: 38, w: 1, h: 1, v: 1 }, 'b');
-  addObj(objects, g, { t: 'jangseung', x: 51, y: 41, w: 1, h: 1 }, 'b');
+  /* 사방의 나무 대문 (통행은 막지 않고 위로 그려진다) */
+  objects.push({ t: 'villagate', x: 38, y: 30, w: 4, h: 1, dir: 'h' });
+  objects.push({ t: 'villagate', x: 38, y: 49, w: 4, h: 1, dir: 'h' });
+  objects.push({ t: 'villagate', x: 30, y: 38, w: 1, h: 4, dir: 'v' });
+  objects.push({ t: 'villagate', x: 49, y: 38, w: 1, h: 4, dir: 'v' });
 
   /* ===== 새벽 게이트 : 북쪽 숲 너머, 빛나는 돌길 ===== */
   rectSet(g, 38, 19, 6, 6, 'S');
@@ -4881,6 +4877,52 @@ function drawForgeEmber(g, o, t) {
   R(g, x + w - 14, y + h - 8, 9, 3, '#6a6a72');
   R(g, x + w - 12, y + h - 5, 5, 5, '#4a4a52');
   R(g, x + w - 12, y + h - 9, 3, 1, '#9aa1a9');
+}
+
+/* ---------- 마을 나무 대문 (사방) ---------- */
+function drawVillageGate(g, o, t) {
+  const x = o.x * T, y = o.y * T, w = (o.w || 1) * T, h = (o.h || 1) * T;
+  const wood = '#6e4a2a', woodL = '#8a6238', woodD = '#4f341c';
+  const lantern = (lx, ly) => {
+    R(g, lx, ly, 3, 4, '#c2453a');
+    R(g, lx, ly, 3, 1, '#3a2a20');
+    R(g, lx, ly + 4, 3, 1, '#3a2a20');
+    g.globalAlpha = 0.28 + 0.12 * Math.sin((t || 0) * 2.4 + lx);
+    R(g, lx - 4, ly - 3, 11, 11, '#ffb090');
+    g.globalAlpha = 1;
+  };
+  if (o.dir === 'v') {
+    /* 동·서 대문 : 벽을 따라 선 두 기둥 + 세로로 놓인 지붕 */
+    const cx = x + 5;
+    R(g, cx, y + 2, 5, 7, wood);          /* 북쪽 기둥 */
+    R(g, cx, y + h - 9, 5, 7, wood);
+    R(g, cx, y + 2, 1, 7, woodL);
+    R(g, cx, y + h - 9, 1, 7, woodL);
+    R(g, cx + 1, y + 8, 3, h - 16, woodD); /* 마루보 */
+    /* 지붕 : 세로 띠 */
+    R(g, x - 1, y - 2, w + 14, h + 4, '#3f4753');
+    R(g, x - 3, y - 1, 2, h + 4, '#2c323c');
+    R(g, x, y, w + 10, h, '#4a5361');
+    R(g, x + 2, y + 1, 1, h - 2, '#6d7889');
+    R(g, x - 1, y - 4, w + 16, 2, '#2c323c');
+    /* 등롱 */
+    lantern(cx + 6, y + 6);
+    lantern(cx + 6, y + h - 10);
+    return;
+  }
+  const py = y + 5;
+  R(g, x + 1, py, 3, h + 12, wood);
+  R(g, x + w - 4, py, 3, h + 12, wood);
+  R(g, x + 1, py, 1, h + 12, woodL);
+  R(g, x + w - 4, py, 1, h + 12, woodL);
+  R(g, x + 1, py - 2, w - 2, 3, woodD);
+  R(g, x + 1, py - 2, w - 2, 1, woodL);
+  R(g, x - 3, y - 2, w + 6, 3, '#3f4753');
+  R(g, x - 4, y + 1, w + 8, 2, '#2c323c');
+  R(g, x - 1, y - 4, w + 2, 2, '#4a5361');
+  R(g, x + 1, y - 5, w - 2, 1, '#6d7889');
+  lantern(x + 1, py + 4);
+  lantern(x + w - 4, py + 4);
 }
 
 
