@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v0.9</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v0.9. 하나로 이어진 들판, 한 줄 디딤돌 주사위 게이트, 치비 도트, 클래식 BGM." />
+<title>도트 RPG · 새벽골 v1.0</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v1.0. 84×64 하나로 이어진 들판, 벌목과 낚시, 도트 주사위 게이트, 장비 강화, NPC 이야기." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v0.9" />
+<meta property="og:title" content="도트 RPG · 새벽골 v1.0" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b241c" />
@@ -204,7 +204,10 @@
   .mnbody {
     flex: 1 1 auto; min-height: 0; overflow-y: auto;
     padding: 2px 8px 4px;
+    scrollbar-width: thin; scrollbar-color: #c39a63 #f6e8c9;
   }
+  .mnbody::-webkit-scrollbar { width: 6px; }
+  .mnbody::-webkit-scrollbar-thumb { background: #c39a63; border-radius: 3px; }
   .mnfoot { flex: 0 0 auto; padding: 0 8px 7px; }
   .mnrow2 {
     display: flex; justify-content: space-between; gap: 8px;
@@ -322,7 +325,14 @@
     animation: blink 1s steps(2, start) infinite;
   }
   @keyframes blink { 50% { opacity: .12; } }
-  .dchoices { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+  .dchoices {
+    margin-top: 6px; display: flex; flex-direction: column; gap: 3px;
+    max-height: 46vh; overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: #c39a63 #f4e2bb;
+  }
+  .dchoices::-webkit-scrollbar { width: 6px; }
+  .dchoices::-webkit-scrollbar-thumb { background: #c39a63; border-radius: 3px; }
+  .dchoices .choice { flex: 0 0 auto; }
   .choice {
     display: flex; gap: 5px; align-items: baseline; justify-content: space-between;
     min-height: 30px; padding: 6px 9px;
@@ -403,7 +413,17 @@
   .broot button.run { color: #7a4a2a; }
   .broot.locked, .blist.locked { opacity: .55; pointer-events: none; }
 
-  .blist { display: flex; flex-direction: column; gap: 3px; }
+  .blist {
+    display: flex; flex-direction: column; gap: 3px;
+    max-height: 42vh; overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 2px;
+    scrollbar-width: thin; scrollbar-color: #b98c50 #efe0bd;
+  }
+  .blist::-webkit-scrollbar { width: 6px; }
+  .blist::-webkit-scrollbar-track { background: #efe0bd; border-radius: 3px; }
+  .blist::-webkit-scrollbar-thumb { background: #b98c50; border-radius: 3px; }
+  .blist .brow { flex: 0 0 auto; }
   .brow {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
     min-height: 30px; padding: 3px 8px;
@@ -730,7 +750,7 @@
 
 <div class="device">
   <div class="brand">
-    <span class="logo">PIXEL TALE · v0.9</span>
+    <span class="logo">PIXEL TALE · v1.0</span>
     <span class="brandr">
       <a class="home" href="../">← 홈</a>
     </span>
@@ -838,10 +858,10 @@
       <!-- 세계 지도 -->
       <div class="overlay" id="ovMap" hidden>
         <div class="mapbox panel">
-          <div class="ptitle"><span>🗺 새벽 들판</span><span class="sub">SELECT · 지도</span></div>
+          <div class="ptitle"><span>🗺 새벽 들판</span><span class="sub">SELECT · 84×64</span></div>
           <div class="mapwrap"><canvas id="mapcv" width="320" height="240"></canvas></div>
           <div class="maplegend">
-            <span>🟩 들판</span><span>🌲 숲</span><span>🪨 바위</span><span>🌊 강</span><span>🌌 게이트</span><span>🔴 몬스터</span>
+            <span>🟩 들판</span><span>🌲 숲</span><span>🪨 바위</span><span>🌊 물</span><span>🪵 벌목</span><span>🎣 낚시</span><span>🌌 게이트</span><span>🔴 정령</span>
           </div>
           <div class="mapfoot"><button id="mapClose">지도 닫기</button></div>
         </div>
@@ -1022,6 +1042,13 @@ const learnedSkills = { leaf: true };
 const learnedMagic = {};
 const blessBonus = { atk: 0, def: 0, spd: 0, hp: 0 };
 
+/* v1.0 마을 가꾸기 · 랜드마크 · NPC 이야기 */
+const village = { lv: 0, points: 0 };
+const lands = {};                 /* 열린 랜드마크 id */
+const story = {};                 /* npcId -> 완료한 장 수 */
+const bonuses = { partyMax: 0, storageMax: 0, forgeAtk: 0, blessHp: 0, questBonus: 0 };
+const dailyQuest = { day: 0, list: [], done: {}, kills: {} };
+
 const player = {
   tx: 15, ty: 15, px: 15 * T, py: 15 * T,
   dir: 'up', moving: false,
@@ -1049,9 +1076,11 @@ let bagTab = 'inv';
 let bagCur = { i: 0 };
 let bagMsg = '물건을 골라 사용하거나 장착하세요.';
 let confirmCb = null;
-const equip = { hat: null, neck: null, brace: null, ring: null, top: null, bottom: null, shoes: null, tool: null };
+const equip = { weapon: null, hat: null, neck: null, brace: null, ring: null, top: null, bottom: null, shoes: null, tool: null };
+const itemPlus = {};            /* 장비 아이템별 강화 수치 (예: sword_iron: 2) */
 const BAG_SLOTS = 24;
-const STORAGE_MAX = 40;
+const STORAGE_STEPS = [40, 80, 120, 160];
+let storageMax = STORAGE_STEPS[0];
 const storage = [];           /* 오두막 보관함 [{ key, n }] */
 
 /* 은행 (죽어도 안전한 골드) */
@@ -1247,11 +1276,43 @@ const ITEMS = {
   tool_pick:   { name: '곡괭이', short: '곡괭이', desc: '도구 · 광맥을 캐 광석을 얻는다', color: '#b9c2cc', equip: 'tool', stats: { atk: 2 }, value: 52 },
   tool_hammer: { name: '대장 망치', short: '망치', desc: '도구 · ATK +3', color: '#a87b4c', equip: 'tool', stats: { atk: 3 }, value: 66 },
 
+  /* --- v1.0 벌목 재료 --- */
+  wood:        { name: '목재', short: '목재', desc: '벌목한 나무 · 제작과 마을 가꾸기의 기본 재료', color: '#c99a5a', material: true, value: 9 },
+  hardwood:    { name: '단단한 통나무', short: '통나무', desc: '오래된 나무의 단단한 결 · 귀한 제작 재료', color: '#a8743f', material: true, value: 30 },
+  sap:         { name: '수지', short: '수지', desc: '나무가 흘린 진한 액 · 접착과 조합 재료', color: '#e8c060', material: true, value: 16 },
+  bark:        { name: '나무껍질', short: '껍질', desc: '두꺼운 껍질 · 가벼운 방어구 재료', color: '#8a6038', material: true, value: 11 },
+  tool_axe:    { name: '도끼', short: '도끼', desc: '도구 · 표시된 나무를 베어 목재를 얻는다', color: '#b98a55', equip: 'tool', stats: { atk: 1, spd: 1 }, value: 46 },
+  tool_axe_steel: { name: '강철 도끼', short: '강철도끼', desc: '도구 · 벌목이 빨라지고 통나무가 잘 나온다', color: '#a8b0c0', equip: 'tool', stats: { atk: 3, spd: 1 }, value: 128 },
+
+  /* --- v1.0 무기 --- */
+  club:        { name: '나무 몽둥이', short: '몽둥이', desc: '무기 · ATK +2', color: '#a87b4c', equip: 'weapon', stats: { atk: 2 }, value: 24 },
+  sword_wood:  { name: '목검', short: '목검', desc: '무기 · ATK +4', color: '#c9a05a', equip: 'weapon', stats: { atk: 4 }, value: 46 },
+  sword_iron:  { name: '철검', short: '철검', desc: '무기 · ATK +8', color: '#c6d0da', equip: 'weapon', stats: { atk: 8 }, value: 120 },
+  sword_silver:{ name: '은검', short: '은검', desc: '무기 · ATK +12 · SPD +1', color: '#e8eef8', equip: 'weapon', stats: { atk: 12, spd: 1 }, value: 230 },
+  sword_flame: { name: '화염검', short: '화염검', desc: '무기 · ATK +17', color: '#ff9a5a', equip: 'weapon', stats: { atk: 17 }, value: 380 },
+  sword_dragon:{ name: '용비늘 검', short: '용검', desc: '무기 · ATK +23 · 최대 HP +5', color: '#e0705a', equip: 'weapon', stats: { atk: 23, maxHp: 5 }, value: 620 },
+
+  /* --- v1.0 방어구 · 장신구 --- */
+  hat_leather:{ name: '가죽 모자', short: '가죽모', desc: '모자 · DEF +1 최대 HP +2', color: '#c99a5a', equip: 'hat', stats: { def: 1, maxHp: 2 }, value: 34 },
+  hat_iron:    { name: '철 투구', short: '철투구', desc: '모자 · DEF +3', color: '#c6d0da', equip: 'hat', stats: { def: 3 }, value: 92 },
+  hat_star:    { name: '별빛 관', short: '별관', desc: '모자 · 최대 MP +6 · SPD +1', color: '#b8a8ff', equip: 'hat', stats: { maxMp: 6, spd: 1 }, value: 150 },
+  neck_silver: { name: '은 목걸이', short: '은목', desc: '목걸이 · 최대 HP +4', color: '#dfe6f2', equip: 'neck', stats: { maxHp: 4 }, value: 68 },
+  neck_dragon: { name: '용의 목걸이', short: '용목', desc: '목걸이 · ATK +3 최대 HP +6', color: '#e0705a', equip: 'neck', stats: { atk: 3, maxHp: 6 }, value: 260 },
+  brace_wood:  { name: '나무 팔찌', short: '나무팔', desc: '팔찌 · SPD +1', color: '#c99a5a', equip: 'brace', stats: { spd: 1 }, value: 22 },
+  brace_iron:  { name: '강철 팔찌', short: '강철팔', desc: '팔찌 · DEF +2', color: '#c6d0da', equip: 'brace', stats: { def: 2 }, value: 58 },
+  ring_silver: { name: '은 반지', short: '은반', desc: '반지 · SPD +2', color: '#dfe6f2', equip: 'ring', stats: { spd: 2 }, value: 76 },
+  ring_dragon: { name: '용의 반지', short: '용반', desc: '반지 · ATK +2 DEF +2', color: '#e0705a', equip: 'ring', stats: { atk: 2, def: 2 }, value: 210 },
+  top_bark:    { name: '나무껍질 갑옷', short: '껍질갑', desc: '상의 · DEF +2', color: '#a8743f', equip: 'top', stats: { def: 2 }, value: 40 },
+  top_iron:    { name: '철판 갑옷', short: '철갑', desc: '상의 · DEF +4 최대 HP +4', color: '#c6d0da', equip: 'top', stats: { def: 4, maxHp: 4 }, value: 200 },
+  bottom_iron: { name: '철 각반', short: '철각반', desc: '하의 · DEF +3', color: '#c6d0da', equip: 'bottom', stats: { def: 3 }, value: 120 },
+  bottom_wind: { name: '바람 바지', short: '바람바지', desc: '하의 · SPD +2', color: '#9fd8ff', equip: 'bottom', stats: { spd: 2 }, value: 98 },
+  shoes_hike:  { name: '등산화', short: '등산화', desc: '신발 · SPD +2 DEF +1', color: '#8a7a5a', equip: 'shoes', stats: { spd: 2, def: 1 }, value: 86 },
+
   recipe_book: { name: '고대 조합서', short: '조합서', desc: '사용하면 새 조합법이 열린다', color: '#ffcf70', book: true, value: 100 }
 };
 
 const EQUIP_SLOTS = [
-  ['hat', '모자'], ['neck', '목걸이'], ['brace', '팔찌'], ['ring', '반지'],
+  ['weapon', '무기'], ['hat', '모자'], ['neck', '목걸이'], ['brace', '팔찌'], ['ring', '반지'],
   ['top', '상의'], ['bottom', '하의'], ['shoes', '신발'], ['tool', '도구']
 ];
 
@@ -1346,7 +1407,9 @@ const SKILLS = {
   twin:  { name: '연속 베기', st: 8, mult: 1.15, hits: 2, desc: '두 번 빠르게 벤다' },
   pierce:{ name: '관통 찌르기', st: 9, mult: 1.9, pierce: true, desc: '방어를 무시하고 찌른다' },
   whirl: { name: '회오리 베기', st: 12, mult: 1.2, hits: 3, desc: '세 번 연달아 휘두른다' },
-  flash: { name: '섬광 베기', st: 10, mult: 2.2, critUp: 0.25, desc: '빛처럼 빠르게 벤다' }
+  flash: { name: '섬광 베기', st: 10, mult: 2.2, critUp: 0.25, desc: '빛처럼 빠르게 벤다' },
+  forge_strike: { name: '불꽃 망치', st: 11, mult: 2.9, desc: '벼려 온 쇠를 내려친다' },
+  woodcut: { name: '나무 가르기', st: 6, mult: 2.0, desc: '도끼를 크게 휘두른다' }
 };
 const MAGIC = {
   fire:  { name: '불꽃', mp: 3, mult: 1.9, desc: '불꽃을 일으켜 태운다' },
@@ -1438,18 +1501,20 @@ const VILLAGERS = [
   { id: 'v8', name: '어부 갈매기', look: { skin: '#e0b088', hair: '#4a3a2a', cloth: '#4a6a8a', accent: '#c9a05a', hat: 'captain', prop: 'rod' } }
 ];
 
-/* ---------- 마을 사람 (고정) ---------- */
+/* ---------- 마을 사람 (고정 · 처음부터 모두 마을에 산다) ---------- */
 const NPCS = [
   { id: 'chief', map: 'town', name: '마을지기 노을', look: LOOK.chief, role: 'chief', tx: 30, ty: 8 },
   { id: 'merchant', map: 'town', name: '상인 보리', look: LOOK.merchant, role: 'merchant', tx: 26, ty: 7 },
   { id: 'kid', map: 'town', name: '안내인 콩', look: LOOK.kid, role: 'kid', tx: 33, ty: 14 },
-  { id: 'banker', map: 'town', name: '은행원 금산', look: LOOK.banker, role: 'banker', tx: 41, ty: 7 },
+  { id: 'banker', map: 'town', name: '은행원 금산', look: LOOK.banker, role: 'banker', tx: 40, ty: 7 },
   { id: 'innkeeper', map: 'town', name: '여관 주인 만월', look: LOOK.innkeeper, role: 'innkeeper', tx: 41, ty: 10 },
-  { id: 'crier', map: 'town', name: '게이트지기 파수', look: LOOK.guard, role: 'crier', tx: 29, ty: 20 }
+  { id: 'smith', map: 'town', name: '대장장이 무쇠', look: LOOK.smith, role: 'smith', tx: 36, ty: 6 },
+  { id: 'herbalist', map: 'town', name: '약초꾼 이슬', look: LOOK.herbalist, role: 'herbalist', tx: 27, ty: 6 },
+  { id: 'cook', map: 'town', name: '요리사 보글', look: LOOK.cook, role: 'cook', tx: 38, ty: 10 },
+  { id: 'carpenter', map: 'town', name: '목수 팽이', look: { skin: '#e8bd94', hair: '#4a3020', cloth: '#a8743f', accent: '#e0c080', hat: 'cap', prop: 'hammer' }, role: 'carpenter', tx: 43, ty: 13 },
+  { id: 'mage', map: 'town', name: '마법사 별하', look: LOOK.mage, role: 'mage', tx: 23, ty: 10 },
+  { id: 'crier', map: 'town', name: '유적지기 파수', look: LOOK.guard, role: 'crier', tx: 72, ty: 10 }
 ];
-
-/* 구출된 사람이 서는 자리 (마을) */
-const RESIDENT_SPOTS = [[23, 12], [24, 13], [26, 12], [35, 12], [36, 13], [33, 8], [27, 14], [38, 13]];
 
 /* ---------- 여정 (2D 대륙 보드 고정 거점) ---------- */
 const BOARD_NODES = [
@@ -1478,17 +1543,10 @@ const COMPANIONS = [
 ];
 
 /* ---------- 의뢰 ---------- */
+/* 큰일 의뢰 (게시판 아래쪽 · 하루 의뢰와 함께 보인다) */
 const QUESTS = [
-  { id: 'q_herb', title: '약초 세 묶음', desc: '들약초 3개를 모아 온다',
-    need: { type: 'collect', item: 'herb', count: 3 }, reward: { gold: 90, items: ['potion'] } },
-  { id: 'q_ore', title: '첫 쇳돌', desc: '철광석 3개를 캐 온다',
-    need: { type: 'collect', item: 'ore', count: 3 }, reward: { gold: 110, items: ['bread', 'bread'] } },
-  { id: 'q_rescue1', title: '미궁의 조난자', desc: '게이트에서 갇힌 마을 사람 1명을 구출한다',
-    need: { type: 'rescue', count: 1 }, reward: { gold: 120, items: ['ration'] } },
   { id: 'q_forest', title: '이끼 숲의 수호자', desc: '새벽숲 던전의 수호자를 물리친다',
     need: { type: 'clear', dungeon: 'forest' }, reward: { gold: 180, items: ['potion', 'potion'], exp: 30 } },
-  { id: 'q_town', title: '작은 마을의 첫걸음', desc: '조난자 3명을 구출해 마을을 키운다',
-    need: { type: 'rescue', count: 3 }, reward: { gold: 200, items: ['stew'], exp: 40 } },
   { id: 'q_coast', title: '바닷길의 문어', desc: '해저 던전의 거대 문어를 물리친다',
     need: { type: 'clear', dungeon: 'coast' }, reward: { gold: 260, items: ['pearl', 'potion'], exp: 60 } },
   { id: 'q_frost', title: '얼음 속 목소리', desc: '얼음 던전의 수호자를 물리친다',
@@ -1504,8 +1562,8 @@ const MARKET_STOCK = {
     { key: 'stew', price: 36 }, { key: 'ration', price: 30 }, { key: 'potion', price: 24 }
   ],
   goods: [
-    { key: 'tool_pick', price: 55 }, { key: 'tool_rod', price: 45 },
-    { key: 'hat_leaf', price: 42 }, { key: 'vest', price: 48 },
+    { key: 'tool_pick', price: 55 }, { key: 'tool_rod', price: 45 }, { key: 'tool_axe', price: 50 },
+    { key: 'hat_leaf', price: 42 }, { key: 'vest', price: 48 }, { key: 'sword_wood', price: 60 },
     { key: 'shoes_moss', price: 30 }, { key: 'neck_bead', price: 38 }, { key: 'brace_stone', price: 34 }
   ],
   herbs: [
@@ -1519,23 +1577,15 @@ const OUTPOST_STOCK = [
   { key: 'bread', price: 10 }, { key: 'smoked_fish', price: 22 }, { key: 'potion', price: 30 }, { key: 'ration', price: 36 }
 ];
 
-/* ---------- 대장간 ---------- */
-const SMITH_RECIPES = [
-  { give: 'top_scale', need: { ore: 3, gem: 1 } },
-  { give: 'neck_rune', need: { gem: 2, ore: 2 } },
-  { give: 'shoes_wind', need: { ore: 2, gem: 1 } },
-  { give: 'coat_dragon', need: { dragon_scale: 2, gem: 3 } }
-];
+/* 대장간 조합법은 v10_equip.js의 CRAFT_RECIPES 를 쓴다 */
 
 /* ---------- 수련장 ---------- */
 const TRAIN_SKILLS = [['heavy', 2, 80], ['twin', 4, 140], ['pierce', 5, 160], ['whirl', 7, 220], ['flash', 8, 260]];
 const TRAIN_MAGIC = [['fire', 2, 90], ['ice', 3, 100], ['heal', 4, 130], ['frost', 6, 180], ['bolt', 8, 240], ['flame', 10, 320]];
 
-/* ---------- 마을 성장 단계 ---------- */
-function townTier() {
-  return returned >= 6 ? 3 : returned >= 4 ? 2 : returned >= 2 ? 1 : 0;
-}
-const TIER_NAMES = ['아주 작은 마을', '작은 마을', '자라는 마을', '미궁도시의 씨앗'];
+/* ---------- 마을 성장 단계 (마을 가꾸기 단계) ---------- */
+function townTier() { return clamp(village.lv || 0, 0, 4); }
+const TIER_NAMES = ['아주 작은 마을', '손질된 마을', '자라는 마을', '꽃피는 마을', '새벽골의 자랑'];
 
 
 /* ======================== reuse_inv.js ======================== */
@@ -1617,10 +1667,10 @@ function applyItemEffect(it, target) {
 
 function totals() {
   const t = {
-    atk: partner.atk + blessBonus.atk + forge.atk,
+    atk: partner.atk + blessBonus.atk + forge.atk + (bonuses.forgeAtk || 0),
     def: partner.def + blessBonus.def + forge.def,
     spd: partner.spd + blessBonus.spd,
-    maxHp: partner.maxHp + blessBonus.hp,
+    maxHp: partner.maxHp + blessBonus.hp + (bonuses.blessHp || 0),
     maxSt: partner.maxSt,
     maxMp: partner.maxMp
   };
@@ -1634,6 +1684,8 @@ function totals() {
     if (s.maxHp) t.maxHp += s.maxHp;
     if (s.maxSt) t.maxSt += s.maxSt;
     if (s.maxMp) t.maxMp += s.maxMp;
+    /* 강화 수치 */
+    plusStats(slot, itemPlus[key] || 0, t);
   }
   /* 배고픔 디버프 */
   const ht = hungerTier();
@@ -1652,16 +1704,375 @@ function clampVitals() {
 }
 
 
+/* ======================== v10_equip.js ======================== */
+/* =========================================================
+   v1.0 장비 강화 · 대장간 조합법 · 장비 효과
+   ========================================================= */
+
+/* 강화 한도 (대장장이 이야기를 마치면 +1) */
+function enhanceMax() { return 5 + (lands.forgefurnace ? 1 : 0); }
+/* 지금 장착한 장비의 강화 수치 */
+function plusOf(slot) {
+  const key = equip[slot];
+  return key ? (itemPlus[key] || 0) : 0;
+}
+
+/* 강화 비용 : 단계가 오를수록 광석 · 원석 · 골드가 든다 */
+function enhanceCost(slot) {
+  const p = plusOf(slot);
+  return { ore: 2 + p, gem: p >= 2 ? p - 1 : 0, gold: 50 + p * 70 };
+}
+function canEnhance(slot) {
+  if (!equip[slot]) return false;
+  const p = plusOf(slot);
+  if (p >= enhanceMax()) return false;
+  const c = enhanceCost(slot);
+  return bagCount('ore') >= c.ore && bagCount('gem') >= c.gem && gold >= c.gold;
+}
+function enhanceItem(slot) {
+  if (!canEnhance(slot)) return false;
+  const c = enhanceCost(slot);
+  takeItem('ore', c.ore);
+  if (c.gem) takeItem('gem', c.gem);
+  gold -= c.gold;
+  itemPlus[equip[slot]] = plusOf(slot) + 1;
+  AudioSys.sfx('craft');
+  updateHud();
+  scheduleSave();
+  return true;
+}
+/* 강화가 올려 주는 능력치 */
+function plusStats(slot, n, t) {
+  if (!n) return;
+  if (slot === 'weapon' || slot === 'tool') t.atk += n;
+  else if (slot === 'shoes' || slot === 'ring') t.spd += n;
+  else if (slot === 'neck') t.maxHp += n;
+  else t.def += n;
+}
+function plusBonusText(slot) {
+  const p = plusOf(slot);
+  if (!p) return '';
+  const plus = '+' + p;
+  if (slot === 'weapon' || slot === 'tool') return plus + ' (ATK +' + p + ')';
+  if (slot === 'shoes' || slot === 'ring') return plus + ' (SPD +' + p + ')';
+  if (slot === 'neck') return plus + ' (최대 HP +' + p + ')';
+  return plus + ' (DEF +' + p + ')';
+}
+
+/* ---------- 대장간 조합법 (재료 → 장비) ---------- */
+const CRAFT_RECIPES = [
+  { give: 'tool_axe', need: { wood: 2, ore: 1 } },
+  { give: 'club', need: { wood: 3, sap: 1 } },
+  { give: 'sword_wood', need: { wood: 5, sap: 1 } },
+  { give: 'sword_iron', need: { ore: 5, wood: 2 } },
+  { give: 'sword_silver', need: { ore: 7, gem: 2 } },
+  { give: 'sword_flame', need: { ore: 6, gem: 3, lava_core: 2 } },
+  { give: 'sword_dragon', need: { dragon_scale: 3, gem: 4, hardwood: 2 } },
+  { give: 'tool_axe_steel', need: { ore: 4, hardwood: 2, sap: 1 } },
+  { give: 'tool_hammer', need: { ore: 4, wood: 4 } },
+  { give: 'top_bark', need: { bark: 3, sap: 2 } },
+  { give: 'top_scale', need: { ore: 3, gem: 1, hardwood: 1 } },
+  { give: 'top_iron', need: { ore: 8, gem: 2 } },
+  { give: 'coat_dragon', need: { dragon_scale: 2, gem: 3 } },
+  { give: 'bottom_iron', need: { ore: 5, gem: 1 } },
+  { give: 'bottom_wind', need: { wood: 4, sap: 2, gem: 1 } },
+  { give: 'shoes_hike', need: { bark: 2, wood: 3, sap: 1 } },
+  { give: 'hat_iron', need: { ore: 4, gem: 1 } },
+  { give: 'hat_star', need: { star_dust: 4, gem: 2 } },
+  { give: 'neck_silver', need: { gem: 2, ore: 2 } },
+  { give: 'neck_dragon', need: { dragon_scale: 2, gem: 3 } },
+  { give: 'brace_wood', need: { wood: 3, sap: 1 } },
+  { give: 'brace_iron', need: { ore: 3, gem: 1 } },
+  { give: 'ring_silver', need: { gem: 2, ore: 1 } },
+  { give: 'ring_dragon', need: { dragon_scale: 1, gem: 4 } }
+];
+
+/* 재료가 남아도 되고, 결과물이 가방에 들어가야 만든다 */
+function canCraft(r) { return hasNeed(r.need) && canAddItem(r.give); }
+function craftItem(r) {
+  if (!canCraft(r)) return false;
+  consumeNeed(r.need);
+  giveItem(r.give);
+  AudioSys.sfx('craft');
+  updateHud();
+  scheduleSave();
+  return true;
+}
+
+
+/* ======================== v10_wild.js ======================== */
+/* =========================================================
+   v1.0 들판 몬스터 — 거리별 레벨 · 지역별 사물 정령 · 맞춤 드롭
+   ========================================================= */
+
+/* ---------- 사물 정령 도감 ---------- */
+const WILD_TYPES = {
+  pinecone: {
+    name: '솔방울', shape: 'tri', zone: 'forest', lvBias: 0,
+    tint: ['#b8814a', '#7a4a28', '#e8c08a'],
+    trait: '△ 데굴데굴 · 빠름',
+    intro: '툭, 솔방울이 데굴데굴 굴러와 덤벼든다!',
+    drops: [['wood', 0.7], ['sap', 0.35], ['hardwood', 0.12]]
+  },
+  treespirit: {
+    name: '나무정령', shape: 'hex', zone: 'forest', lvBias: 1,
+    tint: ['#5f9a52', '#33602f', '#a8d888'],
+    trait: '⬡ 나무껍질 · 단단함',
+    intro: '나무정령이 뿌리를 뻗어 길을 막는다!',
+    drops: [['wood', 0.8], ['hardwood', 0.5], ['sap', 0.35]]
+  },
+  pebble: {
+    name: '돌멩이', shape: 'sq', zone: 'rock', lvBias: 1,
+    tint: ['#9a9a92', '#6a6a62', '#c8c8c0'],
+    trait: '□ 자갈 몸 · 단단함',
+    intro: '돌멩이가 통통 튀어와 부딪힌다!',
+    drops: [['ore', 0.75], ['flint', 0.4], ['pebble', 0.2]]
+  },
+  crystalgolem: {
+    name: '수정골렘', shape: 'hex', zone: 'rock', lvBias: 3,
+    tint: ['#a8b8ff', '#5f6fc0', '#e0e8ff'],
+    trait: '⬡ 수정 갑옷 · 묵직함',
+    intro: '수정골렘이 우르릉, 몸을 일으킨다!',
+    drops: [['gem', 0.4], ['ore', 0.85], ['pebble', 0.3]]
+  },
+  droplet: {
+    name: '물방울', shape: 'cir', zone: 'water', lvBias: 0,
+    tint: ['#8fd8ff', '#3f8ac0', '#e0f8ff'],
+    trait: '○ 첨벙 · 빠름',
+    intro: '물방울이 첨벙 튀어 올라 덤벼든다!',
+    drops: [['fish', 0.6], ['shell', 0.3], ['sea_salt', 0.25]]
+  },
+  shellspirit: {
+    name: '조개정령', shape: 'cir', zone: 'water', lvBias: 2,
+    tint: ['#ffc9d8', '#c07890', '#fff0f6'],
+    trait: '○ 단단한 껍질',
+    intro: '조개정령이 껍질을 딱딱 맞부딪친다!',
+    drops: [['shell', 0.75], ['pearl', 0.3], ['fish', 0.4]]
+  },
+  grasssprite: {
+    name: '들풀정령', shape: 'tri', zone: 'plain', lvBias: 0,
+    tint: ['#8fce6a', '#4f8a3f', '#d0f0a8'],
+    trait: '△ 바람결 · 빠름',
+    intro: '들풀정령이 바람에 흔들리며 달려든다!',
+    drops: [['herb', 0.7], ['mushroom', 0.35], ['berry', 0.4]]
+  },
+  mushroomspirit: {
+    name: '버섯정령', shape: 'cir', zone: 'plain', lvBias: 1,
+    tint: ['#e07a6a', '#a04a3c', '#ffb0a0'],
+    trait: '○ 포자 구름',
+    intro: '버섯정령이 포자를 뿌리며 다가온다!',
+    drops: [['mushroom', 0.8], ['root', 0.4], ['herb', 0.3]]
+  },
+  ember: {
+    name: '불씨', shape: 'star', zone: 'east', lvBias: 3,
+    tint: ['#ffb04a', '#c05a20', '#fff0b0'],
+    trait: '☆ 타오름 · 마법',
+    intro: '불씨가 타닥타닥 튀며 달려든다!',
+    drops: [['lava_core', 0.45], ['flint', 0.5], ['magma_tonic', 0.12]]
+  },
+  shadow: {
+    name: '그림자', shape: 'trap', zone: 'east', lvBias: 4,
+    tint: ['#6f5f9a', '#3a2f5a', '#b0a0e0'],
+    trait: '⏢ 스멀스멀 · 방해',
+    intro: '그림자가 스멀스멀 길게 늘어나 덮쳐온다!',
+    drops: [['relic', 0.45], ['gem', 0.3], ['star_dust', 0.35]]
+  }
+};
+
+/* ---------- 거리별 레벨 : 마을에서 멀수록 강해진다 ---------- */
+function wildLevelAt(x, y) {
+  const d = Math.hypot(x - 31.5, (y - 12) * 1.05);
+  return clamp(1 + Math.floor((d - 12) / 6.5), 1, 12);
+}
+function wildZoneAt(x, y) {
+  if (x >= 56 && y >= 36) return 'water';
+  if (x >= 56) return 'water';
+  if (y >= 43 && x <= 30) return 'rock';
+  if (x <= 31 && y >= 3 && y <= 43) return 'forest';
+  if (x >= 65) return 'east';
+  return 'plain';
+}
+function wildTypeAt(x, y) {
+  const z = wildZoneAt(x, y);
+  const lv = wildLevelAt(x, y);
+  const pool = {
+    forest: lv >= 4 ? ['treespirit', 'treespirit', 'pinecone'] : ['pinecone', 'pinecone', 'treespirit'],
+    rock: lv >= 5 ? ['crystalgolem', 'crystalgolem', 'pebble'] : ['pebble', 'pebble', 'crystalgolem'],
+    water: lv >= 5 ? ['shellspirit', 'shellspirit', 'droplet'] : ['droplet', 'droplet', 'shellspirit'],
+    east: lv >= 7 ? ['shadow', 'shadow', 'ember'] : ['ember', 'ember', 'shadow'],
+    plain: lv >= 4 ? ['mushroomspirit', 'mushroomspirit', 'grasssprite'] : ['grasssprite', 'grasssprite', 'mushroomspirit']
+  }[z] || ['grasssprite', 'grasssprite', 'mushroomspirit'];
+  return pick(pool);
+}
+
+/* ---------- 지도 위 몬스터 ---------- */
+const wildMonsters = [];
+function spawnWildMonsters() {
+  wildMonsters.length = 0;
+  const spots = [
+    [7, 8], [13, 15], [18, 24], [9, 30], [16, 30], [23, 28], [26, 36],
+    [6, 45], [12, 50], [18, 47], [23, 52], [26, 58],
+    [36, 30], [40, 40], [46, 38], [52, 30], [55, 42], [34, 44],
+    [57, 28], [60, 44], [64, 34], [78, 36], [72, 24], [76, 20], [66, 16],
+    [28, 25], [24, 23], [33, 26],
+    [80, 58], [82, 52], [66, 58], [30, 60], [48, 54]
+  ];
+  const m = MAPS.town;
+  const mapSolid = (x, y) => !m || !m.g[y] || SOLID.includes(m.g[y][x]) || m.g[y][x] === '~' || inTownArea(x, y) || inRuinArea(x, y);
+  const freeSpot = (x, y) => {
+    for (let r = 0; r <= 5; r++) {
+      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        const nx = x + dx, ny = y + dy;
+        if (nx < 1 || ny < 1 || nx >= WORLD_W - 1 || ny >= WORLD_H - 1) continue;
+        if (mapSolid(nx, ny)) continue;
+        const ch = m.g[ny][nx];
+        if (ch === ',' || ch === 'S') continue;
+        return { x: nx, y: ny };
+      }
+    }
+    return null;
+  };
+  spots.forEach(([x, y], i) => {
+    let sx = x, sy = y;
+    if (mapSolid(sx, sy)) {
+      const f = freeSpot(x, y);
+      if (!f) return;
+      sx = f.x; sy = f.y;
+    }
+    const type = wildTypeAt(sx, sy);
+    wildMonsters.push({
+      id: 'm' + i, homeX: sx, homeY: sy, x: sx, y: sy, px: sx * T, py: sy * T,
+      type, shape: WILD_TYPES[type].shape,
+      lv: wildLevelAt(sx, sy),
+      cd: 1.4 + (i % 4) * 0.5, alert: 0, gone: 0, dir: 'down'
+    });
+  });
+}
+function monsterAt(x, y) {
+  return wildMonsters.find(m => m.gone <= 0 && m.x === x && m.y === y) || null;
+}
+
+/* ---------- 전투용 적 만들기 ---------- */
+function makeWildEnemy(typeKey, lv) {
+  const t = WILD_TYPES[typeKey] || WILD_TYPES.grasssprite;
+  const base = MON_SHAPES[t.shape] || MON_SHAPES.tri;
+  const L = clamp(lv || 1, 1, 14);
+  const scale = 1 + (L - 1) * 0.28;
+  const hp = Math.round(base.hp * scale * 1.2);
+  return {
+    name: t.name, shape: t.shape, region: 'forest', type: typeKey,
+    trait: t.trait, tint: t.tint, lv: L,
+    maxHp: hp, hp,
+    atk: Math.max(2, Math.round(base.atk * (1 + (L - 1) * 0.2) * 0.95)),
+    def: Math.max(0, Math.round(base.def * (1 + (L - 1) * 0.18) * 0.7)),
+    spd: Math.max(1, Math.round(base.spd * (0.9 + L * 0.03))),
+    magic: base.magic || null,
+    mat: t.drops[0][0], spirit: base.spirit,
+    gold: [Math.round(hp * 0.32 + L * 6), Math.round(hp * 0.6 + L * 10)],
+    exp: Math.round(6 + L * 3.2),
+    drops: t.drops.slice(),
+    boss: false, hurt: 0, wild: true
+  };
+}
+
+/* ---------- 들판 몬스터 : 배회 · 추격 · 조우 ---------- */
+function startWildBattle(m) {
+  if (battle.active || mode !== 'field' || trans.active) return;
+  if (mode !== 'field' || mapId !== 'town') return;
+  m.gone = 8;
+  m.cd = 3;
+  const type = WILD_TYPES[m.type] || WILD_TYPES.grasssprite;
+  const lv = wildLevelAt(m.x, m.y);
+  const enemy = makeWildEnemy(m.type, lv);
+  AudioSys.sfx('trap');
+  startBattle('forest', enemy.shape, {
+    enemy,
+    intro: type.intro + ' (Lv.' + lv + ')',
+    ambush: true,
+    onWin: () => { m.gone = 13; },
+    onFlee: () => { m.gone = 7; }
+  });
+  showToast(type.name + ' Lv.' + lv + '과 마주쳤다!', 1500);
+}
+
+function monsterCanStand(m, x, y) {
+  if (x < 1 || y < 1 || x >= WORLD_W - 1 || y >= WORLD_H - 1) return false;
+  if (inTownArea(x, y) || inRuinArea(x, y)) return false;   /* 몬스터는 마을·유적에 들어오지 않는다 */
+  const ch = tileAt(x, y);
+  if (SOLID.includes(ch) || ch === 'E') return false;
+  if (ch === ',' || ch === 'S') return false;      /* 몬스터는 길로 나오지 않는다 */
+  if (wildMonsters.some(o => o !== m && o.gone <= 0 && o.x === x && o.y === y)) return false;
+  if (npcAt(mapId, x, y)) return false;
+  return true;
+}
+function monsterStep(m, dx, dy) {
+  const nx = m.x + dx, ny = m.y + dy;
+  if (nx === player.tx && ny === player.ty) { startWildBattle(m); return true; }
+  if (!monsterCanStand(m, nx, ny)) return false;
+  m.x = nx; m.y = ny;
+  m.dir = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up';
+  return true;
+}
+function playerAtSafeSpot() {
+  const m = MAPS.town;
+  if (!m) return false;
+  return (m.objects || []).some(o => {
+    if (o.t !== 'herbpatch' && o.t !== 'orerock' && o.t !== 'fishspot' && o.t !== 'woodtree' &&
+      o.t !== 'campfire' && o.t !== 'greenhouseherb') return false;
+    return Math.abs(o.x - player.tx) <= 1 && Math.abs(o.y - player.ty) <= 1;
+  });
+}
+function updateWildMonsters(dt) {
+  if (mapId !== 'town' || mode !== 'field' || trans.active) return;
+  const safe = playerAtSafeSpot();
+  for (const m of wildMonsters) {
+    if (m.gone > 0) { m.gone -= dt; continue; }
+    const tx = m.x * T, ty = m.y * T;
+    m.px += (tx - m.px) * Math.min(1, dt * 8);
+    m.py += (ty - m.py) * Math.min(1, dt * 8);
+    m.cd -= dt;
+    if (m.cd > 0) continue;
+    m.cd = 1.1 + Math.random() * 1.0;
+    const dist = Math.abs(m.x - player.tx) + Math.abs(m.y - player.ty);
+    m.alert = dist <= 3 ? 1 : 0;
+    const onRoad = (c) => c === ',' || c === 'S';
+    if (dist <= 3 && !safe && !inTownArea(player.tx, player.ty) && !onRoad(tileAt(player.tx, player.ty))) {
+      const dx = Math.sign(player.tx - m.x), dy = Math.sign(player.ty - m.y);
+      const steps = Math.abs(player.tx - m.x) >= Math.abs(player.ty - m.y)
+        ? [[dx, 0], [0, dy]] : [[0, dy], [dx, 0]];
+      let moved = false;
+      for (const [sx, sy] of steps) {
+        if (!sx && !sy) continue;
+        if (monsterStep(m, sx, sy)) { moved = true; break; }
+      }
+      if (moved) continue;
+    }
+    if (Math.random() < 0.55) {
+      const d = pick([[1, 0], [-1, 0], [0, 1], [0, -1]]);
+      monsterStep(m, d[0], d[1]);
+    }
+  }
+}
+
+
 /* ======================== world.js ======================== */
 /* =========================================================
-   v0.9 하나로 이어진 세계 · 새벽골 · 들판 · 숲 · 바위 · 강
+   v1.0 하나로 이어진 세계 · 새벽골 · 들판 · 숲 · 바위 · 강 · 호수
+   - 84×64 타일의 넓은 들판
+   - 서쪽 숲(벌목), 남서 바위 지대, 동쪽 강과 호수(낚시)
+   - 북동쪽 고대 유적 공터에 새벽 게이트 (마을 입구와 분리)
    ========================================================= */
 const areaBanner = { text: '', sub: '', t: 0 };
 
-const WORLD_W = 64, WORLD_H = 48;
+const WORLD_W = 84, WORLD_H = 64;
 const TOWN_AREA = { x0: 20, y0: 2, x1: 43, y1: 21 };
+const RUIN_AREA = { x0: 69, y0: 3, x1: 80, y1: 12 };
 function inTownArea(x, y) {
   return x >= TOWN_AREA.x0 && x <= TOWN_AREA.x1 && y >= TOWN_AREA.y0 && y <= TOWN_AREA.y1;
+}
+function inRuinArea(x, y) {
+  return x >= RUIN_AREA.x0 && x <= RUIN_AREA.x1 && y >= RUIN_AREA.y0 && y <= RUIN_AREA.y1;
 }
 function nearWater(x, y, r) {
   r = r || 1;
@@ -1678,50 +2089,96 @@ function addObj(objects, g, o, solidCh) {
   return o;
 }
 
-/* ---------- 하나의 세계 : 새벽골 + 들판 ---------- */
+/* 지역 이름 (화면 배너 · 지도) */
+function worldZone(x, y) {
+  if (inTownArea(x, y)) return '새벽골';
+  if (inRuinArea(x, y)) return '고대 유적 · 새벽 게이트';
+  if (y >= 44 && x <= 28) return '잿빛 바위 지대';
+  if (x <= 30 && y <= 41) return '서쪽 수풀숲';
+  if (x >= 66 && y <= 14) return '유적 숲길';
+  if (y >= 36 && x >= 55) return '물빛 호수';
+  if (x >= 56) return '은빛 강가';
+  return '새벽 들판';
+}
+
+/* ---------- 하나의 세계 ---------- */
 function buildWorld() {
   const w = WORLD_W, h = WORLD_H, g = makeGrid(w, h, '.');
   const objects = [];
   gborder(g, '#');
 
-  /* ===== 강 · 호수 (동쪽) ===== */
-  const riverCx = y => 50 + Math.round(Math.sin(y * 0.33) * 2);
-  for (let y = 2; y <= 45; y++) {
+  /* ===== 강 (동쪽) · 호수 (남동) · 작은 연못 ===== */
+  const riverCx = y => 61 + Math.round(Math.sin(y * 0.24) * 2);
+  for (let y = 2; y <= h - 2; y++) {
     const cx = riverCx(y);
     rectSet(g, cx - 2, y, 5, 1, '~');
   }
-  for (let y = 12; y <= 28; y++) {
-    for (let x = 44; x <= 62; x++) {
-      const dx = (x - 51) / 7.5, dy = (y - 20) / 7.5;
+  for (let y = 39; y <= 56; y++) {
+    for (let x = 57; x <= 82; x++) {
+      const dx = (x - 70) / 10.5, dy = (y - 47) / 7.5;
       if (dx * dx + dy * dy <= 1) put(g, x, y, '~');
     }
   }
+  /* 마을 서쪽 작은 연못 */
+  for (let y = 27; y <= 29; y++) for (let x = 23; x <= 27; x++) {
+    const dx = (x - 25) / 2.6, dy = (y - 28) / 1.8;
+    if (dx * dx + dy * dy <= 1) put(g, x, y, '~');
+  }
 
   /* ===== 바닥 결 (숲 · 바위 · 물가) ===== */
+  const waterNearG = (x, y) => {
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const row = g[y + dy];
+      if (row && row[x + dx] === '~') return true;
+    }
+    return false;
+  };
   for (let y = 2; y < h - 1; y++) {
     for (let x = 1; x < w - 1; x++) {
       if (g[y][x] !== '.') continue;
-      if (x >= 4 && x <= 24 && y >= 33 && y <= 45) {
-        g[y][x] = hash(x * 5 + 3, y * 7 + 1) > 0.88 ? '.' : 'r';       /* 바위 지대 (군데군데 풀) */
-      } else if (x >= 3 && x <= 22 && y >= 3 && y <= 32) {
-        g[y][x] = 'f';                                                 /* 숲 바닥 */
+      const forest = (x >= 3 && x <= 19 && y >= 3 && y <= 41) ||
+                     (x >= 20 && x <= 30 && y >= 23 && y <= 41) ||
+                     (x >= 66 && x <= 82 && y >= 15 && y <= 31);
+      const rock = (x >= 3 && x <= 27 && y >= 44 && y <= 61);
+      if (rock) {
+        g[y][x] = hash(x * 5 + 3, y * 7 + 1) > 0.86 ? 'r' : 'r';
+        if (hash(x * 3 + 9, y * 11 + 5) > 0.9) g[y][x] = '.';
+      } else if (forest) {
+        g[y][x] = 'f';
       }
-      if (g[y][x] === '.' && nearWater(x, y, 1)) g[y][x] = 'm';        /* 물가 모래 */
+      if (g[y][x] !== '~' && waterNearG(x, y)) g[y][x] = 'm';
     }
   }
 
   /* ===== 길 ===== */
-  rectSet(g, 31, 6, 2, 16, ',');        /* 마을 남북 큰길 (y6~21) */
+  rectSet(g, 30, 6, 4, 16, ',');        /* 마을 남북 큰길 (y6~21, 4칸 폭) */
+  rectSet(g, 20, 11, 25, 4, ',');       /* 동서 큰길 (y11~14, 4칸 폭) */
   rectSet(g, 21, 6, 21, 1, ',');        /* 북쪽 골목 */
-  rectSet(g, 20, 11, 25, 2, ',');       /* 동서 큰길 */
-  rectSet(g, 3, 11, 17, 2, ',');        /* 서쪽 숲길 */
-  rectSet(g, 44, 11, 18, 2, ',');       /* 동쪽 다리길 */
-  rectSet(g, 31, 21, 2, 20, ',');       /* 남쪽 길 */
-  rectSet(g, 8, 38, 48, 2, ',');        /* 남쪽 가로길 */
-  rectSet(g, 13, 26, 18, 2, ',');       /* 숲 가로길 */
-  rectSet(g, 10, 11, 2, 27, ',');       /* 숲 세로길 */
-  rectSet(g, 45, 30, 2, 9, ',');        /* 동쪽 세로길 */
-  rectSet(g, 27, 9, 10, 5, 'S');        /* 중앙 돌광장 */
+  rectSet(g, 25, 8, 14, 8, 'S');        /* 중앙 돌광장 (넓게) */
+  rectSet(g, 30, 21, 4, 14, ',');       /* 남쪽 길 */
+  rectSet(g, 8, 34, 50, 3, ',');        /* 남쪽 가로길 (서 → 강) */
+  rectSet(g, 58, 34, 26, 3, ',');       /* 강 건너 동쪽 가로길 */
+  rectSet(g, 3, 12, 18, 2, ',');        /* 서쪽 숲길 */
+  rectSet(g, 14, 13, 2, 22, ',');       /* 숲 세로길 */
+  rectSet(g, 15, 36, 2, 25, ',');       /* 바위 지대 세로길 */
+  rectSet(g, 44, 11, 40, 4, ',');       /* 동쪽 다리길 (유적으로) */
+  rectSet(g, 60, 36, 2, 4, ',');        /* 호수 북쪽 길 */
+  rectSet(g, 74, 10, 2, 4, ',');        /* 유적 공터 진입로 */
+
+  /* ===== 고대 유적 · 새벽 게이트 (마을과 떨어진 북동쪽) ===== */
+  rectSet(g, 70, 3, 10, 9, 'S');
+  const monoliths = [[70, 4], [79, 4], [70, 10], [79, 10], [72, 3], [77, 3]];
+  monoliths.forEach(([mx, my]) => addObj(objects, g, { t: 'monolith', x: mx, y: my }, 'b'));
+  const gateObj = { t: 'gatearch', x: 74, y: 5, w: 4, h: 3, gate: true };
+  objects.push(gateObj);
+  addObj(objects, g, { t: 'sign', x: 72, y: 11, w: 1, h: 1, label: '고대 유적 · 새벽 게이트' }, 'b');
+  addObj(objects, g, { t: 'gatenotice', x: 77, y: 11, w: 1, h: 1 }, 'b');
+  /* 유적 돌기둥 · 잔해 */
+  [[71, 6], [78, 6], [71, 8], [78, 8]].forEach(([mx, my], i) => {
+    objects.push({ t: 'ruinpillar', x: mx, y: my, v: i % 2 });
+  });
+  objects.push({ t: 'rubble', x: 73, y: 10, w: 2, h: 1 });
+  objects.push({ t: 'rubble', x: 76, y: 3, w: 1, h: 1 });
 
   /* ===== 새벽골 건물 ===== */
   addObj(objects, g, { t: 'cabin', x: 21, y: 3, w: 4, h: 3, door: { x: 22, y: 5 } }, 'H');
@@ -1746,57 +2203,49 @@ function buildWorld() {
   rectSet(g, 40, 10, 1, 1, ',');         /* 여관 문 앞 */
 
   /* 세계수 · 게시판 · 상자 · 안내 */
-  addObj(objects, g, { t: 'treeoflife', x: 34, y: 15, w: 2, h: 2 }, 'Q');
+  addObj(objects, g, { t: 'treeoflife', x: 34, y: 17, w: 2, h: 2 }, 'Q');
   addObj(objects, g, { t: 'board', x: 29, y: 7, w: 1, h: 1 }, 'b');
   addObj(objects, g, { t: 'starterchest', x: 33, y: 8, w: 1, h: 1 }, 'b');
-  addObj(objects, g, { t: 'well', x: 37, y: 7, w: 1, h: 1 }, 'b');
+  addObj(objects, g, { t: 'well', x: 37, y: 8, w: 1, h: 1 }, 'b');
   addObj(objects, g, { t: 'sign', x: 30, y: 20, w: 1, h: 1, label: '남문 · 들판' }, 'b');
-  addObj(objects, g, { t: 'gatenotice', x: 34, y: 20, w: 1, h: 1 }, 'b');
 
-  /* 광장 분수 · 가로등 · 벤치 · 꽃밭 */
-  addObj(objects, g, { t: 'fountain', x: 31, y: 10, w: 2, h: 2 }, 'N');
-  addObj(objects, g, { t: 'lamp', x: 27, y: 9 }, 'b');
-  addObj(objects, g, { t: 'lamp', x: 36, y: 9 }, 'b');
-  addObj(objects, g, { t: 'lamp', x: 27, y: 13 }, 'b');
-  addObj(objects, g, { t: 'lamp', x: 36, y: 13 }, 'b');
-  addObj(objects, g, { t: 'lamp', x: 24, y: 11 }, 'b');
-  addObj(objects, g, { t: 'lamp', x: 39, y: 11 }, 'b');
-  addObj(objects, g, { t: 'bench', x: 29, y: 12 }, 'b');
-  addObj(objects, g, { t: 'bench', x: 34, y: 12 }, 'b');
-  addObj(objects, g, { t: 'bench', x: 30, y: 14 }, 'b');
-  addObj(objects, g, { t: 'banner', x: 23, y: 10 }, 'b');
-  addObj(objects, g, { t: 'banner', x: 41, y: 10 }, 'b');
+  /* 광장 분수 · 가로등 · 벤치 · 꽃밭 (넓은 광장에 여유롭게) */
+  addObj(objects, g, { t: 'fountain', x: 31, y: 11, w: 2, h: 2 }, 'N');
+  addObj(objects, g, { t: 'lamp', x: 26, y: 9 }, 'b');
+  addObj(objects, g, { t: 'lamp', x: 37, y: 9 }, 'b');
+  addObj(objects, g, { t: 'lamp', x: 26, y: 14 }, 'b');
+  addObj(objects, g, { t: 'lamp', x: 37, y: 14 }, 'b');
+  addObj(objects, g, { t: 'bench', x: 28, y: 13 }, 'b');
+  addObj(objects, g, { t: 'bench', x: 35, y: 13 }, 'b');
+  addObj(objects, g, { t: 'bench', x: 31, y: 15 }, 'b');
+  addObj(objects, g, { t: 'banner', x: 24, y: 10 }, 'b');
+  addObj(objects, g, { t: 'banner', x: 38, y: 10 }, 'b');
   addObj(objects, g, { t: 'barrel', x: 25, y: 4 }, 'b');
   addObj(objects, g, { t: 'crate', x: 32, y: 4 }, 'b');
   addObj(objects, g, { t: 'barrel', x: 38, y: 7 }, 'b');
-  addObj(objects, g, { t: 'crate', x: 23, y: 13 }, 'b');
+  addObj(objects, g, { t: 'crate', x: 24, y: 13 }, 'b');
   addObj(objects, g, { t: 'crate', x: 41, y: 13 }, 'b');
-  objects.push({ t: 'garden', x: 28, y: 8, w: 2, h: 1 });
-  objects.push({ t: 'flowerbed', x: 33, y: 9, w: 2, h: 1 });
-  objects.push({ t: 'flowerbed', x: 33, y: 12, w: 2, h: 1 });
-  objects.push({ t: 'flowerbed', x: 22, y: 14, w: 2, h: 1 });
-  objects.push({ t: 'flowerbed', x: 41, y: 14, w: 2, h: 1 });
-  objects.push({ t: 'flowerbed', x: 26, y: 14, w: 1, h: 1 });
+  objects.push({ t: 'garden', x: 27, y: 8, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 33, y: 10, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 33, y: 14, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 25, y: 12, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 36, y: 12, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 26, y: 16, w: 1, h: 1 });
 
   /* 마을 남쪽 울타리 (남문은 비워 둔다) */
   addObj(objects, g, { t: 'fence', x: 22, y: 21, w: 8, h: 1 }, 'b');
   addObj(objects, g, { t: 'fence', x: 34, y: 21, w: 8, h: 1 }, 'b');
 
-  /* 작은 연못 (마을 남서) */
-  rectSet(g, 21, 18, 3, 2, '~');
-  put(g, 20, 18, 'T');
-  put(g, 24, 19, 'T');
+  /* 남문 밖 표지 · 작은 연못가 나무 */
+  put(g, 22, 27, 'T');
+  put(g, 28, 29, 'T');
 
-  /* ===== 새벽 게이트 · 던전 입구 ===== */
-  const gateObj = { t: 'gatearch', x: 30, y: 22, w: 4, h: 3, gate: true };
-  objects.push(gateObj);
-  addObj(objects, g, { t: 'sign', x: 29, y: 23, w: 1, h: 1, label: '새벽 게이트' }, 'b');
+  /* ===== 바위 지대의 동굴 입구 ===== */
+  addObj(objects, g, { t: 'dungeonmouth', x: 11, y: 46, w: 2, h: 2, dungeon: 'forest' }, 'D');
 
-  /* 바위 지대의 동굴 입구 */
-  addObj(objects, g, { t: 'dungeonmouth', x: 12, y: 35, w: 2, h: 2, dungeon: 'forest' }, 'D');
-
-  /* ===== 다리 ===== */
-  objects.push({ t: 'bridge', x: 46, y: 10, w: 8, h: 4 });
+  /* ===== 다리 (강을 잇는 두 길) ===== */
+  objects.push({ t: 'bridge', x: 56, y: 34, w: 14, h: 3 });
+  objects.push({ t: 'bridge', x: 56, y: 11, w: 14, h: 4 });
 
   /* ===== 나무 심기 ===== */
   const busy = (x, y) => objects.some(o => inRect(x, y, o.x, o.y, o.w || 1, o.h || 1));
@@ -1808,52 +2257,64 @@ function buildWorld() {
     return false;
   };
   let n = 0;
-  for (let i = 0; i < 2600 && n < 300; i++) {
+  for (let i = 0; i < 5200 && n < 520; i++) {
     const x = 1 + Math.floor(hash(i * 7 + 3, 41) * (w - 2));
     const y = 1 + Math.floor(hash(i * 3 + 11, 47) * (h - 2));
     const ch = g[y][x];
     if (ch !== '.' && ch !== 'f') continue;
     if (busy(x, y) || nearPath(x, y)) continue;
-    if (x >= 20 && x <= 44 && y >= 2 && y <= 21) {
-      /* 마을 안 : 드문드문 정원수만 */
-      if (hash(i, 91) > 0.12) continue;
+    if (inTownArea(x, y) || inRuinArea(x, y)) {
+      if (hash(i, 91) > 0.1) continue;
+    } else if (ch === 'f') {
+      if (hash(i, 55) > 0.66) continue;      /* 숲은 촘촘하게 */
     } else {
-      if (g[y][x] === 'f' && hash(i, 55) > 0.62) continue;   /* 숲은 촘촘하게 */
-      if (g[y][x] === '.' && hash(i, 57) > 0.16) continue;   /* 들판은 드물게 */
+      if (hash(i, 57) > 0.17) continue;      /* 들판은 드물게 */
     }
     g[y][x] = 'T';
     n++;
   }
   /* 숲 가장자리는 더 촘촘하게 */
-  for (let i = 0; i < 900; i++) {
-    const x = 3 + Math.floor(hash(i * 13 + 5, 71) * 18);
-    const y = 3 + Math.floor(hash(i * 5 + 9, 73) * 30);
+  for (let i = 0; i < 2200; i++) {
+    const x = 3 + Math.floor(hash(i * 13 + 5, 71) * 27);
+    const y = 3 + Math.floor(hash(i * 5 + 9, 73) * 39);
     const ch = g[y][x];
     if (ch !== '.' && ch !== 'f') continue;
     if (busy(x, y) || nearPath(x, y)) continue;
-    if (hash(i, 77) > 0.5) continue;
+    if (hash(i, 77) > 0.55) continue;
     g[y][x] = 'T';
   }
   /* 바위 지대의 돌 */
-  for (let i = 0; i < 260; i++) {
-    const x = 4 + Math.floor(hash(i * 11 + 2, 81) * 20);
-    const y = 33 + Math.floor(hash(i * 7 + 4, 83) * 11);
+  for (let i = 0; i < 700; i++) {
+    const x = 4 + Math.floor(hash(i * 11 + 2, 81) * 23);
+    const y = 44 + Math.floor(hash(i * 7 + 4, 83) * 17);
     const ch = g[y][x];
     if (ch !== 'r') continue;
     if (busy(x, y) || nearPath(x, y)) continue;
-    if (hash(i, 87) > 0.24) continue;
+    if (hash(i, 87) > 0.26) continue;
     g[y][x] = 'o';
   }
 
-  /* ===== 채집 · 쉼터 (들판 곳곳) ===== */
+  /* ===== 채집 · 벌목 · 쉼터 ===== */
   const gatherSpots = [
-    /* 길에서 한 칸 떨어진 자리 — 걸어서 반드시 닿는다 */
-    ['herb', 4, 10], ['herb', 8, 10], ['herb', 14, 10], ['herb', 18, 10], ['herb', 9, 14],
-    ['herb', 9, 24], ['herb', 14, 25], ['herb', 20, 28], ['herb', 28, 28], ['herb', 30, 34],
-    ['herb', 44, 33], ['herb', 56, 13],
-    ['ore', 9, 37], ['ore', 15, 37], ['ore', 21, 37], ['ore', 27, 37], ['ore', 46, 33], ['ore', 46, 36],
-    ['fish', 42, 20], ['fish', 41, 25], ['fish', 50, 33], ['fish', 56, 27], ['fish', 47, 4],
-    ['camp', 12, 13], ['camp', 16, 25], ['camp', 30, 37], ['camp', 42, 13]
+    /* 약초 */
+    ['herb', 4, 11], ['herb', 8, 11], ['herb', 18, 11], ['herb', 9, 16], ['herb', 9, 24],
+    ['herb', 14, 26], ['herb', 20, 30], ['herb', 28, 30], ['herb', 34, 32], ['herb', 44, 33],
+    ['herb', 50, 33], ['herb', 56, 38], ['herb', 66, 20], ['herb', 78, 20], ['herb', 76, 30],
+    /* 광맥 */
+    ['ore', 7, 44], ['ore', 13, 44], ['ore', 19, 44], ['ore', 24, 45], ['ore', 12, 56],
+    ['ore', 20, 57], ['ore', 26, 52], ['ore', 8, 59],
+    /* 낚시 (강 · 호수 · 연못) */
+    ['fish', 58, 6], ['fish', 58, 16], ['fish', 57, 24], ['fish', 58, 31],
+    ['fish', 66, 8], ['fish', 67, 22], ['fish', 67, 28],
+    ['fish', 62, 38], ['fish', 70, 38], ['fish', 77, 39],
+    ['fish', 57, 45], ['fish', 57, 51], ['fish', 82, 47], ['fish', 79, 55],
+    ['fish', 24, 25],
+    /* 벌목 (도끼) */
+    ['wood', 5, 7], ['wood', 10, 9], ['wood', 15, 7], ['wood', 7, 19], ['wood', 12, 22],
+    ['wood', 18, 20], ['wood', 6, 32], ['wood', 17, 35], ['wood', 22, 27], ['wood', 27, 33],
+    ['wood', 24, 40], ['wood', 70, 18], ['wood', 78, 24], ['wood', 72, 29],
+    /* 모닥불 */
+    ['camp', 12, 16], ['camp', 20, 36], ['camp', 40, 36], ['camp', 52, 40], ['camp', 70, 32]
   ];
   const gAt = (x, y) => (g[y] && g[y][x] !== undefined) ? g[y][x] : '#';
   const gSolid = (x, y) => SOLID.includes(gAt(x, y));
@@ -1879,11 +2340,10 @@ function buildWorld() {
       if (found) { tx = found.x; ty = found.y; }
     }
     if (gSolid(tx, ty)) {
-      /* 가까운 빈 칸으로 */
       let done = false;
       for (let r = 1; r <= 3 && !done; r++) {
         for (let dy = -r; dy <= r && !done; dy++) for (let dx = -r; dx <= r && !done; dx++) {
-          if (gSolid(tx + dx, ty + dy)) continue;
+          if (gSolid(tx + dx, ty + dy) || gAt(tx + dx, ty + dy) === '~') continue;
           tx += dx; ty += dy; done = true;
         }
       }
@@ -1892,24 +2352,23 @@ function buildWorld() {
       addObj(objects, g, { t: 'campfire', x: tx, y: ty }, 'b');
       return;
     }
-    objects.push({ t: kind === 'herb' ? 'herbpatch' : kind === 'ore' ? 'orerock' : 'fishspot',
-      x: tx, y: ty, kind, gone: false, day: 0 });
+    const tt = kind === 'herb' ? 'herbpatch' : kind === 'ore' ? 'orerock'
+      : kind === 'wood' ? 'woodtree' : 'fishspot';
+    objects.push({ t: tt, x: tx, y: ty, kind, gone: false, day: 0 });
   });
 
   /* 남문 길가 울타리 */
   addObj(objects, g, { t: 'fence', x: 28, y: 26, w: 2, h: 1 }, 'b');
   addObj(objects, g, { t: 'fence', x: 33, y: 26, w: 2, h: 1 }, 'b');
-  addObj(objects, g, { t: 'fence', x: 28, y: 32, w: 2, h: 1 }, 'b');
-  addObj(objects, g, { t: 'fence', x: 33, y: 32, w: 2, h: 1 }, 'b');
 
-  /* 들판 장식 : 덤불 · 그루터기 · 작은 돌 (통행에 지장 없음) */
-  for (let i = 0; i < 220; i++) {
+  /* 들판 장식 : 덤불 · 그루터기 · 작은 돌 */
+  for (let i = 0; i < 520; i++) {
     const x = 2 + Math.floor(hash(i * 17 + 3, 101) * (w - 4));
     const y = 2 + Math.floor(hash(i * 29 + 7, 103) * (h - 4));
     const ch = g[y][x];
     if (ch !== '.' && ch !== 'f' && ch !== 'r' && ch !== 'm') continue;
     if (busy(x, y) || nearPath(x, y)) continue;
-    if (inTownArea(x, y)) continue;
+    if (inTownArea(x, y) || inRuinArea(x, y)) continue;
     const r = hash(i, 107);
     if (r < 0.34) objects.push({ t: 'bush', x, y, v: i % 3 });
     else if (r < 0.5) objects.push({ t: 'stump', x, y });
@@ -1917,17 +2376,88 @@ function buildWorld() {
   }
 
   /* 들판 표지판 */
-  addObj(objects, g, { t: 'sign', x: 33, y: 26, w: 1, h: 1, label: '숲 ↔ 새벽골 ↔ 강' }, 'b');
-  addObj(objects, g, { t: 'sign', x: 17, y: 12, w: 1, h: 1, label: '서쪽 숲길' }, 'b');
+  addObj(objects, g, { t: 'sign', x: 34, y: 26, w: 1, h: 1, label: '숲 ↔ 새벽골 ↔ 강 · 호수' }, 'b');
+  addObj(objects, g, { t: 'sign', x: 17, y: 13, w: 1, h: 1, label: '서쪽 수풀숲 · 벌목' }, 'b');
+  addObj(objects, g, { t: 'sign', x: 50, y: 33, w: 1, h: 1, label: '은빛 강 · 물빛 호수' }, 'b');
 
   /* 채집 자리 · 모닥불 둘레의 나무를 걷어 작은 공터를 만든다 */
   objects.forEach(o => {
-    if (o.t !== 'herbpatch' && o.t !== 'orerock' && o.t !== 'fishspot' && o.t !== 'campfire') return;
+    if (o.t !== 'herbpatch' && o.t !== 'orerock' && o.t !== 'fishspot' && o.t !== 'campfire' && o.t !== 'woodtree') return;
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
       const x = o.x + dx, y = o.y + dy;
-      if (g[y] && g[y][x] === 'T') g[y][x] = (y < 33 ? 'f' : 'r');
+      if (g[y] && g[y][x] === 'T') g[y][x] = (y >= 44 ? 'r' : (g[y][x] === 'T' && y < 41 ? 'f' : '.'));
     }
   });
+
+
+/* ---------- 채집 · 벌목 자리로 가는 길 보장 ---------- */
+function carveNodeAccess(g, objects, w, h) {
+  const walk = (x, y) => g[y] && g[y][x] !== undefined && !SOLID.includes(g[y][x]) && g[y][x] !== 'E';
+  const blockedCh = 'HQNxbCM~';
+  const computeReach = () => {
+    const seen = new Uint8Array(w * h);
+    const sx = 31, sy = 8;
+    if (!walk(sx, sy)) return seen;
+    const q = [[sx, sy]];
+    seen[sy * w + sx] = 1;
+    while (q.length) {
+      const [x, y] = q.pop();
+      const nb = [[x+1,y],[x-1,y],[x,y+1],[x,y-1]];
+      for (const [nx, ny] of nb) {
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+        const i = ny * w + nx;
+        if (seen[i] || !walk(nx, ny)) continue;
+        seen[i] = 1;
+        q.push([nx, ny]);
+      }
+    }
+    return seen;
+  };
+  const kinds = ['herbpatch', 'orerock', 'fishspot', 'woodtree', 'campfire', 'greenhouseherb'];
+  for (let pass = 0; pass < 4; pass++) {
+    const seen = computeReach();
+    let fixed = 0;
+    for (const o of objects) {
+      if (kinds.indexOf(o.t) < 0) continue;
+      let ok = false;
+      for (let dy = -1; dy <= 1 && !ok; dy++) for (let dx = -1; dx <= 1 && !ok; dx++) {
+        if (!dx && !dy) continue;
+        if (seen[(o.y + dy) * w + (o.x + dx)]) ok = true;
+      }
+      if (ok) continue;
+      /* 가장 가까운 통행 가능 지점 찾기 */
+      let target = null;
+      for (let r = 1; r <= 12 && !target; r++) {
+        for (let dy = -r; dy <= r && !target; dy++) for (let dx = -r; dx <= r && !target; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+          const nx = o.x + dx, ny = o.y + dy;
+          if (nx < 1 || ny < 1 || nx >= w - 1 || ny >= h - 1) continue;
+          if (seen[ny * w + nx]) target = [nx, ny];
+        }
+      }
+      if (!target) continue;
+      /* L자 길을 낸다 (물·건물은 피한다) */
+      const tryCarve = (ax, ay, bx, by) => {
+        let cx = ax, cy = ay;
+        const step = [];
+        while (cx !== bx) { cx += Math.sign(bx - cx); step.push([cx, cy]); }
+        while (cy !== by) { cy += Math.sign(by - cy); step.push([cx, cy]); }
+        for (const [px, py] of step) {
+          const ch = g[py][px];
+          if (blockedCh.indexOf(ch) >= 0 && ch !== 'H' && ch !== 'Q' && ch !== 'N' && ch !== 'b' && ch !== 'C' && ch !== 'M' && ch !== 'x') return false;
+          if (ch === '~' || ch === '#' || 'HQNxbCM'.indexOf(ch) >= 0) return false;
+        }
+        for (const [px, py] of step) if (g[py][px] === 'T' || g[py][px] === 'o' || g[py][px] === 'f' || g[py][px] === 'r') g[py][px] = (py >= 44 ? 'r' : '.');
+        return true;
+      };
+      if (!tryCarve(o.x, o.y, target[0], target[1])) tryCarve(o.y !== undefined ? o.x : o.x, o.y, target[0], target[1]);
+      fixed++;
+    }
+    if (!fixed) break;
+  }
+}
+
+  carveNodeAccess(g, objects, w, h);
 
   MAPS.town = {
     id: 'town', name: '새벽골', w, h, g, objects,
@@ -1945,17 +2475,19 @@ function townSpawn() { return (MAPS.town && MAPS.town.spawn) || { tx: 31, ty: 8,
 function buildMaps() {
   buildWorld();
   buildCabin();
+  applyLandmarks();
   placeFixedNpcs();
   spawnWildMonsters();
 }
 
-/* ---------- 들판의 채집 자리 되살리기 (하루마다) ---------- */
+/* ---------- 들판의 채집 · 벌목 자리 되살리기 (하루마다) ---------- */
 function resetWildNodes() {
   const m = MAPS.town;
   if (!m) return 0;
   let n = 0;
   m.objects.forEach(o => {
-    if ((o.t === 'herbpatch' || o.t === 'orerock' || o.t === 'fishspot') && o.gone) {
+    if ((o.t === 'herbpatch' || o.t === 'orerock' || o.t === 'fishspot' || o.t === 'woodtree' ||
+      o.t === 'greenhouseherb' || o.t === 'cache') && o.gone) {
       o.gone = false;
       n++;
     }
@@ -1963,7 +2495,7 @@ function resetWildNodes() {
   return n;
 }
 
-/* 마을 성장: 구출 인원이 늘면 새 천막 · 집 · 장식이 실제로 생긴다 */
+/* 마을 성장: 마을 가꾸기 단계에 따라 새 천막 · 집 · 장식이 실제로 생긴다 */
 function applyTownGrowth() {
   const m = MAPS.town;
   if (!m) return false;
@@ -1976,6 +2508,11 @@ function applyTownGrowth() {
     changed = true;
     return true;
   };
+  if (tier >= 1 && !m.growth1) {
+    m.growth1 = true;
+    add({ t: 'lamp', x: 30, y: 18 }, 'b');
+    add({ t: 'flowerbed', x: 32, y: 18, w: 2, h: 1 }, 'b');
+  }
   if (tier >= 2 && !m.growth2) {
     m.growth2 = true;
     add({ t: 'tent', x: 21, y: 12, w: 2, h: 2 }, 'M');
@@ -1988,8 +2525,15 @@ function applyTownGrowth() {
     add({ t: 'lamp', x: 26, y: 6 }, 'b');
     add({ t: 'tent', x: 41, y: 18, w: 2, h: 2 }, 'M');
   }
+  if (tier >= 4 && !m.growth4) {
+    m.growth4 = true;
+    add({ t: 'lamp', x: 34, y: 19 }, 'b');
+    add({ t: 'flowerbed', x: 36, y: 18, w: 2, h: 1 }, 'b');
+    add({ t: 'bench', x: 25, y: 19 }, 'b');
+  }
   if (changed) {
     invalidateBg('town');
+    invalidateStatic('town');
     placeFixedNpcs();
   }
   return changed;
@@ -2025,82 +2569,13 @@ function placeFixedNpcs() {
   });
 }
 function npcsOnMap() {
-  const list = NPCS.filter(n => n.map === mapId);
-  const residents = residentNpcs();
-  return list.concat(residents.filter(n => n.map === mapId));
+  return NPCS.filter(n => n.map === mapId);
 }
 function npcAt(map, x, y) {
   return npcsOnMap().find(n => n.map === map && n.tx === x && n.ty === y) || null;
 }
-function residentNpcs() {
-  const out = [];
-  let spot = 0;
-  for (const id of rescued) {
-    const def = RESCUE_DEFS[id];
-    const vill = VILLAGERS.find(v => v.id === id);
-    if (def) {
-      out.push({ id: 'res_' + id, map: 'town', name: def.name, look: def.look, role: def.role,
-        tx: def.place[0], ty: def.place[1], resident: true });
-    } else if (vill) {
-      const p = RESIDENT_SPOTS[spot % RESIDENT_SPOTS.length];
-      spot++;
-      out.push({ id: 'res_' + id, map: 'town', name: vill.name, look: vill.look, role: 'villager',
-        tx: p[0], ty: p[1], resident: true });
-    }
-  }
-  const map = MAPS.town;
-  if (map) {
-    out.forEach(n => {
-      const clash = NPCS.some(f => f.map === 'town' && f.tx === n.tx && f.ty === n.ty) ||
-        out.filter(o => o !== n && o.tx === n.tx && o.ty === n.ty).length > 0;
-      if (!npcFree(map, n.tx, n.ty) || clash) {
-        const s = snapSpot(map, n.tx, n.ty, n.id);
-        n.tx = s.x; n.ty = s.y;
-      }
-    });
-  }
-  return out;
-}
-
-/* ---------- 들판 몬스터 ---------- */
-const wildMonsters = [];
-function spawnWildMonsters() {
-  wildMonsters.length = 0;
-  const spots = [
-    ['tri', 8, 9], ['cir', 15, 17], ['tri', 7, 24], ['cir', 17, 24],
-    ['sq', 9, 36], ['hex', 15, 40], ['cir', 21, 33],
-    ['tri', 26, 33], ['tri', 40, 27], ['cir', 52, 34], ['sq', 56, 17], ['tri', 24, 43]
-  ];
-  const m = MAPS.town;
-  const mapSolid = (x, y) => !m || !m.g[y] || SOLID.includes(m.g[y][x]) || m.g[y][x] === '~' || inTownArea(x, y);
-  const freeSpot = (x, y) => {
-    for (let r = 0; r <= 4; r++) {
-      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
-        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
-        const nx = x + dx, ny = y + dy;
-        if (nx < 1 || ny < 1 || nx >= WORLD_W - 1 || ny >= WORLD_H - 1) continue;
-        if (mapSolid(nx, ny)) continue;
-        return { x: nx, y: ny };
-      }
-    }
-    return null;
-  };
-  spots.forEach(([shape, x, y], i) => {
-    if (mapSolid(x, y)) {
-      const f = freeSpot(x, y);
-      if (!f) return;
-      x = f.x; y = f.y;
-    }
-    wildMonsters.push({
-      id: 'm' + i, homeX: x, homeY: y, x, y, px: x * T, py: y * T,
-      shape, region: i % 3 === 0 ? 'forest' : i % 3 === 1 ? 'forest' : 'forest',
-      cd: 1.4 + (i % 4) * 0.5, alert: 0, gone: 0, dir: 'down'
-    });
-  });
-}
-function monsterAt(x, y) {
-  return wildMonsters.find(m => m.gone <= 0 && m.x === x && m.y === y) || null;
-}
+/* v0.9 구출 주민 개념은 v1.0에서 사라졌다 (핵심 NPC가 처음부터 마을에 산다) */
+function residentNpcs() { return []; }
 
 /* ---------- 지도 전환 ---------- */
 function setMap(id, tx, ty, dir, opts) {
@@ -2122,7 +2597,8 @@ function setMap(id, tx, ty, dir, opts) {
   camX = clamp(player.px + 8 - VIEW_W / 2, 0, Math.max(0, MW * T - VIEW_W));
   camY = clamp(player.py + 8 - VIEW_H / 2, 0, Math.max(0, MH * T - VIEW_H));
   refreshScene();
-  areaBanner.text = inTownArea(player.tx, player.ty) ? '새벽골' : '새벽 들판';
+  const zone = worldZone(player.tx, player.ty);
+  areaBanner.text = zone;
   areaBanner.sub = m.desc || '';
   areaBanner.t = 2.6;
   if (opts && opts.noSave !== true) scheduleSave();
@@ -2717,15 +3193,15 @@ function specialSprite(art) {
   return c;
 }
 
-function monsterSprite(region, shape, boss) {
-  const key = region + '_' + shape + (boss ? '_b' : '');
+function monsterSprite(region, shape, boss, tint) {
+  const key = region + '_' + shape + (boss ? '_b' : '') + (tint ? '_' + tint.join('') : '');
   if (monCache[key]) return monCache[key];
   const S = boss ? 56 : 32;
   const c = document.createElement('canvas');
   c.width = S; c.height = S;
   const g = c.getContext('2d');
   g.imageSmoothingEnabled = false;
-  paintMon(g, shape, REGIONS[region] ? REGIONS[region].tints[shape] : REGIONS.forest.tints[shape], region, boss ? 1 : 0);
+  paintMon(g, shape, tint || (REGIONS[region] ? REGIONS[region].tints[shape] : REGIONS.forest.tints[shape]), region, boss ? 1 : 0);
   monCache[key] = c;
   return c;
 }
@@ -3029,10 +3505,13 @@ function drawChibi(g, x, y, look, dir, walk, t) {
   const pants = look.pants || shade(cloth, -0.4);
   const boot = look.boot || '#2f2620';
   const hat = look.hat || 'none';
-  const f = walk > 0 ? Math.floor(walk * 8) % 4 : 0;
-  const swing = [0, 1, 0, -1][f];
-  const bob = (f === 1 || f === 3) ? 1 : 0;
+  const f = walk > 0 ? Math.floor(walk * 9) % 4 : 0;
+  /* 0 왼발 접지 · 1 지나감 · 2 오른발 접지 · 3 지나감 */
+  const stepL = f === 0 ? 1 : f === 1 ? 0 : -1;    /* 왼발 앞(+) 뒤(-) */
+  const stepR = -stepL;
+  const bob = (f === 1 || f === 3) ? 1 : 0;        /* 지나갈 때 살짝 내려앉는다 */
   const by = y + bob;
+  const lift = s => s > 0 ? 2 : s < 0 ? 1 : 0;
 
   /* 그림자 */
   g.globalAlpha = 0.22;
@@ -3042,13 +3521,17 @@ function drawChibi(g, x, y, look, dir, walk, t) {
   g.fill();
   g.globalAlpha = 1;
 
-  /* ---------- 다리 · 신발 ---------- */
+  /* ---------- 다리 · 신발 (걷기 사이클) ---------- */
   const lx1 = side ? x + 6 : x + 4;
   const lx2 = side ? x + 9 : x + 9;
-  R(g, lx1, by + 17 - (swing > 0 ? 1 : 0), 3, 4, pants);
-  R(g, lx2, by + 17 - (swing < 0 ? 1 : 0), 3, 4, pants);
-  R(g, lx1, by + 21 - (swing > 0 ? 1 : 0), 3, 1, boot);
-  R(g, lx2, by + 21 - (swing < 0 ? 1 : 0), 3, 1, boot);
+  const ly1 = by + 17 - lift(stepL);
+  const ly2 = by + 17 - lift(stepR);
+  R(g, lx1 + (side ? stepL : 0), ly1, 3, 4, pants);
+  R(g, lx2 + (side ? stepR : 0), ly2, 3, 4, pants);
+  R(g, lx1 + (side ? stepL : 0), ly1 + 3, 3, 1, shade(pants, -0.12));
+  R(g, lx2 + (side ? stepR : 0), ly2 + 3, 3, 1, shade(pants, -0.12));
+  R(g, lx1 + (side ? stepL : 0), ly1 + 4, 3, 1, boot);
+  R(g, lx2 + (side ? stepR : 0), ly2 + 4, 3, 1, boot);
 
   /* ---------- 몸통 (튜닉) ---------- */
   R(g, x + 3, by + 10, 10, 7, cloth);
@@ -3066,18 +3549,19 @@ function drawChibi(g, x, y, look, dir, walk, t) {
     R(g, x + 5, by + 11, 6, 1, '#ffffff');
   }
 
-  /* ---------- 팔 ---------- */
+  /* ---------- 팔 (다리와 반대로 흔든다) ---------- */
   const armY = by + 10;
+  const aL = stepR, aR = stepL;
   if (side) {
-    R(g, x + 2, armY + (swing < 0 ? 1 : 0), 2, 3, clothD);
-    R(g, x + 2, armY + 3 + (swing < 0 ? 1 : 0), 2, 2, skin);
-    R(g, x + 12, armY + (swing > 0 ? 1 : 0), 2, 3, cloth);
-    R(g, x + 12, armY + 3 + (swing > 0 ? 1 : 0), 2, 2, skin);
+    R(g, x + 2, armY + (aL < 0 ? 2 : 0), 2, 3, clothD);
+    R(g, x + 2, armY + 3 + (aL < 0 ? 2 : 0), 2, 2, skin);
+    R(g, x + 12, armY + (aR < 0 ? 2 : 0), 2, 3, cloth);
+    R(g, x + 12, armY + 3 + (aR < 0 ? 2 : 0), 2, 2, skin);
   } else {
-    R(g, x + 1, armY + (swing < 0 ? 1 : 0), 2, 3, cloth);
-    R(g, x + 1, armY + 3 + (swing < 0 ? 1 : 0), 2, 2, skin);
-    R(g, x + 13, armY + (swing > 0 ? 1 : 0), 2, 3, cloth);
-    R(g, x + 13, armY + 3 + (swing > 0 ? 1 : 0), 2, 2, skin);
+    R(g, x + 1, armY + (aL < 0 ? 2 : 0), 2, 3, cloth);
+    R(g, x + 1, armY + 3 + (aL < 0 ? 2 : 0), 2, 2, skin);
+    R(g, x + 13, armY + (aR < 0 ? 2 : 0), 2, 3, cloth);
+    R(g, x + 13, armY + 3 + (aR < 0 ? 2 : 0), 2, 2, skin);
   }
 
   /* ---------- 머리 ---------- */
@@ -3461,8 +3945,9 @@ function drawDungeonProp(g, p, t) {
 
 /* ---------- 사물 몬스터 (필드·미궁) ---------- */
 function drawFieldMonster(g, m, t) {
+  const wt = WILD_TYPES[m.type];
   const region = (DUNGEONS[m.dungeon] || DUNGEONS.forest).region;
-  const tint = REGIONS[region].tints[m.shape] || REGIONS.forest.tints.tri;
+  const tint = (wt && wt.tint) || REGIONS[region].tints[m.shape] || REGIONS.forest.tints.tri;
   const cx = (m.px != null ? m.px : m.x * T) + 8;
   const baseY = (m.py != null ? m.py : m.y * T) + 14;
   const bob = Math.round(Math.sin(t * 3 + m.x * 0.7) * 1.5);
@@ -3471,21 +3956,44 @@ function drawFieldMonster(g, m, t) {
   g.beginPath(); g.ellipse(cx, baseY + 1, 6, 2, 0, 0, Math.PI * 2); g.fill();
   g.globalAlpha = 1;
   const body = tint[0], dark = tint[1], light = tint[2];
+  const type = m.type || '';
   if (m.shape === 'tri') {
+    /* 솔방울 · 들풀정령 : 비늘 잎 */
     for (let i = 0; i < 9; i++) {
       const w = Math.round(i * 0.9);
       R(g, cx - w, baseY - 10 + bob + i, w * 2, 1, i < 2 ? light : body);
     }
     R(g, cx - 8, baseY + bob, 16, 1, dark);
+    if (type === 'pinecone') {
+      for (let i = 1; i < 8; i += 2) R(g, cx - 5, baseY - 9 + bob + i, 10, 1, dark);
+    } else {
+      R(g, cx - 1, baseY - 14 + bob, 2, 5, dark);
+      R(g, cx - 4, baseY - 15 + bob, 3, 2, light);
+      R(g, cx + 1, baseY - 14 + bob, 3, 2, light);
+    }
   } else if (m.shape === 'sq') {
     R(g, cx - 6, baseY - 10 + bob, 12, 10, body);
     R(g, cx - 6, baseY - 10 + bob, 12, 1, light);
     R(g, cx - 6, baseY + bob, 12, 1, dark);
+    R(g, cx - 3, baseY - 7 + bob, 1, 4, dark);
+    R(g, cx + 1, baseY - 5 + bob, 1, 3, dark);
   } else if (m.shape === 'cir') {
     g.fillStyle = body;
     g.beginPath(); g.arc(cx, baseY - 5 + bob, 6, 0, Math.PI * 2); g.fill();
     g.fillStyle = light;
     g.beginPath(); g.arc(cx - 2, baseY - 7 + bob, 2, 0, Math.PI * 2); g.fill();
+    if (type === 'mushroomspirit') {
+      R(g, cx - 7, baseY - 10 + bob, 14, 3, body);
+      R(g, cx - 5, baseY - 11 + bob, 3, 2, light);
+      R(g, cx + 2, baseY - 11 + bob, 3, 2, light);
+      R(g, cx - 2, baseY - 3 + bob, 4, 3, '#f4efe2');
+    } else if (type === 'shellspirit') {
+      R(g, cx - 6, baseY - 9 + bob, 12, 2, light);
+      R(g, cx - 4, baseY - 6 + bob, 8, 1, dark);
+      R(g, cx - 2, baseY - 2 + bob, 4, 1, dark);
+    } else {
+      R(g, cx + 2, baseY - 8 + bob, 2, 2, '#ffffff');
+    }
   } else if (m.shape === 'star') {
     g.fillStyle = body;
     for (let i = 0; i < 5; i++) {
@@ -3493,15 +4001,26 @@ function drawFieldMonster(g, m, t) {
       R(g, cx + Math.cos(a) * 5 - 1, baseY - 5 + bob + Math.sin(a) * 5 - 1, 3, 3, body);
     }
     R(g, cx - 3, baseY - 8 + bob, 6, 6, light);
+    R(g, cx - 1, baseY - 12 + bob, 2, 3, '#fff0b0');
   } else if (m.shape === 'hex') {
     R(g, cx - 5, baseY - 9 + bob, 10, 3, body);
     R(g, cx - 6, baseY - 6 + bob, 12, 4, body);
     R(g, cx - 4, baseY - 2 + bob, 8, 2, dark);
     R(g, cx - 2, baseY - 7 + bob, 4, 2, light);
+    if (type === 'crystalgolem') {
+      R(g, cx - 1, baseY - 13 + bob, 2, 5, light);
+      R(g, cx + 3, baseY - 11 + bob, 1, 4, light);
+      R(g, cx - 4, baseY - 11 + bob, 1, 3, light);
+    } else {
+      R(g, cx - 3, baseY - 11 + bob, 3, 3, light);
+      R(g, cx + 1, baseY - 10 + bob, 3, 2, light);
+    }
   } else {
     R(g, cx - 6, baseY - 9 + bob, 12, 4, body);
     R(g, cx - 4, baseY - 5 + bob, 3, 5, body);
     R(g, cx + 1, baseY - 5 + bob, 3, 5, body);
+    R(g, cx - 3, baseY - 8 + bob, 2, 2, light);
+    R(g, cx + 2, baseY - 8 + bob, 2, 2, light);
   }
   /* 기척 표시 */
   if (m.alert > 0) {
@@ -3653,7 +4172,7 @@ function drawBattle(t) {
   /* 적 */
   const e = battle.enemy;
   if (e) {
-    const spr = e.art ? specialSprite(e.art) : monsterSprite(e.region, e.shape, e.boss);
+    const spr = e.art ? specialSprite(e.art) : monsterSprite(e.region, e.shape, e.boss, e.tint);
     const sc = e.art ? 1.2 : (e.boss ? 1.85 : 2.6);
     const w = spr.width * sc, h = spr.height * sc;
     const ex = VIEW_W / 2 + 14 - w / 2;
@@ -4209,6 +4728,180 @@ function drawDungeonMouth(g, o, t) {
   R(g, x + w - 8, y + h - 7, 4, 2, '#6a6258');
 }
 
+/* ---------- v1.0 새 소품 ---------- */
+function drawWoodTree(g, o, t) {
+  const x = o.x * T, y = o.y * T;
+  if (o.gone) {
+    /* 베어 낸 그루터기 */
+    R(g, x + 4, y + 9, 9, 5, '#7a5230');
+    R(g, x + 4, y + 9, 9, 1, '#a5763f');
+    R(g, x + 6, y + 10, 5, 1, '#c99a5a');
+    R(g, x + 6, y + 8, 5, 2, '#8a6238');
+    R(g, x + 3, y + 14, 11, 1, 'rgba(30,20,10,0.25)');
+    return;
+  }
+  /* 표시된 벌목 나무 : 둥근 수관 + 도끼 자국 */
+  const sway = Math.round(Math.sin((t || 0) * 1.4 + o.x) * 1);
+  R(g, x + 6, y + 10, 4, 8, '#6b4526');
+  R(g, x + 7, y + 10, 1, 8, '#8a5a33');
+  g.fillStyle = '#2f6b3c';
+  g.beginPath(); g.arc(x + 8, y + 7 + sway, 9, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#44964e';
+  g.beginPath(); g.arc(x + 7, y + 5 + sway, 7, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#68b868';
+  g.beginPath(); g.arc(x + 5, y + 3 + sway, 4, 0, Math.PI * 2); g.fill();
+  R(g, x + 3, y + 12, 3, 1, '#3f7a34');
+  R(g, x + 10, y + 13, 2, 1, '#3f7a34');
+  /* 도끼 자국 (밝은 나무결) */
+  R(g, x + 8, y + 12, 3, 2, '#e0b878');
+  R(g, x + 9, y + 13, 1, 2, '#c99a5a');
+  /* 반짝임 */
+  const gl = 0.4 + 0.3 * Math.sin((t || 0) * 2.4 + o.y);
+  g.globalAlpha = gl;
+  R(g, x + 12, y + 2 + sway, 2, 2, '#f0f8c8');
+  g.globalAlpha = 1;
+}
+
+function drawGreenhouse(g, o, t) {
+  const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
+  /* 유리 온실 */
+  R(g, x + 2, y + 8, w - 4, h - 10, '#cfe8e0');
+  R(g, x + 2, y + 8, w - 4, 2, '#eafaf4');
+  for (let i = 0; i < 4; i++) R(g, x + 2, y + 12 + i * 9, w - 4, 1, 'rgba(90,140,120,0.35)');
+  for (let i = 0; i < 3; i++) R(g, x + 10 + i * 12, y + 9, 1, h - 12, 'rgba(90,140,120,0.35)');
+  /* 지붕 */
+  for (let i = 0; i < 5; i++) R(g, x + 1 + i, y + 3 + i, w - 2 - i * 2, 3, i % 2 ? '#8fc8b0' : '#a8dcc4');
+  R(g, x - 2, y + 7, w + 4, 2, '#6fae96');
+  /* 화분 · 새싹 */
+  for (let i = 0; i < 4; i++) {
+    R(g, x + 5 + i * 11, y + h - 8, 6, 4, '#a8743f');
+    R(g, x + 6 + i * 11, y + h - 11, 4, 3, '#6fbf5a');
+    R(g, x + 7 + i * 11, y + h - 13, 2, 2, '#a8e080');
+  }
+  /* 문 */
+  R(g, x + w / 2 - 4, y + h - 9, 9, 8, '#5a8a72');
+  R(g, x + w / 2 - 3, y + h - 8, 7, 7, '#9fd8c0');
+  /* 햇빛 반사 */
+  g.globalAlpha = 0.18;
+  R(g, x + 4, y + 9, w - 8, 5, '#ffffff');
+  g.globalAlpha = 1;
+}
+
+function drawGreenhouseHerb(g, o, t) {
+  const x = o.x * T, y = o.y * T;
+  if (o.gone) { R(g, x + 4, y + 12, 8, 2, '#8a6038'); return; }
+  const sw = Math.round(Math.sin((t || 0) * 2 + o.x) * 1);
+  R(g, x + 4, y + 13, 8, 3, '#a8743f');
+  R(g, x + 5, y + 15, 6, 1, '#8a6038');
+  R(g, x + 5, y + 8 + sw, 3, 5, '#5fbf4a');
+  R(g, x + 9, y + 6 - sw, 4, 6, '#6fce5a');
+  R(g, x + 6, y + 5 + sw, 3, 3, '#a8e080');
+  R(g, x + 10, y + 4 - sw, 2, 2, '#d0f0a0');
+}
+
+function drawHeroStatue(g, o, t) {
+  const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
+  R(g, x + 1, y + h - 6, w - 2, 6, '#b8b2a4');
+  R(g, x + 1, y + h - 6, w - 2, 1, '#d8d2c4');
+  R(g, x + 5, y + h - 16, w - 10, 10, '#cfc9bb');
+  R(g, x + 6, y + h - 15, w - 12, 1, '#e8e2d4');
+  /* 석상 인물 */
+  const sx = x + w / 2;
+  R(g, sx - 4, y + 6, 8, 9, '#d8d2c4');
+  R(g, sx - 3, y + 3, 6, 4, '#e8e2d4');
+  R(g, sx - 5, y + 14, 3, 8, '#cfc9bb');
+  R(g, sx + 2, y + 14, 3, 8, '#cfc9bb');
+  R(g, sx + 4, y + 2, 2, 14, '#a8a294');
+  R(g, sx + 3, y, 3, 3, '#8fd8ff');
+  const gl = 0.4 + 0.3 * Math.sin((t || 0) * 2);
+  g.globalAlpha = gl;
+  R(g, sx - 1, y + 1, 2, 2, '#e8ffff');
+  g.globalAlpha = 1;
+}
+
+function drawMonolith(g, o, t) {
+  const x = o.x * T, y = o.y * T;
+  R(g, x + 3, y - 6, 10, 22, '#8a8798');
+  R(g, x + 4, y - 5, 8, 2, '#a8a5b8');
+  R(g, x + 3, y + 13, 10, 3, '#6f6c7e');
+  R(g, x + 5, y + 2, 1, 6, '#6f6c7e');
+  R(g, x + 9, y + 5, 1, 4, '#6f6c7e');
+  const gl = 0.35 + 0.3 * Math.sin((t || 0) * 2.2 + o.x);
+  g.globalAlpha = gl;
+  R(g, x + 7, y - 2, 2, 6, '#a8e0ff');
+  R(g, x + 6, y + 1, 4, 2, '#a8e0ff');
+  g.globalAlpha = 1;
+}
+
+function drawRuinPillar(g, o) {
+  const x = o.x * T, y = o.y * T;
+  const v = o.v || 0;
+  R(g, x + 4, y + 2, 8, 13, '#9a97a8');
+  R(g, x + 4, y + 2, 8, 2, '#b8b5c8');
+  R(g, x + 2, y + 14, 12, 2, '#7f7c8e');
+  if (v) { R(g, x + 4, y + 1, 8, 2, '#6f6c7e'); R(g, x + 9, y + 5, 2, 3, '#6f6c7e'); }
+  R(g, x + 5, y + 15, 10, 1, 'rgba(30,26,36,0.3)');
+}
+
+function drawRubble(g, o) {
+  const x = o.x * T, y = o.y * T, w = (o.w || 1) * T;
+  R(g, x + 2, y + 10, w - 4, 5, '#8a8798');
+  R(g, x + 3, y + 9, 5, 3, '#a8a5b8');
+  R(g, x + 10, y + 11, 4, 3, '#6f6c7e');
+  R(g, x + 6, y + 14, 3, 1, '#5f5c6e');
+}
+
+function drawFurnace(g, o, t) {
+  const x = o.x * T, y = o.y * T;
+  R(g, x + 2, y + 3, 12, 13, '#6f6a62');
+  R(g, x + 2, y + 3, 12, 2, '#8a857c');
+  R(g, x + 4, y + 8, 8, 8, '#2a1c18');
+  const fl = Math.round(Math.sin((t || 0) * 7) * 1);
+  R(g, x + 5, y + 10 + fl, 6, 5, '#ff7a3a');
+  R(g, x + 6, y + 9 + fl, 4, 6, '#ffb04a');
+  R(g, x + 7, y + 11 + fl, 2, 2, '#fff0b0');
+  g.globalAlpha = 0.18;
+  R(g, x - 6, y - 8, 28, 26, '#ff9a4a');
+  g.globalAlpha = 1;
+  R(g, x + 4, y + 1, 8, 3, '#5f5a52');
+}
+
+function drawAnnex(g, o) {
+  const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
+  R(g, x + 2, y + 9, w - 4, h - 11, '#a8825a');
+  for (let i = 0; i < 4; i++) R(g, x + 3, y + 12 + i * 4, w - 6, 1, '#8f6c48');
+  for (let i = 0; i < 5; i++) R(g, x + i, y + 2 + i * 1.2, w - i * 2, 3, i % 2 ? '#6a3a2a' : '#7f4634');
+  R(g, x + 5, y + h - 12, 10, 11, '#5a3a22');
+  R(g, x + 6, y + h - 11, 8, 10, '#8a5f3c');
+  R(g, x + 11, y + h - 7, 1, 2, '#f2c14e');
+  R(g, x + w - 12, y + 10, 7, 6, '#3a2a20');
+  R(g, x + w - 11, y + 11, 5, 4, '#ffd88a');
+}
+
+function drawCache(g, o, t) {
+  const x = o.x * T, y = o.y * T;
+  /* 바위에 숨은 금고 */
+  R(g, x + 2, y + 4, 13, 11, '#6f6a62');
+  R(g, x + 1, y + 6, 15, 3, '#8a857c');
+  R(g, x + 5, y + 8, 7, 7, '#a5763f');
+  R(g, x + 5, y + 8, 7, 2, '#c99a5a');
+  R(g, x + 8, y + 11, 2, 2, '#f2d98a');
+  if (!o.gone) {
+    const gl = 0.4 + 0.3 * Math.sin((t || 0) * 2.6);
+    g.globalAlpha = gl;
+    R(g, x + 14, y + 2, 2, 2, '#ffe08a');
+    g.globalAlpha = 1;
+  }
+}
+
+function drawWoodDock(g, o) {
+  const x = o.x * T, y = o.y * T, w = (o.w || 1) * T;
+  R(g, x, y + 4, w, 8, '#b98a4c');
+  for (let i = 0; i < 4; i++) R(g, x, y + 5 + i * 2, w, 1, 'rgba(90,60,30,0.35)');
+  for (let i = 4; i < w; i += 12) R(g, x + i, y + 2, 2, 10, '#6b4520');
+  R(g, x, y + 2, w, 1, '#d8a86a');
+}
+
 /* ---------- 오브젝트 렌더 디스패치 ---------- */
 function drawTownObject(o, t) {
   const P = pal(currentMap);
@@ -4217,7 +4910,7 @@ function drawTownObject(o, t) {
     case 'bank': drawBankBuilding(ctx, o, t); break;
     case 'tavern': drawTavern(ctx, o, t); break;
     case 'bed': case 'homechest': case 'stove': case 'table': case 'chair':
-    case 'rug': case 'mat': case 'window': case 'shelf': case 'fireplace':
+    case 'rug': case 'mat': case 'window': case 'shelf': case 'fireplace': case 'archive':
       drawCabinObject(o, t); break;
     case 'market': drawMarket(ctx, o, t); break;
     case 'forge': drawForge(ctx, o, t); break;
@@ -4237,7 +4930,7 @@ function drawTownObject(o, t) {
     case 'flowerbed': drawFlowerBed(ctx, o); break;
     case 'stall': drawStall(ctx, o, P); break;
     case 'tent': drawTent(ctx, o); break;
-    case 'dock': drawDock(ctx, o); break;
+    case 'dock': drawWoodDock(ctx, o); break;
     case 'boat': drawBoat(ctx, o); break;
     case 'crystal': drawCrystal(ctx, o); break;
     case 'ice': drawIce(ctx, o); break;
@@ -4247,6 +4940,17 @@ function drawTownObject(o, t) {
     case 'herbpatch': drawHerbPatch(ctx, o, t); break;
     case 'orerock': drawWildOre(ctx, o, t); break;
     case 'fishspot': drawFishSpot(ctx, o, t); break;
+    case 'woodtree': drawWoodTree(ctx, o, t); break;
+    case 'greenhouse': drawGreenhouse(ctx, o, t); break;
+    case 'greenhouseherb': drawGreenhouseHerb(ctx, o, t); break;
+    case 'statue': drawHeroStatue(ctx, o, t); break;
+    case 'monolith': drawMonolith(ctx, o, t); break;
+    case 'ruinpillar': drawRuinPillar(ctx, o); break;
+    case 'rubble': drawRubble(ctx, o); break;
+    case 'furnace': drawFurnace(ctx, o, t); break;
+    case 'annex': drawAnnex(ctx, o); break;
+    case 'cache': drawCache(ctx, o, t); break;
+    case 'dock': drawWoodDock(ctx, o); break;
     case 'bridge': drawBridge(ctx, o, t); break;
     case 'bush': drawBush(ctx, o, t); break;
     case 'stump': drawStump(ctx, o); break;
@@ -4502,21 +5206,26 @@ function drawPebble(g, o) {
 }
 
 function drawBridge(g, o, t) {
-  const x = o.x * T, y = o.y * T, w = o.w * T;
+  const x = o.x * T, y = o.y * T, w = (o.w || 1) * T, h = (o.h || 1) * T;
+  const top = y + 6, hh = h - 8;
   /* 길 위에 놓인 널다리 */
-  const top = y + 16;
-  R(g, x, top, w, 32, '#b98a4c');
-  for (let i = 0; i < 4; i++) R(g, x, top + i * 8 + 7, w, 1, 'rgba(90,60,30,0.35)');
-  for (let i = 0; i <= w; i += 12) R(g, x + i, top, 1, 32, 'rgba(120,80,40,0.35)');
+  R(g, x, top, w, hh, '#b98a4c');
+  for (let i = 0; i < hh; i += 8) R(g, x, top + i + 6, w, 1, 'rgba(90,60,30,0.35)');
+  for (let i = 0; i <= w; i += 12) R(g, x + i, top, 1, hh, 'rgba(120,80,40,0.35)');
   /* 난간 */
   R(g, x, top - 2, w, 2, '#8a5a33');
-  R(g, x, top + 30, w, 2, '#8a5a33');
+  R(g, x, top + hh, w, 2, '#8a5a33');
   for (let i = 4; i < w; i += 24) {
     R(g, x + i, top - 5, 2, 6, '#6b4520');
-    R(g, x + i, top + 28, 2, 6, '#6b4520');
+    R(g, x + i, top + hh - 4, 2, 6, '#6b4520');
   }
   R(g, x, top - 2, w, 1, '#c99a5a');
+  /* 물결 아래 그림자 */
+  g.globalAlpha = 0.18;
+  R(g, x, top + hh + 1, w, 4, '#2a2030');
+  g.globalAlpha = 1;
 }
+
 function objectDepth(o) {
   return (o.y + (o.h || 1)) * T + (o.t === 'flowerbed' || o.t === 'garden' ? -14 : 0);
 }
@@ -4613,6 +5322,13 @@ function drawCueIcon(icon, x, y, t) {
     R(ctx, x, yy - 3, 3, 2, '#8fd8ff');
     return;
   }
+  if (icon === 'axe') {
+    R(ctx, x, yy - 12, 2, 11, '#8a5a33');
+    R(ctx, x - 3, yy - 14, 7, 3, '#c6d0da');
+    R(ctx, x - 3, yy - 14, 3, 1, '#eef4fa');
+    R(ctx, x + 1, yy - 11, 3, 2, '#a8b0bc');
+    return;
+  }
   if (icon === 'depart') {
     R(ctx, x - 6, yy - 8, 12, 8, '#8a5a33');
     R(ctx, x - 5, yy - 7, 10, 6, '#d8c9a0');
@@ -4666,6 +5382,57 @@ function drawAmbient(t) {
   }
 }
 
+/* ---------- 정적 레이어 캐시 (나무 · 건물 · 소품) ---------- */
+const staticCache = {};
+function invalidateStatic(id) {
+  if (id) staticCache[id] = null;
+  else for (const k in staticCache) staticCache[k] = null;
+}
+function buildStaticEnts(map) {
+  const list = [];
+  for (let y = 0; y < map.h; y++) {
+    const row = map.g[y];
+    for (let x = 0; x < map.w; x++) {
+      if (row[x] !== 'T') continue;
+      const v = Math.floor(hash(x, y) * 3);
+      list.push({ k: 'tree', x, y, v, kind: v === 2 ? 'pine' : 'round', depth: y * T + T - 2 });
+    }
+  }
+  (map.objects || []).forEach(o => {
+    if (o.gone && o.t !== 'woodtree') return;
+    if (o.t === 'flowerbed' || o.t === 'garden' || o.t === 'campfire' || o.t === 'bridge') return;
+    const dep = o.t === 'gatearch' ? (o.y + 1) * T - 40 : objectDepth(o);
+    list.push({ k: 'obj', o, depth: dep });
+  });
+  (map.objects || []).forEach(o => {
+    if (o.t !== 'flowerbed' && o.t !== 'garden' && o.t !== 'campfire') return;
+    list.push({ k: 'obj', o, depth: objectDepth(o) });
+  });
+  (map.objects || []).forEach(o => {
+    if (o.t !== 'bridge') return;
+    list.push({ k: 'obj', o, depth: -1000 });
+  });
+  list.sort((a, b) => a.depth - b.depth);
+  return list;
+}
+function ensureStatic(id) {
+  if (!staticCache[id]) staticCache[id] = buildStaticEnts(MAPS[id]);
+  return staticCache[id];
+}
+function staticStart(list, depth) {
+  let lo = 0, hi = list.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (list[mid].depth < depth) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+function drawStaticEnt(map, e, t) {
+  if (e.k === 'tree') { drawTreeAt(e.x * T, e.y * T, map.theme, e.kind, e.v); return; }
+  drawTownObject(e.o, t);
+}
+
 /* ---------- 필드 렌더 ---------- */
 function drawField(t) {
   const map = currentMap;
@@ -4675,52 +5442,45 @@ function drawField(t) {
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   ctx.drawImage(bg, cx, cy, VIEW_W, VIEW_H, 0, 0, VIEW_W, VIEW_H);
 
-  const ents = [];
-  /* 나무 (Y정렬) */
-  for (let y = 0; y < map.h; y++) {
-    for (let x = 0; x < map.w; x++) {
-      if (map.g[y][x] !== 'T') continue;
-      if (!inView(x, y, 40)) continue;
-      const v = Math.floor(hash(x, y) * 3);
-      ents.push({ depth: y * T + T - 2, draw: () => drawTreeAt(x * T, y * T, map.theme, v === 2 ? 'pine' : 'round', v) });
+  /* 움직이는 것들만 매 프레임 모은다 */
+  const dyn = [];
+  if (mapId === 'town') {
+    for (const m of wildMonsters) {
+      if (m.gone > 0) continue;
+      const my = m.py + T;
+      if (my < cy - 40 || my > cy + VIEW_H + 40) continue;
+      dyn.push({ depth: my, draw: () => drawFieldMonster(ctx, m, t) });
     }
   }
-  (map.objects || []).forEach(o => {
-    if (!inView(o.x, o.y, 96)) return;
-    if (o.t === 'flowerbed' || o.t === 'garden' || o.t === 'campfire' || o.t === 'bridge') return;
-    if (o.gone) return;
-    /* 게이트 아치는 길을 덮되 사람이 앞에 보이도록 뒤쪽에 그린다 */
-    const dep = o.t === 'gatearch' ? (o.y + 1) * T - 40 : objectDepth(o);
-    ents.push({ depth: dep, draw: () => drawTownObject(o, t) });
-  });
-  /* 다리는 바닥 위, 사람 아래 */
-  (map.objects || []).forEach(o => {
-    if (o.t !== 'bridge' || !inView(o.x, o.y, 160)) return;
-    ents.push({ depth: -1000, draw: () => drawTownObject(o, t) });
-  });
-  /* 들판 몬스터 */
-  if (mapId === 'town') {
-    wildMonsters.forEach(m => {
-      if (m.gone > 0 || !inView(m.x, m.y, 48)) return;
-      ents.push({ depth: m.py + T, draw: () => drawFieldMonster(ctx, m, t) });
-    });
+  const npcs = npcsOnMap();
+  for (let i = 0; i < npcs.length; i++) {
+    const n = npcs[i];
+    const ny = n.ty * T + T;
+    if (ny < cy - 40 || ny > cy + VIEW_H + 60) continue;
+    if (n.tx * T < cx - 40 || n.tx * T > cx + VIEW_W + 40) continue;
+    dyn.push({ depth: ny, draw: () => drawNpcField(n, t) });
   }
-  /* 바닥 장식 (사람 뒤) */
-  (map.objects || []).forEach(o => {
-    if (o.t !== 'flowerbed' && o.t !== 'garden' && o.t !== 'campfire') return;
-    if (!inView(o.x, o.y, 64)) return;
-    ents.push({ depth: objectDepth(o), draw: () => drawTownObject(o, t) });
-  });
-  npcsOnMap().forEach(n => {
-    if (!inView(n.tx, n.ty, 32)) return;
-    ents.push({ depth: n.ty * T + T, draw: () => drawNpcField(n, t) });
-  });
-  ents.push({ depth: player.py + T, draw: drawPlayerFigure });
+  dyn.push({ depth: player.py + T, draw: drawPlayerFigure });
+  dyn.sort((a, b) => a.depth - b.depth);
 
-  ents.sort((a, b) => a.depth - b.depth);
+  const list = ensureStatic(mapId);
+  const lo = staticStart(list, cy - 220);
+  const hiD = cy + VIEW_H + 220;
+  let di = 0;
   ctx.save();
   ctx.translate(-cx, -cy);
-  for (const e of ents) e.draw();
+  for (let i = lo; i < list.length; i++) {
+    const e = list[i];
+    if (e.depth > hiD) break;
+    while (di < dyn.length && dyn[di].depth <= e.depth) { dyn[di].draw(); di++; }
+    if (e.k === 'obj') {
+      const o = e.o;
+      const ox = o.x * T;
+      if (ox > cx + VIEW_W + 96 || ox < cx - (o.w || 1) * T - 96) continue;
+    } else if (e.x * T > cx + VIEW_W + 48 || e.x * T < cx - 48) continue;
+    drawStaticEnt(map, e, t);
+  }
+  while (di < dyn.length) { dyn[di].draw(); di++; }
   ctx.restore();
 
   drawAmbient(t);
@@ -4733,7 +5493,7 @@ function drawField(t) {
   /* 밤 등불 */
   if (phaseIndex() === 3) {
     (map.objects || []).forEach(o => {
-      if (o.t !== 'lamp' && o.t !== 'campfire' && o.t !== 'forge' && o.t !== 'tavern' && o.t !== 'bank' && o.t !== 'gatearch') return;
+      if (o.t !== 'lamp' && o.t !== 'campfire' && o.t !== 'forge' && o.t !== 'tavern' && o.t !== 'bank' && o.t !== 'gatearch' && o.t !== 'furnace') return;
       const gw = o.t === 'gatearch' ? (o.w || 2) / 2 : 0.5;
       const gh = o.t === 'gatearch' ? (o.h || 2) * 0.6 : 0.5;
       const x = (o.x + gw) * T - cx, y = (o.y + gh) * T - cy;
@@ -4828,13 +5588,26 @@ function fieldTarget() {
     if (o.t === 'fishspot') return o.gone
       ? null
       : { kind: 'gather', cue: 'rod', tx, ty, label: '낚시하기 (낚싯대)', act: () => gatherNodeKind('fish', 'wild', o) };
+    if (o.t === 'woodtree') return o.gone
+      ? null
+      : { kind: 'gather', cue: 'axe', tx, ty, label: '도끼로 나무 베기', act: () => gatherNodeKind('wood', 'wild', o) };
+    if (o.t === 'greenhouseherb') return o.gone
+      ? null
+      : { kind: 'gather', cue: 'leaf', tx, ty, label: '온실 약초 돌보기', act: () => gatherNodeKind('herb', 'greenhouse', o) };
+    if (o.t === 'cache') return { kind: 'cache', cue: 'gift', tx, ty, label: o.gone ? '텅 빈 금고' : '비밀 금고 열기', act: () => openCache(o) };
+    if (o.t === 'greenhouse') return { kind: 'greenhouse', cue: 'leaf', tx, ty, label: '온실 둘러보기', act: () => showToast('초록 이파리가 가득하다. 사계절 약초가 자란다.', 2200) };
+    if (o.t === 'statue') return { kind: 'statue', cue: 'well', tx, ty, label: '영웅의 석상 보기', act: () => showToast('석상 아래 작은 글씨 — “별을 따르는 자, 길을 잃지 않는다.” (최대 HP +5)', 3000) };
+    if (o.t === 'furnace') return { kind: 'forge', cue: 'forge', tx, ty, label: '용광로 (제작 · 강화)', act: forgeDialog };
+    if (o.t === 'annex') return { kind: 'annex', cue: 'talk', tx, ty, label: '여관 별채 둘러보기', act: () => showToast('새 별채에서 잠자리를 만들 수 있다. 동료 자리가 하나 늘었다.', 2400) };
+    if (o.t === 'dock') return { kind: 'dock', cue: 'rod', tx, ty, label: '부두에서 낚시하기', act: () => showToast('부두 끝에서 물결이 잔잔하다. 곁의 낚시터를 이용하자.', 2200) };
     if (o.t === 'sign') return { kind: 'sign', cue: 'talk', tx, ty, label: '표지판 읽기', act: () => signDialog(o) };
     if (o.t === 'gatenotice') return { kind: 'gate', cue: 'sword', tx, ty, label: '새벽 게이트 안내 (' + gateLabel() + ')', act: () => gateDialog(true) };
     if (o.t === 'fountain') return { kind: 'fountain', cue: 'well', tx, ty, label: '분수 바라보기', act: () => showToast('맑은 물이 햇빛에 반짝인다. 광장이 한결 시원하다.', 2200) };
     if (o.t === 'well') return { kind: 'well', cue: 'well', tx, ty, label: '우물 들여다보기', act: () => showToast('맑은 물이 찰랑인다. 마을 사람들의 이야기가 들리는 듯하다.', 2600) };
     /* 오두막 안 가구 */
     if (o.t === 'bed') return { kind: 'bed', cue: 'bed', tx, ty, label: '침대에서 잠들기', act: cabinBed };
-    if (o.t === 'homechest') return { kind: 'homechest', cue: 'gift', tx, ty, label: '보관함 열기', act: openStorage };
+    if (o.t === 'homechest') return { kind: 'homechest', cue: 'gift', tx, ty, label: '창고 열기 · 늘리기', act: openStorage };
+    if (o.t === 'archive') return { kind: 'archive', cue: 'talk', tx, ty, label: '서고에서 기록 보기', act: archiveDialog };
     if (o.t === 'stove') return { kind: 'stove', cue: 'fire', tx, ty, label: '주방에서 요리하기', act: cookDialog };
     if (o.t === 'fireplace') return { kind: 'fireplace', cue: 'fire', tx, ty, label: '벽난로에 불을 보다', act: () => showToast('장작이 타닥타닥. 방 안이 따뜻하다.', 2000) };
     if (o.t === 'shelf') return { kind: 'shelf', cue: 'talk', tx, ty, label: '책장 살펴보기', act: () => showToast('여행 기록과 낡은 지도가 꽂혀 있다. 대륙 보드의 길이 그려져 있다.', 2600) };
@@ -4881,6 +5654,15 @@ function drawFieldCues(t) {
     if (o.t === 'fishspot' && !o.gone) {
       drawCueIcon('rod', (o.x + 0.5) * T - Math.round(camX), o.y * T - 4 - Math.round(camY), t);
     }
+    if (o.t === 'woodtree' && !o.gone) {
+      drawCueIcon('axe', (o.x + 0.5) * T - Math.round(camX), o.y * T - 8 - Math.round(camY), t);
+    }
+    if (o.t === 'cache' && !o.gone) {
+      drawCueIcon('gift', (o.x + 0.5) * T - Math.round(camX), o.y * T - 8 - Math.round(camY), t);
+    }
+    if (o.t === 'greenhouseherb' && !o.gone) {
+      drawCueIcon('leaf', (o.x + 0.5) * T - Math.round(camX), o.y * T - 6 - Math.round(camY), t);
+    }
   });
   /* 바라보는 대상 · A 안내 */
   const tgt = fieldTarget();
@@ -4903,83 +5685,8 @@ function drawFieldCues(t) {
   }
 }
 function hasBoardQuest() {
-  return QUESTS.some(q => !quests.done[q.id]);
-}
-
-/* ---------- 들판 몬스터 : 배회 · 추격 · 조우 ---------- */
-function startWildBattle(m) {
-  if (battle.active || mode !== 'field' || trans.active) return;
-  if (mode !== 'field' || mapId !== 'town') return;
-  m.gone = 8;
-  m.cd = 3;
-  const rg = REGIONS.forest;
-  AudioSys.sfx('trap');
-  startBattle('forest', m.shape, {
-    intro: (rg.names[m.shape] || '들판 몬스터') + josa(rg.names[m.shape] || '들판 몬스터', '이', '가') + ' 덤벼온다!',
-    ambush: true,
-    onWin: () => { m.gone = 13; },
-    onFlee: () => { m.gone = 7; }
-  });
-  showToast('들판 몬스터와 마주쳤다!', 1400);
-}
-
-function monsterCanStand(m, x, y) {
-  if (x < 1 || y < 1 || x >= WORLD_W - 1 || y >= WORLD_H - 1) return false;
-  if (inTownArea(x, y)) return false;              /* 몬스터는 마을에 들어오지 않는다 */
-  const ch = tileAt(x, y);
-  if (SOLID.includes(ch) || ch === 'E') return false;
-  if (ch === ',' || ch === 'S') return false;      /* 몬스터는 길로 나오지 않는다 */
-  if (wildMonsters.some(o => o !== m && o.gone <= 0 && o.x === x && o.y === y)) return false;
-  if (npcAt(mapId, x, y)) return false;
-  return true;
-}
-function monsterStep(m, dx, dy) {
-  const nx = m.x + dx, ny = m.y + dy;
-  if (nx === player.tx && ny === player.ty) { startWildBattle(m); return true; }
-  if (!monsterCanStand(m, nx, ny)) return false;
-  m.x = nx; m.y = ny;
-  m.dir = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up';
-  return true;
-}
-function playerAtSafeSpot() {
-  const m = MAPS.town;
-  if (!m) return false;
-  return (m.objects || []).some(o => {
-    if (o.t !== 'herbpatch' && o.t !== 'orerock' && o.t !== 'fishspot' && o.t !== 'campfire') return false;
-    return Math.abs(o.x - player.tx) <= 1 && Math.abs(o.y - player.ty) <= 1;
-  });
-}
-function updateWildMonsters(dt) {
-  if (mapId !== 'town' || mode !== 'field' || trans.active) return;
-  const safe = playerAtSafeSpot();
-  for (const m of wildMonsters) {
-    if (m.gone > 0) { m.gone -= dt; continue; }
-    /* 부드럽게 따라오기 */
-    const tx = m.x * T, ty = m.y * T;
-    m.px += (tx - m.px) * Math.min(1, dt * 8);
-    m.py += (ty - m.py) * Math.min(1, dt * 8);
-    m.cd -= dt;
-    if (m.cd > 0) continue;
-    m.cd = 1.1 + Math.random() * 1.0;
-    const dist = Math.abs(m.x - player.tx) + Math.abs(m.y - player.ty);
-    m.alert = dist <= 3 ? 1 : 0;
-    const onRoad = (c) => c === ',' || c === 'S';
-    if (dist <= 3 && !safe && !inTownArea(player.tx, player.ty) && !onRoad(tileAt(player.tx, player.ty))) {
-      const dx = Math.sign(player.tx - m.x), dy = Math.sign(player.ty - m.y);
-      const steps = Math.abs(player.tx - m.x) >= Math.abs(player.ty - m.y)
-        ? [[dx, 0], [0, dy]] : [[0, dy], [dx, 0]];
-      let moved = false;
-      for (const [sx, sy] of steps) {
-        if (!sx && !sy) continue;
-        if (monsterStep(m, sx, sy)) { moved = true; break; }
-      }
-      if (moved) continue;
-    }
-    if (Math.random() < 0.55) {
-      const d = pick([[1, 0], [-1, 0], [0, 1], [0, -1]]);
-      monsterStep(m, d[0], d[1]);
-    }
-  }
+  if (!dailyQuest.list.length) rollDailyQuests();
+  return dailyQuest.list.some(q => !dailyQuest.done[q.id]) || QUESTS.some(q => !quests.done[q.id]);
 }
 
 function drawAreaBanner() {
@@ -5034,8 +5741,7 @@ function beginStep(nx, ny, d) {
   scheduleSave();
 }
 
-function finishStep() {
-  player.moving = false;
+function finishStep() {  player.moving = false;
   player.tx = player.toX; player.ty = player.toY;
   player.px = player.tx * T; player.py = player.ty * T;
   player.steps++;
@@ -5052,17 +5758,40 @@ function finishStep() {
       useGate(gate);
       return;
     }
-    /* 마을 ↔ 들판 : 배경 음악이 바뀐다 */
-    const inTown = inTownArea(player.tx, player.ty);
-    if (finishStep._inTown == null) finishStep._inTown = inTown;
-    if (inTown !== finishStep._inTown) {
-      finishStep._inTown = inTown;
+    /* 마을 ↔ 들판 : 배경 음악 · 지역 이름이 바뀐다 */
+    const zone = worldZone(player.tx, player.ty);
+    if (finishStep._zone == null) finishStep._zone = zone;
+    if (zone !== finishStep._zone) {
+      const wasTown = finishStep._zone === '새벽골';
+      finishStep._zone = zone;
       refreshScene();
-      if (!inTown) showToast('새벽골 밖, 들판으로 나왔다', 1500);
-      else showToast('새벽골로 돌아왔다', 1200);
+      areaBanner.text = zone;
+      areaBanner.t = 2.4;
+      if (zone === '새벽골') showToast('새벽골로 돌아왔다', 1200);
+      else if (wasTown) showToast(zone + '으로 나왔다', 1500);
     }
   }
   scheduleSave();
+}
+
+/* ---------- 비밀 금고 (금산의 이야기 보상) ---------- */
+function openCache(o) {
+  if (!o) return false;
+  if (o.gone) {
+    showToast('텅 빈 금고다. 내일이면 다시 채워질지도 모른다.', 2200);
+    return false;
+  }
+  o.gone = true;
+  const g = irand(140, 240) + partner.lv * 8;
+  gold += g;
+  const key = pick(['gem', 'light_potion', 'pearl']);
+  giveItem(key);
+  AudioSys.sfx('chest');
+  stats.chests++;
+  showToast('💰 비밀 금고! ' + won(g) + ' · ' + ITEMS[key].name, 3000);
+  updateHud();
+  scheduleSave();
+  return true;
 }
 
 
@@ -5071,7 +5800,7 @@ function finishStep() {
    v0.9 새벽 게이트 · 한 줄 디딤돌 주사위 길
    - v0.3 스타일 : 어두운 벽 · 횃불 · 1~16 번호가 새겨진 돌 디딤돌 한 줄
    - 아래에 탐험 기록 + 큼직한 「🎲 주사위 굴리기」「나가기」 버튼
-   - 끝에서 수호자를 물리치면 갇혀 있던 마을 사람을 구출한다
+   - 끝에서 수호자를 물리치면 유적의 보물을 얻는다
    ========================================================= */
 
 /* ---------- 게이트 주기 : 3일마다 개방 ---------- */
@@ -5195,7 +5924,7 @@ function enterDungeon(id, opts) {
   dgLog(open ? '오늘은 게이트가 활짝 열렸다.' : '게이트가 잠들어 있다. 틈으로 조용히 들어왔다.');
   if (id === 'gate') dgLog('수호자 「' + def.boss.name + '」' + josa(def.boss.name, '을', '를') + ' 물리치면 마을이 안전해진다.');
   else dgLog(def.desc);
-  dgLog('A · 주사위를 굴려 16번째 디딤돌까지 간다.');
+  dgLog('A · 주사위를 굴려 16번째 디딤돌까지 간다. (도트 주사위)');
   updateHud();
   updateCtxLine();
   syncDungeonUI();
@@ -5208,8 +5937,8 @@ function enterDungeon(id, opts) {
         (def.gate
           ? '푸른 빛이 걷히고 어두운 돌길이 나타났다. 벽의 횃불이 하나씩 켜진다.'
           : def.desc) + '\n주사위를 굴려 16번째 디딤돌까지 걸어가면 수호자가 기다린다.',
-        '디딤돌마다 몬스터 · 보물상자 · 쉼터 · 함정이 있다.\n끝에서 수호자를 물리치면 갇혀 있던 마을 사람을 구하게 된다.',
-        '나가면 이번 탐험의 길은 사라진다. 얻은 물건과 구출한 사람은 남는다.'
+        '디딤돌마다 몬스터 · 보물상자 · 쉼터 · 함정이 있다.\n끝의 수호자를 물리치면 유적의 보물과 큰 보상을 얻는다.',
+        '나가면 이번 탐험의 길은 사라진다. 얻은 물건과 골드는 남는다.'
       ],
       choices: [{ label: '길을 나선다', fn: closeDialog }]
     });
@@ -5242,7 +5971,7 @@ function dungeonEscapeDialog() {
   if (dungeon.busy) { showToast('주사위가 굴러가는 중이다', 1100); return; }
   openDialog({
     name: '게이트 밖으로',
-    pages: ['지금 나가면 이번 탐험의 길은 사라진다.\n(얻은 물건과 구출한 사람은 그대로 남는다)'],
+    pages: ['지금 나가면 이번 탐험의 길은 사라진다.\n(얻은 물건과 골드는 그대로 남는다)'],
     choices: [
       { label: '나간다', fn: () => { closeDialog(); leaveDungeonToSurface('escape'); } },
       { label: '계속 걷는다', fn: closeDialog }
@@ -5259,13 +5988,15 @@ async function rollDungeonDice() {
   }
   dungeon.busy = true;
   AudioSys.unlock();
-  for (let i = 0; i < 8; i++) {
+  dungeon.diceRoll = 1;
+  for (let i = 0; i < 10; i++) {
     dungeon.dice = irand(1, 6);
     AudioSys.sfx('dice');
-    await sleep(42);
+    await sleep(46);
   }
   const n = irand(1, 6);
   dungeon.dice = n;
+  dungeon.diceRoll = 0;
   dungeon.rolls++;
   dungeon.diceFlash = 0.85;
   hungerDecay(0.5);
@@ -5450,29 +6181,12 @@ async function onGateBossWin() {
   AudioSys.sfx('bless');
   dgLog(def.boss.name + josa(def.boss.name, '을', '를') + ' 물리쳤다!', 'good');
 
-  /* ---------- 구출 (수호자를 쓰러뜨리면 반드시 한 사람이 나온다) ---------- */
-  let rescuedId = null;
-  const keyNpc = def.keyNpc;
-  if (keyNpc && !rescued.includes(keyNpc)) rescuedId = keyNpc;
-  else {
-    const pool = VILLAGERS.filter(v => !rescued.includes(v.id)).map(v => v.id);
-    if (pool.length) rescuedId = pick(pool);
-  }
-  let page3;
-  if (rescuedId) {
-    const rd = RESCUE_DEFS[rescuedId];
-    const vill = VILLAGERS.find(v => v.id === rescuedId);
-    const nm = rd ? rd.name : (vill ? vill.name : '마을 사람');
-    rescueNpc(rescuedId, { quiet: true });
-    dgLog('갇혀 있던 ' + nm + josa(nm, '을', '를') + ' 구출했다!', 'good');
-    page3 = '무너진 제단 아래에서 ' + nm + josa(nm, '을', '를') + ' 발견했다!\n' +
-      (rd ? '“' + rd.found + '”\n' : '') +
-      nm + '은(는) 새벽골로 돌아가 살게 된다. 여관에서 동료로 맞이할 수도 있다.';
-  } else {
-    const extra = irand(20, 45);
-    gold += extra;
-    page3 = '게이트 너머에서 작은 보물 꾸러미를 찾았다. (+' + won(extra) + ')';
-  }
+  /* ---------- 전리품 (v1.0: 마을 사람 구출 없음 — 유적의 보물) ---------- */
+  const extra = irand(70, 130) + DUNGEON_ORDER.indexOf(dungeon.region) * 30;
+  gold += extra;
+  if (Math.random() < 0.5) giveItem(dungeon.region === 'volcano' ? 'gem' : 'wood', 3);
+  const page3 = '게이트가 잦아들며 바닥에 빛나는 조각이 남았다.\n' +
+    '유적의 보물: ' + won(extra) + (dungeon.def.gate ? ' · 다음 개방은 D-' + gateNextIn() + '.' : '');
   updateHud();
   scheduleSave();
   await sleep(420);
@@ -5486,33 +6200,6 @@ async function onGateBossWin() {
     onEnd: () => { if (dungeon.active) leaveDungeonToSurface('clear'); },
     choices: [{ label: '돌아간다', fn: closeDialog }]
   });
-}
-
-/* ---------- 구출 ---------- */
-function rescueNpc(id, opts) {
-  if (rescued.includes(id)) return false;
-  opts = opts || {};
-  rescued.push(id);
-  returned = rescued.length;
-  stats.rescues = (stats.rescues || 0) + 1;
-  const def = RESCUE_DEFS[id];
-  if (def) {
-    if (id === 'smith') flags.rescue_smith = true;
-    if (id === 'mage') flags.rescue_mage = true;
-    if (id === 'herbalist') flags.rescue_herbalist = true;
-    if (id === 'cook') flags.rescue_cook = true;
-    flags['rescue_' + id] = true;
-  }
-  invalidateBg('town');
-  if (typeof applyTownGrowth === 'function') applyTownGrowth();
-  updateHud();
-  scheduleSave();
-  if (!opts.quiet) {
-    AudioSys.sfx('bless');
-    const nm = def ? def.name : (VILLAGERS.find(v => v.id === id) || {}).name || '마을 사람';
-    showToast(nm + josa(nm, '을', '를') + ' 구출했다! 새벽골로 돌아간다', 3000);
-  }
-  return true;
 }
 
 /* ---------- 상호작용 ---------- */
@@ -5629,6 +6316,43 @@ function trackIcon(g, node, cx, cy, t) {
   }
   /* empty */
   R(g, cx - 1, cy - 1, 3, 3, c.edge);
+}
+
+/* ---------- 도트 주사위 (눈금 1~6) ---------- */
+function drawPipDie(g, x, y, s, value, tilt) {
+  const v = clamp(value || 1, 1, 6);
+  /* 몸체 (모서리 깎은 사각형) */
+  const r = Math.max(2, Math.round(s * 0.12));
+  R(g, x + r, y, s - r * 2, s, '#f8f1e0');
+  R(g, x, y + r, s, s - r * 2, '#f8f1e0');
+  R(g, x + r, y, s - r * 2, 2, '#ffffff');
+  R(g, x, y + r, 2, s - r * 2, '#ffffff');
+  R(g, x + r, y + s - 3, s - r * 2, 3, '#d8cbb0');
+  R(g, x + s - 3, y + r, 3, s - r * 2, '#e2d6bc');
+  /* 테두리 음영 */
+  R(g, x + r, y, s - r * 2, 1, '#e2d6bc');
+  /* 눈금 자리 (3x3) */
+  const c1 = s * 0.28, c2 = s * 0.5, c3 = s * 0.72;
+  const d = Math.max(3, Math.round(s * 0.12));
+  const dot = (px, py, col) => {
+    R(g, Math.round(x + px - d / 2), Math.round(y + py - d / 2), d, d, col || '#2a2018');
+    R(g, Math.round(x + px - d / 2), Math.round(y + py - d / 2), Math.max(1, d - 2), 1, '#6b5a44');
+  };
+  const layout = {
+    1: [[c2, c2]],
+    2: [[c1, c1], [c3, c3]],
+    3: [[c1, c1], [c2, c2], [c3, c3]],
+    4: [[c1, c1], [c3, c1], [c1, c3], [c3, c3]],
+    5: [[c1, c1], [c3, c1], [c2, c2], [c1, c3], [c3, c3]],
+    6: [[c1, c1], [c3, c1], [c1, c2], [c3, c2], [c1, c3], [c3, c3]]
+  }[v];
+  layout.forEach(([px, py]) => dot(px, py));
+  /* 굴러가는 동안 흐르는 하이라이트 */
+  if (tilt) {
+    g.globalAlpha = 0.25;
+    R(g, x + 2 + tilt * 3, y + 2, s - 8, 2, '#ffffff');
+    g.globalAlpha = 1;
+  }
 }
 
 function drawDungeonRow(t) {
@@ -5772,18 +6496,19 @@ function drawDungeonRow(t) {
     g.restore();
   }
 
-  /* 주사위 결과 */
-  if (d.diceFlash > 0) {
-    const a = Math.min(1, d.diceFlash / 0.2);
+  /* 주사위 : 실제 눈금(도트)이 굴러가고 멈춘다 */
+  if (d.diceFlash > 0 || d.diceRoll > 0) {
+    const rolling = d.diceRoll > 0;
+    const a = rolling ? 1 : Math.min(1, d.diceFlash / 0.25);
+    const jitterX = rolling ? Math.round(Math.sin(t * 26) * 4) : 0;
+    const jitterY = rolling ? Math.round(Math.cos(t * 31) * 3) : 0;
+    const s2 = rolling ? 36 : 40;
+    const x = W / 2 - s2 / 2 + jitterX, y = H / 2 - s2 / 2 - 8 + jitterY;
     g.globalAlpha = a;
-    const s = 34, x = W / 2 - s / 2, y = H / 2 - s / 2 - 4;
-    R(g, x - 3, y - 3, s + 6, s + 6, 'rgba(16,12,20,0.86)');
-    R(g, x, y, s, s, '#fff6e0');
-    R(g, x, y, s, 2, '#ffffff');
-    g.fillStyle = '#2a2018';
-    g.font = 'bold 22px monospace';
-    g.textAlign = 'center';
-    g.fillText(String(d.dice), x + s / 2, y + 25);
+    /* 그림자 · 받침 */
+    R(g, x - 5, y + s2 + 1, s2 + 10, 5, 'rgba(0,0,0,0.35)');
+    R(g, x - 4, y - 4, s2 + 8, s2 + 8, 'rgba(16,12,20,0.86)');
+    drawPipDie(g, x, y, s2, d.dice, rolling ? Math.floor(t * 12) % 4 : 0);
     g.globalAlpha = 1;
   }
   g.textAlign = 'left';
@@ -5816,9 +6541,9 @@ function gateDialog(fromNotice) {
   const region = gateRegion();
   const boss = DUNGEONS[region].boss.name;
   const pages = [];
-  pages.push('새벽골 남쪽, 길가에 서 있는 푸른 게이트.\n' + GATE_CYCLE + '일마다 크게 열리고, 지금은 ' + gateLabel() + '.');
+  pages.push('새벽골 북동쪽, 고대 유적 공터에 서 있는 푸른 게이트.\n무너진 기둥과 석비가 둘러싸고 있고, ' + GATE_CYCLE + '일마다 크게 열린다. 지금은 ' + gateLabel() + '.');
   pages.push('게이트 안에는 한 줄로 이어진 16개의 디딤돌이 있다.\n주사위를 굴려 몬스터 · 보물 · 쉼터를 지나, 끝의 수호자 「' + boss + '」' + josa(boss, '을', '를') + ' 물리치면 마을이 안전해진다.');
-  pages.push('수호자를 물리치면 게이트에 갇혀 있던 마을 사람이 나온다.\n그 사람은 새벽골에 살며, 여관에서 동료로 맞이할 수 있다.');
+  pages.push('수호자를 물리치면 유적의 보물과 넉넉한 골드를 얻는다.\n게이트가 잦아들면 다음 개방까지 유적은 조용해진다.');
   const choices = [];
   choices.push({
     label: open ? '게이트에 들어간다' : '틈으로 들어간다',
@@ -5828,6 +6553,462 @@ function gateDialog(fromNotice) {
   if (cleared) choices.push({ label: '오늘은 지켰다 (D-' + gateNextIn() + ')', disabled: true, fn: () => {} });
   choices.push({ label: '닫기', fn: closeDialog });
   openDialog({ name: '새벽 게이트', pages, choices });
+}
+
+
+/* ======================== v10_story.js ======================== */
+/* =========================================================
+   v1.0 핵심 NPC 이야기 · 랜드마크 · 하루 의뢰 · 마을 가꾸기
+   ========================================================= */
+
+/* ---------- 랜드마크 : 이야기를 마치면 세계에 실제로 생긴다 ---------- */
+const LANDMARKS = {
+  greenhouse: {
+    name: '온실 약초원', desc: '이슬의 온실이 마을 동쪽에 문을 열었다',
+    apply(m) {
+      const g = m.g;
+      const bx = 45, by = 15;
+      for (let y = by - 1; y <= by + 3; y++) for (let x = bx - 1; x <= bx + 4; x++) {
+        if (g[y] && g[y][x] === 'T') g[y][x] = '.';
+      }
+      if (!m.objects.some(o => o.t === 'greenhouse')) {
+        m.objects.push({ t: 'greenhouse', x: bx, y: by, w: 4, h: 3 });
+        markSolid(g, bx + 1, by, 2, 3, 'H');
+        m.objects.push({ t: 'greenhouseherb', x: bx + 4, y: by + 2, kind: 'herb', gone: false, day: 0 });
+        rectSet(g, bx, by + 3, 5, 1, '.');
+      }
+    }
+  },
+  statue: {
+    name: '영웅의 석상', desc: '광장에 별하의 스승을 새긴 석상이 섰다',
+    apply(m) {
+      if (!m.objects.some(o => o.t === 'statue')) {
+        m.objects.push({ t: 'statue', x: 35, y: 9, w: 2, h: 2 });
+        markSolid(m.g, 35, 9, 2, 2, 'b');
+      }
+    }
+  },
+  bridge: {
+    name: '지름길 다리', desc: '강을 가로지르는 새 다리가 놓였다',
+    apply(m) {
+      for (let y = 17; y <= 20; y++) for (let x = 44; x <= 76; x++) {
+        if (m.g[y] && m.g[y][x] === 'T') m.g[y][x] = '.';
+      }
+      rectSet(m.g, 44, 18, 30, 2, ',');
+      if (!m.objects.some(o => o.t === 'bridge2')) m.objects.push({ t: 'bridge', x: 56, y: 17, w: 14, h: 3 });
+    }
+  },
+  pier: {
+    name: '비밀 낚시터', desc: '호수 안쪽에 작은 나무 부두가 생겼다',
+    apply(m) {
+      if (!m.objects.some(o => o.t === 'dock')) {
+        m.objects.push({ t: 'dock', x: 66, y: 38, w: 4, h: 1 });
+        [[60, 42], [72, 37], [79, 45]].forEach(([x, y]) => {
+          if (!m.objects.some(o => o.t === 'fishspot' && o.x === x && o.y === y)) {
+            m.objects.push({ t: 'fishspot', x, y, kind: 'fish', gone: false, day: 0, bonus: true });
+          }
+        });
+      }
+    }
+  },
+  cache: {
+    name: '비밀 금고', desc: '바위 지대에 금산의 오래된 금고가 드러났다',
+    apply(m) {
+      if (!m.objects.some(o => o.t === 'cache')) {
+        m.objects.push({ t: 'cache', x: 24, y: 42, gone: false, day: 0 });
+        rectSet(m.g, 23, 42, 3, 2, 'r');
+      }
+    }
+  },
+  forgefurnace: {
+    name: '대장간 용광로', desc: '무쇠의 새 용광로가 불을 뿜는다 (강화 한도 +1 · ATK +1)',
+    apply(m) {
+      if (!m.objects.some(o => o.t === 'furnace')) {
+        m.objects.push({ t: 'furnace', x: 32, y: 6, w: 1, h: 1 });
+        markSolid(m.g, 32, 6, 1, 1, 'b');
+      }
+    }
+  },
+  innannex: {
+    name: '여관 별채', desc: '만월의 별채가 문을 열었다 (동료 자리 +1)',
+    apply(m) {
+      if (!m.objects.some(o => o.t === 'annex')) {
+        m.objects.push({ t: 'annex', x: 27, y: 18, w: 3, h: 2 });
+        markSolid(m.g, 27, 18, 3, 2, 'M');
+      }
+    }
+  }
+};
+
+function landmarkOpen(id) { return !!lands[id]; }
+function invalidateStaticSafe(id) {
+  if (typeof invalidateStatic === 'function') invalidateStatic(id);
+  invalidateBg(id);
+}
+function openLandmark(id, quiet) {
+  if (!id || lands[id] || !LANDMARKS[id]) return false;
+  lands[id] = true;
+  const m = MAPS.town;
+  if (m && LANDMARKS[id].apply) LANDMARKS[id].apply(m);
+  if (id === 'forgefurnace') bonuses.forgeAtk = 1;
+  if (id === 'statue') bonuses.blessHp = 5;
+  if (id === 'innannex') bonuses.partyMax = 1;
+  invalidateStaticSafe('town');
+  placeFixedNpcs();
+  if (!quiet) {
+    AudioSys.sfx('bless');
+    showToast('🏛 ' + LANDMARKS[id].name + ' — ' + LANDMARKS[id].desc, 3400);
+  }
+  scheduleSave();
+  return true;
+}
+function applyLandmarks() {
+  for (const id of Object.keys(lands)) {
+    if (!lands[id]) continue;
+    const m = MAPS.town;
+    if (m && LANDMARKS[id] && LANDMARKS[id].apply) LANDMARKS[id].apply(m);
+    if (id === 'forgefurnace') bonuses.forgeAtk = 1;
+    if (id === 'statue') bonuses.blessHp = 5;
+    if (id === 'innannex') bonuses.partyMax = 1;
+  }
+}
+
+/* ---------- 핵심 NPC 이야기 (3장씩) ---------- */
+const STORY_QUESTS = {
+  smith: {
+    npcName: '대장장이 무쇠', title: '꺼지지 않는 불',
+    chapters: [
+      {
+        need: { wood: 6 }, pages: [
+          '“모루가 흔들려서 큰일일세. 받침목으로 쓸 목재가 필요하네.”',
+          '“숲에서 나무를 베어 목재 6개만 가져다주게. 값은 챙겨 주지.”'
+        ],
+        reward: { gold: 140, items: ['sword_iron'] }, done: '“이 정도면 든든하지! 자네에게 쓸 만한 검을 하나 만들어 줬네.”'
+      },
+      {
+        need: { ore: 8, gem: 3 }, pages: [
+          '“불꽃을 다루는 법을 가르쳐 주마. 대신 쇳돌 8개와 원석 3개가 필요하네.”',
+          '“한 번 배우면 평생 쓸 기술이야.”'
+        ],
+        reward: { skill: 'forge_strike' }, done: '“이리 와 보게. 망치를 내려치는 결을 알려 주겠네.”'
+      },
+      {
+        need: { dragon_scale: 2, hardwood: 4 }, needGold: 400, pages: [
+          '“마지막일세. 용비늘 2장과 단단한 통나무 4개, 그리고 400G.”',
+          '“새 용광로를 지으면 자네 장비도 한 단계 더 강해질 걸세.”'
+        ],
+        reward: { land: 'forgefurnace' }, done: '“불이야! 이제 새벽골의 쇠는 누구도 못 따라가지.”'
+      }
+    ]
+  },
+  herbalist: {
+    npcName: '약초꾼 이슬', title: '이슬의 정원',
+    chapters: [
+      {
+        need: { herb: 8 }, pages: [
+          '“들약초 8개만 모아 주세요. 마을 사람들 감기약을 지어야 하거든요.”',
+          '“숲길을 따라 걸으면 금방 모을 수 있어요.”'
+        ],
+        reward: { gold: 90, items: ['herb_tea', 'dew'] }, done: '“따뜻한 탕약을 끓였어요. 하나 드세요.”'
+      },
+      {
+        need: { herb: 10, mushroom: 5 }, pages: [
+          '“이번엔 숲버섯도 필요해요. 약초 10개, 버섯 5개요.”',
+          '“치유의 잎을 가르쳐 드릴게요.”'
+        ],
+        reward: { magic: 'heal' }, done: '“손을 이렇게 모으면 빛이 모인답니다. 해 보세요.”'
+      },
+      {
+        need: { dew: 3, wood: 12 }, needGold: 300, pages: [
+          '“온실을 짓고 싶어요. 이슬 약초 3개와 목재 12개, 300G면 될 거예요.”',
+          '“그러면 사계절 내내 약초를 기를 수 있어요.”'
+        ],
+        reward: { land: 'greenhouse' }, done: '“문을 열어 볼까요? 초록빛이 가득하네요!”'
+      }
+    ]
+  },
+  innkeeper: {
+    npcName: '여관 주인 만월', title: '잔에 담긴 이야기',
+    chapters: [
+      {
+        need: { fish: 3 }, pages: [
+          '“오늘 손님이 많네. 생선 3마리만 가져다주겠나? 저녁상에 올리지.”',
+          '“강에서 낚싯대를 드리우면 금방이야.”'
+        ],
+        reward: { gold: 110, items: ['stew'] }, done: '“고맙네! 따뜻한 스튜 한 그릇은 내가 대접하지.”'
+      },
+      {
+        need: { smoked_fish: 2, bread: 3 }, pages: [
+          '“여관 손님들이 훈제 생선을 찾네. 2개, 그리고 보리빵 3개도.”',
+          '“든든한 식사를 대접할 수 있겠어.”'
+        ],
+        reward: { blessHp: 8, items: ['ration', 'ration'] }, done: '“자네 건강을 위해 건배! 기운이 붙었을 걸세.”'
+      },
+      {
+        need: { stew: 2, wood: 10 }, needGold: 250, pages: [
+          '“별채를 하나 올리려네. 스튜 2그릇, 목재 10개, 250G면 되겠지.”',
+          '“동료를 한 명 더 데리고 다닐 수 있게 될 거야.”'
+        ],
+        reward: { land: 'innannex' }, done: '“새 별채에 불을 밝혔네. 손님도, 동료도 넉넉해.”'
+      }
+    ]
+  },
+  carpenter: {
+    npcName: '목수 팽이', title: '강을 잇는 다리',
+    chapters: [
+      {
+        need: { wood: 8 }, pages: [
+          '“다리 난간을 고치려면 목재가 필요해. 8개만 가져와.”',
+          '“숲에서 도끼로 베면 되는데, 도끼는 대장간에서 만들어 줘.”'
+        ],
+        reward: { gold: 150, items: ['tool_axe'] }, done: '“이 도끼는 내가 난간을 다듬던 거야. 잘 써.”'
+      },
+      {
+        need: { hardwood: 4, sap: 2 }, pages: [
+          '“큰 통나무 4개와 수지 2개가 있으면 튼튼한 다리를 놓을 수 있어.”',
+          '“단단한 통나무는 오래된 나무에서 나와.”'
+        ],
+        reward: { items: ['tool_axe_steel'] }, done: '“강철 도끼를 만들어 줬어. 벌목이 훨씬 수월할 거야.”'
+      },
+      {
+        need: { wood: 20, hardwood: 6 }, needGold: 350, pages: [
+          '“이제 진짜 다리를 놓을 차례야. 목재 20개, 통나무 6개, 350G.”',
+          '“그러면 마을에서 호수까지 두 배는 빨라질 거야.”'
+        ],
+        reward: { land: 'bridge' }, done: '“다리 완성! 이제 강을 돌아가지 않아도 돼.”'
+      }
+    ]
+  },
+  banker: {
+    npcName: '은행원 금산', title: '금고의 비밀',
+    chapters: [
+      {
+        need: { ore: 6 }, pages: [
+          '“금고 문이 조금 흔들립니다. 철광석 6개로 경첩을 새로 만들면 좋겠군요.”',
+          '“바위 지대에서 곡괭이로 캘 수 있습니다.”'
+        ],
+        reward: { gold: 260 }, done: '“튼튼해졌습니다. 보답으로 골드를 드리지요.”'
+      },
+      {
+        need: { wood: 12, ore: 4 }, pages: [
+          '“창고 정리를 돕고 싶습니다. 목재 12개와 광석 4개면 새 선반이 됩니다.”',
+          '“소중한 물건은 오두막 창고에 두시면 됩니다.”'
+        ],
+        reward: { items: ['ring_silver', 'light_potion'] }, done: '“이 반지는 예전 금고지기의 것입니다. 쓸 만할 겁니다.”'
+      },
+      {
+        need: { gem: 4 }, needGold: 800, pages: [
+          '“오래된 금고의 장부를 찾았습니다. 원석 4개와 800G로 봉인을 풀 수 있습니다.”',
+          '“안에는 잊힌 보물이 있을 겁니다.”'
+        ],
+        reward: { land: 'cache' }, done: '“봉인이 풀렸습니다. 바위 지대의 금고를 확인해 보십시오.”'
+      }
+    ]
+  },
+  mage: {
+    npcName: '마법사 별하', title: '별의 흔적',
+    chapters: [
+      {
+        need: { gem: 2 }, pages: [
+          '“별의 결을 따라가려면 빛나는 원석 2개가 필요해요.”',
+          '“광맥에서 캐거나 수정골렘에게서 얻을 수 있어요.”'
+        ],
+        reward: { magic: 'ice' }, done: '“좋아요, 얼음의 창을 가르쳐 드릴게요.”'
+      },
+      {
+        need: { ice_shard: 3, star_dust: 3 }, pages: [
+          '“다음은 얼음 결정 3개와 별가루 3개예요.”',
+          '“번개를 부르는 법을 알려 드리죠.”'
+        ],
+        reward: { magic: 'bolt' }, done: '“하늘을 보세요. 번개가 손끝에 모입니다.”'
+      },
+      {
+        need: { lava_core: 2, gem: 4 }, needGold: 400, pages: [
+          '“스승님의 석상을 세우고 싶어요. 용암 핵 2개, 원석 4개, 400G면 됩니다.”',
+          '“광장에 두면 모두가 스승님을 기억하겠죠.”'
+        ],
+        reward: { land: 'statue', skill: 'flash' }, done: '“석상이 완성됐어요. 마지막으로 섬광 베기를 전수할게요.”'
+      }
+    ]
+  }
+};
+const STORY_ORDER = ['smith', 'herbalist', 'innkeeper', 'carpenter', 'banker', 'mage'];
+
+function storyProgress(npcId) { return story[npcId] || 0; }
+function storyNext(npcId) {
+  const s = STORY_QUESTS[npcId];
+  if (!s) return null;
+  const i = storyProgress(npcId);
+  return i < s.chapters.length ? s.chapters[i] : null;
+}
+function storyReady(npcId) {
+  const ch = storyNext(npcId);
+  if (!ch) return false;
+  if (ch.needGold && gold < ch.needGold) return false;
+  return hasNeed(ch.need);
+}
+function storyGive(npcId) {
+  const s = STORY_QUESTS[npcId];
+  const i = storyProgress(npcId);
+  const ch = s && s.chapters[i];
+  if (!ch) return false;
+  if (!hasNeed(ch.need)) { showToast('재료가 모자란다'); return false; }
+  if (ch.needGold && gold < ch.needGold) { showToast('골드가 모자란다'); return false; }
+  consumeNeed(ch.need);
+  if (ch.needGold) gold -= ch.needGold;
+  const rw = ch.reward || {};
+  const parts = [];
+  if (rw.gold) { gold += rw.gold; parts.push(won(rw.gold)); }
+  if (rw.items) rw.items.forEach(k => { if (ITEMS[k]) { giveItem(k); parts.push(ITEMS[k].name); } });
+  if (rw.skill && SKILLS[rw.skill]) { learnedSkills[rw.skill] = true; parts.push('기술 · ' + SKILLS[rw.skill].name); }
+  if (rw.magic && MAGIC[rw.magic]) { learnedMagic[rw.magic] = true; parts.push('마법 · ' + MAGIC[rw.magic].name); }
+  if (rw.blessHp) { bonuses.blessHp += rw.blessHp; parts.push('최대 HP +' + rw.blessHp); }
+  if (rw.land) { openLandmark(rw.land, true); parts.push('🏛 ' + LANDMARKS[rw.land].name); }
+  story[npcId] = i + 1;
+  AudioSys.sfx('bless');
+  updateHud();
+  scheduleSave();
+  const next = storyNext(npcId);
+  openDialog({
+    name: s.npcName + ' · ' + s.title,
+    pages: [
+      ch.done || '고맙네.',
+      (parts.length ? '받은 것: ' + parts.join(' · ') + '\n' : '') +
+      (next ? '다음 이야기가 기다리고 있다. (' + (i + 2) + '장 / ' + s.chapters.length + '장)'
+        : '「' + s.title + '」 이야기를 모두 마쳤다.')
+    ],
+    choices: [{ label: '고맙다', fn: closeDialog }]
+  });
+  return true;
+}
+
+/* ---------- 하루 의뢰 : 매일 새로 뽑힌다 ---------- */
+const DAILY_TEMPLATES = [
+  { kind: 'collect', item: 'herb', lo: 3, hi: 6, gold: [60, 90], exp: [8, 14], verb: '들약초' },
+  { kind: 'collect', item: 'ore', lo: 3, hi: 5, gold: [80, 120], exp: [10, 16], verb: '철광석' },
+  { kind: 'collect', item: 'wood', lo: 3, hi: 6, gold: [70, 105], exp: [10, 16], verb: '목재' },
+  { kind: 'collect', item: 'fish', lo: 2, hi: 4, gold: [70, 100], exp: [10, 15], verb: '생선' },
+  { kind: 'collect', item: 'mushroom', lo: 2, hi: 4, gold: [55, 80], exp: [8, 12], verb: '숲버섯' },
+  { kind: 'kill', lo: 3, hi: 6, gold: [90, 140], exp: [12, 20] },
+  { kind: 'kill', lo: 5, hi: 8, gold: [130, 190], exp: [18, 26] }
+];
+function dailySeed(day) { return seedOf('daily-' + day + '-v1'); }
+function rollDailyQuests(force) {
+  if (!force && dailyQuest.day === clock.day && dailyQuest.list.length) return dailyQuest.list;
+  dailyQuest.day = clock.day;
+  dailyQuest.done = {};
+  dailyQuest.kills = dailyQuest.kills || {};
+  const rnd = mulberry32(dailySeed(clock.day));
+  const picks = DAILY_TEMPLATES.slice();
+  const list = [];
+  const n = 3;
+  for (let i = 0; i < n && picks.length; i++) {
+    const idx = Math.floor(rnd() * picks.length);
+    const t = picks.splice(idx, 1)[0];
+    const count = t.lo + Math.floor(rnd() * (t.hi - t.lo + 1));
+    const g = t.gold[0] + Math.floor(rnd() * (t.gold[1] - t.gold[0] + 1));
+    const e = t.exp[0] + Math.floor(rnd() * (t.exp[1] - t.exp[0] + 1));
+    const many = ['kill'].includes(t.kind);
+    list.push({
+      id: 'd' + clock.day + '_' + i,
+      kind: t.kind, item: t.item || null, count,
+      gold: g, exp: e,
+      title: many ? '해로운 정령 ' + count + '마리 퇴치'
+        : (ITEMS[t.item] ? ITEMS[t.item].name : t.verb) + ' ' + count + '개 모으기',
+      desc: many ? '들판이나 던전에서 사물 정령을 ' + count + '마리 물리친다'
+        : (ITEMS[t.item] ? ITEMS[t.item].name : t.verb) + ' ' + count + '개를 게시판에 가져온다'
+    });
+  }
+  dailyQuest.list = list;
+  return list;
+}
+function dailyProgress(q) {
+  if (q.kind === 'collect') return Math.min(q.count, bagCount(q.item));
+  if (q.kind === 'kill') return Math.min(q.count, dailyQuest.kills.any || 0);
+  return 0;
+}
+function dailyReady(q) { return dailyProgress(q) >= q.count; }
+function dailyReport(q) {
+  if (dailyQuest.done[q.id] || !dailyReady(q)) return false;
+  if (q.kind === 'collect') for (let i = 0; i < q.count; i++) takeItem(q.item, 1);
+  dailyQuest.done[q.id] = true;
+  gold += q.gold;
+  gainExp(q.exp);
+  stats.quests++;
+  AudioSys.sfx('bless');
+  updateHud();
+  scheduleSave();
+  return true;
+}
+function trackDailyKill(enemy) {
+  if (!dailyQuest.kills) dailyQuest.kills = {};
+  dailyQuest.kills.any = (dailyQuest.kills.any || 0) + 1;
+  if (enemy && enemy.type) dailyQuest.kills[enemy.type] = (dailyQuest.kills[enemy.type] || 0) + 1;
+}
+
+/* ---------- 마을 가꾸기 ---------- */
+const VILLAGE_STEPS = [
+  { wood: 10, gold: 150, ore: 0, hardwood: 0, gem: 0 },
+  { wood: 20, gold: 300, ore: 6, hardwood: 0, gem: 0 },
+  { wood: 30, gold: 600, ore: 0, hardwood: 6, gem: 0 },
+  { wood: 40, gold: 1000, ore: 0, hardwood: 10, gem: 5 }
+];
+function villageCost() {
+  const lv = clamp(village.lv, 0, VILLAGE_STEPS.length - 1);
+  return VILLAGE_STEPS[lv];
+}
+function canVillage() {
+  if (village.lv >= VILLAGE_STEPS.length) return false;
+  const c = villageCost();
+  return bagCount('wood') >= c.wood && gold >= c.gold &&
+    (!c.ore || bagCount('ore') >= c.ore) &&
+    (!c.hardwood || bagCount('hardwood') >= c.hardwood) &&
+    (!c.gem || bagCount('gem') >= c.gem);
+}
+function villageUpgrade() {
+  if (!canVillage()) return false;
+  const c = villageCost();
+  takeItem('wood', c.wood);
+  if (c.ore) takeItem('ore', c.ore);
+  if (c.hardwood) takeItem('hardwood', c.hardwood);
+  if (c.gem) takeItem('gem', c.gem);
+  gold -= c.gold;
+  village.lv = clamp(village.lv + 1, 0, VILLAGE_STEPS.length);
+  applyTownGrowth();
+  invalidateStaticSafe('town');
+  AudioSys.sfx('bless');
+  updateHud();
+  scheduleSave();
+  return true;
+}
+
+/* ---------- 창고 확장 ---------- */
+function storageUpgradeCost() {
+  const idx = STORAGE_STEPS.indexOf(storageMax);
+  if (idx < 0 || idx >= STORAGE_STEPS.length - 1) return null;
+  return [
+    { wood: 12, gold: 300, hardwood: 0 },
+    { wood: 24, gold: 700, hardwood: 4 },
+    { wood: 36, gold: 1200, hardwood: 8 }
+  ][idx];
+}
+function canStorageUpgrade() {
+  const c = storageUpgradeCost();
+  if (!c) return false;
+  return bagCount('wood') >= c.wood && gold >= c.gold && (!c.hardwood || bagCount('hardwood') >= c.hardwood);
+}
+function storageUpgrade() {
+  const c = storageUpgradeCost();
+  if (!c || !canStorageUpgrade()) return false;
+  takeItem('wood', c.wood);
+  if (c.hardwood) takeItem('hardwood', c.hardwood);
+  gold -= c.gold;
+  const idx = STORAGE_STEPS.indexOf(storageMax);
+  storageMax = STORAGE_STEPS[idx + 1];
+  AudioSys.sfx('bless');
+  updateHud();
+  scheduleSave();
+  return true;
 }
 
 
@@ -5854,7 +7035,8 @@ function buildCabin() {
   addObj(objects, g, { t: 'bed', x: 1, y: 1, w: 3, h: 2 }, 'b');
   addObj(objects, g, { t: 'shelf', x: 14, y: 1, w: 1, h: 2 }, 'b');
   addObj(objects, g, { t: 'homechest', x: 6, y: 1, w: 1, h: 1 }, 'b');
-  addObj(objects, g, { t: 'stove', x: 12, y: 6, w: 2, h: 2 }, 'b');
+  addObj(objects, g, { t: 'archive', x: 12, y: 3, w: 2, h: 2 }, 'b');
+  addObj(objects, g, { t: 'stove', x: 12, y: 7, w: 2, h: 2 }, 'b');
   addObj(objects, g, { t: 'table', x: 4, y: 6, w: 3, h: 2 }, 'b');
   addObj(objects, g, { t: 'chair', x: 7, y: 6 }, 'b');
   addObj(objects, g, { t: 'fireplace', x: 1, y: 7, w: 1, h: 2 }, 'b');
@@ -5868,7 +7050,7 @@ function buildCabin() {
     theme: 'cabin', pal: 'hub', bgm: 'town_forest', indoor: true,
     spawn: { tx: 8, ty: 9, dir: 'up' },
     gates: { s: { tx: 8, ty: 11, to: 'map', map: 'town', dtx: 22, dty: 6, dir: 'down' } },
-    desc: '침대 · 보관함 · 주방이 있는 따뜻한 방'
+    desc: '침대 · 창고 · 서고 · 주방이 있는 따뜻한 방'
   };
 }
 
@@ -5987,6 +7169,24 @@ function drawCabinObject(o, t) {
         R(ctx, x + 3, y + 6 + i * 13, w - 6, 2, '#6f4c2a');
         for (let k = 0; k < 3; k++) R(ctx, x + 4 + k * 4, y + 2 + i * 13, 3, 4, ['#c2604a', '#4f7fa8', '#6f9a4a'][(i + k) % 3]);
       }
+      break;
+    }
+    case 'archive': {
+      /* 서고 : 키 큰 책장 + 기록 책 + 촛불 */
+      R(ctx, x + 1, y + 1, w - 2, h - 2, '#6f4c2a');
+      R(ctx, x + 2, y + 2, w - 4, h - 4, '#8a6238');
+      for (let i = 0; i < 4; i++) {
+        R(ctx, x + 2, y + 5 + i * 6, w - 4, 1, '#5e3f22');
+        for (let k = 0; k < Math.max(2, Math.floor((w - 6) / 3)); k++) {
+          R(ctx, x + 3 + k * 3, y + 2 + i * 6, 2, 3, ['#c2604a', '#4f7fa8', '#6f9a4a', '#c9a05a'][(i + k) % 4]);
+        }
+      }
+      /* 펼친 기록 책 · 촫불 */
+      R(ctx, x + 3, y + h - 5, 8, 3, '#f8f2e2');
+      R(ctx, x + 3, y + h - 5, 8, 1, '#ffffff');
+      R(ctx, x + 6, y + h - 5, 1, 3, '#c9b08a');
+      R(ctx, x + w - 5, y + h - 8, 2, 4, '#e8e2d0');
+      R(ctx, x + w - 5, y + h - 10, 2, 2, '#ffd06a');
       break;
     }
     case 'stove': {
@@ -6322,10 +7522,13 @@ function learnDialog(npcName, intro, list, kind) {
 const NODE_DEFS = {
   ore:  { name: '광맥', cue: 'pick', tool: 'tool_pick', label: '곡괭이로 캐기' },
   fish: { name: '낚시터', cue: 'rod', tool: 'tool_rod', label: '낚싯대를 드리우기' },
-  herb: { name: '약초밭', cue: 'leaf', tool: null, label: '채집하기' }
+  herb: { name: '약초밭', cue: 'leaf', tool: null, label: '채집하기' },
+  wood: { name: '벌목 나무', cue: 'axe', tool: 'tool_axe', label: '도끼로 나무 베기' }
 };
 function hasTool(key) {
-  return equip.tool === key || bagCount(key) > 0;
+  return equip.tool === key || bagCount(key) > 0 ||
+    (key === 'tool_axe' && bagCount('tool_axe_steel') > 0) ||
+    (key === 'tool_axe' && equip.tool === 'tool_axe_steel');
 }
 function hungerDecay(n) {
   const before = hungerTier();
@@ -6344,6 +7547,8 @@ function gatherNodeKind(kind, source, node) {
     AudioSys.sfx('ui');
     const msg = def.tool === 'tool_pick'
       ? '곡괭이가 없습니다.\n단단한 광맥은 곡괭이 없이는 캘 수 없습니다. (가방에 곡괭이)'
+      : def.tool === 'tool_axe'
+      ? '도끼가 없습니다.\n표시된 나무는 도끼가 있어야 벨 수 있습니다. (대장간에서 제작 · 장터에서 구입)'
       : '낚싯대가 없습니다.\n물고기가 노는 자리에는 낚싯대가 필요합니다. (가방에 낚싯대)';
     openDialog({ name: def.name, pages: [msg], choices: [{ label: '알겠다', fn: closeDialog }] });
     return false;
@@ -6357,6 +7562,15 @@ function gatherNodeKind(kind, source, node) {
   } else if (kind === 'fish') {
     key = Math.random() < 0.16 ? 'smoked_fish' : 'fish';
     if (Math.random() < 0.2) extra = 'sea_salt';
+    stats.fish = (stats.fish || 0) + 1;
+  } else if (kind === 'wood') {
+    const steel = equip.tool === 'tool_axe_steel' || bagCount('tool_axe_steel') > 0;
+    key = 'wood';
+    if (Math.random() < (steel ? 0.34 : 0.15)) key = 'hardwood';
+    if (Math.random() < 0.35) extra = 'sap';
+    else if (Math.random() < 0.4) extra = 'bark';
+    if (Math.random() < 0.5) giveItem('wood', steel ? 2 : 1);
+    stats.woodcut = (stats.woodcut || 0) + 1;
   } else {
     key = pick(['herb', 'herb', 'berry', 'mushroom', 'root']);
     if (Math.random() < 0.2) extra = 'herb';
@@ -6391,25 +7605,25 @@ function advanceClock(amount) {
 }
 function onNewDay() {
   const back = resetWildNodes();
-  resetBoardEvents();
-  if (gateOpenToday()) showToast('🌌 새벽 게이트가 열렸다! 남문 밖 게이트로 가자', 3000);
-  else if (back) showToast('아침이다. 들판의 약초와 광맥이 다시 자랐다', 2200);
-  else if (hunger < 30) showToast('아침이다. 배가 고프다 — 음식을 챙기자', 2600);
+  rollDailyQuests(true);
+  dailyQuest.kills = {};
+  if (gateOpenToday()) showToast('🌌 새벽 게이트가 열렸다! 북동쪽 고대 유적으로 가자', 3000);
+  else showToast('🌅 아침이다. 게시판에 새 의뢰가 붙었다' + (back ? ' · 들판의 약초·나무·광맥이 다시 자랐다' : ''), 2600);
 }
 
 /* ---------- 오프닝 · 상자 ---------- */
 function openStarterChest() {
-  if (flags.starterChest) { showToast('빈 상자다. 곡괭이와 낚싯대를 잘 챙겼다.', 2000); return; }
+  if (flags.starterChest) { showToast('빈 상자다. 곡괭이 · 낚싯대 · 도끼를 잘 챙겼다.', 2000); return; }
   flags.starterChest = true;
-  ['tool_pick', 'tool_rod', 'bread', 'herb'].forEach(k => giveItem(k));
+  ['tool_pick', 'tool_rod', 'tool_axe', 'bread', 'herb'].forEach(k => giveItem(k));
   AudioSys.sfx('chest');
   stats.chests++;
   openDialog({
     name: '여행자의 상자',
     pages: [
       '낡은 상자 안에 여행자가 두고 간 도구가 있다.',
-      '곡괭이 · 낚싯대 · 보리빵 · 들약초를 얻었다!',
-      '광맥은 곡괭이로, 낚시터는 낚싯대로 조사한다.\n가방에 넣어 두면 바로 쓸 수 있다.'
+      '곡괭이 · 낚싯대 · 도끼 · 보리빵 · 들약초를 얻었다!',
+      '광맥은 곡괭이로, 낚시터는 낚싯대로, 표시된 나무는 도끼로 조사한다.\n가방에 넣어 두면 바로 쓸 수 있다.'
     ],
     choices: [{ label: '고맙다!', fn: closeDialog }]
   });
@@ -6422,13 +7636,14 @@ function inspectTree() {
   openDialog({
     name: '세계수',
     pages: [
-      '마을 한가운데의 작은 세계수. 구출한 사람들이 돌아올수록 가지가 무성해진다.',
-      '마을 단계: ' + TIER_NAMES[tier] + ' (' + returned + '명 구출)',
+      '마을 한가운데의 작은 세계수. 마을을 가꿀수록 가지가 무성해진다.',
+      '랜드마크: ' + (Object.keys(lands).length ? Object.keys(lands).map(id => LANDMARKS[id].name).join(', ') : '아직 없다'),
+      '마을 단계: ' + TIER_NAMES[tier] + ' (' + village.lv + '/4단계)',
       '정화한 던전: ' + DUNGEON_ORDER.filter(id => flags['clear_' + id]).length + ' / 4 · 게이트 ' + gateLabel(),
-      '축복: 최대 HP +' + blessBonus.hp + ' · ATK +' + blessBonus.atk + ' · DEF +' + blessBonus.def,
-      '동료: ' + (party.length ? party.map(c => c.name).join(', ') : '아직 없다 (여관에서 영입)')
+      '축복: 최대 HP +' + (blessBonus.hp + bonuses.blessHp) + ' · ATK +' + (blessBonus.atk + bonuses.forgeAtk) + ' · DEF +' + blessBonus.def,
+      '동료: ' + (party.length ? party.map(c => c.name).join(', ') : '아직 없다 (여관에서 영입)') + ' · 자리 ' + party.length + '/' + partyMax()
     ],
-    choices: [{ label: '닫기', fn: closeDialog }]
+    choices: [{ label: '🏘 마을 가꾸기', fn: villageDialog }, { label: '닫기', fn: closeDialog }]
   });
 }
 
@@ -6549,43 +7764,62 @@ function marketSell() {
   openDialog({ name: '장터 · 팔기', pages: ['가진 물건을 반값에 사 준다.'], choices });
 }
 
-/* ---------- 대장간 (처음부터 열려 있다) ---------- */
+/* ---------- 대장간 (제작 · 강화) ---------- */
 function forgeDialog() {
   AudioSys.sfx('ui');
   const choices = [
-    { label: '장비 만들기', cost: '재료', fn: () => craftDialog('대장장이 무쇠', '“쇳돌과 원석을 가져오면 만들어 주지.”', SMITH_RECIPES) },
-    { label: '무기 연마 (+ATK)', cost: '2광석 · 50G · ' + forge.atk + '/3', fn: () => sharpen('atk') },
-    { label: '방어구 연마 (+DEF)', cost: '2광석 · 50G · ' + forge.def + '/3', fn: () => sharpen('def') },
+    { label: '🔨 장비 만들기', cost: '재료', fn: () => craftDialog('대장장이 무쇠', '“목재와 쇳돌, 비늘을 가져오면 만들어 주지.”', CRAFT_RECIPES) },
+    { label: '✨ 장비 강화 (+1~+' + enhanceMax() + ')', cost: '광석 · 원석 · G', fn: enhanceMenu },
+    { label: '🗨 무쇠의 이야기', cost: storyProgress('smith') + '/3장', fn: () => storyDialog('smith') },
     { label: '나가기', fn: closeDialog }
   ];
   openDialog({
     name: '대장장이 무쇠',
-    pages: ['“불은 아직 뜨겁다. 무엇을 맡기겠나?”' + (flags.rescue_smith ? '\n“자네 덕에 다시 일할 수 있게 됐지.”' : '') + '\n(가진 골드 ' + won(gold) + ')'],
+    pages: [
+      '“불은 아직 뜨겁다. 무엇을 맡기겠나?”\n(가진 골드 ' + won(gold) + ' · 광석 ' + bagCount('ore') + ' · 원석 ' + bagCount('gem') + ')' +
+      (lands.forgefurnace ? '\n“새 용광로 덕에 쇠가 더 잘 물렁해지네.”' : '')
+    ],
     choices
   });
 }
-function sharpen(kind) {
-  const label = kind === 'atk' ? '무기' : '방어구';
-  const cur = forge[kind];
-  if (cur >= 3) { showToast(label + ' 연마는 더 할 수 없다 (최대 3)'); return; }
+
+function enhanceMenu() {
+  const rows = [];
+  for (const [slot, label] of EQUIP_SLOTS) {
+    const key = equip[slot];
+    if (!key || !ITEMS[key]) continue;
+    const p = plusOf(slot);
+    const max = enhanceMax();
+    if (p >= max) {
+      rows.push({ label: ITEMS[key].name + ' +' + p + ' (최대)', cost: label, disabled: true, fn: () => {} });
+      continue;
+    }
+    const c = enhanceCost(slot);
+    rows.push({
+      label: ITEMS[key].name + (p ? ' +' + p : '') + ' → +' + (p + 1),
+      cost: '광석' + c.ore + (c.gem ? ' · 원석' + c.gem : '') + ' · ' + won(c.gold),
+      disabled: !canEnhance(slot),
+      fn: () => {
+        if (enhanceItem(slot)) {
+          showToast(ITEMS[key].name + ' 강화 성공! +' + (p + 1), 2200);
+          updateHud();
+        }
+        enhanceMenu();
+      }
+    });
+  }
+  if (!rows.length) rows.push({ label: '장착한 장비가 없다 (가방에서 장착)', disabled: true, cost: '', fn: () => {} });
+  rows.push({ label: '← 대장간으로', fn: forgeDialog });
   openDialog({
-    name: '대장간 · 연마',
-    pages: [label + '를 두들겨 단단하게 만든다.\n재료: 철광석 2 · 50G\n현재 연마 +' + cur + ' → +' + (cur + 1)],
-    choices: [
-      { label: '연마한다', cost: '2광석 · 50G', disabled: bagCount('ore') < 2 || gold < 50, fn: () => {
-        if (bagCount('ore') < 2 || gold < 50) { showToast('재료나 골드가 모자라다'); return; }
-        takeItem('ore', 2);
-        gold -= 50;
-        forge[kind]++;
-        AudioSys.sfx('craft');
-        updateHud();
-        showToast(label + ' 연마 완료! ' + (kind === 'atk' ? 'ATK' : 'DEF') + ' +1', 2200);
-        scheduleSave();
-        forgeDialog();
-      } },
-      { label: '돌아가기', fn: forgeDialog }
-    ]
+    name: '대장간 · 강화',
+    pages: ['장비를 두드려 더 강하게 만든다. (장착 중인 장비만 강화할 수 있다)\n광석 ' + bagCount('ore') + ' · 원석 ' + bagCount('gem') + ' · 골드 ' + won(gold)],
+    choices: rows
   });
+}
+
+function sharpen(kind) {
+  forge[kind] = Math.min(6, (forge[kind] || 0) + 1);
+  return true;
 }
 
 /* ---------- 수련장 (처음부터 열려 있다) ---------- */
@@ -6647,15 +7881,39 @@ function questReward(q) {
   return parts.join(' · ');
 }
 function questBoard() {
-  const list = QUESTS;
-  const choices = list.map(q => {
+  rollDailyQuests();
+  const choices = [];
+  /* 오늘의 의뢰 */
+  dailyQuest.list.forEach(q => {
+    const done = !!dailyQuest.done[q.id];
+    const ready = dailyReady(q);
+    const prog = dailyProgress(q);
+    if (done) {
+      choices.push({ label: '✔ ' + q.title, cost: '완료', disabled: true, fn: () => {} });
+      return;
+    }
+    choices.push({
+      label: (ready ? '📜 ' : '⏳ ') + q.title,
+      cost: ready ? '보고하기' : prog + '/' + q.count,
+      fn: () => {
+        if (!dailyReport(q)) { showToast('아직 준비가 안 됐다'); return; }
+        openDialog({
+          name: '게시판',
+          pages: ['의뢰를 완료했습니다!\n' + won(q.gold) + ' · EXP +' + q.exp + '을 받았습니다.'],
+          choices: [{ label: '다른 의뢰 보기', fn: questBoard }, { label: '닫기', fn: closeDialog }]
+        });
+      }
+    });
+  });
+  /* 마을의 큰일 */
+  QUESTS.forEach(q => {
     const done = !!quests.done[q.id];
     const active = !!quests.active[q.id];
     const ready = active && questReady(q);
-    if (done) return { label: '✔ ' + q.title, cost: '완료', disabled: true, fn: () => {} };
+    if (done) { choices.push({ label: '✔ ' + q.title, cost: '완료', disabled: true, fn: () => {} }); return; }
     if (ready) {
-      return {
-        label: '📜 ' + q.title + ' — 보고하기', cost: '보상 받기',
+      choices.push({
+        label: '📜 ' + q.title + ' — 보고하기', cost: '보상',
         fn: () => {
           const parts = questReward(q);
           quests.done[q.id] = true;
@@ -6664,19 +7922,21 @@ function questBoard() {
           AudioSys.sfx('bless');
           openDialog({
             name: '게시판',
-            pages: ['의뢰를 완료했습니다!\n' + (parts || '보상') + josa(parts || '보상', '을', '를') + ' 받았습니다.'],
+            pages: ['의뢰를 완료했습니다!\n' + (parts || '보상') + '을 받았습니다.'],
             choices: [{ label: '다른 의뢰 보기', fn: questBoard }, { label: '닫기', fn: closeDialog }]
           });
         }
-      };
+      });
+      return;
     }
     if (active) {
-      return {
+      choices.push({
         label: '⏳ ' + q.title, cost: questProgressText(q),
         fn: () => openDialog({ name: '게시판', pages: [q.desc + '\n진행: ' + questProgressText(q)], choices: [{ label: '돌아가기', fn: questBoard }] })
-      };
+      });
+      return;
     }
-    return {
+    choices.push({
       label: '＋ ' + q.title, cost: '수락',
       fn: () => {
         quests.active[q.id] = true;
@@ -6688,46 +7948,146 @@ function questBoard() {
           choices: [{ label: '다른 의뢰 보기', fn: questBoard }, { label: '닫기', fn: closeDialog }]
         });
       }
-    };
+    });
   });
-  const doneN = list.filter(q => quests.done[q.id]).length;
+  const doneN = dailyQuest.list.filter(q => dailyQuest.done[q.id]).length;
   choices.push({ label: '닫기', fn: () => { AudioSys.sfx('ui'); closeDialog(); } });
   openDialog({
-    name: '게시판',
-    pages: ['새벽골 게시판입니다. 의뢰 ' + list.length + '건 중 ' + doneN + '건을 마쳤습니다.'],
+    name: '게시판 · 오늘의 의뢰',
+    pages: [
+      clock.day + '일째 아침에 새로 붙은 의뢰입니다. (매일 바뀝니다)\n오늘 ' + doneN + '/' + dailyQuest.list.length + '건 완료',
+      '모으기 의뢰는 물건을 건네야 하고, 퇴치 의뢰는 정령을 물리치면 쌓입니다.\n아래쪽은 마을의 큰일입니다.'
+    ],
     choices
   });
 }
 
 /* ---------- 대화 ---------- */
+function storyDialog(npcId) {
+  const s = STORY_QUESTS[npcId];
+  if (!s) return;
+  const i = storyProgress(npcId);
+  const ch = storyNext(npcId);
+  if (!ch) {
+    openDialog({
+      name: s.npcName + ' · ' + s.title,
+      pages: ['「' + s.title + '」 이야기를 모두 마쳤다.\\n' + s.npcName + '은(는) 이제 새벽골의 든든한 이웃이다.'],
+      choices: [{ label: '닫기', fn: closeDialog }]
+    });
+    return;
+  }
+  const needTxt = costLabel(ch.need) + (ch.needGold ? ' · ' + won(ch.needGold) : '');
+  const choices = [];
+  if (storyReady(npcId)) {
+    choices.push({ label: '재료를 건넨다 (' + (i + 1) + '장 / 3장)', cost: needTxt, fn: () => storyGive(npcId) });
+  } else {
+    choices.push({ label: '아직 준비가 안 됐다', cost: needTxt, disabled: true, fn: () => {} });
+  }
+  choices.push({ label: '나중에', fn: closeDialog });
+  openDialog({
+    name: s.npcName + ' · ' + s.title,
+    pages: ch.pages,
+    choices
+  });
+}
+
+function villageDialog() {
+  const lv = village.lv;
+  const max = lv >= VILLAGE_STEPS.length;
+  const c = villageCost();
+  const choices = [];
+  if (!max) {
+    choices.push({
+      label: '🏘 마을 가꾸기 (' + (lv + 1) + '단계)',
+      cost: costLabel({ wood: c.wood, ...(c.ore ? { ore: c.ore } : {}), ...(c.hardwood ? { hardwood: c.hardwood } : {}), ...(c.gem ? { gem: c.gem } : {}) }) + ' · ' + won(c.gold),
+      disabled: !canVillage(),
+      fn: () => {
+        if (villageUpgrade()) showToast('🏘 마을이 ' + TIER_NAMES[village.lv] + '로 자랐다!', 2600);
+        villageDialog();
+      }
+    });
+  } else {
+    choices.push({ label: '마을은 이미 최고 단계다', disabled: true, fn: () => {} });
+  }
+  choices.push({ label: '닫기', fn: closeDialog });
+  openDialog({
+    name: '마을 가꾸기',
+    pages: [
+      '목재와 돌, 골드를 들여 새벽골을 넓힌다.\\n지금: ' + TIER_NAMES[lv] + ' (' + lv + '/' + VILLAGE_STEPS.length + '단계)',
+      '가진 것: 목재 ' + bagCount('wood') + ' · 광석 ' + bagCount('ore') + ' · 통나무 ' + bagCount('hardwood') + ' · 원석 ' + bagCount('gem') + ' · ' + won(gold)
+    ],
+    choices
+  });
+}
+
 function talkTo(npc) {
   AudioSys.sfx('ui');
   const role = npc.role;
   if (role === 'chief') {
-    const tier = townTier();
     openDialog({
       name: npc.name,
       pages: [
-        '“돌아왔구나. 장터도, 대장간도, 수련장도, 은행도 다 열려 있어. 여관에서 일거리도 구할 수 있지.”',
-        '“남문 밖 게이트가 ' + GATE_CYCLE + '일마다 열린다. ' + gateLabel() + '. 수호자를 물리치면 마을이 하루 더 편안해지지.”',
-        '“게이트에서 사람을 데려오면 마을이 조금씩 커진다. 여관에서 동료도 구할 수 있어.”',
-        TIER_NAMES[tier] + ' — 지금은 ' + returned + '명이 이 마을에 살고 있어.'
+        '“돌아왔구나. 장터도, 대장간도, 수련장도, 은행도 다 열려 있어. 여관엔 일거리도 있고.”',
+        '“남문으로 나가 동쪽으로 걸으면 은빛 강과 물빛 호수가 있고, 북동쪽 고대 유적에 새벽 게이트가 서 있지. ' + gateLabel() + '.”',
+        '“서쪽 수풀숲에선 도끼로 나무를 베고, 바위 지대에선 곡괭이로 광석을 캐게. 강과 호수에선 낚시도 하지.”',
+        TIER_NAMES[townTier()] + ' — 이제 새벽골은 ' + (village.lv ? '조금씩 자라고 있다' : '아직 작다') + '.'
       ],
-      choices: [{ label: '알겠어요', fn: closeDialog }]
+      choices: [
+        { label: '🏘 마을 가꾸기', cost: TIER_NAMES[village.lv] + ' · ' + village.lv + '/4', fn: villageDialog },
+        { label: '알겠어요', fn: closeDialog }
+      ]
     });
     return;
   }
   if (role === 'merchant') { marketDialog(); return; }
   if (role === 'banker') { bankDialog(); return; }
   if (role === 'innkeeper') { tavernDialog(); return; }
+  if (role === 'smith') { forgeDialog(); return; }
+  if (role === 'mage') { hallDialog(); return; }
+  if (role === 'herbalist') {
+    openDialog({
+      name: npc.name,
+      pages: ['“미궁 약초는 아주 귀해요. 여기서 물약을 만들지요.”\n(가진 골드 ' + won(gold) + ')'],
+      choices: [
+        { label: '약초 · 물약 사기', fn: () => shopDialog(npc.name, '약초와 물약입니다.', MARKET_STOCK.herbs) },
+        { label: '📖 이슬의 이야기', cost: storyProgress('herbalist') + '/3장', fn: () => storyDialog('herbalist') },
+        { label: '나가기', fn: closeDialog }
+      ]
+    });
+    return;
+  }
+  if (role === 'cook') {
+    openDialog({
+      name: npc.name,
+      pages: ['“배고픈 모험가는 못 봐줘요. 따뜻한 걸 드세요.”\n(가진 골드 ' + won(gold) + ')'],
+      choices: [
+        { label: '요리 사기', fn: () => shopDialog(npc.name, '따뜻한 요리입니다.', MARKET_STOCK.cooked) },
+        { label: '📖 요리 이야기', cost: '여관 만월', fn: () => storyDialog('innkeeper') },
+        { label: '나가기', fn: closeDialog }
+      ]
+    });
+    return;
+  }
+  if (role === 'carpenter') {
+    openDialog({
+      name: npc.name,
+      pages: ['“나무를 베려면 도끼가 필요해. 대장간에서 만들어 주지.”\n“목재는 마을을 가꾸는 데도 두루 쓰여.”'],
+      choices: [
+        { label: '📖 팽이의 이야기', cost: storyProgress('carpenter') + '/3장', fn: () => storyDialog('carpenter') },
+        { label: '🏘 마을 가꾸기', cost: TIER_NAMES[village.lv], fn: villageDialog },
+        { label: '나가기', fn: closeDialog }
+      ]
+    });
+    return;
+  }
   if (role === 'kid') {
     openDialog({
       name: npc.name,
       pages: [
-        '“남문으로 나가면 대륙 보드가 있어! 주사위를 굴리고, 나온 수만큼 직접 걸어가는 거야.”',
-        '“마을 곁에 푸른 게이트가 서 있어. 3일마다 열리고, 열리면 수호자가 마을을 노린대!”',
-        '“게이트 안은 주사위 길이야. 칸마다 몬스터·보물·쉼터가 있고, 끝에 수호자가 있어.”',
-        '“수호자를 물리치면 갇혀 있던 사람을 구할 수 있어. 여관에서 동료로 맞이할 수도 있대!”'
+        '“남문으로 나가면 길이 그대로 이어져! 숲·바위 지대·강·호수가 모두 이어진 한 판이야.”',
+        '“북동쪽 고대 유적에는 무너진 기둥이랑 커다란 푸른 게이트가 있어. 3일마다 크게 열린대!”',
+        '“서쪽 숲의 나무는 도끼로 베고, 물가에서는 낚싯대를 드리우면 돼.”',
+        '“게시판은 매일 아침 새 의뢰로 바뀌어. 아저씨도 하나 해 봐!”'
       ],
       choices: [{ label: '고마워', fn: closeDialog }]
     });
@@ -6737,13 +8097,13 @@ function talkTo(npc) {
     openDialog({
       name: npc.name,
       pages: [
-        '“게이트는 ' + GATE_CYCLE + '일마다 스스로 열립니다. 지금은 ' + gateLabel() + '.”',
-        '“열린 게이트에 들어가면 주사위 길이 펼쳐집니다. 칸마다 몬스터·보물·쉼터가 있고, 갈림길에서는 지름길을 고를 수 있지요.”',
-        '“끝의 수호자 「' + gateBossName() + '」' + josa(gateBossName(), '을', '를') + ' 물리치면 게이트가 조용해지고, 갇혀 있던 사람을 구할 수 있습니다.”',
-        gateOpenToday() ? '“지금이 바로 그때입니다. 남문 밖 대륙 보드에서 게이트로 가 보세요.”' : '“게이트는 남문 밖 대륙 보드에 서 있습니다. 안내 석비에서 개방 시각을 확인하세요.”'
+        '“여긴 고대 유적의 공터. 마을 입구와는 한참 떨어져 있지.”',
+        '“저 푸른 게이트는 ' + GATE_CYCLE + '일마다 크게 열린다. 지금은 ' + gateLabel() + '.”',
+        '“게이트 안은 주사위 길. 끝의 수호자 「' + gateBossName() + '」을 물리치면 이 유적이 조용해진다.”',
+        gateOpenToday() ? '“지금이 바로 그때다. 들어가 보게.”' : '“아직 잠들어 있다. 날을 기다리게.”'
       ],
       choices: gateOpenToday()
-        ? [{ label: '게이트로 간다', cost: '남문 밖', fn: () => { closeDialog(); gateDialog(true); } }, { label: '알겠다', fn: closeDialog }]
+        ? [{ label: '게이트로 간다', cost: '유적 공터', fn: () => { closeDialog(); gateDialog(true); } }, { label: '알겠다', fn: closeDialog }]
         : [{ label: '알겠다', fn: closeDialog }]
     });
     return;
@@ -6760,45 +8120,69 @@ function talkTo(npc) {
     });
     return;
   }
-  if (role === 'herbalist') {
-    openDialog({
-      name: npc.name,
-      pages: ['“미궁 약초는 아주 귀해요. 여기서 물약을 만들지요.”\n(가진 골드 ' + won(gold) + ')'],
-      choices: [
-        { label: '약초 · 물약 사기', fn: () => shopDialog(npc.name, '약초와 물약입니다.', MARKET_STOCK.herbs) },
-        { label: '이야기 듣기', fn: () => openDialog({ name: npc.name, pages: ['“미궁마다 조난자가 있어요. 깊은 층일수록 많고요. 부디 모두 데려와 주세요.”'], choices: [{ label: '알겠어요', fn: closeDialog }] }) },
-        { label: '나가기', fn: closeDialog }
-      ]
-    });
-    return;
-  }
-  if (role === 'cook') {
-    openDialog({
-      name: npc.name,
-      pages: ['“배고픈 모험가는 못 봐줘요. 따뜻한 걸 드세요.”\n(가진 골드 ' + won(gold) + ')'],
-      choices: [
-        { label: '요리 사기', fn: () => shopDialog(npc.name, '따뜻한 요리입니다.', MARKET_STOCK.cooked) },
-        { label: '나가기', fn: closeDialog }
-      ]
-    });
-    return;
-  }
-  if (role === 'smith') { forgeDialog(); return; }
-  if (role === 'mage') { hallDialog(); return; }
-  /* 구출된 마을 사람 */
+  /* 구출된 마을 사람 (v1.0에서는 없음) · 기타 */
   const lines = [
-    '“덕분에 살았어요. 새벽골은 참 조용하고 좋네요.”',
-    '“미궁 깊은 곳엔 아직 못 나온 사람이 있을 거예요.”',
+    '“좋은 하루야. 마을 밖 길이 참 잘 닦였지.”',
+    '“들판에서 정령을 만나면 조심하게. 멀리 갈수록 강해진다네.”',
     '“여관에서 동료를 구하면 혼자보다 훨씬 든든하대요.”',
     '“오늘은 장터에 좋은 물건이 들어왔대요.”'
   ];
   openDialog({ name: npc.name, pages: [lines[Math.floor(Math.random() * lines.length)]], choices: [{ label: '그렇구나', fn: closeDialog }] });
 }
 
-/* ---------- 보관함 (reuse_bag.js의 목록 UI 사용) ---------- */
+function archiveDialog() {
+  const mon = Object.keys(codex.monsters).length;
+  const cleared = DUNGEON_ORDER.filter(id => flags['clear_' + id]).length;
+  const doneStories = Object.keys(STORY_QUESTS).filter(id => storyProgress(id) >= 3).length;
+  const landN = Object.keys(lands).length;
+  const storyLines = STORY_ORDER.map(id => {
+    const s = STORY_QUESTS[id];
+    const p = storyProgress(id);
+    return (p >= 3 ? '✔ ' : p > 0 ? '… ' : '· ') + s.title + ' (' + p + '/3)';
+  });
+  openDialog({
+    name: '서고 · 모험의 기록',
+    pages: [
+      '오두막 서고. 여행의 기록이 책으로 꽂혀 있다.\n' +
+      '만난 정령 ' + mon + '종 · 정화한 던전 ' + cleared + '/4 · 마을 이야기 ' + doneStories + '/6 · 랜드마크 ' + landN + '/' + Object.keys(LANDMARKS).length,
+      '이야기:\n' + storyLines.join('\n'),
+      '기록: 전투 ' + stats.wins + '승 · 상자 ' + (stats.chests || 0) + ' · 채집 ' + (stats.gathered || 0) + ' · 벌목 ' + (stats.woodcut || 0) +
+      ' · 낚시 ' + (stats.fish || 0) + ' · 의뢰 ' + stats.quests + '\n마을: ' + TIER_NAMES[village.lv] + ' · 창고 ' + storageMax + '칸'
+    ],
+    choices: [{ label: '닫기', fn: closeDialog }]
+  });
+}
+
+/* ---------- 창고 · 서고 ---------- */
 function openStorage() {
   if (mode === 'battle' || mode === 'dialog' || mode === 'confirm') return;
-  openBagUI('storage');
+  const cost = storageUpgradeCost();
+  const nextMax = cost ? STORAGE_STEPS[STORAGE_STEPS.indexOf(storageMax) + 1] : storageMax;
+  const choices = [
+    { label: '📦 보관함 열기', cost: storage.length + ' / ' + storageMax + '칸', fn: () => { closeDialog(); setTimeout(() => openBagUI('storage'), 30); } }
+  ];
+  if (cost) {
+    choices.push({
+      label: '🔨 창고 늘리기 (' + storageMax + ' → ' + nextMax + '칸)',
+      cost: '목재' + cost.wood + (cost.hardwood ? ' · 통나무' + cost.hardwood : '') + ' · ' + won(cost.gold),
+      disabled: !canStorageUpgrade(),
+      fn: () => {
+        if (storageUpgrade()) showToast('창고를 ' + storageMax + '칸으로 늘렸다!', 2400);
+        openStorage();
+      }
+    });
+  } else {
+    choices.push({ label: '창고는 최대 크기다 (' + storageMax + '칸)', disabled: true, fn: () => {} });
+  }
+  choices.push({ label: '닫기', fn: closeDialog });
+  openDialog({
+    name: '오두막 창고',
+    pages: [
+      '오래된 나무 궤짝과 서고가 나란히 놓여 있다.\n보관함 ' + storage.length + ' / ' + storageMax + '칸',
+      '목재를 들여 창고를 늘릴 수 있다.\n(가진 목재 ' + bagCount('wood') + ' · 통나무 ' + bagCount('hardwood') + ' · ' + won(gold) + ')'
+    ],
+    choices
+  });
 }
 
 /* ---------- 하단 안내 ---------- */
@@ -6966,13 +8350,22 @@ function renderMenuBody() {
       row((flags['clear_' + id] ? '✔ ' : '· ') + dg.name, flags['clear_' + id] ? '정화 완료' : '수호자 미정화');
     });
     row('🌌 새벽 게이트', gateClearedToday() ? '오늘 방어 완료' : (gateOpenToday() ? '열림 · 수호자 ' + gateBossName() : gateNextIn() + '일 뒤 개방'));
-    add('구출한 사람 (' + returned + ')');
-    if (!rescued.length) note('아직 구출한 사람이 없다. 게이트 수호자를 물리치면 만날 수 있다.');
-    rescued.forEach(id => {
-      const def = RESCUE_DEFS[id];
-      const vill = VILLAGERS.find(v => v.id === id);
-      row('🧍 ' + (def ? def.name : (vill ? vill.name : id)), def ? def.unlock : '새벽골 주민');
+    add('마을 사람들의 이야기');
+    STORY_ORDER.forEach(id => {
+      const s = STORY_QUESTS[id];
+      const p = storyProgress(id);
+      row((p >= 3 ? '✔ ' : p > 0 ? '… ' : '· ') + s.npcName, s.title + ' · ' + p + '/3장' + (p < 3 && storyReady(id) ? ' · 준비됨' : ''));
     });
+    add('랜드마크');
+    const lmIds = Object.keys(LANDMARKS);
+    if (!lmIds.some(id => lands[id])) note('아직 세운 랜드마크가 없다. NPC 이야기를 마치면 세계가 바뀐다.');
+    lmIds.forEach(id => {
+      if (!lands[id]) return;
+      row('🏛 ' + LANDMARKS[id].name, LANDMARKS[id].desc);
+    });
+    add('마을 가꾸기');
+    row('단계', TIER_NAMES[village.lv] + ' (' + village.lv + '/4)');
+    row('창고', storageMax + '칸');
     add('만난 사물 몬스터');
     const names = Object.keys(codex.monsters);
     if (!names.length) note('아직 기록이 없다.');
@@ -7241,10 +8634,11 @@ function makeCompanion(id, vill) {
   return null;
 }
 function partyLook(c) { return c.look || LOOK[c.lookKey] || LOOK.villager; }
-function partyFull() { return party.length >= PARTY_MAX; }
+function partyMax() { return PARTY_MAX + (bonuses.partyMax || 0); }
+function partyFull() { return party.length >= partyMax(); }
 function partyHas(id) { return party.some(c => c.id === id); }
 function recruitCompanion(id, vill) {
-  if (partyFull()) { showToast('동료는 ' + PARTY_MAX + '명까지 데리고 갈 수 있다'); return false; }
+  if (partyFull()) { showToast('동료는 ' + partyMax() + '명까지 데리고 갈 수 있다'); return false; }
   if (partyHas(id)) { showToast('이미 함께하고 있다'); return false; }
   const c = makeCompanion(id, vill);
   if (!c) return false;
@@ -7306,7 +8700,7 @@ function partyRecruitDialog() {
   rows.push({ label: '← 여관으로', fn: tavernMain });
   openDialog({
     name: '여관 · 동료',
-    pages: ['함께 길을 나설 동료를 고른다. (최대 ' + PARTY_MAX + '명 · ' + party.length + '/' + PARTY_MAX + ')'],
+    pages: ['함께 길을 나설 동료를 고른다. (최대 ' + partyMax() + '명 · ' + party.length + '/' + partyMax() + ')'],
     choices: rows
   });
 }
@@ -7406,6 +8800,9 @@ function renderBag() {
   renderInv();
   if (storageMode) renderStorePane();
   $('bagCount').textContent = inv.length + ' / ' + BAG_SLOTS + '칸';
+  const t0 = totals();
+  if ($('bagStats')) $('bagStats').textContent = 'ATK ' + t0.atk + ' · DEF ' + t0.def + ' · SPD ' + t0.spd +
+    ' · HP ' + Math.ceil(partner.hp) + '/' + t0.maxHp;
   const key = bagTab === 'inv' ? slotKeyAt(bagUI.pane, curIndex()) : null;
   $('bagUse').disabled = !key;
   $('bagEquip').disabled = !key || !ITEMS[key].equip;
@@ -7465,7 +8862,7 @@ function renderStorePane() {
   const head = $('storeHead');
   const grid = $('storeList');
   if (!grid) return;
-  head.textContent = '보관함 ' + storage.length + ' / ' + STORAGE_MAX + '칸';
+  head.textContent = '보관함 ' + storage.length + ' / ' + storageMax + '칸';
   grid.innerHTML = '';
   for (let i = 0; i < Math.max(12, storage.length); i++) {
     const s = storage[i];
@@ -7499,16 +8896,17 @@ function renderEq() {
   box.innerHTML = '';
   for (const [slot, label] of EQUIP_SLOTS) {
     const key = equip[slot];
+    const p = plusOf(slot);
     const b = document.createElement('button');
     b.className = 'eqslot' + (key ? ' filled' : '');
     b.innerHTML = '<span class="t">' + label + '</span>' +
-      (key ? '<span>' + ITEMS[key].short + '</span>' : '<span>—</span>');
+      (key ? '<span>' + ITEMS[key].short + (p ? ' +' + p : '') + '</span>' : '<span>—</span>');
     b.addEventListener('click', () => unequipSlot(slot));
     box.appendChild(b);
   }
   const worn = EQUIP_SLOTS.filter(([s]) => equip[s]).length;
   const t = totals();
-  $('eqStats').textContent = 'ATK ' + t.atk + ' · DEF ' + t.def + ' · SPD ' + t.spd + ' · 장착 ' + worn + '/8';
+  $('eqStats').textContent = 'ATK ' + t.atk + ' · DEF ' + t.def + ' · SPD ' + t.spd + ' · 장착 ' + worn + '/' + EQUIP_SLOTS.length;
   $('eqInfo').textContent = bagMsg || '장비 칸을 누르면 해제합니다.';
 }
 
@@ -7640,7 +9038,7 @@ function bagStoreMove() {
     const s = inv[bagUI.i];
     if (!s) { bagMsg = '빈 칸이다.'; renderBag(); return; }
     const dst = storage.find(x => x.key === s.key);
-    if (!dst && storage.length >= STORAGE_MAX) { showToast('보관함이 가득 찼다'); return; }
+    if (!dst && storage.length >= storageMax) { showToast('보관함이 가득 찼다'); return; }
     if (dst) dst.n = Math.min(99, dst.n + s.n); else storage.push({ key: s.key, n: s.n });
     inv.splice(bagUI.i, 1);
     AudioSys.sfx('craft');
@@ -7841,6 +9239,8 @@ function renderBattleMenu() {
     });
     list.appendChild(b);
   });
+  const selBtn = list.querySelector('.sel');
+  if (selBtn && selBtn.scrollIntoView) selBtn.scrollIntoView({ block: 'nearest' });
 }
 
 function doRootAct(act) {
@@ -8183,8 +9583,17 @@ async function battleVictory() {
   stats.wins++;
   if (SHAPES[e.shape]) codex.shapes[e.shape] = (codex.shapes[e.shape] || 0) + 1;
   const drops = [];
-  if (Math.random() < 0.72 && ITEMS[e.mat]) { giveItem(e.mat); drops.push(ITEMS[e.mat].short); }
-  if (Math.random() < 0.22) { giveItem('potion'); drops.push('회복약'); }
+  const pool = (e.drops && e.drops.length) ? e.drops : [[e.mat, 0.7], ['potion', 0.2]];
+  pool.forEach(([key, ch]) => {
+    if (!ITEMS[key]) return;
+    if (Math.random() < ch) { giveItem(key); drops.push(ITEMS[key].short); }
+  });
+  if (!drops.length) {
+    const key = ITEMS[e.mat] ? e.mat : 'potion';
+    giveItem(key);
+    drops.push(ITEMS[key].short);
+  }
+  trackDailyKill(e);
   /* 동료 회복 (쓰러진 동료는 30%로 일어난다) */
   party.forEach(c => {
     if (c.hp <= 0) c.hp = Math.max(1, Math.round(c.maxHp * 0.3));
@@ -8604,6 +10013,11 @@ function drawMapView(t) {
       }
     }
   }
+  /* 유적 테두리 */
+  g.strokeStyle = 'rgba(160,200,255,0.5)';
+  g.lineWidth = 1;
+  g.strokeRect(RUIN_AREA.x0 * SC + 0.5, RUIN_AREA.y0 * SC + 0.5,
+    (RUIN_AREA.x1 - RUIN_AREA.x0 + 1) * SC - 1, (RUIN_AREA.y1 - RUIN_AREA.y0 + 1) * SC - 1);
   /* 마을 테두리 */
   g.strokeStyle = 'rgba(255,232,176,0.55)';
   g.lineWidth = 1;
@@ -8626,6 +10040,15 @@ function drawMapView(t) {
     } else if (o.t === 'herbpatch' && !o.gone) {
       g.fillStyle = '#a8e07a';
       g.fillRect(o.x * SC + 1, o.y * SC + 1, 3, 3);
+    } else if (o.t === 'woodtree' && !o.gone) {
+      g.fillStyle = '#c99a5a';
+      g.fillRect(o.x * SC + 1, o.y * SC + 1, 3, 3);
+    } else if (o.t === 'fishspot' && !o.gone) {
+      g.fillStyle = '#9fd8ff';
+      g.fillRect(o.x * SC + 1, o.y * SC + 1, 3, 3);
+    } else if (o.t === 'statue' || o.t === 'greenhouse' || o.t === 'annex' || o.t === 'furnace') {
+      g.fillStyle = '#ffe08a';
+      g.fillRect(o.x * SC + 1, o.y * SC + 1, 3, 3);
     } else if (o.t === 'dungeonmouth') {
       g.fillStyle = '#2a1c30';
       g.fillRect(o.x * SC, o.y * SC, SC * 2, SC * 2);
@@ -8643,7 +10066,11 @@ function drawMapView(t) {
   g.font = 'bold 9px "Noto Sans KR", sans-serif';
   g.textAlign = 'center';
   g.fillStyle = 'rgba(20,16,24,0.6)';
-  const labels = [['새벽골', 32 * SC, 8 * SC], ['숲', 11 * SC, 18 * SC], ['바위 지대', 14 * SC, 38 * SC], ['강', 51 * SC, 8 * SC]];
+  const labels = [
+    ['새벽골', 32 * SC, 8 * SC], ['수풀숲', 11 * SC, 18 * SC], ['바위 지대', 14 * SC, 50 * SC],
+    ['은빛 강', 61 * SC, 12 * SC], ['물빛 호수', 70 * SC, 46 * SC], ['고대 유적 · 게이트', 75 * SC, 4 * SC],
+    ['새벽 들판', 40 * SC, 28 * SC]
+  ];
   labels.forEach(([txt, lx, ly]) => {
     const w = g.measureText(txt).width + 6;
     g.fillStyle = 'rgba(20,16,24,0.55)';
@@ -8675,8 +10102,8 @@ function drawMapView(t) {
 /* =========================================================
    v0.7 저장 · 입력 · 루프 · 시작
    ========================================================= */
-const SAVE_KEY = 'pixelTale.save.v9';
-const OLD_KEYS = ['pixelTale.save.v8', 'pixelTale.save.v7', 'pixelTale.save.v6', 'pixelTale.save.v5', 'pixelTale.save.v4'];
+const SAVE_KEY = 'pixelTale.save.v10';
+const OLD_KEYS = ['pixelTale.save.v9', 'pixelTale.save.v8', 'pixelTale.save.v7', 'pixelTale.save.v6', 'pixelTale.save.v5', 'pixelTale.save.v4'];
 let saveReady = false;
 let saveTimer = null;
 
@@ -8695,7 +10122,7 @@ function saveGame() {
     const spos = isDungeon ? surfacePos
       : { map: safeMap, tx: player.tx, ty: player.ty, dir: player.dir };
     localStorage.setItem(SAVE_KEY, JSON.stringify({
-      v: 9, map: safeMap,
+      v: 10, map: safeMap,
       tx: spos.tx, ty: spos.ty, dir: spos.dir,
       gold, bank: bank.gold, day: clock.day, phase: clock.phase, tick: clock.tick, hunger,
       lv: partner.lv, hp: partner.hp, maxHp: partner.maxHp,
@@ -8704,6 +10131,12 @@ function saveGame() {
       exp: partner.exp, expNext: partner.expNext,
       inv: inv.map(s => ({ key: s.key, n: s.n })),
       equip: { ...equip },
+      itemPlus: { ...itemPlus },
+      storageMax,
+      village: { lv: village.lv },
+      lands: { ...lands },
+      story: { ...story },
+      daily: { day: dailyQuest.day, done: { ...dailyQuest.done }, kills: { ...(dailyQuest.kills || {}) } },
       storage: storage.map(s => ({ key: s.key, n: s.n })),
       forge: { ...forge },
       skills: { ...learnedSkills },
@@ -8759,10 +10192,25 @@ function applySave(d, legacy) {
       if (!s || !ITEMS[s.key]) return;
       const have = storage.find(x => x.key === s.key);
       if (have) have.n = Math.min(99, have.n + (s.n || 1));
-      else if (storage.length < STORAGE_MAX) storage.push({ key: s.key, n: s.n || 1 });
+      else if (storage.length < storageMax) storage.push({ key: s.key, n: s.n || 1 });
     });
   }
-  if (d.forge) { forge.atk = clamp(d.forge.atk || 0, 0, 3); forge.def = clamp(d.forge.def || 0, 0, 3); }
+  if (d.forge) { forge.atk = clamp(d.forge.atk || 0, 0, 6); forge.def = clamp(d.forge.def || 0, 0, 6); }
+  if (d.itemPlus && typeof d.itemPlus === 'object') {
+    for (const k of Object.keys(d.itemPlus)) {
+      if (ITEMS[k]) itemPlus[k] = clamp(d.itemPlus[k] | 0, 0, 6);
+    }
+  }
+  if (d.storageMax) storageMax = STORAGE_STEPS.includes(d.storageMax) ? d.storageMax : STORAGE_STEPS[0];
+  if (d.village) village.lv = clamp(d.village.lv || 0, 0, VILLAGE_STEPS.length);
+  if (d.lands) Object.assign(lands, d.lands);
+  if (d.story) Object.assign(story, d.story);
+  if (d.daily) {
+    dailyQuest.day = d.daily.day || 0;
+    dailyQuest.done = d.daily.done || {};
+    dailyQuest.kills = d.daily.kills || {};
+  }
+  bonuses.partyMax = 0; bonuses.forgeAtk = 0; bonuses.blessHp = 0;
   if (d.skills) Object.assign(learnedSkills, d.skills);
   if (d.magic) Object.assign(learnedMagic, d.magic);
   if (d.flags) Object.assign(flags, d.flags);
@@ -8814,7 +10262,7 @@ function loadGame() {
     const m = MAPS[map];
     let tx = clamp(d.tx || m.spawn.tx, 0, m.w - 1);
     let ty = clamp(d.ty || m.spawn.ty, 0, m.h - 1);
-    if (legacy || (d.v || 0) < 9) { tx = m.spawn.tx; ty = m.spawn.ty; }
+    if (legacy || (d.v || 0) < 10) { tx = m.spawn.tx; ty = m.spawn.ty; }
     if (SOLID.includes(m.g[ty][tx])) { tx = m.spawn.tx; ty = m.spawn.ty; }
     const out = { map, tx, ty, dir: d.dir || 'up', migrated: legacy };
     return out;
@@ -9211,6 +10659,9 @@ window.__PT = {
       night: { fatigued: night.fatigued },
       flags: { ...flags }, stats: { ...stats }, quests: { active: { ...quests.active }, done: { ...quests.done } },
       rescued: rescued.slice(), returned, tier: townTier(), tierName: TIER_NAMES[townTier()],
+      village: { lv: village.lv }, lands: { ...lands }, story: { ...story },
+      itemPlus: { ...itemPlus }, storageMax, bonuses: { ...bonuses },
+      daily: { day: dailyQuest.day, list: dailyQuest.list.map(q => ({ id: q.id, title: q.title, count: q.count, prog: dailyProgress(q), done: !!dailyQuest.done[q.id] })) },
       skills: { ...learnedSkills }, magic: { ...learnedMagic },
       tools: { pick: hasTool('tool_pick'), rod: hasTool('tool_rod') },
       party: party.map(c => ({ uid: c.uid, id: c.id, name: c.name, hp: c.hp, maxHp: c.maxHp, atk: c.atk, def: c.def, role: c.role })),
@@ -9245,6 +10696,41 @@ window.__PT = {
     };
   },
   setMap, giveItem, openBag, closeBag, openMenu, closeMenu,
+  storyState: (id) => ({ p: storyProgress(id), ready: storyReady(id), next: !!storyNext(id) }),
+  storyGive: (id) => storyGive(id),
+  enhance: (slot) => enhanceItem(slot),
+  plusOf: (slot) => plusOf(slot),
+  craft: (give) => { const r = CRAFT_RECIPES.find(x => x.give === give); return r ? craftItem(r) : false; },
+  recipes: () => CRAFT_RECIPES.map(r => r.give),
+  landmark: (id) => openLandmark(id),
+  landmarkState: () => ({ ...lands }),
+  villageUp: () => villageUpgrade(),
+  villageState: () => ({ lv: village.lv, can: canVillage(), cost: villageCost() }),
+  storageUp: () => storageUpgrade(),
+  storageState: () => ({ max: storageMax, n: storage.length, can: canStorageUpgrade() }),
+  dailyList: () => dailyQuest.list.map(q => ({ id: q.id, title: q.title, count: q.count, prog: dailyProgress(q), done: !!dailyQuest.done[q.id] })),
+  dailyReport: (id) => { const q = dailyQuest.list.find(x => x.id === id); return q ? dailyReport(q) : false; },
+  rollDaily: (force) => { const l = rollDailyQuests(force); return l.map(q => ({ id: q.id, title: q.title, count: q.count })); },
+  woodNodes: () => (MAPS.town.objects || []).filter(o => o.t === 'woodtree').map(o => ({ x: o.x, y: o.y, gone: !!o.gone })),
+  nodeAt: (x, y) => {
+    const o = (MAPS.town.objects || []).find(o2 => o2.x === x && o2.y === y &&
+      ['herbpatch', 'orerock', 'fishspot', 'woodtree', 'greenhouseherb'].indexOf(o2.t) >= 0);
+    if (!o) return null;
+    return { t: o.t, gone: !!o.gone, kind: o.kind };
+  },
+  cutAt: (x, y) => {
+    const o = (MAPS.town.objects || []).find(o2 => o2.t === 'woodtree' && o2.x === x && o2.y === y);
+    if (!o) return null;
+    const ok = gatherNodeKind('wood', 'test', o);
+    return { ok, gone: !!o.gone };
+  },
+  openCache: (x, y) => {
+    const o = (MAPS.town.objects || []).find(o2 => o2.t === 'cache' && o2.x === x && o2.y === y);
+    return o ? openCache(o) : null;
+  },
+  staticEnts: (id) => ensureStatic(id || 'town').length,
+  openStorage, archiveDialog,
+  statics: () => Object.keys(staticCache),
   enterDungeon, dungeonEscapeDialog, dungeonBossBattle, leaveDungeonToSurface, gateDialog, gateLabel,
   rollDungeonDice, openMapView, closeMapView, toggleMapView,
   wildMonsters: () => wildMonsters.map(m => ({ id: m.id, x: m.x, y: m.y, shape: m.shape, gone: m.gone })),
@@ -9295,8 +10781,7 @@ window.__PT = {
   eatKey: (k) => { const it = ITEMS[k]; if (!it) return null; takeItem(k, 1); return applyItemEffect(it); },
   sleep: () => cabinSleep(),
   openStorage, closeStorage, bagStoreMove, bagUse, bagEquip, bagMove, bagAction, setBagTab,
-  storageAdd: (key, n) => { if (!ITEMS[key]) return false; const s = storage.find(x => x.key === key); if (s) s.n += n || 1; else if (storage.length < STORAGE_MAX) storage.push({ key, n: n || 1 }); else return false; return true; },
-  rescue: (id) => { const ok = rescueNpc(id); return { ok, returned }; },
+  storageAdd: (key, n) => { if (!ITEMS[key]) return false; const s = storage.find(x => x.key === key); if (s) s.n += n || 1; else if (storage.length < storageMax) storage.push({ key, n: n || 1 }); else return false; return true; },
   questAccept: (id) => { if (!QUESTS.find(q => q.id === id)) return null; quests.active[id] = true; return true; },
   questComplete: (id) => { const q = QUESTS.find(x => x.id === id); if (!q) return null; quests.active[id] = true; const parts = questReward(q); quests.done[id] = true; delete quests.active[id]; return parts; },
   shopBuy: (key, price) => { const p = price == null ? 10 : price; if (gold < p || !canAddItem(key)) return false; gold -= p; giveItem(key); updateHud(); return true; },
