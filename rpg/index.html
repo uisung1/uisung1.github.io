@@ -5977,12 +5977,14 @@ function drawDungeon(t) {
     if (!A || !B) return;
     const mx = (A.x + A.w / 2 + B.x + B.w / 2) / 2;
     const my = (A.y + A.h / 2 + B.y + B.h / 2) / 2;
-    R(ctx, mx - 1, my - 1, 3, 3, 'rgba(255,255,255,0.35)');
+    R(ctx, mx - 1, my - 1, 3, 3, 'rgba(255,255,255,0.55)');
   });
   /* 지름길 이름표 */
   if (short) {
-    ctx.fillStyle = 'rgba(20,16,24,0.7)';
     ctx.font = 'bold 7px "Noto Sans KR", sans-serif';
+    const lw = ctx.measureText('지름길').width;
+    R(ctx, short.x - lw - 5, short.y + 2, lw + 3, 9, 'rgba(20,16,24,0.82)');
+    ctx.fillStyle = '#ffe6b0';
     ctx.textAlign = 'right';
     ctx.fillText('지름길', short.x - 3, short.y + 9);
     ctx.textAlign = 'left';
