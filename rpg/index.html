@@ -2863,7 +2863,6 @@ function drawDoll(g, x, y, look, dir, walk, t) {
     R(g, x + 5, by + 8, 7, 8, DOLL.body);
     R(g, x + 5, by + 8, 7, 1, DOLL.light);
     R(g, x + 5, by + 15, 7, 1, DOLL.shade);
-    R(g, x + 10, by + 9, 2, 6, DOLL.shade);
     /* 허리 악센트 */
     R(g, x + 5, by + 12, 7, 1, accent);
   } else {
@@ -2871,8 +2870,6 @@ function drawDoll(g, x, y, look, dir, walk, t) {
     R(g, x + 3, by + 9, 10, 5, DOLL.body);
     R(g, x + 4, by + 14, 8, 2, DOLL.body);
     R(g, x + 4, by + 15, 8, 1, DOLL.shade);
-    R(g, x + 4, by + 9, 1, 6, DOLL.shade);
-    R(g, x + 11, by + 9, 1, 6, DOLL.shade);
     R(g, x + 3, by + 13, 1, 2, DOLL.shade);
     /* 허리 악센트 */
     R(g, x + 4, by + 13, 8, 1, accent);
@@ -2882,15 +2879,15 @@ function drawDoll(g, x, y, look, dir, walk, t) {
   if (side) {
     /* 앞팔 하나 + 뒤팔 하나 */
     R(g, x + 3, by + 9, 2, 6, DOLL.shade);
-    R(g, x + 11, by + 9 + (swing < 0 ? 1 : 0), 2, 6 - (swing > 0 ? 1 : 0), DOLL.body);
-    R(g, x + 11, by + 14 - (swing > 0 ? 1 : 0), 2, 2, DOLL.light);
+    R(g, x + 12, by + 9 + (swing < 0 ? 1 : 0), 2, 6 - (swing > 0 ? 1 : 0), DOLL.body);
+    R(g, x + 12, by + 14 - (swing > 0 ? 1 : 0), 2, 2, DOLL.light);
   } else {
-    R(g, x + 2, by + 9 + (swing < 0 ? 1 : 0), 2, 6 - (swing > 0 ? 1 : 0), DOLL.body);
-    R(g, x + 12, by + 9 + (swing > 0 ? 1 : 0), 2, 6 - (swing < 0 ? 1 : 0), DOLL.body);
-    R(g, x + 2, by + 8 + (swing < 0 ? 1 : 0), 2, 1, DOLL.shade);
-    R(g, x + 12, by + 8 + (swing > 0 ? 1 : 0), 2, 1, DOLL.shade);
-    R(g, x + 2, by + 14 - (swing > 0 ? 1 : 0), 2, 1, DOLL.light);
-    R(g, x + 12, by + 14 - (swing < 0 ? 1 : 0), 2, 1, DOLL.light);
+    R(g, x + 1, by + 9 + (swing < 0 ? 1 : 0), 2, 6 - (swing > 0 ? 1 : 0), DOLL.body);
+    R(g, x + 13, by + 9 + (swing > 0 ? 1 : 0), 2, 6 - (swing < 0 ? 1 : 0), DOLL.body);
+    R(g, x + 1, by + 8 + (swing < 0 ? 1 : 0), 2, 1, DOLL.shade);
+    R(g, x + 13, by + 8 + (swing > 0 ? 1 : 0), 2, 1, DOLL.shade);
+    R(g, x + 1, by + 14 - (swing > 0 ? 1 : 0), 2, 1, DOLL.light);
+    R(g, x + 13, by + 14 - (swing < 0 ? 1 : 0), 2, 1, DOLL.light);
   }
 
   /* ---------- 목 ---------- */
@@ -2990,7 +2987,7 @@ function drawDollHat(g, hat, x, by, dir, side, back, cloth, clothD, clothL, acce
       R(g, x + 3, hy + 2, 2, 5, cloth);
       R(g, x + 4, hy + 8, 5, 2, clothD);
     } else {
-      R(g, x + 4, hy + 2, 8, 1, shade(cloth, -0.2));
+      R(g, x + 4, hy + 1, 8, 1, shade(cloth, -0.2));
       R(g, x + 3, hy + 1, 1, 5, clothD);
       R(g, x + 12, hy + 1, 1, 5, clothD);
       R(g, x + 4, hy + 7, 8, 1, clothD);
