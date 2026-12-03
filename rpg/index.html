@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v1.0</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v1.0. 84×64 하나로 이어진 들판, 벌목과 낚시, 도트 주사위 게이트, 장비 강화, NPC 이야기." />
+<title>도트 RPG · 새벽골 v1.1</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v1.1. 정령 나무가 자라는 아담한 마을, 84×64 하나로 이어진 들판, 벌목과 낚시, 도트 주사위 게이트, 동양풍 5음계 BGM." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v1.0" />
+<meta property="og:title" content="도트 RPG · 새벽골 v1.1" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b241c" />
@@ -203,6 +203,7 @@
   .mntabs button.on { background: #ffe1a1; border-color: #a8752f; color: var(--ink); }
   .mnbody {
     flex: 1 1 auto; min-height: 0; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     padding: 2px 8px 4px;
     scrollbar-width: thin; scrollbar-color: #c39a63 #f6e8c9;
   }
@@ -289,9 +290,12 @@
 
   /* ---------- 대화 ---------- */
   #ovDialog { align-items: flex-end; padding: 6px; pointer-events: none; z-index: 5; }
-  #ovDialog .dwrap { width: 100%; pointer-events: auto; max-height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+  #ovDialog .dwrap {
+    width: 100%; max-height: 100%; min-height: 0;
+    pointer-events: auto; display: flex; flex-direction: column; justify-content: flex-end;
+  }
   .dname {
-    display: inline-block;
+    display: inline-block; flex: 0 0 auto;
     margin: 0 0 3px 3px;
     padding: 2px 9px 2px 8px;
     border-radius: 5px 5px 0 0;
@@ -300,6 +304,7 @@
     background: linear-gradient(#b4743a, #8c5220);
     border: 2px solid #5e3a1b;
     border-bottom: 0;
+    align-self: flex-start;
   }
   .dbox {
     position: relative;
@@ -310,15 +315,22 @@
     box-shadow: 0 0 0 2px #c79a5e, 0 6px 16px rgba(0, 0, 0, .45);
     color: var(--ink);
     max-height: 100%;
-    overflow-y: auto;
+    min-height: 0;
+    display: flex; flex-direction: column;
+    overflow: hidden;
   }
   .dtext {
+    flex: 0 0 auto;
     font-size: clamp(11px, 3.3vw, 13.5px);
     line-height: 1.55;
     min-height: 3.1em;
     white-space: pre-wrap;
     word-break: keep-all;
+    overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: #c39a63 #f4e2bb;
   }
+  .dtext::-webkit-scrollbar { width: 6px; }
+  .dtext::-webkit-scrollbar-thumb { background: #c39a63; border-radius: 3px; }
   .dnext {
     position: absolute; right: 9px; bottom: 5px;
     font-size: 10px; color: #a3804f;
@@ -327,11 +339,16 @@
   @keyframes blink { 50% { opacity: .12; } }
   .dchoices {
     margin-top: 6px; display: flex; flex-direction: column; gap: 3px;
-    max-height: 46vh; overflow-y: auto; overscroll-behavior: contain;
-    scrollbar-width: thin; scrollbar-color: #c39a63 #f4e2bb;
+    flex: 1 1 auto; min-height: 0; max-height: none;
+    overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    padding-right: 2px;
+    scrollbar-width: thin; scrollbar-color: #b9894f #f4e2bb;
   }
-  .dchoices::-webkit-scrollbar { width: 6px; }
-  .dchoices::-webkit-scrollbar-thumb { background: #c39a63; border-radius: 3px; }
+  .dchoices::-webkit-scrollbar { width: 7px; }
+  .dchoices::-webkit-scrollbar-track { background: #f4e2bb; border-radius: 4px; }
+  .dchoices::-webkit-scrollbar-thumb { background: #b9894f; border-radius: 4px; border: 1px solid #f4e2bb; }
   .dchoices .choice { flex: 0 0 auto; }
   .choice {
     display: flex; gap: 5px; align-items: baseline; justify-content: space-between;
@@ -454,7 +471,9 @@
   }
   .bagbox { width: 100%; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
   .bagtabs { display: flex; gap: 5px; padding: 7px 9px 0; flex: 0 0 auto; }
-  #paneInv, #paneEq { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  #paneInv, #paneEq { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #paneInv::-webkit-scrollbar { width: 6px; }
+  #paneInv::-webkit-scrollbar-thumb { background: #c39a63; border-radius: 3px; }
   .bagtabs button {
     flex: 1; padding: 5px;
     border-radius: 6px;
@@ -490,7 +509,9 @@
   .slot .qty { margin-left: auto; font-size: 8px; font-weight: 900; color: #7a5a32; }
   .slot.filled { background: #fff6e3; border-color: #b98c50; }
   .slot.sel { outline: 2px solid #6b9ee8; outline-offset: -2px; }
-  .slotlist.store { max-height: 92px; overflow-y: auto; background: #efe2c8; border-top: 1px dashed #c9a877; }
+  .slotlist.store { max-height: 92px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #efe2c8; border-top: 1px dashed #c9a877; scrollbar-width: thin; scrollbar-color: #b98c50 #efe2c8; }
+  .slotlist.store::-webkit-scrollbar { width: 6px; }
+  .slotlist.store::-webkit-scrollbar-thumb { background: #b98c50; border-radius: 3px; }
   .storehead { padding: 4px 10px 0; font-size: 9px; font-weight: 900; color: #7a5c36; }
   .bparty { flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; padding: 2px 0 3px; }
   .bparty .bp { display: flex; align-items: center; gap: 4px; font-size: 8.5px; color: var(--ink); }
@@ -755,7 +776,7 @@
 
 <div class="device">
   <div class="brand">
-    <span class="logo">PIXEL TALE · v1.0</span>
+    <span class="logo">PIXEL TALE · v1.1</span>
     <span class="brandr">
       <a class="home" href="../">← 홈</a>
     </span>
@@ -866,7 +887,7 @@
           <div class="ptitle"><span>🗺 새벽 들판</span><span class="sub">SELECT · 84×64</span></div>
           <div class="mapwrap"><canvas id="mapcv" width="320" height="240"></canvas></div>
           <div class="maplegend">
-            <span>🟩 들판</span><span>🌲 숲</span><span>🪨 바위</span><span>🌊 물</span><span>🪵 벌목</span><span>🎣 낚시</span><span>🌌 게이트</span><span>🔴 정령</span>
+            <span>🟩 들판</span><span>🌲 숲</span><span>🪨 바위</span><span>🌊 물</span><span>🪵 벌목</span><span>🎣 낚시</span><span>🌌 게이트</span><span>🌳 정령 나무</span><span>🔴 정령</span>
           </div>
           <div class="mapfoot"><button id="mapClose">지도 닫기</button></div>
         </div>
@@ -1313,7 +1334,10 @@ const ITEMS = {
   bottom_wind: { name: '바람 바지', short: '바람바지', desc: '하의 · SPD +2', color: '#9fd8ff', equip: 'bottom', stats: { spd: 2 }, value: 98 },
   shoes_hike:  { name: '등산화', short: '등산화', desc: '신발 · SPD +2 DEF +1', color: '#8a7a5a', equip: 'shoes', stats: { spd: 2, def: 1 }, value: 86 },
 
-  recipe_book: { name: '고대 조합서', short: '조합서', desc: '사용하면 새 조합법이 열린다', color: '#ffcf70', book: true, value: 100 }
+  recipe_book: { name: '고대 조합서', short: '조합서', desc: '사용하면 새 조합법이 열린다', color: '#ffcf70', book: true, value: 100 },
+
+  /* --- v1.1 정령 나무의 영험한 열매 --- */
+  spirit_fruit: { name: '영험한 열매', short: '영험열매', desc: 'HP 55 · ST 10 · MP 6 · 배고픔 20 회복 · 정령의 기운이 깃들어 있다', color: '#f6c8a8', heal: 55, st: 10, mp: 6, food: 20, value: 64 }
 };
 
 const EQUIP_SLOTS = [
@@ -1511,14 +1535,14 @@ const NPCS = [
   { id: 'chief', map: 'town', name: '마을지기 노을', look: LOOK.chief, role: 'chief', tx: 30, ty: 8 },
   { id: 'merchant', map: 'town', name: '상인 보리', look: LOOK.merchant, role: 'merchant', tx: 26, ty: 7 },
   { id: 'kid', map: 'town', name: '안내인 콩', look: LOOK.kid, role: 'kid', tx: 33, ty: 14 },
-  { id: 'banker', map: 'town', name: '은행원 금산', look: LOOK.banker, role: 'banker', tx: 40, ty: 7 },
+  { id: 'banker', map: 'town', name: '은행원 금산', look: LOOK.banker, role: 'banker', tx: 42, ty: 6 },
   { id: 'innkeeper', map: 'town', name: '여관 주인 만월', look: LOOK.innkeeper, role: 'innkeeper', tx: 41, ty: 10 },
-  { id: 'smith', map: 'town', name: '대장장이 무쇠', look: LOOK.smith, role: 'smith', tx: 36, ty: 6 },
-  { id: 'herbalist', map: 'town', name: '약초꾼 이슬', look: LOOK.herbalist, role: 'herbalist', tx: 27, ty: 6 },
+  { id: 'smith', map: 'town', name: '대장장이 무쇠', look: LOOK.smith, role: 'smith', tx: 36, ty: 7 },
+  { id: 'herbalist', map: 'town', name: '약초꾼 이슬', look: LOOK.herbalist, role: 'herbalist', tx: 27, ty: 7 },
   { id: 'cook', map: 'town', name: '요리사 보글', look: LOOK.cook, role: 'cook', tx: 38, ty: 10 },
   { id: 'carpenter', map: 'town', name: '목수 팽이', look: { skin: '#e8bd94', hair: '#4a3020', cloth: '#a8743f', accent: '#e0c080', hat: 'cap', prop: 'hammer' }, role: 'carpenter', tx: 43, ty: 13 },
   { id: 'mage', map: 'town', name: '마법사 별하', look: LOOK.mage, role: 'mage', tx: 23, ty: 10 },
-  { id: 'crier', map: 'town', name: '유적지기 파수', look: LOOK.guard, role: 'crier', tx: 72, ty: 10 }
+  { id: 'crier', map: 'town', name: '게이트지기 파수', look: LOOK.guard, role: 'crier', tx: 42, ty: 27 }
 ];
 
 /* ---------- 여정 (2D 대륙 보드 고정 거점) ---------- */
@@ -1548,7 +1572,7 @@ const COMPANIONS = [
 ];
 
 /* ---------- 의뢰 ---------- */
-/* 큰일 의뢰 (게시판 아래쪽 · 하루 의뢰와 함께 보인다) */
+/* 큰일 의뢰 (v1.1에서는 게시판을 없애 쓰지 않는다. 기록 호환용으로만 남긴다) */
 const QUESTS = [
   { id: 'q_forest', title: '이끼 숲의 수호자', desc: '새벽숲 던전의 수호자를 물리친다',
     need: { type: 'clear', dungeon: 'forest' }, reward: { gold: 180, items: ['potion', 'potion'], exp: 30 } },
@@ -1591,6 +1615,159 @@ const TRAIN_MAGIC = [['fire', 2, 90], ['ice', 3, 100], ['heal', 4, 130], ['frost
 /* ---------- 마을 성장 단계 (마을 가꾸기 단계) ---------- */
 function townTier() { return clamp(village.lv || 0, 0, 4); }
 const TIER_NAMES = ['아주 작은 마을', '손질된 마을', '자라는 마을', '꽃피는 마을', '새벽골의 자랑'];
+
+
+/* ======================== v11_tree.js ======================== */
+/* =========================================================
+   v1.1 중앙 정령 나무 — 정령 기운 · 성장 단계 · 축복 · 영험한 열매
+   ========================================================= */
+
+/* 성장 단계 : 정령 기운을 모으면 나무가 자란다 */
+const TREE_STEPS = [
+  { need: 0,  hp: 0,  mp: 0, name: '잠자는 나무',   desc: '가느다란 줄기와 작은 잎. 정령 기운을 기다린다.' },
+  { need: 8,  hp: 4,  mp: 1, name: '깨어나는 나무', desc: '줄기가 굵어지고 잎이 무성해졌다. 마을에 온기가 돈다.' },
+  { need: 22, hp: 9,  mp: 2, name: '자라는 나무',   desc: '가지마다 꽃이 피기 시작했다. 정령들이 더 많이 맴돈다.' },
+  { need: 45, hp: 15, mp: 4, name: '꽃피는 나무',   desc: '나무에 등불이 걸리고, 바람이 은은한 향을 실어 온다.' },
+  { need: 78, hp: 22, mp: 7, name: '별빛 나무',     desc: '수관이 별빛처럼 빛난다. 새벽골을 지키는 든든한 정령수.' }
+];
+const TREE_MAX = TREE_STEPS.length - 1;
+const spiritTree = { energy: 0, lv: 0, gained: 0 };
+
+function treeStep(lv) { return TREE_STEPS[clamp(lv == null ? 0 : lv, 0, TREE_MAX)]; }
+function treeStageFromEnergy(e) {
+  let lv = 0;
+  for (let i = 0; i < TREE_STEPS.length; i++) if (e >= TREE_STEPS[i].need) lv = i;
+  return lv;
+}
+function treeBonus() { return treeStep(spiritTree.lv); }
+function treeNextNeed() { return spiritTree.lv >= TREE_MAX ? null : TREE_STEPS[spiritTree.lv + 1].need; }
+function treeProgress() {
+  if (spiritTree.lv >= TREE_MAX) return 1;
+  const a = TREE_STEPS[spiritTree.lv].need;
+  const b = TREE_STEPS[spiritTree.lv + 1].need;
+  return clamp((spiritTree.energy - a) / Math.max(1, b - a), 0, 1);
+}
+
+/* 전투 승리 · 게이트 정화로 기운이 돌아온다 */
+function addSpiritEnergy(n, quiet) {
+  const amt = Math.max(0, Math.round(n || 0));
+  if (!amt) return spiritTree.lv;
+  const before = spiritTree.lv;
+  spiritTree.energy += amt;
+  spiritTree.gained += amt;
+  spiritTree.lv = treeStageFromEnergy(spiritTree.energy);
+  if (spiritTree.lv > before) {
+    AudioSys.sfx('bless');
+    showToast('🌳 정령 나무가 ' + TREE_STEPS[spiritTree.lv].name + '로 자랐다! (마을의 축복이 커진다)', 3200);
+    if (typeof invalidateStaticSafe === 'function') invalidateStaticSafe('town');
+    spawnSpiritFruit(true);
+  } else if (!quiet) {
+    /* 같은 단계여도 기운이 쌓였다는 것이 HUD 없이도 보이게 아주 짧게 알린다 */
+    if (spiritTree.energy % 5 === 0) showToast('🌳 정령 나무에 기운이 모인다 (' + spiritTree.energy + ')', 1300);
+  }
+  updateHud();
+  scheduleSave();
+  return spiritTree.lv;
+}
+
+/* ---------- 영험한 열매 ---------- */
+function fruitObjects() {
+  return (MAPS.town && MAPS.town.objects || []).filter(o => o.t === 'spiritfruit');
+}
+function treeFruitCount() { return fruitObjects().filter(o => !o.gone).length; }
+function spawnSpiritFruit(force) {
+  if (spiritTree.lv < 1 && !force) return false;
+  if (spiritTree.lv < 1) return false;
+  const free = fruitObjects().filter(o => o.gone);
+  if (!free.length) return false;
+  if (!force && Math.random() > 0.55) return false;
+  /* 나무에 가까운 자리부터 */
+  free.sort((a, b) => (Math.abs(a.x - 31) + Math.abs(a.y - 11)) - (Math.abs(b.x - 31) + Math.abs(b.y - 11)));
+  const o = free[0];
+  o.gone = false;
+  o.day = clock.day;
+  if (typeof invalidateStaticSafe === 'function') invalidateStaticSafe('town');
+  return true;
+}
+function pickSpiritFruit(o) {
+  if (!o || o.t !== 'spiritfruit' || o.gone) return false;
+  if (!canAddItem('spirit_fruit')) {
+    AudioSys.sfx('ui');
+    showToast('가방에 자리가 없다. 열매를 담을 곳을 비우자', 2000);
+    return false;
+  }
+  o.gone = true;
+  giveItem('spirit_fruit');
+  addSpiritEnergy(1, true);
+  AudioSys.sfx('bless');
+  showToast('✨ 영험한 열매를 얻었다 — 먹으면 HP·ST·MP가 크게 회복된다', 2800);
+  updateHud();
+  scheduleSave();
+  return true;
+}
+
+/* ---------- 마을 접근성 점검 (NPC · 시설이 막히지 않았는가) ---------- */
+function townReachMap(startX, startY) {
+  const m = MAPS.town;
+  const w = m.w, h = m.h;
+  const seen = new Uint8Array(w * h);
+  const sx = startX == null ? (m.spawn ? m.spawn.tx : 31) : startX;
+  const sy = startY == null ? (m.spawn ? m.spawn.ty : 8) : startY;
+  const npcTiles = new Set(NPCS.filter(n => n.map === 'town').map(n => n.ty * w + n.tx));
+  const walk = (x, y) => {
+    if (x < 1 || y < 1 || x >= w - 1 || y >= h - 1) return false;
+    const ch = m.g[y][x];
+    if (SOLID.includes(ch)) return false;
+    if (npcTiles.has(y * w + x)) return false;
+    return true;
+  };
+  if (!walk(sx, sy)) return seen;
+  const q = [[sx, sy]];
+  seen[sy * w + sx] = 1;
+  while (q.length) {
+    const [x, y] = q.pop();
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy;
+      if (!walk(nx, ny)) continue;
+      const i = ny * w + nx;
+      if (seen[i]) continue;
+      seen[i] = 1;
+      q.push([nx, ny]);
+    }
+  }
+  return seen;
+}
+function auditTownAccess() {
+  const m = MAPS.town;
+  if (!m) return { npcs: [], facilities: [], ok: false };
+  const seen = townReachMap();
+  const w = m.w;
+  const reach = (x, y) => x >= 0 && y >= 0 && x < w && y < m.h && !!seen[y * w + x];
+  const adjReach = (x, y, ww, hh) => {
+    ww = ww || 1; hh = hh || 1;
+    for (let yy = y - 1; yy <= y + hh; yy++) for (let xx = x - 1; xx <= x + ww; xx++) {
+      if (xx >= x && xx < x + ww && yy >= y && yy < y + hh) continue;
+      if (reach(xx, yy)) return true;
+    }
+    return false;
+  };
+  const npcs = NPCS.filter(n => n.map === 'town').map(n => ({
+    id: n.id, name: n.name, x: n.tx, y: n.ty,
+    reachable: adjReach(n.tx, n.ty, 1, 1),
+    onWalkable: !SOLID.includes(m.g[n.ty][n.tx])
+  }));
+  const facilityTypes = ['cabin', 'market', 'forge', 'bank', 'hall', 'tavern', 'gatearch', 'dungeonmouth', 'starterchest', 'treeoflife', 'well'];
+  const facilities = (m.objects || []).filter(o => facilityTypes.includes(o.t)).map(o => ({
+    type: o.t, x: o.x, y: o.y, w: o.w || 1, h: o.h || 1,
+    reachable: adjReach(o.x, o.y, o.w || 1, o.h || 1)
+  }));
+  return {
+    npcs, facilities,
+    blockedNpcs: npcs.filter(n => !n.reachable || !n.onWalkable).map(n => n.id),
+    blockedFacilities: facilities.filter(f => !f.reachable),
+    ok: npcs.every(n => n.reachable && n.onWalkable) && facilities.every(f => f.reachable)
+  };
+}
 
 
 /* ======================== reuse_inv.js ======================== */
@@ -1671,13 +1848,14 @@ function applyItemEffect(it, target) {
 }
 
 function totals() {
+  const tb = (typeof treeBonus === 'function') ? treeBonus() : { hp: 0, mp: 0 };
   const t = {
     atk: partner.atk + blessBonus.atk + forge.atk + (bonuses.forgeAtk || 0),
     def: partner.def + blessBonus.def + forge.def,
     spd: partner.spd + blessBonus.spd,
-    maxHp: partner.maxHp + blessBonus.hp + (bonuses.blessHp || 0),
+    maxHp: partner.maxHp + blessBonus.hp + (bonuses.blessHp || 0) + (tb.hp || 0),
     maxSt: partner.maxSt,
-    maxMp: partner.maxMp
+    maxMp: partner.maxMp + (tb.mp || 0)
   };
   for (const slot of Object.keys(equip)) {
     const key = equip[slot];
@@ -2068,18 +2246,22 @@ function updateWildMonsters(dt) {
 
 /* ======================== world.js ======================== */
 /* =========================================================
-   v1.0 하나로 이어진 세계 · 새벽골 · 들판 · 숲 · 바위 · 강 · 호수
-   - 84×64 타일의 넓은 들판
-   - 서쪽 숲(벌목), 남서 바위 지대, 동쪽 강과 호수(낚시)
-   - 북동쪽 고대 유적 공터에 새벽 게이트 (마을 입구와 분리)
+   v1.1 하나로 이어진 세계 · 아담한 새벽골 · 들판 · 숲 · 바위 · 강 · 호수
+   - v0.9의 아기자기한 마을 크기 (작은 돌광장 · 2칸 길)
+   - 마을 한가운데 분수 대신 정령 나무
+   - 게이트는 남문 바깥 지척, 빛나는 돌길과 장승으로 안내
    ========================================================= */
 const areaBanner = { text: '', sub: '', t: 0 };
 
 const WORLD_W = 84, WORLD_H = 64;
 const TOWN_AREA = { x0: 20, y0: 2, x1: 43, y1: 21 };
+const GATE_AREA = { x0: 35, y0: 23, x1: 42, y1: 29 };
 const RUIN_AREA = { x0: 69, y0: 3, x1: 80, y1: 12 };
 function inTownArea(x, y) {
   return x >= TOWN_AREA.x0 && x <= TOWN_AREA.x1 && y >= TOWN_AREA.y0 && y <= TOWN_AREA.y1;
+}
+function inGateArea(x, y) {
+  return x >= GATE_AREA.x0 && x <= GATE_AREA.x1 && y >= GATE_AREA.y0 && y <= GATE_AREA.y1;
 }
 function inRuinArea(x, y) {
   return x >= RUIN_AREA.x0 && x <= RUIN_AREA.x1 && y >= RUIN_AREA.y0 && y <= RUIN_AREA.y1;
@@ -2102,7 +2284,8 @@ function addObj(objects, g, o, solidCh) {
 /* 지역 이름 (화면 배너 · 지도) */
 function worldZone(x, y) {
   if (inTownArea(x, y)) return '새벽골';
-  if (inRuinArea(x, y)) return '고대 유적 · 새벽 게이트';
+  if (inGateArea(x, y)) return '새벽 게이트';
+  if (inRuinArea(x, y)) return '고대 유적';
   if (y >= 44 && x <= 28) return '잿빛 바위 지대';
   if (x <= 30 && y <= 41) return '서쪽 수풀숲';
   if (x >= 66 && y <= 14) return '유적 숲길';
@@ -2129,11 +2312,8 @@ function buildWorld() {
       if (dx * dx + dy * dy <= 1) put(g, x, y, '~');
     }
   }
-  /* 마을 서쪽 작은 연못 */
-  for (let y = 27; y <= 29; y++) for (let x = 23; x <= 27; x++) {
-    const dx = (x - 25) / 2.6, dy = (y - 28) / 1.8;
-    if (dx * dx + dy * dy <= 1) put(g, x, y, '~');
-  }
+  /* 마을 서쪽 작은 연못 (v0.9의 아기자기한 연못) */
+  for (let y = 18; y <= 19; y++) for (let x = 21; x <= 23; x++) put(g, x, y, '~');
 
   /* ===== 바닥 결 (숲 · 바위 · 물가) ===== */
   const waterNearG = (x, y) => {
@@ -2160,37 +2340,35 @@ function buildWorld() {
     }
   }
 
-  /* ===== 길 ===== */
-  rectSet(g, 30, 6, 4, 16, ',');        /* 마을 남북 큰길 (y6~21, 4칸 폭) */
-  rectSet(g, 20, 11, 25, 4, ',');       /* 동서 큰길 (y11~14, 4칸 폭) */
+  /* ===== 길 (v0.9처럼 2칸 폭으로 아담하게) ===== */
+  rectSet(g, 31, 6, 2, 16, ',');        /* 마을 남북 큰길 */
   rectSet(g, 21, 6, 21, 1, ',');        /* 북쪽 골목 */
-  rectSet(g, 25, 8, 14, 8, 'S');        /* 중앙 돌광장 (넓게) */
-  rectSet(g, 30, 21, 4, 14, ',');       /* 남쪽 길 */
-  rectSet(g, 8, 34, 50, 3, ',');        /* 남쪽 가로길 (서 → 강) */
-  rectSet(g, 58, 34, 26, 3, ',');       /* 강 건너 동쪽 가로길 */
-  rectSet(g, 3, 12, 18, 2, ',');        /* 서쪽 숲길 */
-  rectSet(g, 14, 13, 2, 22, ',');       /* 숲 세로길 */
-  rectSet(g, 15, 36, 2, 25, ',');       /* 바위 지대 세로길 */
-  rectSet(g, 44, 11, 40, 4, ',');       /* 동쪽 다리길 (유적으로) */
+  rectSet(g, 20, 11, 25, 2, ',');       /* 동서 큰길 */
+  rectSet(g, 3, 11, 17, 2, ',');        /* 서쪽 숲길 */
+  rectSet(g, 44, 11, 40, 2, ',');       /* 동쪽 다리길 (유적으로) */
+  rectSet(g, 31, 21, 2, 16, ',');       /* 남쪽 길 */
+  rectSet(g, 8, 34, 50, 2, ',');        /* 남쪽 가로길 */
+  rectSet(g, 58, 34, 26, 2, ',');       /* 강 건너 동쪽 가로길 */
+  rectSet(g, 10, 11, 2, 23, ',');       /* 숲 세로길 */
+  rectSet(g, 15, 34, 2, 24, ',');       /* 바위 지대 세로길 */
   rectSet(g, 60, 36, 2, 4, ',');        /* 호수 북쪽 길 */
   rectSet(g, 74, 10, 2, 4, ',');        /* 유적 공터 진입로 */
+  rectSet(g, 27, 9, 10, 5, 'S');        /* 중앙 돌광장 (v0.9 크기) */
 
-  /* ===== 고대 유적 · 새벽 게이트 (마을과 떨어진 북동쪽) ===== */
+  /* ===== 고대 유적 (게이트는 마을 곁으로 옮기고, 여기엔 잊힌 제단만) ===== */
   rectSet(g, 70, 3, 10, 9, 'S');
   const monoliths = [[70, 4], [79, 4], [70, 10], [79, 10], [72, 3], [77, 3]];
   monoliths.forEach(([mx, my]) => addObj(objects, g, { t: 'monolith', x: mx, y: my }, 'b'));
-  const gateObj = { t: 'gatearch', x: 74, y: 5, w: 4, h: 3, gate: true };
-  objects.push(gateObj);
-  addObj(objects, g, { t: 'sign', x: 72, y: 11, w: 1, h: 1, label: '고대 유적 · 새벽 게이트' }, 'b');
-  addObj(objects, g, { t: 'gatenotice', x: 77, y: 11, w: 1, h: 1 }, 'b');
-  /* 유적 돌기둥 · 잔해 */
+  addObj(objects, g, { t: 'sign', x: 72, y: 11, w: 1, h: 1, label: '고대 유적 · 잊힌 제단' }, 'b');
   [[71, 6], [78, 6], [71, 8], [78, 8]].forEach(([mx, my], i) => {
     objects.push({ t: 'ruinpillar', x: mx, y: my, v: i % 2 });
   });
   objects.push({ t: 'rubble', x: 73, y: 10, w: 2, h: 1 });
   objects.push({ t: 'rubble', x: 76, y: 3, w: 1, h: 1 });
+  objects.push({ t: 'statue', x: 74, y: 7, w: 2, h: 2 });
+  markSolid(g, 74, 7, 2, 2, 'b');
 
-  /* ===== 새벽골 건물 ===== */
+  /* ===== 새벽골 건물 (v0.9 배치) ===== */
   addObj(objects, g, { t: 'cabin', x: 21, y: 3, w: 4, h: 3, door: { x: 22, y: 5 } }, 'H');
   put(g, 22, 5, ',');
   addObj(objects, g, { t: 'market', x: 26, y: 3, w: 5, h: 3, door: { x: 28, y: 5 } }, 'H');
@@ -2212,43 +2390,67 @@ function buildWorld() {
   rectSet(g, 22, 10, 1, 1, ',');         /* 수련장 문 앞 */
   rectSet(g, 40, 10, 1, 1, ',');         /* 여관 문 앞 */
 
-  /* 세계수 · 게시판 · 상자 · 안내 */
-  addObj(objects, g, { t: 'treeoflife', x: 34, y: 17, w: 2, h: 2 }, 'Q');
-  addObj(objects, g, { t: 'board', x: 29, y: 7, w: 1, h: 1 }, 'b');
+  /* ===== 마을 한가운데 정령 나무 ===== */
+  const spiritObj = addObj(objects, g, { t: 'treeoflife', x: 30, y: 10, w: 3, h: 3 }, 'Q');
+  spiritObj.spirit = true;
+  /* 나무 둘레 영험한 열매 자리 (처음엔 비어 있다) */
+  [[30, 13], [33, 12], [32, 9]].forEach(([fx, fy]) => {
+    objects.push({ t: 'spiritfruit', x: fx, y: fy, gone: true, day: 0 });
+  });
+
+  /* 상자 · 우물 · 안내 (게시판은 없앴다) */
   addObj(objects, g, { t: 'starterchest', x: 33, y: 8, w: 1, h: 1 }, 'b');
   addObj(objects, g, { t: 'well', x: 37, y: 8, w: 1, h: 1 }, 'b');
-  addObj(objects, g, { t: 'sign', x: 30, y: 20, w: 1, h: 1, label: '남문 · 들판' }, 'b');
+  addObj(objects, g, { t: 'sign', x: 30, y: 20, w: 1, h: 1, label: '남문 · 새벽 게이트 →' }, 'b');
 
-  /* 광장 분수 · 가로등 · 벤치 · 꽃밭 (넓은 광장에 여유롭게) */
-  addObj(objects, g, { t: 'fountain', x: 30, y: 10, w: 3, h: 3 }, 'N');
-  addObj(objects, g, { t: 'lamp', x: 26, y: 9 }, 'b');
-  addObj(objects, g, { t: 'lamp', x: 37, y: 9 }, 'b');
-  addObj(objects, g, { t: 'lamp', x: 26, y: 14 }, 'b');
-  addObj(objects, g, { t: 'lamp', x: 37, y: 14 }, 'b');
-  addObj(objects, g, { t: 'bench', x: 28, y: 13 }, 'b');
-  addObj(objects, g, { t: 'bench', x: 35, y: 13 }, 'b');
-  addObj(objects, g, { t: 'bench', x: 31, y: 15 }, 'b');
+  /* 광장 가로등 · 벤치 · 꽃밭 (작은 광장에 알맞게) */
+  addObj(objects, g, { t: 'lamp', x: 27, y: 9 }, 'b');
+  addObj(objects, g, { t: 'lamp', x: 36, y: 9 }, 'b');
+  addObj(objects, g, { t: 'lamp', x: 27, y: 13 }, 'b');
+  addObj(objects, g, { t: 'lamp', x: 36, y: 13 }, 'b');
+  addObj(objects, g, { t: 'bench', x: 28, y: 12 }, 'b');
+  addObj(objects, g, { t: 'bench', x: 34, y: 12 }, 'b');
+  addObj(objects, g, { t: 'bench', x: 31, y: 13 }, 'b');
   addObj(objects, g, { t: 'banner', x: 24, y: 10 }, 'b');
-  addObj(objects, g, { t: 'banner', x: 38, y: 10 }, 'b');
+  addObj(objects, g, { t: 'banner', x: 40, y: 10 }, 'b');
   addObj(objects, g, { t: 'barrel', x: 25, y: 4 }, 'b');
   addObj(objects, g, { t: 'crate', x: 32, y: 4 }, 'b');
   addObj(objects, g, { t: 'barrel', x: 38, y: 7 }, 'b');
   addObj(objects, g, { t: 'crate', x: 24, y: 13 }, 'b');
   addObj(objects, g, { t: 'crate', x: 41, y: 13 }, 'b');
   objects.push({ t: 'garden', x: 27, y: 8, w: 2, h: 1 });
-  objects.push({ t: 'flowerbed', x: 33, y: 10, w: 2, h: 1 });
-  objects.push({ t: 'flowerbed', x: 33, y: 14, w: 2, h: 1 });
-  objects.push({ t: 'flowerbed', x: 25, y: 12, w: 2, h: 1 });
-  objects.push({ t: 'flowerbed', x: 36, y: 12, w: 2, h: 1 });
-  objects.push({ t: 'flowerbed', x: 26, y: 16, w: 1, h: 1 });
+  objects.push({ t: 'flowerbed', x: 33, y: 9, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 33, y: 13, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 25, y: 14, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 35, y: 14, w: 2, h: 1 });
+  objects.push({ t: 'flowerbed', x: 27, y: 16, w: 1, h: 1 });
 
-  /* 마을 남쪽 울타리 (남문은 비워 둔다) */
+  /* 마을 남쪽 울타리 (남문은 비워 둔다) + 남문 장승 */
   addObj(objects, g, { t: 'fence', x: 22, y: 21, w: 8, h: 1 }, 'b');
   addObj(objects, g, { t: 'fence', x: 34, y: 21, w: 8, h: 1 }, 'b');
+  addObj(objects, g, { t: 'jangseung', x: 29, y: 20, w: 1, h: 1 }, 'b');
+  addObj(objects, g, { t: 'jangseung', x: 34, y: 20, w: 1, h: 1, v: 1 }, 'b');
 
-  /* 남문 밖 표지 · 작은 연못가 나무 */
-  put(g, 22, 27, 'T');
-  put(g, 28, 29, 'T');
+  /* 남문 밖 연못가 나무 */
+  put(g, 20, 17, 'T');
+  put(g, 24, 19, 'T');
+
+  /* ===== 새벽 게이트 : 남문 바깥 지척, 빛나는 돌길 ===== */
+  rectSet(g, 36, 24, 6, 5, 'S');
+  rectSet(g, 33, 25, 3, 2, 'S');
+  addObj(objects, g, { t: 'gatearch', x: 38, y: 24, w: 3, h: 3, gate: true }, 'b');
+  addObj(objects, g, { t: 'sign', x: 36, y: 28, w: 1, h: 1, label: '새벽 게이트 · 주사위 길' }, 'b');
+  addObj(objects, g, { t: 'gatenotice', x: 41, y: 27, w: 1, h: 1 }, 'b');
+  addObj(objects, g, { t: 'jangseung', x: 35, y: 23, w: 1, h: 1, v: 1 }, 'b');
+  addObj(objects, g, { t: 'jangseung', x: 42, y: 23, w: 1, h: 1 }, 'b');
+  /* 빛나는 돌길 표식 */
+  [[33, 25], [34, 26], [35, 25], [37, 27], [40, 27]].forEach(([gx, gy]) => {
+    objects.push({ t: 'glowstone', x: gx, y: gy });
+  });
+  /* 게이트 앞 작은 돌탑 */
+  [[36, 24], [41, 24], [36, 29], [41, 29]].forEach(([cx, cy], i) => {
+    addObj(objects, g, { t: 'cairn', x: cx, y: cy, v: i % 2 }, 'b');
+  });
 
   /* ===== 바위 지대의 동굴 입구 ===== */
   addObj(objects, g, { t: 'dungeonmouth', x: 11, y: 46, w: 2, h: 2, dungeon: 'forest' }, 'D');
@@ -2267,14 +2469,14 @@ function buildWorld() {
     return false;
   };
   let n = 0;
-  for (let i = 0; i < 5200 && n < 520; i++) {
+  for (let i = 0; i < 5200 && n < 560; i++) {
     const x = 1 + Math.floor(hash(i * 7 + 3, 41) * (w - 2));
     const y = 1 + Math.floor(hash(i * 3 + 11, 47) * (h - 2));
     const ch = g[y][x];
     if (ch !== '.' && ch !== 'f') continue;
     if (busy(x, y) || nearPath(x, y)) continue;
-    if (inTownArea(x, y) || inRuinArea(x, y)) {
-      if (hash(i, 91) > 0.1) continue;
+    if (inTownArea(x, y) || inRuinArea(x, y) || inGateArea(x, y)) {
+      if (hash(i, 91) > 0.08) continue;
     } else if (ch === 'f') {
       if (hash(i, 55) > 0.66) continue;      /* 숲은 촘촘하게 */
     } else {
@@ -2370,15 +2572,17 @@ function buildWorld() {
   /* 남문 길가 울타리 */
   addObj(objects, g, { t: 'fence', x: 28, y: 26, w: 2, h: 1 }, 'b');
   addObj(objects, g, { t: 'fence', x: 33, y: 26, w: 2, h: 1 }, 'b');
+  addObj(objects, g, { t: 'fence', x: 28, y: 32, w: 2, h: 1 }, 'b');
+  addObj(objects, g, { t: 'fence', x: 33, y: 32, w: 2, h: 1 }, 'b');
 
   /* 들판 장식 : 덤불 · 그루터기 · 작은 돌 */
-  for (let i = 0; i < 520; i++) {
+  for (let i = 0; i < 560; i++) {
     const x = 2 + Math.floor(hash(i * 17 + 3, 101) * (w - 4));
     const y = 2 + Math.floor(hash(i * 29 + 7, 103) * (h - 4));
     const ch = g[y][x];
     if (ch !== '.' && ch !== 'f' && ch !== 'r' && ch !== 'm') continue;
     if (busy(x, y) || nearPath(x, y)) continue;
-    if (inTownArea(x, y) || inRuinArea(x, y)) continue;
+    if (inTownArea(x, y) || inRuinArea(x, y) || inGateArea(x, y)) continue;
     const r = hash(i, 107);
     if (r < 0.34) objects.push({ t: 'bush', x, y, v: i % 3 });
     else if (r < 0.5) objects.push({ t: 'stump', x, y });
@@ -2413,10 +2617,14 @@ function buildWorld() {
     objects.push({ t: 'lily', x, y, v: i % 2 });
   }
 
-  /* 들판 표지판 */
+  /* 들판 표지판 · 돌탑 이정표 */
   addObj(objects, g, { t: 'sign', x: 34, y: 26, w: 1, h: 1, label: '숲 ↔ 새벽골 ↔ 강 · 호수' }, 'b');
   addObj(objects, g, { t: 'sign', x: 17, y: 13, w: 1, h: 1, label: '서쪽 수풀숲 · 벌목' }, 'b');
   addObj(objects, g, { t: 'sign', x: 50, y: 33, w: 1, h: 1, label: '은빛 강 · 물빛 호수' }, 'b');
+  addObj(objects, g, { t: 'cairn', x: 19, y: 10, w: 1, h: 1, v: 1 }, 'b');
+  addObj(objects, g, { t: 'cairn', x: 45, y: 10, w: 1, h: 1 }, 'b');
+  addObj(objects, g, { t: 'cairn', x: 16, y: 36, w: 1, h: 1, v: 1 }, 'b');
+  addObj(objects, g, { t: 'cairn', x: 57, y: 33, w: 1, h: 1 }, 'b');
 
   /* 채집 자리 · 모닥불 둘레의 나무를 걷어 작은 공터를 만든다 */
   objects.forEach(o => {
@@ -2427,6 +2635,17 @@ function buildWorld() {
     }
   });
 
+  carveNodeAccess(g, objects, w, h);
+
+  MAPS.town = {
+    id: 'town', name: '새벽골', w, h, g, objects,
+    theme: 'hub', pal: 'hub', bgm: 'town_forest', outdoor: true,
+    spawn: { tx: 31, ty: 8, dir: 'down' },
+    gates: {},
+    doorTile: { x: 22, y: 5, to: 'cabin' },
+    desc: '정령 나무와 작은 돌광장이 있는 아담한 마을'
+  };
+}
 
 /* ---------- 채집 · 벌목 자리로 가는 길 보장 ---------- */
 function carveNodeAccess(g, objects, w, h) {
@@ -2440,7 +2659,7 @@ function carveNodeAccess(g, objects, w, h) {
     seen[sy * w + sx] = 1;
     while (q.length) {
       const [x, y] = q.pop();
-      const nb = [[x+1,y],[x-1,y],[x,y+1],[x,y-1]];
+      const nb = [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]];
       for (const [nx, ny] of nb) {
         if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
         const i = ny * w + nx;
@@ -2488,24 +2707,11 @@ function carveNodeAccess(g, objects, w, h) {
         for (const [px, py] of step) if (g[py][px] === 'T' || g[py][px] === 'o' || g[py][px] === 'f' || g[py][px] === 'r') g[py][px] = (py >= 44 ? 'r' : '.');
         return true;
       };
-      if (!tryCarve(o.x, o.y, target[0], target[1])) tryCarve(o.y !== undefined ? o.x : o.x, o.y, target[0], target[1]);
+      if (!tryCarve(o.x, o.y, target[0], target[1])) tryCarve(o.x, o.y, target[0], target[1]);
       fixed++;
     }
     if (!fixed) break;
   }
-}
-
-  carveNodeAccess(g, objects, w, h);
-
-  MAPS.town = {
-    id: 'town', name: '새벽골', w, h, g, objects,
-    theme: 'hub', pal: 'hub', bgm: 'town_forest', outdoor: true,
-    spawn: { tx: 31, ty: 8, dir: 'down' },
-    gates: {},
-    doorTile: { x: 22, y: 5, to: 'cabin' },
-    desc: '마을 밖으로 길이 그대로 이어지는 하나의 들판'
-  };
-  void gateObj;
 }
 
 function townSpawn() { return (MAPS.town && MAPS.town.spawn) || { tx: 31, ty: 8, dir: 'down' }; }
@@ -2533,55 +2739,8 @@ function resetWildNodes() {
   return n;
 }
 
-/* 마을 성장: 마을 가꾸기 단계에 따라 새 천막 · 집 · 장식이 실제로 생긴다 */
-function applyTownGrowth() {
-  const m = MAPS.town;
-  if (!m) return false;
-  const tier = townTier();
-  let changed = false;
-  const add = (o, ch) => {
-    const w = o.w || 1, h = o.h || 1;
-    /* 자라난 나무는 베어 내고 자리를 만든다 */
-    for (let j = o.y; j < o.y + h; j++) for (let i = o.x; i < o.x + w; i++) {
-      if (m.g[j] && m.g[j][i] === 'T') m.g[j][i] = '.';
-    }
-    if (!canPlace(m.g, o.x, o.y, w, h)) return false;
-    markSolid(m.g, o.x, o.y, w, h, ch);
-    m.objects.push(o);
-    changed = true;
-    return true;
-  };
-  if (tier >= 1 && !m.growth1) {
-    m.growth1 = true;
-    add({ t: 'lamp', x: 24, y: 18 }, 'b');
-    add({ t: 'flowerbed', x: 26, y: 18, w: 2, h: 1 }, 'b');
-    m.objects.push({ t: 'flowerbed', x: 21, y: 19, w: 2, h: 1 });
-  }
-  if (tier >= 2 && !m.growth2) {
-    m.growth2 = true;
-    add({ t: 'tent', x: 36, y: 19, w: 2, h: 2 }, 'M');
-    add({ t: 'barrel', x: 38, y: 19 }, 'b');
-    m.objects.push({ t: 'flowerbed', x: 28, y: 19, w: 2, h: 1 });
-  }
-  if (tier >= 3 && !m.growth3) {
-    m.growth3 = true;
-    add({ t: 'lamp', x: 28, y: 18 }, 'b');
-    add({ t: 'bench', x: 29, y: 19 }, 'b');
-    add({ t: 'banner', x: 21, y: 18 }, 'b');
-  }
-  if (tier >= 4 && !m.growth4) {
-    m.growth4 = true;
-    add({ t: 'lamp', x: 35, y: 19 }, 'b');
-    m.objects.push({ t: 'flowerbed', x: 33, y: 19, w: 2, h: 1 });
-    add({ t: 'bench', x: 26, y: 19 }, 'b');
-  }
-  if (changed) {
-    invalidateBg('town');
-    invalidateStatic('town');
-    placeFixedNpcs();
-  }
-  return changed;
-}
+/* v1.1 : 마을 가꾸기 기능은 없앴다 (정령 나무가 마을의 성장을 맡는다) */
+function applyTownGrowth() { return false; }
 
 /* ---------- NPC 배치 ---------- */
 function npcFree(map, x, y) {
@@ -2618,7 +2777,7 @@ function npcsOnMap() {
 function npcAt(map, x, y) {
   return npcsOnMap().find(n => n.map === map && n.tx === x && n.ty === y) || null;
 }
-/* v0.9 구출 주민 개념은 v1.0에서 사라졌다 (핵심 NPC가 처음부터 마을에 산다) */
+/* v0.9 구출 주민 개념은 v1.0부터 사라졌다 (핵심 NPC가 처음부터 마을에 산다) */
 function residentNpcs() { return []; }
 
 /* ---------- 지도 전환 ---------- */
@@ -2668,7 +2827,11 @@ function sceneForMap() {
   if (dungeon.active || mode === 'dungeon') return 'dungeon';
   if (battle.active || mode === 'battle') return battle.enemy && battle.enemy.boss ? 'boss' : 'battle';
   if (mapId === 'cabin') return 'shelter';
-  if (mapId === 'town') return inTownArea(player.tx, player.ty) ? 'town_forest' : 'field';
+  if (mapId === 'town') {
+    if (inTownArea(player.tx, player.ty)) return 'town_forest';
+    if (inGateArea(player.tx, player.ty)) return 'dungeon';
+    return 'field';
+  }
   return 'field';
 }
 function refreshScene() { AudioSys.setScene(sceneForMap()); }
@@ -4465,47 +4628,42 @@ function buildBg(map) {
       }
     }
   }
-  /* 광장 모자이크 · 분수 자리 */
+  /* 작은 광장 모자이크 · 정령 나무 자리 */
   if (map.id === 'town') {
-    const px = 32 * T, py = 12 * T;
+    const px = 32 * T, py = 11.5 * T;
     /* 광장 가장자리 짙은 테두리 */
     g.strokeStyle = 'rgba(96,88,74,0.30)';
     g.lineWidth = 3;
-    g.beginPath(); g.arc(px, py, 58, 0, Math.PI * 2); g.stroke();
-    /* 큰 원 · 안쪽 원 */
-    g.strokeStyle = 'rgba(96,88,74,0.22)';
+    g.beginPath(); g.arc(px, py, 44, 0, Math.PI * 2); g.stroke();
+    /* 안쪽 원 */
+    g.strokeStyle = 'rgba(255,250,236,0.32)';
     g.lineWidth = 2;
-    g.beginPath(); g.arc(px, py, 46, 0, Math.PI * 2); g.stroke();
-    g.strokeStyle = 'rgba(255,250,236,0.35)';
-    g.lineWidth = 2;
-    g.beginPath(); g.arc(px, py, 38, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(px, py, 34, 0, Math.PI * 2); g.stroke();
     /* 8방향 방사선 */
-    g.strokeStyle = 'rgba(96,88,74,0.18)';
+    g.strokeStyle = 'rgba(96,88,74,0.16)';
     g.lineWidth = 2;
     for (let i = 0; i < 8; i++) {
       const a = i * Math.PI / 4 + Math.PI / 8;
       g.beginPath();
-      g.moveTo(px + Math.cos(a) * 22, py + Math.sin(a) * 22);
-      g.lineTo(px + Math.cos(a) * 56, py + Math.sin(a) * 56);
+      g.moveTo(px + Math.cos(a) * 20, py + Math.sin(a) * 20);
+      g.lineTo(px + Math.cos(a) * 42, py + Math.sin(a) * 42);
       g.stroke();
     }
-    for (let i = 0; i < 16; i++) {
-      const a = i * Math.PI / 8;
-      R(g, px + Math.cos(a) * 46 - 1.5, py + Math.sin(a) * 46 - 1.5, 3, 3, 'rgba(255,250,236,0.4)');
+    for (let i = 0; i < 14; i++) {
+      const a = i * Math.PI / 7;
+      R(g, px + Math.cos(a) * 34 - 1.5, py + Math.sin(a) * 34 - 1.5, 3, 3, 'rgba(255,250,236,0.4)');
     }
-    /* 분수 아래 돌 테두리 */
-    const wx = 32 * T, wy = 12 * T;
-    g.strokeStyle = 'rgba(96,88,74,0.35)';
+    /* 나무 아래 이끼 · 돌 테두리 */
+    g.strokeStyle = 'rgba(96,88,74,0.34)';
     g.lineWidth = 3;
-    g.beginPath(); g.arc(wx, wy, 24, 0, Math.PI * 2); g.stroke();
-    g.strokeStyle = 'rgba(255,250,236,0.4)';
-    g.lineWidth = 1;
-    g.beginPath(); g.arc(wx, wy, 20, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(px, py + 4, 27, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = 'rgba(83,138,70,0.18)';
+    g.beginPath(); g.arc(px, py + 4, 25, 0, Math.PI * 2); g.fill();
   }
-  /* 마을 성장 장식 (바닥) */
+  /* 정령 나무 성장에 따른 바닥 꽃 (v1.1) */
   if (map.id === 'town') {
-    const tier = townTier();
-    for (let i = 0; i < 6 + tier * 6; i++) {
+    const tier = (typeof spiritTree !== 'undefined') ? spiritTree.lv : 0;
+    for (let i = 0; i < 5 + tier * 7; i++) {
       const x = 21 + Math.floor(hash(i * 5 + 11, 7) * 22);
       const y = 7 + Math.floor(hash(i * 3 + 5, 13) * 13);
       const ch = map.g[y][x];
@@ -4704,64 +4862,121 @@ function drawHall(g, o, t) {
   }
 }
 
-function drawTreeOfLife(g, o, t) {
-  const x = (o.x + 1.5) * T, y = (o.y + o.h) * T;
-  const st = townTier();
-  const rx = 27 + st * 4, ry = 21 + st * 3;
-  /* 돌 제단 · 뿌리 */
-  R(g, x - 18, y - 7, 36, 7, 'rgba(150,140,116,0.45)');
-  for (let i = 0; i < 6; i++) R(g, x - 17 + i * 6, y - 8 + (i % 2), 5, 3, 'rgba(196,186,158,0.55)');
+/* 마을 한가운데 정령 나무 — 자랄수록 수관이 커지고 꽃 · 등불 · 별빛이 생긴다 */
+function drawSpiritTree(g, o, t) {
+  const st = (typeof spiritTree !== 'undefined') ? spiritTree.lv : 0;
+  const x = (o.x + (o.w || 3) / 2) * T;
+  const y = (o.y + (o.h || 3)) * T;
+  const big = 1 + st * 0.16;
+  const rx = 24 * big, ry = 18 * big;
+  /* 뿌리 둔덕 · 이끼 */
+  R(g, x - 20, y - 6, 40, 6, 'rgba(96,74,48,0.55)');
+  R(g, x - 16, y - 8, 32, 3, 'rgba(126,98,62,0.6)');
+  for (let i = 0; i < 7; i++) R(g, x - 18 + i * 5, y - 7 + (i % 2), 4, 2, i % 2 ? '#8fae6a' : '#6f9a52');
   g.globalAlpha = 0.22;
   g.fillStyle = '#000';
-  g.beginPath(); g.ellipse(x, y, 22, 4, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(x, y, 24, 4, 0, 0, Math.PI * 2); g.fill();
   g.globalAlpha = 1;
-  /* 뿌리 · 줄기 */
-  R(g, x - 4, y - 32, 9, 32, '#6b4526');
-  R(g, x - 2, y - 32, 3, 32, '#8a5a33');
-  R(g, x - 12, y - 3, 8, 4, '#5e3f22');
-  R(g, x + 5, y - 3, 8, 4, '#5e3f22');
-  R(g, x - 8, y - 26, 4, 4, '#5e3f22');
-  R(g, x + 5, y - 22, 4, 3, '#5e3f22');
-  /* 수관 */
-  const dark = st >= 2 ? '#2f7a44' : '#2f6b3c';
-  const mid = st >= 2 ? '#4f9a52' : '#44964e';
-  const light = st >= 3 ? '#7fd06a' : '#68b868';
-  const blobs = [[0, -46, 24], [-12, -38, 15], [12, -38, 15], [-5, -57, 14], [6, -55, 13], [0, -30, 16]];
+  /* 뿌리 */
+  R(g, x - 14, y - 5, 9, 5, '#5e3f22');
+  R(g, x + 5, y - 5, 9, 5, '#5e3f22');
+  R(g, x - 9, y - 4, 5, 3, '#6b4526');
+  R(g, x + 4, y - 3, 6, 3, '#6b4526');
+  /* 줄기 */
+  const trunkW = 7 + st;
+  R(g, x - Math.round(trunkW / 2), y - 36 - st * 4, trunkW, 36 + st * 4, '#6b4526');
+  R(g, x - Math.round(trunkW / 2) + 1, y - 36 - st * 4, 2, 36 + st * 4, '#8a5a33');
+  R(g, x - Math.round(trunkW / 2), y - 36 - st * 4, trunkW, 2, '#9a6a3e');
+  /* 가지 */
+  R(g, x - 12, y - 30 - st * 3, 8, 3, '#5e3f22');
+  R(g, x + 5, y - 27 - st * 3, 8, 3, '#5e3f22');
+  R(g, x - 15, y - 38 - st * 3, 6, 2, '#6b4526');
+  R(g, x + 9, y - 40 - st * 3, 6, 2, '#6b4526');
+  /* 수관 : 단계마다 더 무성하고 밝게 */
+  const dark = st >= 3 ? '#2c7040' : st >= 1 ? '#2f6b3c' : '#356b40';
+  const mid = st >= 3 ? '#4f9f58' : st >= 1 ? '#44964e' : '#4a8a4a';
+  const light = st >= 4 ? '#9fe07c' : st >= 2 ? '#7fd06a' : '#68b868';
+  const cy = y - 50 - st * 5;
+  const blobs = [
+    [0, 0, 20 * big], [-13 * big, 8, 12 * big], [13 * big, 7, 12 * big],
+    [-6 * big, -11 * big, 12 * big], [7 * big, -12 * big, 11 * big], [0, 14, 13 * big]
+  ];
   blobs.forEach(([dx, dy, r]) => {
     g.fillStyle = dark;
-    g.beginPath(); g.arc(x + dx, y + dy + 2, r, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(x + dx, cy + dy + 2, r, 0, Math.PI * 2); g.fill();
   });
   blobs.forEach(([dx, dy, r]) => {
     g.fillStyle = mid;
-    g.beginPath(); g.arc(x + dx - 1, y + dy, r - 1, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(x + dx - 1, cy + dy, r - 1, 0, Math.PI * 2); g.fill();
   });
   blobs.slice(0, 3).forEach(([dx, dy, r]) => {
     g.fillStyle = light;
-    g.beginPath(); g.arc(x + dx - 4, y + dy - 4, r * 0.45, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(x + dx - 4, cy + dy - 4, r * 0.48, 0, Math.PI * 2); g.fill();
   });
-  /* 열매 · 빛 */
-  if (st >= 1) {
-    for (let i = 0; i < 5 + st * 2; i++) {
+  /* 잎 하이라이트 */
+  R(g, x - 8, cy - 14, 5, 2, light);
+  R(g, x + 6, cy - 16, 4, 2, light);
+  R(g, x - 16, cy + 2, 4, 2, light);
+  /* 꽃 (2단계부터) */
+  if (st >= 2) {
+    for (let i = 0; i < 5 + st * 4; i++) {
       const a = hash(i, st + 3) * Math.PI * 2;
-      const rr = 0.35 + hash(i + 2, st + 5) * 0.5;
-      R(g, x + Math.cos(a) * rx * rr, y - 46 + Math.sin(a) * ry * rr, 2, 2, i % 2 ? '#f6d35a' : '#f08fa0');
+      const rr = 0.35 + hash(i + 2, st + 5) * 0.6;
+      const col = i % 3 === 0 ? '#ffd7e4' : i % 3 === 1 ? '#ffe8a8' : '#f8a8c0';
+      R(g, x + Math.cos(a) * rx * rr, cy + Math.sin(a) * ry * rr, 2, 2, col);
     }
   }
-  /* 제단 등불 */
-  for (const dx of [-15, 15]) {
-    R(g, x + dx, y - 14, 2, 8, '#6b5a44');
-    R(g, x + dx - 2, y - 17, 6, 4, '#3a3028');
-    R(g, x + dx - 1, y - 16, 4, 2, '#ffd88a');
-    g.globalAlpha = 0.18;
-    R(g, x + dx - 7, y - 22, 16, 16, '#ffd88a');
+  /* 수관 위 작은 등불 (3단계부터) */
+  if (st >= 3) {
+    for (const [dx, dy] of [[-16, -2], [15, 1], [0, -18]]) {
+      const lx = x + dx, ly = cy + dy;
+      R(g, lx, ly - 4, 1, 4, '#6b5a44');
+      R(g, lx - 2, ly, 5, 4, '#3a3028');
+      R(g, lx - 1, ly + 1, 3, 2, '#ffd88a');
+      g.globalAlpha = 0.2 + 0.08 * Math.sin(t * 2 + dx);
+      R(g, lx - 7, ly - 6, 15, 14, '#ffd88a');
+      g.globalAlpha = 1;
+    }
+  }
+  /* 별빛 (4단계) */
+  if (st >= 4) {
+    g.globalAlpha = 0.55 + 0.3 * Math.sin(t * 2);
+    for (let i = 0; i < 8; i++) {
+      const a = t * 0.6 + i * 0.9;
+      R(g, x + Math.cos(a) * (30 + Math.sin(t + i) * 4), cy + Math.sin(a * 1.2) * 24, 2, 2, i % 2 ? '#e8fff0' : '#fff0b8');
+    }
     g.globalAlpha = 1;
   }
-  if (st >= 3) {
-    g.globalAlpha = 0.5 + 0.3 * Math.sin(t * 2);
-    for (let i = 0; i < 6; i++) {
-      const a = t * 0.5 + i * 1.05;
-      R(g, x + Math.cos(a) * 30, y - 46 + Math.sin(a * 1.3) * 22, 2, 2, '#e8fff0');
+}
+
+/* 나무 둘레를 도는 정령들 */
+function drawTreeSpirits(t) {
+  const g = ctx;
+  const m = currentMap;
+  if (!m || mapId !== 'town') return;
+  const tree = (m.objects || []).find(o => o.t === 'treeoflife');
+  if (!tree) return;
+  const st = (typeof spiritTree !== 'undefined') ? spiritTree.lv : 0;
+  const n = 3 + st;
+  const cx = (tree.x + (tree.w || 3) / 2) * T - Math.round(camX);
+  const cy = (tree.y + (tree.h || 3)) * T - 52 - st * 5 - Math.round(camY);
+  if (cx < -60 || cx > VIEW_W + 60 || cy < -60 || cy > VIEW_H + 60) return;
+  for (let i = 0; i < n; i++) {
+    const a = t * (0.55 + i * 0.05) + i * (Math.PI * 2 / n);
+    const r = 26 + st * 3 + Math.sin(t * 1.7 + i) * 4;
+    const sx = cx + Math.cos(a) * r;
+    const sy = cy + Math.sin(a) * r * 0.55 + Math.sin(t * 2.2 + i * 2) * 3;
+    const flick = 0.55 + 0.35 * Math.sin(t * 6 + i);
+    const col = i % 3 === 0 ? '#d8ffd0' : i % 3 === 1 ? '#fff0b0' : '#bfe8ff';
+    /* 꼬리 */
+    for (let k = 3; k >= 1; k--) {
+      const aa = a - k * 0.12;
+      g.globalAlpha = flick * (0.08 + (3 - k) * 0.05);
+      R(g, cx + Math.cos(aa) * r - 1, cy + Math.sin(aa) * r * 0.55 + Math.sin(t * 2.2 + i * 2) * 3, 2 + k, 2, col);
     }
+    g.globalAlpha = flick;
+    R(g, sx - 2, sy - 2, 4, 4, col);
+    R(g, sx - 1, sy - 1, 2, 2, '#ffffff');
     g.globalAlpha = 1;
   }
 }
@@ -4816,6 +5031,7 @@ function drawDungeonMouth(g, o, t) {
 }
 
 /* ---------- v1.0 새 소품 ---------- */
+/* 벌목 나무 — 복잡한 이모티콘 대신 깔끔한 도끼 자국 하나 */
 function drawWoodTree(g, o, t) {
   const x = o.x * T, y = o.y * T;
   if (o.gone) {
@@ -4827,30 +5043,21 @@ function drawWoodTree(g, o, t) {
     R(g, x + 3, y + 14, 11, 1, 'rgba(30,20,10,0.25)');
     return;
   }
-  /* 표시된 벌목 나무 : 밝은 테두리 + 도끼 자국 + 나무 토막 */
-  const sway = Math.round(Math.sin((t || 0) * 1.4 + o.x) * 1);
+  const sway = Math.round(Math.sin((t || 0) * 1.2 + o.x) * 1);
   /* 줄기 */
-  R(g, x + 6, y + 9, 4, 9, '#6b4526');
-  R(g, x + 7, y + 9, 1, 9, '#8a5a33');
-  /* 수관 (밝은 테두리로 눈에 띄게) */
-  g.fillStyle = '#9fd88a';
-  g.beginPath(); g.arc(x + 8, y + 6 + sway, 10, 0, Math.PI * 2); g.fill();
+  R(g, x + 6, y + 8, 4, 10, '#6b4526');
+  R(g, x + 7, y + 8, 1, 10, '#8a5a33');
+  R(g, x + 5, y + 13, 6, 2, '#5e3f22');
+  /* 수관 */
+  g.fillStyle = '#3f7a3c';
+  g.beginPath(); g.arc(x + 8, y + 6 + sway, 8, 0, Math.PI * 2); g.fill();
   g.fillStyle = '#4f9a4c';
-  g.beginPath(); g.arc(x + 8, y + 6 + sway, 9, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(x + 8, y + 5 + sway, 7, 0, Math.PI * 2); g.fill();
   g.fillStyle = '#6fb85e';
-  g.beginPath(); g.arc(x + 7, y + 4 + sway, 7, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#8fd070';
-  g.beginPath(); g.arc(x + 5, y + 2 + sway, 4, 0, Math.PI * 2); g.fill();
-  /* 도끼 자국 · 나무 토막 */
-  R(g, x + 6, y + 11, 5, 3, '#e8c48a');
-  R(g, x + 7, y + 12, 3, 2, '#b98a55');
-  R(g, x + 2, y + 14, 3, 2, '#c99a5a');
-  R(g, x + 12, y + 14, 2, 1, '#a5763f');
-  /* 반짝임 */
-  const gl = 0.45 + 0.35 * Math.sin((t || 0) * 2.4 + o.y);
-  g.globalAlpha = gl;
-  R(g, x + 13, y + 1 + sway, 2, 2, '#f0ffc8');
-  g.globalAlpha = 1;
+  g.beginPath(); g.arc(x + 6, y + 3 + sway, 4, 0, Math.PI * 2); g.fill();
+  /* 도끼 자국 : 작은 밝은 홈 하나 */
+  R(g, x + 6, y + 12, 4, 3, '#e8c48a');
+  R(g, x + 7, y + 13, 2, 2, '#b98a55');
 }
 
 function drawGreenhouse(g, o, t) {
@@ -5027,8 +5234,11 @@ function drawTownObject(o, t) {
     case 'market': drawMarket(ctx, o, t); break;
     case 'forge': drawForge(ctx, o, t); break;
     case 'hall': drawHall(ctx, o, t); break;
-    case 'treeoflife': drawTreeOfLife(ctx, o, t); break;
-    case 'board': drawQuestBoard(ctx, o); break;
+    case 'treeoflife': drawSpiritTree(ctx, o, t); break;
+    case 'spiritfruit': drawSpiritFruit(ctx, o, t); break;
+    case 'glowstone': drawGlowStone(ctx, o, t); break;
+    case 'cairn': drawCairn(ctx, o); break;
+    case 'jangseung': drawJangseung(ctx, o); break;
     case 'well': drawWell(ctx, o); break;
     case 'starterchest': drawStarterChest(ctx, o); break;
     case 'dungeonmouth': drawDungeonMouth(ctx, o, t); break;
@@ -5242,6 +5452,64 @@ function drawWorldChip(text, x, y, color) {
   ctx.fillStyle = color || '#ffe6b0';
   ctx.fillText(text, x, y);
   ctx.textAlign = 'left';
+}
+
+/* 영험한 열매 · 빛나는 돌길 · 돌탑 · 장승 */
+function drawSpiritFruit(g, o, t) {
+  if (o.gone) return;
+  const x = o.x * T, y = o.y * T;
+  const bob = Math.round(Math.sin((t || 0) * 2 + o.x) * 1);
+  R(g, x + 4, y + 13, 8, 2, 'rgba(30,20,10,0.22)');
+  g.fillStyle = '#f6c8a8';
+  g.beginPath(); g.arc(x + 8, y + 9 + bob, 4.5, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#ffe0b0';
+  g.beginPath(); g.arc(x + 6.5, y + 7.5 + bob, 2, 0, Math.PI * 2); g.fill();
+  R(g, x + 8, y + 4 + bob, 2, 3, '#6b4526');
+  R(g, x + 9, y + 3 + bob, 3, 2, '#6fbf5a');
+  const gl = 0.45 + 0.35 * Math.sin((t || 0) * 3 + o.y);
+  g.globalAlpha = gl;
+  R(g, x + 13, y + 4 + bob, 2, 2, '#fff6c8');
+  R(g, x + 1, y + 8 + bob, 1, 1, '#fff6c8');
+  g.globalAlpha = 1;
+}
+function drawGlowStone(g, o, t) {
+  const x = o.x * T, y = o.y * T;
+  const gl = 0.35 + 0.3 * Math.sin((t || 0) * 2.2 + o.x * 0.7);
+  R(g, x + 5, y + 10, 6, 3, '#b8c8d8');
+  R(g, x + 6, y + 9, 4, 2, '#d8e8f8');
+  g.globalAlpha = gl;
+  R(g, x + 7, y + 7, 2, 2, '#9fe0ff');
+  R(g, x + 4, y + 13, 8, 1, 'rgba(159,224,255,0.55)');
+  g.globalAlpha = 1;
+}
+function drawCairn(g, o) {
+  const x = o.x * T, y = o.y * T;
+  const v = o.v || 0;
+  const base = v ? '#9a9488' : '#8a8478';
+  R(g, x + 3, y + 12, 10, 3, base);
+  R(g, x + 4, y + 8, 8, 4, v ? '#b0aa9c' : '#a09a8e');
+  R(g, x + 5, y + 5, 6, 3, v ? '#c0baac' : '#b0aa9c');
+  R(g, x + 6, y + 3, 4, 2, '#c8c2b4');
+  R(g, x + 5, y + 8, 2, 1, '#6f6a60');
+  R(g, x + 8, y + 6, 2, 1, '#7a7468');
+  R(g, x + 2, y + 14, 12, 1, 'rgba(30,26,20,0.22)');
+  R(g, x + 9, y + 2, 2, 1, '#8fce7a');
+}
+function drawJangseung(g, o) {
+  const x = o.x * T, y = o.y * T;
+  const v = o.v || 0;
+  R(g, x + 6, y + 5, 4, 10, v ? '#8a5f3c' : '#7a5636');
+  R(g, x + 3, y + 3, 10, 3, v ? '#a5763f' : '#9a6c3e');
+  R(g, x + 4, y + 1, 8, 3, v ? '#c2604a' : '#c98a4a');
+  R(g, x + 5, y + 2, 6, 1, '#e8b060');
+  /* 얼굴 */
+  R(g, x + 6, y + 7, 1, 1, '#2a1c10');
+  R(g, x + 9, y + 7, 1, 1, '#2a1c10');
+  R(g, x + 6, y + 10, 4, 1, v ? '#e8e0d0' : '#2a1c10');
+  /* 팔 */
+  R(g, x + 3, y + 8, 3, 2, v ? '#7a5636' : '#8a5f3c');
+  R(g, x + 10, y + 8, 3, 2, v ? '#7a5636' : '#8a5f3c');
+  R(g, x + 4, y + 15, 8, 1, 'rgba(30,20,10,0.22)');
 }
 
 function drawHerbPatch(g, o, t) {
@@ -5498,6 +5766,43 @@ function drawAmbient(t) {
   }
 }
 
+/* ---------- 지도 전환 지점 표시 (빛나는 문턱 · 화살표) ---------- */
+function drawTransitionMarks(t) {
+  const pulse = 0.35 + 0.3 * Math.sin(t * 2.4);
+  const mark = (tx, ty, color, chip, chipY) => {
+    const x = tx * T - Math.round(camX), y = ty * T - Math.round(camY);
+    if (x < -40 || y < -40 || x > VIEW_W + 40 || y > VIEW_H + 40) return;
+    ctx.globalAlpha = pulse;
+    R(ctx, x + 1, y + 11, T - 2, 3, color);
+    R(ctx, x + 3, y + 3, T - 6, 1, color);
+    R(ctx, x + 3, y + 7, T - 6, 1, color);
+    ctx.globalAlpha = pulse * 0.35;
+    R(ctx, x - 1, y + 2, T + 2, 13, color);
+    ctx.globalAlpha = 1;
+    /* 들어가는 방향 화살표 */
+    const ax = x + T / 2, ay = y + 15 + Math.round(Math.sin(t * 3) * 1.5);
+    R(ctx, ax - 3, ay, 6, 1, '#fff8dc');
+    R(ctx, ax - 2, ay + 1, 4, 1, '#fff8dc');
+    R(ctx, ax - 1, ay + 2, 2, 1, '#fff8dc');
+    if (chip) drawWorldChip(chip, x + T / 2, chipY == null ? y - 4 : chipY, '#ffe9b8');
+  };
+  if (mapId === 'town') {
+    const m = currentMap;
+    if (m.doorTile) mark(m.doorTile.x, m.doorTile.y, 'rgba(255,206,120,0.85)', '🚪 오두막', m.doorTile.y * T - 16 - Math.round(camY));
+    (m.objects || []).forEach(o => {
+      if (o.t === 'dungeonmouth') {
+        mark(o.x + Math.floor(o.w / 2), o.y + o.h, 'rgba(150,220,255,0.8)', '🕳 동굴 입구', (o.y + o.h) * T - 12 - Math.round(camY));
+      }
+      if (o.t === 'gatearch') {
+        mark(o.x + Math.floor(o.w / 2), o.y + o.h, 'rgba(150,210,255,0.9)', null);
+      }
+    });
+  } else if (mapId === 'cabin') {
+    const g = currentMap.gates && currentMap.gates.s;
+    if (g) mark(g.tx, g.ty, 'rgba(255,206,120,0.85)', '🚪 마을로', g.ty * T - 10 - Math.round(camY));
+  }
+}
+
 /* ---------- 정적 레이어 캐시 (나무 · 건물 · 소품) ---------- */
 const staticCache = {};
 function invalidateStatic(id) {
@@ -5515,7 +5820,7 @@ function buildStaticEnts(map) {
     }
   }
   (map.objects || []).forEach(o => {
-    if (o.gone && o.t !== 'woodtree') return;
+    if (o.gone && o.t !== 'woodtree' && o.t !== 'spiritfruit') return;
     if (o.t === 'flowerbed' || o.t === 'garden' || o.t === 'campfire' || o.t === 'bridge' || o.t === 'lily') return;
     const dep = o.t === 'gatearch' ? (o.y + 1) * T - 40 : objectDepth(o);
     list.push({ k: 'obj', o, depth: dep });
@@ -5606,6 +5911,8 @@ function drawField(t) {
   while (di < dyn.length) { dyn[di].draw(); di++; }
   ctx.restore();
 
+  drawTreeSpirits(t);
+  drawTransitionMarks(t);
   drawAmbient(t);
   drawFieldCues(t);
 
@@ -5691,8 +5998,13 @@ function fieldTarget() {
     if (o.t === 'bank') return { kind: 'bank', cue: 'shop', tx, ty, label: '은행 금고 (입금 · 출금)', act: bankDialog };
     if (o.t === 'tavern') return { kind: 'tavern', cue: 'talk', tx, ty, label: '여관 · 일거리 · 동료', act: tavernDialog };
     if (o.t === 'market') return { kind: 'market', cue: 'shop', tx, ty, label: '장터 구경하기', act: marketDialog };
-    if (o.t === 'board') return { kind: 'board', cue: 'quest', tx, ty, label: '게시판 열기', act: () => questBoard() };
-    if (o.t === 'treeoflife') return { kind: 'tree', cue: 'well', tx, ty, label: '세계수 살펴보기', act: inspectTree };
+    if (o.t === 'treeoflife') return { kind: 'tree', cue: 'well', tx, ty, label: '정령 나무 살펴보기', act: inspectTree };
+    if (o.t === 'spiritfruit') return o.gone ? null
+      : { kind: 'fruit', cue: 'gift', tx, ty, label: '영험한 열매 줍기', act: () => pickSpiritFruit(o) };
+    if (o.t === 'cairn') return { kind: 'cairn', cue: 'well', tx, ty, label: '돌탑 살펴보기', act: () => showToast('여행자의 돌탑. 지나가는 이의 무사함을 빈다.', 2000) };
+    if (o.t === 'jangseung') return { kind: 'jangseung', cue: 'talk', tx, ty, label: '장승에게 인사', act: () => showToast('“새벽골로 가는 길은 이쪽이다.” 장승이 길을 알려 준다.', 2200) };
+    if (o.t === 'statue') return { kind: 'statue', cue: 'well', tx, ty, label: '영웅의 석상 보기', act: () => showToast('석상 아래 작은 글씨 — “별을 따르는 자, 길을 잃지 않는다.” (최대 HP +5)', 3000) }; 
+    if (o.t === 'glowstone') return null;
     if (o.t === 'forge') return { kind: 'forge', cue: 'forge', tx, ty, label: '대장간 (제작 · 강화)', act: forgeDialog };
     if (o.t === 'hall') return { kind: 'hall', cue: 'magic', tx, ty, label: '수련장 (기술 · 마법)', act: hallDialog };
     if (o.t === 'starterchest') return { kind: 'chest', cue: 'gift', tx, ty, label: '여행자의 상자 열기', act: openStarterChest };
@@ -5748,9 +6060,6 @@ function drawFieldCues(t) {
   const map = currentMap;
   (map.objects || []).forEach(o => {
     if (!inView(o.x, o.y, 40)) return;
-    if (o.t === 'board' && hasBoardQuest()) {
-      drawCueIcon('quest', (o.x + 0.5) * T - Math.round(camX), o.y * T - 12 - Math.round(camY), t);
-    }
     if (o.t === 'starterchest' && !flags.starterChest) {
       drawCueIcon('gift', (o.x + 0.5) * T - Math.round(camX), o.y * T - 12 - Math.round(camY), t);
     }
@@ -5764,9 +6073,12 @@ function drawFieldCues(t) {
       const on = gateOpenToday(), done = gateClearedToday();
       const gx = (o.x + (o.w || 2) / 2) * T - Math.round(camX);
       const gy = o.y * T - 14 - Math.round(camY);
-      drawWorldChip('🌌 ' + (on ? '열림!' : done ? '방어 완료' : 'D-' + gateNextIn()), gx, gy,
+      drawWorldChip('🌌 새벽 게이트 ' + (on ? '열림!' : done ? '방어 완료' : 'D-' + gateNextIn()), gx, gy,
         on ? '#a8e0ff' : done ? '#9df3d0' : '#c9d8f0');
       drawCueIcon('sword', gx, o.y * T - 2 - Math.round(camY), t);
+    }
+    if (o.t === 'spiritfruit' && !o.gone) {
+      drawCueIcon('gift', (o.x + 0.5) * T - Math.round(camX), o.y * T - 10 - Math.round(camY), t);
     }
     if (o.t === 'herbpatch' && !o.gone) {
       drawCueIcon('leaf', (o.x + 0.5) * T - Math.round(camX), o.y * T - 4 - Math.round(camY), t);
@@ -6301,6 +6613,9 @@ async function onGateBossWin() {
     : ['lava_core', 'dragon_scale', 'gem'];
   mats.slice(0, 2).forEach(k => { if (ITEMS[k]) giveItem(k); });
   stats.wins++;
+  /* v1.1 : 게이트를 정화한 큰 기운이 정령 나무로 돌아간다 */
+  addSpiritEnergy(def.gate ? 12 : 8, true);
+  spawnSpiritFruit(true);
   AudioSys.sfx('bless');
   dgLog(def.boss.name + josa(def.boss.name, '을', '를') + ' 물리쳤다!', 'good');
 
@@ -6309,7 +6624,8 @@ async function onGateBossWin() {
   gold += extra;
   if (Math.random() < 0.5) giveItem(dungeon.region === 'volcano' ? 'gem' : 'wood', 3);
   const page3 = '게이트가 잦아들며 바닥에 빛나는 조각이 남았다.\n' +
-    '유적의 보물: ' + won(extra) + (dungeon.def.gate ? ' · 다음 개방은 D-' + gateNextIn() + '.' : '');
+    '유적의 보물: ' + won(extra) + (dungeon.def.gate ? ' · 다음 개방은 D-' + gateNextIn() + '.' : '') +
+    '\n🌳 정령 기운이 나무로 돌아가 ' + TREE_STEPS[spiritTree.lv].name + '(' + spiritTree.energy + ')가 되었다.';
   updateHud();
   scheduleSave();
   await sleep(420);
@@ -6758,8 +7074,8 @@ const LANDMARKS = {
     name: '대장간 용광로', desc: '무쇠의 새 용광로가 불을 뿜는다 (강화 한도 +1 · ATK +1)',
     apply(m) {
       if (!m.objects.some(o => o.t === 'furnace')) {
-        m.objects.push({ t: 'furnace', x: 32, y: 6, w: 1, h: 1 });
-        markSolid(m.g, 32, 6, 1, 1, 'b');
+        m.objects.push({ t: 'furnace', x: 34, y: 7, w: 1, h: 1 });
+        markSolid(m.g, 34, 7, 1, 1, 'b');
       }
     }
   },
@@ -7489,7 +7805,7 @@ function closeConfirm() {
 /* =========================================================
    20. 대화
    ========================================================= */
-const dlg = { open: false, name: '', pages: [], page: 0, choices: null, onEnd: null };
+const dlg = { open: false, name: '', pages: [], page: 0, choices: null, onEnd: null, sel: 0 };
 
 function openDialog(opts) {
   dlg.open = true;
@@ -7498,12 +7814,76 @@ function openDialog(opts) {
   dlg.page = 0;
   dlg.choices = opts.choices || null;
   dlg.onEnd = opts.onEnd || null;
+  dlg.sel = 0;
   if (mode !== 'dialog') prevMode = mode;
   mode = 'dialog';
   $('ovDialog').hidden = false;
   if ($('qbtns')) $('qbtns').hidden = true;
   renderDialog();
 }
+
+/* 선택지 목록이 화면을 넘지 않도록 대화 본문과 목록 높이를 나눈다 */
+function fitDialog() {
+  const ov = $('ovDialog');
+  if (!ov || ov.hidden) return;
+  const box = ov.querySelector ? ov.querySelector('.dbox') : null;
+  const text = $('dText');
+  const ch = $('dChoices');
+  if (!box || !text || !ch) return;
+  const maxH = Math.max(120, (ov.clientHeight || window.innerHeight || 240) - 10);
+  box.style.maxHeight = maxH + 'px';
+  text.style.maxHeight = '';
+  ch.style.maxHeight = '';
+  const room = maxH - 34;   /* 이름표 · 여백 */
+  const txNat = text.scrollHeight || 0;
+  const chNat = ch.hidden ? 0 : (ch.scrollHeight || 0);
+  if (ch.hidden) {
+    if (txNat > room) text.style.maxHeight = room + 'px';
+    return;
+  }
+  if (txNat + chNat <= room) return;
+  const textMax = Math.max(34, Math.min(txNat, Math.floor(room * 0.38)));
+  text.style.maxHeight = textMax + 'px';
+  ch.style.maxHeight = Math.max(46, room - textMax) + 'px';
+}
+
+function highlightChoice() {
+  const ch = $('dChoices');
+  if (!ch || !dlg.choices) return;
+  const btns = ch.querySelectorAll ? ch.querySelectorAll('.choice') : [];
+  for (let i = 0; i < btns.length; i++) btns[i].classList.toggle('sel', i === dlg.sel);
+  const b = btns[dlg.sel];
+  if (b && typeof b.scrollIntoView === 'function') {
+    try { b.scrollIntoView({ block: 'nearest' }); } catch (e) { /* 무시 */ }
+  }
+}
+
+function dialogChoiceOpen() {
+  const ch = $('dChoices');
+  return !!(dlg.open && ch && !ch.hidden && dlg.choices && dlg.choices.length);
+}
+function dialogMove(dir) {
+  if (!dlg.open) return;
+  if (!dialogChoiceOpen()) {
+    if (dir === 'down' || dir === 'right') advanceDialog();
+    return;
+  }
+  const n = dlg.choices.length;
+  const step = (dir === 'up' || dir === 'left') ? -1 : 1;
+  dlg.sel = (dlg.sel + step + n) % n;
+  AudioSys.sfx('ui');
+  highlightChoice();
+}
+function dialogConfirm() {
+  if (!dlg.open) return;
+  if (!dialogChoiceOpen()) { advanceDialog(); return; }
+  const c = dlg.choices[dlg.sel];
+  if (!c) return;
+  if (c.disabled) { AudioSys.sfx('ui'); return; }
+  AudioSys.sfx('ui');
+  if (c.fn) c.fn();
+}
+
 function renderDialog() {
   $('dName').textContent = dlg.name;
   $('dText').textContent = dlg.pages[dlg.page] || '';
@@ -7524,11 +7904,14 @@ function renderDialog() {
       });
       ch.appendChild(b);
     });
+    if (dlg.sel >= dlg.choices.length) dlg.sel = 0;
     $('dNext').style.display = 'none';
   } else {
     ch.hidden = true;
     $('dNext').style.display = '';
   }
+  fitDialog();
+  if (!ch.hidden) { highlightChoice(); }
 }
 function advanceDialog() {
   if (!dlg.open) return;
@@ -7739,10 +8122,11 @@ function advanceClock(amount) {
 }
 function onNewDay() {
   const back = resetWildNodes();
-  rollDailyQuests(true);
-  dailyQuest.kills = {};
-  if (gateOpenToday()) showToast('🌌 새벽 게이트가 열렸다! 북동쪽 고대 유적으로 가자', 3000);
-  else showToast('🌅 아침이다. 게시판에 새 의뢰가 붙었다' + (back ? ' · 들판의 약초·나무·광맥이 다시 자랐다' : ''), 2600);
+  let fruit = false;
+  if (spiritTree.lv >= 1) fruit = spawnSpiritFruit(true);
+  if (gateOpenToday()) showToast('🌌 새벽 게이트가 열렸다! 남문 밖 빛나는 돌길로 가자', 3000);
+  else showToast('🌅 아침이다.' + (back ? ' · 들판의 약초·나무·광맥이 다시 자랐다' : '') +
+    (fruit ? ' · 정령 나무 아래에 영험한 열매가 맺혔다' : ''), 2600);
 }
 
 /* ---------- 오프닝 · 상자 ---------- */
@@ -7766,26 +8150,31 @@ function openStarterChest() {
 }
 
 function inspectTree() {
-  const tier = townTier();
+  const st = spiritTree.lv;
+  const step = TREE_STEPS[st];
+  const next = treeNextNeed();
   openDialog({
-    name: '세계수',
+    name: '정령 나무',
     pages: [
-      '마을 한가운데의 작은 세계수. 마을을 가꿀수록 가지가 무성해진다.',
-      '랜드마크: ' + (Object.keys(lands).length ? Object.keys(lands).map(id => LANDMARKS[id].name).join(', ') : '아직 없다'),
-      '마을 단계: ' + TIER_NAMES[tier] + ' (' + village.lv + '/4단계)',
-      '정화한 던전: ' + DUNGEON_ORDER.filter(id => flags['clear_' + id]).length + ' / 4 · 게이트 ' + gateLabel(),
-      '축복: 최대 HP +' + (blessBonus.hp + bonuses.blessHp) + ' · ATK +' + (blessBonus.atk + bonuses.forgeAtk) + ' · DEF +' + blessBonus.def,
-      '동료: ' + (party.length ? party.map(c => c.name).join(', ') : '아직 없다 (여관에서 영입)') + ' · 자리 ' + party.length + '/' + partyMax()
+      '마을 한가운데의 정령 나무. 수관에 작은 정령들이 맴돌며 새벽골을 지킨다.\n지금: ' + step.name + ' (' + st + '/' + TREE_MAX + '단계)',
+      step.desc + '\n정령 기운 ' + spiritTree.energy + (next == null ? ' · 마지막 단계' : ' / 다음 단계 ' + next),
+      '🌿 축복: 최대 HP +' + step.hp + ' · 최대 MP +' + step.mp +
+        (st ? '\n마을 안에 있는 동안 HP·MP가 천천히 저절로 회복된다.' : '\n나무가 자라면 마을에서 기운이 저절로 회복된다.'),
+      '🍑 영험한 열매: ' + treeFruitCount() + '개 (나무 아래)' +
+        (st ? '\n아침마다, 그리고 정령을 물리치다 보면 가끔 열매가 맺힌다.' : '\n나무가 깨어나면 열매가 맺힌다.'),
+      '정령을 물리치거나 게이트를 정화하면 그 기운이 나무로 돌아온다.\n랜드마크: ' + (Object.keys(lands).length ? Object.keys(lands).map(id => LANDMARKS[id].name).join(', ') : '아직 없다') +
+        '\n정화한 던전: ' + DUNGEON_ORDER.filter(id => flags['clear_' + id]).length + ' / 4 · 게이트 ' + gateLabel()
     ],
-    choices: [{ label: '🏘 마을 가꾸기', fn: villageDialog }, { label: '닫기', fn: closeDialog }]
+    choices: [{ label: '닫기', fn: closeDialog }]
   });
 }
 
 function signDialog(o) {
   const text = inTownArea(player.tx, player.ty)
-    ? '← 서쪽 수풀숲 · ↑ 마을 광장 · ↓ 남문(들판)\n' +
-      '남문을 나서면 들판이 그대로 이어진다. 숲에는 약초와 벌목 나무, 바위 지대에는 광맥, 강과 호수에는 낚시터가 있다.\n' +
-      '새벽 게이트는 북동쪽 고대 유적에 있다: ' + gateLabel() + ' · SELECT(지도)로 주변을 살펴보자.'
+    ? '← 서쪽 수풀숲 · ↑ 마을 광장(정령 나무) · ↓ 남문(들판)\n' +
+      '남문을 나서면 바로 동쪽 빛나는 돌길 끝에 새벽 게이트가 있다.\n' +
+      '숲에는 약초와 벌목 나무, 바위 지대에는 광맥, 강과 호수에는 낚시터가 있다.\n' +
+      '새벽 게이트: ' + gateLabel() + ' · SELECT(지도)로 주변을 살펴보자.'
     : '← 숲길 · → 강과 다리 · ↑ 새벽골\n' +
       '들판을 걸으면 시간이 흐른다 (아침 → 점심 → 저녁 → 밤).\n' +
       '밤에는 모닥불에서 쉬거나 오두막 침대에서 잘 수 있다. 새벽 게이트: ' + gateLabel() + '.';
@@ -8162,12 +8551,12 @@ function talkTo(npc) {
       name: npc.name,
       pages: [
         '“돌아왔구나. 장터도, 대장간도, 수련장도, 은행도 다 열려 있어. 여관엔 일거리도 있고.”',
-        '“남문으로 나가 동쪽으로 걸으면 은빛 강과 물빛 호수가 있고, 북동쪽 고대 유적에 새벽 게이트가 서 있지. ' + gateLabel() + '.”',
+        '“남문으로 나가 동쪽으로 조금만 걸으면 빛나는 돌길과 장승이 세워진 새벽 게이트가 있지. ' + gateLabel() + '.”',
         '“서쪽 수풀숲에선 도끼로 나무를 베고, 바위 지대에선 곡괭이로 광석을 캐게. 강과 호수에선 낚시도 하지.”',
-        TIER_NAMES[townTier()] + ' — 이제 새벽골은 ' + (village.lv ? '조금씩 자라고 있다' : '아직 작다') + '.'
+        '“광장의 정령 나무가 마을의 기운을 지킨다네. 정령을 물리칠수록 나무가 자라고, 나무가 클수록 우리 모두가 든든해지지.”'
       ],
       choices: [
-        { label: '🏘 마을 가꾸기', cost: TIER_NAMES[village.lv] + ' · ' + village.lv + '/4', fn: villageDialog },
+        { label: '🌳 정령 나무 살펴보기', cost: TREE_STEPS[spiritTree.lv].name, fn: inspectTree },
         { label: '알겠어요', fn: closeDialog }
       ]
     });
@@ -8205,10 +8594,9 @@ function talkTo(npc) {
   if (role === 'carpenter') {
     openDialog({
       name: npc.name,
-      pages: ['“나무를 베려면 도끼가 필요해. 대장간에서 만들어 주지.”\n“목재는 마을을 가꾸는 데도 두루 쓰여.”'],
+      pages: ['“나무를 베려면 도끼가 필요해. 대장간에서 만들어 주지.”\n“목재는 창고를 늘리거나 장비를 만드는 데도 두루 쓰여.”'],
       choices: [
         { label: '📖 팽이의 이야기', cost: storyProgress('carpenter') + '/3장', fn: () => storyDialog('carpenter') },
-        { label: '🏘 마을 가꾸기', cost: TIER_NAMES[village.lv], fn: villageDialog },
         { label: '나가기', fn: closeDialog }
       ]
     });
@@ -8219,9 +8607,9 @@ function talkTo(npc) {
       name: npc.name,
       pages: [
         '“남문으로 나가면 길이 그대로 이어져! 숲·바위 지대·강·호수가 모두 이어진 한 판이야.”',
-        '“북동쪽 고대 유적에는 무너진 기둥이랑 커다란 푸른 게이트가 있어. 3일마다 크게 열린대!”',
+        '“남문 바로 동쪽에 빛나는 돌길이 있어. 그 끝에 커다란 푸른 게이트가 서 있고, 3일마다 크게 열린대!”',
         '“서쪽 숲의 나무는 도끼로 베고, 물가에서는 낚싯대를 드리우면 돼.”',
-        '“게시판은 매일 아침 새 의뢰로 바뀌어. 아저씨도 하나 해 봐!”'
+        '“광장 나무에 정령들이 맴도는 거 봤어? 정령을 물리치면 나무가 자라서 마을을 도와준대!”'
       ],
       choices: [{ label: '고마워', fn: closeDialog }]
     });
@@ -8231,13 +8619,13 @@ function talkTo(npc) {
     openDialog({
       name: npc.name,
       pages: [
-        '“여긴 고대 유적의 공터. 마을 입구와는 한참 떨어져 있지.”',
+        '“여기가 남문 밖 새벽 게이트. 빛나는 돌길과 장승이 길을 알려 주지.”',
         '“저 푸른 게이트는 ' + GATE_CYCLE + '일마다 크게 열린다. 지금은 ' + gateLabel() + '.”',
         '“게이트 안은 주사위 길. 끝의 수호자 「' + gateBossName() + '」을 물리치면 이 유적이 조용해진다.”',
-        gateOpenToday() ? '“지금이 바로 그때다. 들어가 보게.”' : '“아직 잠들어 있다. 날을 기다리게.”'
+        gateOpenToday() ? '“지금이 바로 그때다. 들어가 보게.”' : '“아직 잠들어 있다. 날을 기다리게. 그래도 안쪽으로 들어가 볼 수는 있네.”'
       ],
       choices: gateOpenToday()
-        ? [{ label: '게이트로 간다', cost: '유적 공터', fn: () => { closeDialog(); gateDialog(true); } }, { label: '알겠다', fn: closeDialog }]
+        ? [{ label: '게이트로 간다', cost: '주사위 길', fn: () => { closeDialog(); gateDialog(true); } }, { label: '알겠다', fn: closeDialog }]
         : [{ label: '알겠다', fn: closeDialog }]
     });
     return;
@@ -8281,7 +8669,7 @@ function archiveDialog() {
       '만난 정령 ' + mon + '종 · 정화한 던전 ' + cleared + '/4 · 마을 이야기 ' + doneStories + '/6 · 랜드마크 ' + landN + '/' + Object.keys(LANDMARKS).length,
       '이야기:\n' + storyLines.join('\n'),
       '기록: 전투 ' + stats.wins + '승 · 상자 ' + (stats.chests || 0) + ' · 채집 ' + (stats.gathered || 0) + ' · 벌목 ' + (stats.woodcut || 0) +
-      ' · 낚시 ' + (stats.fish || 0) + ' · 의뢰 ' + stats.quests + '\n마을: ' + TIER_NAMES[village.lv] + ' · 창고 ' + storageMax + '칸'
+      ' · 낚시 ' + (stats.fish || 0) + '\n정령 나무: ' + TREE_STEPS[spiritTree.lv].name + ' · 기운 ' + spiritTree.energy + ' · 열매 ' + treeFruitCount() + ' · 창고 ' + storageMax + '칸'
     ],
     choices: [{ label: '닫기', fn: closeDialog }]
   });
@@ -8383,10 +8771,10 @@ function renderMenuBody() {
       ['골드', won(gold) + ' (은행 ' + won(bank.gold) + ')'],
       ['배고픔', (hungerTier() === 2 ? '바닥! ATK·SPD 크게 감소' : hungerTier() === 1 ? '배고픔 · ATK·SPD 감소' : '든든함') + ' (' + Math.round(hunger) + '/100)'],
       ['동료', party.length ? party.map(c => c.name + ' ' + Math.ceil(c.hp) + '/' + c.maxHp).join(' · ') : '없음 (여관에서 영입)'],
-      ['마을', TIER_NAMES[townTier()] + ' · ' + village.lv + '/4단계 · 창고 ' + storageMax + '칸'],
+      ['정령 나무', TREE_STEPS[spiritTree.lv].name + ' · 기운 ' + spiritTree.energy + ' · 최대 HP +' + treeBonus().hp + ' · 열매 ' + treeFruitCount() + ' · 창고 ' + storageMax + '칸'],
       ['정화한 던전', DUNGEON_ORDER.filter(id => flags['clear_' + id]).map(id => DUNGEONS[id].name).join(', ') || '아직 없음'],
       ['게이트', gateLabel() + ' · ' + (gateOpenToday() ? '들어갈 수 있다' : '다음 개방 D-' + gateNextIn())],
-      ['기록', '전투 ' + stats.wins + '승 · 상자 ' + stats.chests + ' · 채집 ' + (stats.gathered || 0) + ' · 의뢰 ' + stats.quests],
+      ['기록', '전투 ' + stats.wins + '승 · 상자 ' + stats.chests + ' · 채집 ' + (stats.gathered || 0) + ' · 벌목 ' + (stats.woodcut || 0) + ' · 낚시 ' + (stats.fish || 0)],
       ['날짜', phaseLabel() + (night.fatigued ? ' · 🌙 밤샘 피로' : '')]
     ];
     rows.forEach(([k, v]) => {
@@ -8467,17 +8855,11 @@ function renderMenuBody() {
     const mk = Object.keys(learnedMagic).filter(k => MAGIC[k]);
     if (!mk.length) note('아직 마법이 없다. 수련장에서 배울 수 있다.');
     mk.forEach(k => row(MAGIC[k].name, 'MP ' + MAGIC[k].mp + ' · ' + MAGIC[k].desc));
-    add('진행 중인 의뢰');
-    const active = Object.keys(quests.active);
-    if (!active.length) note('진행 중인 의뢰가 없다. 마을 게시판을 보자.');
-    active.forEach(id => {
-      const q = QUESTS.find(x => x.id === id);
-      if (!q) return;
-      const d = document.createElement('div');
-      d.className = 'qrow' + (questReady(q) ? ' ready' : '');
-      d.innerHTML = '<div class="qt">' + q.title + '</div><div class="qd">' + q.desc + '</div><div class="qp">' + questProgressText(q) + '</div>';
-      body.appendChild(d);
-    });
+    add('정령 나무');
+    row('단계', TREE_STEPS[spiritTree.lv].name + ' (' + spiritTree.lv + '/' + TREE_MAX + ') · 기운 ' + spiritTree.energy + (treeNextNeed() == null ? '' : ' / 다음 ' + treeNextNeed()));
+    row('축복', '최대 HP +' + treeBonus().hp + ' · 최대 MP +' + treeBonus().mp + ' · 마을에서 기운 회복');
+    row('영험한 열매', treeFruitCount() + '개 (나무 아래)');
+    row('창고', storageMax + '칸');
     add('던전 기록');
     DUNGEON_ORDER.forEach(id => {
       const dg = DUNGEONS[id];
@@ -8497,9 +8879,6 @@ function renderMenuBody() {
       if (!lands[id]) return;
       row('🏛 ' + LANDMARKS[id].name, LANDMARKS[id].desc);
     });
-    add('마을 가꾸기');
-    row('단계', TIER_NAMES[village.lv] + ' (' + village.lv + '/4)');
-    row('창고', storageMax + '칸');
     add('만난 사물 몬스터');
     const names = Object.keys(codex.monsters);
     if (!names.length) note('아직 기록이 없다.');
@@ -8933,6 +9312,7 @@ function renderBag() {
   if ($('storePane')) $('storePane').hidden = !storageMode;
   renderInv();
   if (storageMode) renderStorePane();
+  scrollBagSelection();
   $('bagCount').textContent = inv.length + ' / ' + BAG_SLOTS + '칸';
   const t0 = totals();
   if ($('bagStats')) $('bagStats').textContent = 'ATK ' + t0.atk + ' · DEF ' + t0.def + ' · SPD ' + t0.spd +
@@ -8949,6 +9329,13 @@ function renderBag() {
 }
 function curIndex() {
   return bagUI.pane === 'bag' ? bagUI.i : bagUI.j;
+}
+/* 키로 고른 칸이 보이도록 스크롤한다 */
+function scrollBagSelection() {
+  const sel = document.querySelector('#ovBag .slot.sel');
+  if (sel && typeof sel.scrollIntoView === 'function') {
+    try { sel.scrollIntoView({ block: 'nearest' }); } catch (e) { /* 무시 */ }
+  }
 }
 function slotKeyAt(pane, idx) {
   const list = pane === 'bag' ? inv : storage;
@@ -9728,6 +10115,10 @@ async function battleVictory() {
     drops.push(ITEMS[key].short);
   }
   trackDailyKill(e);
+  /* v1.1 : 쓰러뜨린 정령의 기운이 마을의 정령 나무로 돌아간다 */
+  const spiritGain = e.boss ? 8 : 1 + Math.floor((e.lv || 1) / 5);
+  addSpiritEnergy(spiritGain, true);
+  if (spiritTree.lv >= 1 && Math.random() < 0.06 * spiritTree.lv) spawnSpiritFruit();
   /* 동료 회복 (쓰러진 동료는 30%로 일어난다) */
   party.forEach(c => {
     if (c.hp <= 0) c.hp = Math.max(1, Math.round(c.maxHp * 0.3));
@@ -9737,7 +10128,8 @@ async function battleVictory() {
   setBattleMsg(
     e.name + josa(e.name, '을', '를') + ' 이겼다!\n+' + goldGain + 'G · EXP +' + e.exp +
     (drops.length ? ' · ' + drops.join(', ') : '') +
-    (ups ? '\n★ 레벨 업! Lv.' + partner.lv : '')
+    (ups ? '\n★ 레벨 업! Lv.' + partner.lv : '') +
+    '\n🌳 정령 기운 +' + spiritGain + (spiritTree.lv ? ' (나무 ' + spiritTree.lv + '단계)' : '')
   );
   updateBattleUI();
   await sleep(1000);
@@ -9821,8 +10213,9 @@ function openFieldChest() {
 
 /* ======================== reuse_audio.js ======================== */
 /* =========================================================
-   v0.8 소리 — 따뜻한 클래식풍 BGM (WebAudio) · 효과음
-   피아노/하프/현악을 닮은 부드러운 사인·삼각파 + 패드 + 저역 통과
+   v1.1 소리 — 한국 · 동양풍 5음계 BGM (WebAudio)
+   가야금 뜯는 소리 · 대금/해금 부는 소리 · 장구/북 장단
+   궁(宮)·상(商)·각(角)·치(徵)·우(羽) 5음계로 마을 · 들판 · 던전 · 전투를 만든다
    ========================================================= */
 const AudioSys = (function () {
   let ac = null, master = null, musicGain = null, sfxGain = null;
@@ -9830,80 +10223,79 @@ const AudioSys = (function () {
   let muted = false, musicOn = true, sfxOn = true;
   let scene = 'town_forest';
   let timer = null, nextTime = 0, step = 0;
+  let noiseBuf = null;
 
-  const semi = (root, n) => root * Math.pow(2, n / 12);
   const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const PENTA_MAJOR = [0, 2, 4, 7, 9];    /* 궁 · 상 · 각 · 치 · 우 (평조) */
+  const PENTA_MINOR = [0, 3, 5, 7, 10];   /* 계면조 느낌의 5음계 */
 
-  /* ---------- 곡 : 화음 진행 + 아르페지오 (8분음표 8개 = 1마디) ---------- */
+  /* ---------- 곡 : 5음계 선율 + 가야금 반주 + 장구 장단 ---------- */
   const SCENES = {
-    /* 파헬벨 캐논풍 — D 장조, 느긋한 하프 아르페지오 */
+    /* 새벽골 — 평온하고 따뜻한 풍류 가야금 */
     town_forest: {
-      bpm: 66, root: 62, wave: 'triangle', padWave: 'sine', vol: 0.050,
-      prog: [[0, 4, 7, 12], [7, 11, 14, 19], [9, 12, 16, 21], [6, 9, 13, 18],
-             [5, 9, 12, 17], [0, 4, 7, 12], [5, 9, 12, 17], [7, 11, 14, 19]],
-      arp: [0, 1, 2, 3, 2, 1, 2, 1], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.020
+      name: '새벽골', bpm: 68, root: 62, scale: PENTA_MAJOR, lead: 'daegeum', pluckOct: 5,
+      melody: [
+        4, -1, 2, 4, 5, -1, 4, 2, 0, -1, 2, -1, 4, -1, -1, -1,
+        5, -1, 7, 5, 4, 2, 4, -1, 2, 0, 2, -1, 0, -1, -1, -1
+      ],
+      chords: [0, 0, 2, 2], perc: [3, 0, 1, 0, 1, 0, 1, 0], pad: 0.012, pluck: 0.020
     },
-    /* 바다 초소 — A 장조의 잔잔한 왈츠풍 */
-    town_coast: {
-      bpm: 76, root: 69, wave: 'triangle', padWave: 'sine', vol: 0.046,
-      prog: [[0, 4, 7, 12], [5, 9, 12, 17], [7, 11, 14, 19], [0, 4, 7, 12],
-             [9, 12, 16, 21], [5, 9, 12, 17], [7, 11, 14, 19], [0, 4, 7, 12]],
-      arp: [0, 2, 1, 3, 2, 1, 3, 2], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.018
-    },
-    /* 눈길 초소 — F 장조 오르골 자장가 */
-    town_snow: {
-      bpm: 62, root: 65, wave: 'sine', padWave: 'sine', vol: 0.048,
-      prog: [[0, 4, 7, 12], [9, 12, 16, 21], [5, 9, 12, 17], [7, 11, 14, 19],
-             [0, 4, 7, 12], [5, 9, 12, 17], [7, 11, 14, 19], [0, 4, 7, 12]],
-      arp: [3, 2, 1, 2, 3, 2, 1, 0], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.022, bell: true
-    },
-    /* 잿빛 초소 — D 단조 녹턴 */
-    volcano: {
-      bpm: 56, root: 62, wave: 'triangle', padWave: 'sine', vol: 0.044,
-      prog: [[0, 3, 7, 12], [8, 12, 15, 20], [5, 8, 12, 17], [7, 11, 14, 19],
-             [0, 3, 7, 12], [3, 7, 10, 15], [8, 12, 15, 20], [7, 11, 14, 19]],
-      arp: [0, 1, 2, 3, 2, 1, 0, 1], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.022
-    },
-    /* 쉼터 — C 장조 목가풍 */
-    shelter: {
-      bpm: 60, root: 60, wave: 'sine', padWave: 'sine', vol: 0.048,
-      prog: [[0, 4, 7, 12], [5, 9, 12, 17], [9, 12, 16, 21], [7, 11, 14, 19]],
-      arp: [0, 2, 3, 2, 1, 2, 3, 2], bass: [0, 1, 2, 3], pad: 0.022
-    },
-    /* 대륙 여정 — 바흐 미뉴에트풍 G 장조 */
-    world: {
-      bpm: 84, root: 67, wave: 'triangle', padWave: 'sine', vol: 0.044,
-      prog: [[0, 4, 7, 12], [7, 11, 14, 19], [4, 7, 11, 16], [11, 14, 18, 23],
-             [5, 9, 12, 17], [0, 4, 7, 12], [2, 5, 9, 14], [7, 11, 14, 19]],
-      arp: [0, 2, 1, 3, 1, 2, 0, 1], bass: [0, 1, 2, 3, 4, 5, 6, 7], pad: 0.016, pluck: 0.030
-    },
-    /* 들판 — 비발디 봄풍, 산뜻한 D 장조 */
+    /* 들판 — 아리랑을 닮은 바람결 가락 */
     field: {
-      bpm: 98, root: 62, wave: 'triangle', padWave: 'sine', vol: 0.044,
-      prog: [[0, 4, 7, 12], [7, 11, 14, 19], [9, 12, 16, 21], [5, 9, 12, 17],
-             [0, 4, 7, 12], [2, 5, 9, 14], [7, 11, 14, 19], [5, 9, 12, 17]],
-      arp: [0, 2, 1, 3, 2, 3, 1, 2], bass: [0, 1, 2, 3, 0, 1, 2, 3], pad: 0.014, pluck: 0.031
+      name: '새벽 들판', bpm: 100, root: 67, scale: PENTA_MAJOR, lead: 'haegeum', pluckOct: 5,
+      melody: [
+        0, 2, 4, 2, 0, -1, 2, -1, 4, 5, 4, 2, 0, -1, -1, -1,
+        2, 4, 5, 7, 5, 4, 2, -1, 0, 2, 4, 5, 4, 2, 0, -1
+      ],
+      chords: [0, 2, 0, 1], perc: [1, 0, 1, 0, 2, 0, 1, 0], pad: 0.009, pluck: 0.022
     },
-    /* 주사위 길 — 쇼팽 녹턴풍 E 단조 */
+    /* 게이트 · 던전 — 낮게 깔리는 계면조 */
     dungeon: {
-      bpm: 56, root: 64, wave: 'triangle', padWave: 'sine', vol: 0.046,
-      prog: [[0, 3, 7, 12], [8, 12, 15, 20], [3, 7, 10, 15], [7, 11, 14, 17],
-             [5, 9, 12, 17], [0, 3, 7, 12], [8, 12, 15, 20], [7, 11, 14, 19]],
-      arp: [0, 1, 2, 3, 2, 1, 2, 1], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.024, sparse: true
+      name: '새벽 게이트', bpm: 58, root: 57, scale: PENTA_MINOR, lead: 'haegeum', pluckOct: 4,
+      melody: [
+        0, -1, -1, 2, -1, -1, 4, -1, 3, -1, 2, -1, 0, -1, -1, -1,
+        4, -1, 5, -1, 4, -1, 2, -1, 3, -1, 0, -1, -1, -1, -1, -1
+      ],
+      chords: [0, 0, 0, 3], perc: [3, 0, 0, 0, 1, 0, 0, 0], pad: 0.016, pluck: 0.014, sparse: true
     },
-    /* 전투 — 비발디 봄풍, 경쾌한 현악 아르페지오 */
+    /* 전투 — 장구 장단 위로 달리는 대금 */
     battle: {
-      bpm: 124, root: 65, wave: 'triangle', padWave: 'sine', vol: 0.042,
-      prog: [[0, 4, 7, 12], [7, 11, 14, 19], [9, 12, 16, 21], [5, 9, 12, 17]],
-      arp: [0, 2, 1, 3, 2, 1, 3, 2], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.012, pluck: 0.028
+      name: '전투', bpm: 132, root: 62, scale: PENTA_MINOR, lead: 'daegeum', pluckOct: 5,
+      melody: [
+        0, 0, 3, 5, 3, 2, 0, -1, 5, 5, 7, 8, 7, 5, 3, -1,
+        3, 5, 7, 5, 3, 2, 0, 2, 3, 5, 3, 0, 2, -1, 0, -1
+      ],
+      chords: [0, 2, 0, 3], perc: [2, 1, 2, 1, 2, 1, 2, 1], buk: [1, 0, 0, 0, 1, 0, 0, 0],
+      pad: 0.007, pluck: 0.020
     },
-    /* 보스 — D 단조의 긴장된 아르페지오 */
+    /* 보스 — 북을 몰아치는 격한 장단 */
     boss: {
-      bpm: 132, root: 57, wave: 'triangle', padWave: 'sine', vol: 0.044,
-      prog: [[0, 3, 7, 12], [8, 12, 15, 20], [5, 8, 12, 17], [7, 11, 14, 19]],
-      arp: [0, 2, 1, 3, 2, 1, 3, 2], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.014, pluck: 0.030
+      name: '수호자', bpm: 148, root: 53, scale: PENTA_MINOR, lead: 'haegeum', pluckOct: 5,
+      melody: [
+        0, 0, 3, 0, 5, 3, 0, -1, 7, 5, 3, 5, 3, 0, -1, -1,
+        8, 7, 5, 3, 5, 3, 0, 3, 10, 8, 7, 5, 3, 0, -1, -1
+      ],
+      chords: [0, 0, 3, 3], perc: [2, 2, 2, 1, 2, 2, 2, 1], buk: [1, 0, 1, 0, 1, 0, 1, 1],
+      pad: 0.010, pluck: 0.024
+    },
+    /* 오두막 — 가야금 자장가 */
+    shelter: {
+      name: '내 오두막', bpm: 60, root: 60, scale: PENTA_MAJOR, lead: 'gayageum', pluckOct: 5,
+      melody: [
+        4, -1, 2, 0, 2, -1, 4, -1, 5, -1, 4, 2, 0, -1, -1, -1,
+        2, -1, 4, 5, 4, 2, 0, -1, 2, -1, 0, -1, -1, -1, -1, -1
+      ],
+      chords: [0, 2, 1, 0], perc: [], pad: 0.014, pluck: 0.018
     }
   };
+
+  function noteFreq(S, deg) {
+    if (deg == null || deg < 0) return 0;
+    const n = S.scale.length;
+    const oct = Math.floor(deg / n);
+    const idx = ((deg % n) + n) % n;
+    return mtof(S.root + S.scale[idx] + oct * 12);
+  }
 
   function unlock() {
     if (ac) {
@@ -9914,14 +10306,14 @@ const AudioSys = (function () {
     if (!AC) return;
     try { ac = new AC(); } catch (e) { ac = null; return; }
     master = ac.createGain();
-    master.gain.value = muted ? 0 : 0.95;
+    master.gain.value = muted ? 0 : 0.9;
     master.connect(ac.destination);
 
-    /* 따뜻하게 : 저역 통과 + 짧은 잔향 */
+    /* 따뜻하게 : 저역 통과 + 짧은 방울 잔향 */
     filter = ac.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.value = 2400;
-    filter.Q.value = 0.5;
+    filter.frequency.value = 2600;
+    filter.Q.value = 0.4;
     filter.connect(master);
 
     musicGain = ac.createGain();
@@ -9929,11 +10321,11 @@ const AudioSys = (function () {
     musicGain.connect(filter);
 
     delay = ac.createDelay(1.0);
-    delay.delayTime.value = 0.29;
+    delay.delayTime.value = 0.27;
     delayGain = ac.createGain();
-    delayGain.gain.value = 0.16;
+    delayGain.gain.value = 0.14;
     wetGain = ac.createGain();
-    wetGain.gain.value = 0.22;
+    wetGain.gain.value = 0.20;
     musicGain.connect(delay);
     delay.connect(delayGain);
     delayGain.connect(delay);
@@ -9944,68 +10336,249 @@ const AudioSys = (function () {
     sfxGain.gain.value = 1;
     sfxGain.connect(master);
 
+    /* 부는 숨결용 짧은 잡음 */
+    try {
+      const len = Math.floor(ac.sampleRate * 0.3);
+      noiseBuf = ac.createBuffer(1, len, ac.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    } catch (e) { noiseBuf = null; }
+
     nextTime = ac.currentTime + 0.12;
     step = 0;
-    if (!timer) timer = setInterval(tick, 90);
+    if (!timer) timer = setInterval(tick, 80);
   }
 
-  function envNote(freq, dur, type, vol, when, dest, attack) {
-    if (!ac || muted) return;
+  function envTo(g, t0, atk, dur, vol, hold) {
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + Math.max(0.002, atk));
+    if (hold != null) g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * hold), t0 + dur * 0.55);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  }
+
+  function tone(freq, dur, type, vol, when, atk, hold, dest) {
+    if (!ac || muted || !freq) return null;
     try {
-      const t0 = when == null ? ac.currentTime : when;
-      const target = dest || musicGain;
-      if (!target) return;
+      const t0 = (when == null) ? ac.currentTime : when;
       const o = ac.createOscillator();
       const g = ac.createGain();
       o.type = type || 'sine';
       o.frequency.setValueAtTime(freq, t0);
-      const at = attack == null ? 0.012 : attack;
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + at);
-      g.gain.exponentialRampToValueAtTime(Math.max(0.0001, vol * 0.35), t0 + dur * 0.45);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      envTo(g, t0, atk == null ? 0.01 : atk, dur, vol, hold == null ? 0.45 : hold);
       o.connect(g);
-      g.connect(target);
+      g.connect(dest || musicGain);
       o.start(t0);
-      o.stop(t0 + dur + 0.03);
+      o.stop(t0 + dur + 0.05);
+      return { o, g, t0 };
+    } catch (e) { return null; }
+  }
+
+  /* 가야금 : 뜯는 순간 살짝 올라갔다 내려오는 결 + 배음 */
+  function gayageum(freq, when, vol, dur) {
+    if (!ac || muted || !freq) return;
+    try {
+      const t0 = when == null ? ac.currentTime : when;
+      const d = dur || 0.95;
+      const o = ac.createOscillator();
+      const o2 = ac.createOscillator();
+      const g = ac.createGain();
+      const g2 = ac.createGain();
+      const lp = ac.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(4200, t0);
+      lp.frequency.exponentialRampToValueAtTime(900, t0 + d * 0.8);
+      o.type = 'triangle';
+      o2.type = 'sawtooth';
+      o.frequency.setValueAtTime(freq * 1.006, t0);
+      o.frequency.exponentialRampToValueAtTime(freq, t0 + 0.07);
+      o2.frequency.setValueAtTime(freq * 2.003, t0);
+      o2.frequency.exponentialRampToValueAtTime(freq * 2, t0 + 0.07);
+      envTo(g, t0, 0.005, d, vol, 0.28);
+      envTo(g2, t0, 0.004, d * 0.45, vol * 0.16, 0.2);
+      o.connect(g); g.connect(lp);
+      o2.connect(g2); g2.connect(lp);
+      lp.connect(musicGain);
+      o.start(t0); o2.start(t0);
+      o.stop(t0 + d + 0.04); o2.stop(t0 + d * 0.5);
     } catch (e) { /* 오디오 오류는 게임을 막지 않는다 */ }
   }
 
-  /* 피아노/하프를 닮은 배음 : 기본음 + 한 옥타브 위의 짧은 배음 */
-  function pluck(freq, dur, type, vol, when, bell) {
-    envNote(freq, dur, type, vol, when, musicGain, 0.006);
-    envNote(freq * 2, dur * 0.55, 'sine', vol * (bell ? 0.42 : 0.24), when, musicGain, 0.004);
-    envNote(freq * 3, dur * 0.28, 'sine', vol * 0.08, when, musicGain, 0.004);
+  /* 대금 : 숨결이 섞인 둥근 피리 소리 + 느린 비브라토 */
+  function daegeum(freq, when, vol, dur) {
+    if (!ac || muted || !freq) return;
+    try {
+      const t0 = when == null ? ac.currentTime : when;
+      const d = dur || 1.2;
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      const lp = ac.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 3200;
+      lp.Q.value = 1.1;
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(freq, t0);
+      /* 비브라토 */
+      const lfo = ac.createOscillator();
+      const lg = ac.createGain();
+      lfo.frequency.value = 5.2;
+      lg.gain.value = freq * 0.006;
+      lfo.connect(lg); lg.connect(o.frequency);
+      envTo(g, t0, 0.09, d, vol, 0.7);
+      o.connect(g); g.connect(lp); lp.connect(musicGain);
+      o.start(t0); lfo.start(t0);
+      o.stop(t0 + d + 0.04); lfo.stop(t0 + d + 0.04);
+      /* 숨결 */
+      if (noiseBuf) {
+        const n = ac.createBufferSource();
+        const ng = ac.createGain();
+        const bp = ac.createBiquadFilter();
+        n.buffer = noiseBuf;
+        bp.type = 'bandpass';
+        bp.frequency.value = 2200;
+        bp.Q.value = 0.8;
+        ng.gain.setValueAtTime(0.0001, t0);
+        ng.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * 0.22), t0 + 0.06);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t0 + d * 0.8);
+        n.connect(bp); bp.connect(ng); ng.connect(musicGain);
+        n.start(t0); n.stop(t0 + d);
+      }
+    } catch (e) { /* 오디오 오류는 게임을 막지 않는다 */ }
+  }
+
+  /* 해금 : 활을 켜는 듯한 부드러운 현 소리 */
+  function haegeum(freq, when, vol, dur) {
+    if (!ac || muted || !freq) return;
+    try {
+      const t0 = when == null ? ac.currentTime : when;
+      const d = dur || 1.4;
+      const o = ac.createOscillator();
+      const o2 = ac.createOscillator();
+      const g = ac.createGain();
+      const lp = ac.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 1500;
+      lp.Q.value = 1.4;
+      o.type = 'sawtooth';
+      o2.type = 'triangle';
+      o.frequency.setValueAtTime(freq * 0.994, t0);
+      o.frequency.linearRampToValueAtTime(freq, t0 + 0.16);
+      o2.frequency.setValueAtTime(freq * 0.5, t0);
+      const lfo = ac.createOscillator();
+      const lg = ac.createGain();
+      lfo.frequency.value = 6.2;
+      lg.gain.value = freq * 0.008;
+      lfo.connect(lg); lg.connect(o.frequency);
+      envTo(g, t0, 0.12, d, vol, 0.72);
+      o.connect(g);
+      o2.connect(g);
+      g.connect(lp); lp.connect(musicGain);
+      o.start(t0); o2.start(t0); lfo.start(t0);
+      o.stop(t0 + d + 0.05); o2.stop(t0 + d + 0.05); lfo.stop(t0 + d + 0.05);
+    } catch (e) { /* 오디오 오류는 게임을 막지 않는다 */ }
+  }
+
+  /* 장구 : 가는 채의 '딱' + 북통의 '덩' */
+  function janggu(when, accent) {
+    if (!ac || muted) return;
+    try {
+      const t0 = when == null ? ac.currentTime : when;
+      const v = accent ? 0.040 : 0.026;
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(accent ? 1180 : 1500, t0);
+      o.frequency.exponentialRampToValueAtTime(accent ? 740 : 980, t0 + 0.035);
+      envTo(g, t0, 0.002, 0.055, v, 0.05);
+      o.connect(g); g.connect(sfxGain || master);
+      o.start(t0); o.stop(t0 + 0.07);
+      const o2 = ac.createOscillator();
+      const g2 = ac.createGain();
+      o2.type = 'sine';
+      o2.frequency.setValueAtTime(accent ? 190 : 210, t0);
+      o2.frequency.exponentialRampToValueAtTime(120, t0 + 0.08);
+      envTo(g2, t0, 0.003, 0.11, accent ? 0.055 : 0.03, 0.15);
+      o2.connect(g2); g2.connect(sfxGain || master);
+      o2.start(t0); o2.stop(t0 + 0.13);
+    } catch (e) { /* 오디오 오류는 게임을 막지 않는다 */ }
+  }
+  function buk(when, accent) {
+    if (!ac || muted) return;
+    try {
+      const t0 = when == null ? ac.currentTime : when;
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(accent ? 86 : 74, t0);
+      o.frequency.exponentialRampToValueAtTime(48, t0 + 0.26);
+      envTo(g, t0, 0.006, 0.34, accent ? 0.075 : 0.05, 0.35);
+      o.connect(g); g.connect(sfxGain || master);
+      o.start(t0); o.stop(t0 + 0.36);
+    } catch (e) { /* 오디오 오류는 게임을 막지 않는다 */ }
+  }
+  function bassNote(freq, when, vol, dur) {
+    if (!ac || muted || !freq) return;
+    try {
+      const t0 = when == null ? ac.currentTime : when;
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, t0);
+      envTo(g, t0, 0.03, dur, vol, 0.5);
+      o.connect(g); g.connect(musicGain);
+      o.start(t0); o.stop(t0 + dur + 0.05);
+    } catch (e) { /* 오디오 오류는 게임을 막지 않는다 */ }
+  }
+  function padChord(freqs, when, vol, dur) {
+    if (!ac || muted) return;
+    freqs.forEach(f => {
+      if (!f) return;
+      const r = tone(f, dur, 'sine', vol, when, 0.5, 0.8, musicGain);
+      if (r) { try { r.o.stop(when + dur + 0.05); } catch (e) { /* 무시 */ } }
+    });
   }
 
   function tick() {
     if (!ac || muted || !musicOn) return;
     const S = SCENES[scene] || SCENES.town_forest;
-    const eighth = 60 / S.bpm / 2;
-    while (nextTime < ac.currentTime + 0.32) {
-      const bar = Math.floor(step / 8);
-      const beat = step % 8;
-      const chord = S.prog[bar % S.prog.length];
-      const root = mtof(S.root + chord[0] - 12);
-      /* 아르페지오 */
-      const idx = S.arp[beat];
-      if (idx != null && !(S.sparse && beat % 2 === 1)) {
-        const n = chord[idx] + 12;
-        pluck(mtof(S.root + n), eighth * 3.6, S.wave, (S.pluck || S.vol), nextTime, S.bell);
+    const stepDur = 60 / S.bpm / 2;   /* 8분음표 */
+    const len = S.melody.length;
+    while (nextTime < ac.currentTime + 0.38) {
+      const i = step % len;
+      const t = nextTime;
+      /* 선율 */
+      const deg = S.melody[i];
+      if (deg != null && deg >= 0 && !(S.sparse && step % 2 === 1)) {
+        const f = noteFreq(S, deg);
+        const dur = stepDur * (S.bpm < 70 ? 4.4 : 2.6);
+        if (S.lead === 'daegeum') daegeum(f, t, 0.048, dur);
+        else if (S.lead === 'haegeum') haegeum(f, t, 0.040, dur * 1.1);
+        else gayageum(f, t, 0.046, Math.min(1.6, dur));
+        /* 가야금이 살짝 받쳐 준다 */
+        if (S.lead !== 'gayageum' && i % 8 === 0) gayageum(f / 2, t + 0.015, 0.016, 1.1);
       }
-      /* 패드 (마디 시작) */
-      if (beat === 0) {
-        chord.slice(0, 3).forEach((n, i) => {
-          envNote(mtof(S.root + n - 12 + (i === 2 ? 12 : 0)), eighth * 7.6, S.padWave, S.pad, nextTime + i * 0.03, musicGain, 0.55);
-        });
+      /* 가야금 아르페지오 (2박마다) */
+      if (i % 4 === 0) {
+        const ch = S.chords[Math.floor(step / 8) % S.chords.length];
+        const arp = [ch, ch + 2, ch + 4, ch + 2];
+        for (let k = 0; k < 4; k++) {
+          const f = noteFreq(S, arp[k] + S.pluckOct);
+          gayageum(f, t + k * stepDur * 0.16, (S.pluck || 0.018) * (k === 0 ? 1 : 0.75), 0.7);
+        }
       }
-      /* 베이스 (2분음표마다) */
-      if (beat % 2 === 0) {
-        const bi = S.bass[Math.floor((bar * 8 + beat) / 8) % S.bass.length];
-        const bc = S.prog[bi % S.prog.length];
-        envNote(mtof(S.root + bc[0] - 24), eighth * 3.6, 'sine', 0.040, nextTime, musicGain, 0.03);
+      /* 낮은 울림 */
+      if (i % 8 === 0) {
+        const rootF = noteFreq(S, -5);
+        bassNote(rootF, t, 0.032, stepDur * 6.5);
+        if (S.pad) padChord([noteFreq(S, 0), noteFreq(S, 3)], t, S.pad, stepDur * 7.2);
       }
-      nextTime += eighth;
+      /* 장단 */
+      const p = S.perc && S.perc[i % 8];
+      if (p === 1) janggu(t, false);
+      else if (p === 2) janggu(t, true);
+      else if (p === 3) { janggu(t, false); buk(t, false); }
+      const b = S.buk && S.buk[i % 8];
+      if (b) buk(t, i % 8 === 0);
+      nextTime += stepDur;
       step++;
     }
   }
@@ -10015,25 +10588,25 @@ const AudioSys = (function () {
     const t = ac.currentTime;
     const sf = sfxGain;
     switch (kind) {
-      case 'step': envNote(180, 0.045, 'sine', 0.020, t, sf, 0.003); break;
-      case 'ui': envNote(700, 0.06, 'sine', 0.035, t, sf); envNote(1050, 0.05, 'sine', 0.018, t + 0.03, sf); break;
-      case 'hit': envNote(150, 0.09, 'triangle', 0.075, t, sf, 0.004); envNote(85, 0.14, 'sine', 0.06, t + 0.02, sf, 0.004); break;
-      case 'guard': envNote(320, 0.12, 'triangle', 0.06, t, sf); envNote(440, 0.10, 'sine', 0.04, t + 0.05, sf); break;
-      case 'magic': [620, 880, 1200].forEach((f, i) => envNote(f, 0.18, 'sine', 0.05, t + i * 0.06, sf)); break;
-      case 'heal': [660, 880, 1100].forEach((f, i) => envNote(f, 0.22, 'sine', 0.045, t + i * 0.07, sf)); break;
-      case 'win': [523, 659, 784, 1046].forEach((f, i) => envNote(f, 0.28, 'triangle', 0.05, t + i * 0.11, sf)); break;
-      case 'lose': [392, 330, 262, 196].forEach((f, i) => envNote(f, 0.34, 'triangle', 0.055, t + i * 0.15, sf)); break;
-      case 'bless': [784, 988, 1175, 1568].forEach((f, i) => envNote(f, 0.36, 'sine', 0.045, t + i * 0.1, sf)); break;
-      case 'craft': envNote(500, 0.07, 'triangle', 0.05, t, sf); envNote(750, 0.10, 'triangle', 0.04, t + 0.07, sf); break;
-      case 'chest': [660, 880, 1046].forEach((f, i) => envNote(f, 0.18, 'triangle', 0.05, t + i * 0.08, sf)); break;
-      case 'dice': for (let i = 0; i < 5; i++) envNote(320 + i * 60, 0.05, 'triangle', 0.035, t + i * 0.07, sf); break;
-      case 'levelup': [523, 659, 784, 1046, 1318].forEach((f, i) => envNote(f, 0.3, 'sine', 0.05, t + i * 0.09, sf)); break;
-      case 'door': envNote(240, 0.16, 'sine', 0.05, t, sf); envNote(190, 0.2, 'sine', 0.04, t + 0.1, sf); break;
-      case 'buy': envNote(880, 0.06, 'triangle', 0.04, t, sf); envNote(1174, 0.1, 'triangle', 0.03, t + 0.05, sf); break;
-      case 'trap': envNote(130, 0.12, 'triangle', 0.06, t, sf); envNote(80, 0.18, 'sine', 0.05, t + 0.05, sf); break;
-      case 'map': envNote(720, 0.08, 'sine', 0.035, t, sf); break;
-      case 'spirit': [880, 1174, 1568].forEach((f, i) => envNote(f, 0.3, 'sine', 0.04, t + i * 0.1, sf)); break;
-      default: envNote(650, 0.05, 'sine', 0.03, t, sf);
+      case 'step': tone(180, 0.045, 'sine', 0.018, t, 0.003, 0.4, sf); break;
+      case 'ui': tone(740, 0.06, 'sine', 0.030, t, 0.004, 0.4, sf); tone(1100, 0.05, 'sine', 0.015, t + 0.03, 0.004, 0.4, sf); break;
+      case 'hit': tone(150, 0.09, 'triangle', 0.070, t, 0.004, 0.3, sf); tone(86, 0.14, 'sine', 0.055, t + 0.02, 0.004, 0.3, sf); break;
+      case 'guard': tone(330, 0.12, 'triangle', 0.055, t, 0.005, 0.4, sf); tone(440, 0.10, 'sine', 0.035, t + 0.05, 0.005, 0.4, sf); break;
+      case 'magic': [620, 880, 1180].forEach((f, i) => tone(f, 0.18, 'sine', 0.045, t + i * 0.06, 0.01, 0.5, sf)); break;
+      case 'heal': [660, 880, 1100].forEach((f, i) => tone(f, 0.22, 'sine', 0.042, t + i * 0.07, 0.01, 0.5, sf)); break;
+      case 'win': [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.28, 'triangle', 0.045, t + i * 0.11, 0.008, 0.4, sf)); break;
+      case 'lose': [392, 330, 262, 196].forEach((f, i) => tone(f, 0.34, 'triangle', 0.05, t + i * 0.15, 0.01, 0.4, sf)); break;
+      case 'bless': [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.36, 'sine', 0.040, t + i * 0.1, 0.01, 0.5, sf)); break;
+      case 'craft': tone(500, 0.07, 'triangle', 0.045, t, 0.004, 0.4, sf); tone(750, 0.10, 'triangle', 0.035, t + 0.07, 0.004, 0.4, sf); break;
+      case 'chest': [660, 880, 1046].forEach((f, i) => tone(f, 0.18, 'triangle', 0.045, t + i * 0.08, 0.006, 0.4, sf)); break;
+      case 'dice': for (let i = 0; i < 5; i++) { janggu(t + i * 0.07, i % 2 === 0); } break;
+      case 'levelup': [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.3, 'sine', 0.045, t + i * 0.09, 0.01, 0.5, sf)); break;
+      case 'door': tone(240, 0.16, 'sine', 0.045, t, 0.01, 0.4, sf); tone(190, 0.2, 'sine', 0.035, t + 0.1, 0.01, 0.4, sf); break;
+      case 'buy': tone(880, 0.06, 'triangle', 0.035, t, 0.005, 0.4, sf); tone(1174, 0.1, 'triangle', 0.028, t + 0.05, 0.005, 0.4, sf); break;
+      case 'trap': tone(130, 0.12, 'triangle', 0.055, t, 0.005, 0.3, sf); tone(80, 0.18, 'sine', 0.045, t + 0.05, 0.005, 0.3, sf); break;
+      case 'map': tone(720, 0.08, 'sine', 0.03, t, 0.006, 0.4, sf); break;
+      case 'spirit': [880, 1174, 1568].forEach((f, i) => tone(f, 0.3, 'sine', 0.035, t + i * 0.1, 0.02, 0.5, sf)); break;
+      default: tone(650, 0.05, 'sine', 0.028, t, 0.004, 0.4, sf);
     }
   }
 
@@ -10044,37 +10617,51 @@ const AudioSys = (function () {
       scene = s;
       step = 0;
       if (ac) nextTime = ac.currentTime + 0.08;
-      /* 장면이 바뀔 때 0.3초 정도 부드럽게 넘긴다 (오실레이터는 스스로 끝난다) */
+      /* 장면이 바뀔 때 0.6초 크로스페이드 */
       if (ac && musicGain) {
         try {
           const t0 = ac.currentTime;
           const cur = Math.max(0.0001, musicGain.gain.value || 0.0001);
           musicGain.gain.cancelScheduledValues(t0);
           musicGain.gain.setValueAtTime(cur, t0);
-          musicGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.26);
+          musicGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
           musicGain.gain.setValueAtTime(0.0001, t0 + 0.30);
-          musicGain.gain.exponentialRampToValueAtTime(musicOn ? 1 : 0.0001, t0 + 0.60);
-          nextTime = t0 + 0.32;
+          musicGain.gain.exponentialRampToValueAtTime(musicOn ? 1 : 0.0001, t0 + 0.62);
+          nextTime = t0 + 0.34;
         } catch (e) { /* 오디오 오류는 게임을 막지 않는다 */ }
       }
     },
     isMuted: () => muted,
     setMuted(m) {
       muted = !!m;
-      if (master) master.gain.value = muted ? 0 : 0.95;
+      if (master) master.gain.value = muted ? 0 : 0.9;
       return muted;
     },
     isMusicOn: () => musicOn,
     setMusicOn(v) {
       musicOn = !!v;
-      if (musicGain) musicGain.gain.value = musicOn ? 1 : 0;
+      if (musicGain) {
+        try {
+          const t0 = ac.currentTime;
+          musicGain.gain.cancelScheduledValues(t0);
+          musicGain.gain.setValueAtTime(Math.max(0.0001, musicGain.gain.value), t0);
+          musicGain.gain.exponentialRampToValueAtTime(musicOn ? 1 : 0.0001, t0 + 0.25);
+        } catch (e) { musicGain.gain.value = musicOn ? 1 : 0; }
+      }
       if (musicOn && ac) { nextTime = ac.currentTime + 0.1; step = 0; }
       return musicOn;
     },
     isSfxOn: () => sfxOn,
     setSfxOn(v) { sfxOn = !!v; return sfxOn; },
-    /* 테스트용 : 현재 장면 · 음량 */
-    debug: () => ({ scene, musicOn, sfxOn, muted, hasCtx: !!ac, step })
+    /* 테스트용 : 현재 장면 · 음계 · 음량 */
+    debug: () => {
+      const S = SCENES[scene] || SCENES.town_forest;
+      return {
+        scene, name: S.name, bpm: S.bpm, root: S.root,
+        scale: S.scale === PENTA_MAJOR ? '평조(궁상각치우)' : '계면조',
+        musicOn, sfxOn, muted, hasCtx: !!ac, step, scenes: Object.keys(SCENES)
+      };
+    }
   };
 })();
 
@@ -10236,8 +10823,8 @@ function drawMapView(t) {
 /* =========================================================
    v0.7 저장 · 입력 · 루프 · 시작
    ========================================================= */
-const SAVE_KEY = 'pixelTale.save.v10';
-const OLD_KEYS = ['pixelTale.save.v9', 'pixelTale.save.v8', 'pixelTale.save.v7', 'pixelTale.save.v6', 'pixelTale.save.v5', 'pixelTale.save.v4'];
+const SAVE_KEY = 'pixelTale.save.v11';
+const OLD_KEYS = ['pixelTale.save.v10', 'pixelTale.save.v9', 'pixelTale.save.v8', 'pixelTale.save.v7', 'pixelTale.save.v6', 'pixelTale.save.v5', 'pixelTale.save.v4'];
 let saveReady = false;
 let saveTimer = null;
 
@@ -10256,7 +10843,7 @@ function saveGame() {
     const spos = isDungeon ? surfacePos
       : { map: safeMap, tx: player.tx, ty: player.ty, dir: player.dir };
     localStorage.setItem(SAVE_KEY, JSON.stringify({
-      v: 10, map: safeMap,
+      v: 11, map: safeMap,
       tx: spos.tx, ty: spos.ty, dir: spos.dir,
       gold, bank: bank.gold, day: clock.day, phase: clock.phase, tick: clock.tick, hunger,
       lv: partner.lv, hp: partner.hp, maxHp: partner.maxHp,
@@ -10267,7 +10854,7 @@ function saveGame() {
       equip: { ...equip },
       itemPlus: { ...itemPlus },
       storageMax,
-      village: { lv: village.lv },
+      tree: { energy: spiritTree.energy, lv: spiritTree.lv, gained: spiritTree.gained },
       lands: { ...lands },
       story: { ...story },
       daily: { day: dailyQuest.day, done: { ...dailyQuest.done }, kills: { ...(dailyQuest.kills || {}) } },
@@ -10336,7 +10923,13 @@ function applySave(d, legacy) {
     }
   }
   if (d.storageMax) storageMax = STORAGE_STEPS.includes(d.storageMax) ? d.storageMax : STORAGE_STEPS[0];
-  if (d.village) village.lv = clamp(d.village.lv || 0, 0, VILLAGE_STEPS.length);
+  /* v1.1 : 마을 가꾸기는 없어졌다 (읽어도 무시) */
+  village.lv = 0;
+  if (d.tree) {
+    spiritTree.energy = Math.max(0, d.tree.energy || 0);
+    spiritTree.lv = clamp(d.tree.lv == null ? treeStageFromEnergy(spiritTree.energy) : d.tree.lv, 0, TREE_MAX);
+    spiritTree.gained = Math.max(0, d.tree.gained || 0);
+  }
   if (d.lands) Object.assign(lands, d.lands);
   if (d.story) Object.assign(story, d.story);
   if (d.daily) {
@@ -10417,6 +11010,7 @@ function pressDir(d) {
   if (mode === 'field') { tryMove(d); return; }
   if (mode === 'bag' || mode === 'storage') { bagMove(d); return; }
   if (mode === 'battle') { battleNav(d); return; }
+  if (mode === 'dialog') { dialogMove(d); return; }
 }
 function interact() {
   if (trans.active) return;
@@ -10436,7 +11030,7 @@ function pressA() {
   AudioSys.unlock();
   switch (mode) {
     case 'field': case 'dungeon': interact(); break;
-    case 'dialog': advanceDialog(); break;
+    case 'dialog': dialogConfirm(); break;
     case 'bag': case 'storage': bagAction(); break;
     case 'battle': battleConfirm(); break;
     case 'confirm': confirmYes(); break;
@@ -10539,7 +11133,7 @@ function bindUI() {
   /* 대화 상자를 눌러도 다음 페이지 (모바일) */
   const dlgEl = $('ovDialog');
   if (dlgEl) dlgEl.addEventListener('pointerdown', e => {
-    if (e.target && e.target.closest && e.target.closest('button')) return;
+    if (e.target && e.target.closest && (e.target.closest('button') || e.target.closest('.dchoices'))) return;
     if (mode !== 'dialog') return;
     e.preventDefault();
     AudioSys.unlock();
@@ -10714,7 +11308,6 @@ function startGame() {
   started = true;
   buildMaps();
   const start = loadGame();
-  applyTownGrowth();
   if (start) {
     setMap(start.map, start.tx, start.ty, start.dir);
     if (start.migrated) setTimeout(() => showToast('이전 버전의 모험 기록을 이어받았습니다', 2600), 800);
@@ -10724,16 +11317,15 @@ function startGame() {
       openDialog({
         name: '새벽골',
         pages: [
-          '돌광장과 분수, 장터 · 대장간 · 수련장 · 은행 · 여관이 모인 작은 마을 새벽골.\n마을 밖으로 길이 끊김 없이 이어지는 84×64 타일의 하나의 들판이다.',
+          '작은 돌광장 한가운데, 정령들이 맴도는 나무가 서 있다. 장터 · 대장간 · 수련장 · 은행 · 여관이 모인 아담한 마을 새벽골.\n마을 밖으로 길이 끊김 없이 이어지는 84×64 타일의 하나의 들판이다.',
           '남문으로 나가면 서쪽 수풀숲 · 바위 지대 · 은빛 강 · 물빛 호수가 이어진다.\n도끼로 나무를 베고, 곡괭이로 광석을 캐고, 낚싯대로 물고기를 낚는다. 걸을수록 하루가 흐른다.',
-          '북동쪽 고대 유적 공터에 푸른 새벽 게이트가 서 있다. 3일마다 크게 열리고,\n16개의 디딤돌을 도트 주사위로 건너 수호자를 물리치면 유적의 보물을 얻는다.',
-          '마을 사람들마다 사연이 있다. 대장장이 · 약초꾼 · 여관 · 목수 · 은행 · 수련관의 이야기를 따라가면\n새 기술과 랜드마크가 생긴다. 게시판에는 매일 새 의뢰가 붙는다.'
+          '남문 바로 바깥, 빛나는 돌길과 장승이 세워진 곳에 새벽 게이트가 있다.\n3일마다 크게 열리고, 16개의 디딤돌을 도트 주사위로 건너 수호자를 물리치면 유적의 보물을 얻는다.',
+          '정령을 물리칠수록 그 기운이 마을의 나무로 돌아간다. 나무가 자라면 마을에서 기운이 회복되고,\n가끔 나무 아래에 영험한 열매가 맺힌다. 마을 사람들의 3장짜리 이야기도 따라가 보자.'
         ],
         choices: [{ label: '모험을 시작한다', fn: closeDialog }]
       });
     }, 700);
   }
-  rollDailyQuests();
   saveReady = true;
   updateHud();
   validateWorld();
@@ -10744,6 +11336,7 @@ function init() {
   fit();
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', () => setTimeout(fit, 120));
+  window.addEventListener('resize', () => { if (typeof fitDialog === 'function') fitDialog(); });
   startGame();
 }
 
@@ -10795,6 +11388,7 @@ window.__PT = {
       flags: { ...flags }, stats: { ...stats }, quests: { active: { ...quests.active }, done: { ...quests.done } },
       rescued: rescued.slice(), returned, tier: townTier(), tierName: TIER_NAMES[townTier()],
       village: { lv: village.lv }, lands: { ...lands }, story: { ...story },
+      tree: { energy: spiritTree.energy, lv: spiritTree.lv, name: TREE_STEPS[spiritTree.lv].name, next: treeNextNeed(), progress: treeProgress(), hp: treeBonus().hp, mp: treeBonus().mp, fruit: treeFruitCount() },
       itemPlus: { ...itemPlus }, storageMax, bonuses: { ...bonuses },
       daily: { day: dailyQuest.day, list: dailyQuest.list.map(q => ({ id: q.id, title: q.title, count: q.count, prog: dailyProgress(q), done: !!dailyQuest.done[q.id] })) },
       skills: { ...learnedSkills }, magic: { ...learnedMagic },
@@ -10839,8 +11433,16 @@ window.__PT = {
   recipes: () => CRAFT_RECIPES.map(r => r.give),
   landmark: (id) => openLandmark(id),
   landmarkState: () => ({ ...lands }),
-  villageUp: () => villageUpgrade(),
-  villageState: () => ({ lv: village.lv, can: canVillage(), cost: villageCost() }),
+  treeState: () => ({ energy: spiritTree.energy, lv: spiritTree.lv, name: TREE_STEPS[spiritTree.lv].name, next: treeNextNeed(), progress: treeProgress(), bonus: { hp: treeBonus().hp, mp: treeBonus().mp }, fruit: treeFruitCount(), maxHp: totals().maxHp, maxMp: totals().maxMp }),
+  treeAdd: (n) => addSpiritEnergy(n, true),
+  treeSet: (lv, energy) => { spiritTree.lv = clamp(lv || 0, 0, TREE_MAX); spiritTree.energy = Math.max(energy == null ? TREE_STEPS[spiritTree.lv].need : energy, TREE_STEPS[spiritTree.lv].need); updateHud(); return spiritTree.lv; },
+  auditTown: () => auditTownAccess(),
+  fruitSpots: () => fruitObjects().map(o => ({ x: o.x, y: o.y, gone: !!o.gone })),
+  pickFruitAt: (x, y) => { const o = fruitObjects().find(o2 => o2.x === x && o2.y === y); return o ? pickSpiritFruit(o) : false; },
+  spawnFruit: (force) => spawnSpiritFruit(force !== false),
+  gateArea: () => ({ ...GATE_AREA }),
+  villageUp: () => false,
+  villageState: () => ({ lv: 0, can: false, cost: null }),
   storageUp: () => storageUpgrade(),
   storageState: () => ({ max: storageMax, n: storage.length, can: canStorageUpgrade() }),
   dailyList: () => dailyQuest.list.map(q => ({ id: q.id, title: q.title, count: q.count, prog: dailyProgress(q), done: !!dailyQuest.done[q.id] })),
