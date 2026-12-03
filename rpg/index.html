@@ -11017,6 +11017,13 @@ function drawMapView(t) {
   const SC = 5;
   const W = m.w * SC, H = m.h * SC;
   cv2.width = W; cv2.height = H;
+  /* 화면 칸에 맞춰 정사각형으로 꼭 들어오게 (넘쳐 잘리지 않도록) */
+  const wrapEl = document.querySelector('.mapwrap');
+  if (wrapEl) {
+    const side = Math.max(120, Math.min(wrapEl.clientWidth - 10, wrapEl.clientHeight - 6));
+    cv2.style.width = side + 'px';
+    cv2.style.height = side + 'px';
+  }
   g.fillStyle = '#1a2430';
   g.fillRect(0, 0, W, H);
 
