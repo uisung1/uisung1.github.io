@@ -367,6 +367,8 @@
 
   .bpanel {
     position: absolute; left: 0; right: 0; bottom: 0;
+    max-height: calc(100% - 76px);
+    display: flex; flex-direction: column;
     padding: 5px 6px 7px;
     background: linear-gradient(#f8e9c8, #efd8ab);
     border-top: 3px solid #6b4322;
@@ -375,6 +377,7 @@
     pointer-events: auto;
   }
   .bstat {
+    flex: 0 0 auto;
     display: flex; align-items: center; gap: 4px;
     margin-bottom: 4px;
     font-size: 8.5px; color: #6b4c28;
@@ -388,6 +391,7 @@
   .bstat span { white-space: nowrap; }
   .bstat .lab { font-size: 7px; font-weight: 900; color: #8a6a3f; letter-spacing: .02em; }
   .bmsg {
+    flex: 0 0 auto;
     min-height: 1.35em;
     margin-bottom: 5px;
     font-size: clamp(9.5px, 2.9vw, 11.5px);
@@ -395,7 +399,7 @@
     color: #3a2716;
     font-weight: 600;
   }
-  .broot { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .broot { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
   .broot button {
     display: flex; align-items: center; justify-content: center; gap: 6px;
     min-height: 38px;
@@ -415,7 +419,8 @@
 
   .blist {
     display: flex; flex-direction: column; gap: 3px;
-    max-height: 42vh; overflow-y: auto; overscroll-behavior: contain;
+    flex: 1 1 auto; min-height: 0;
+    overflow-y: auto; overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     padding-right: 2px;
     scrollbar-width: thin; scrollbar-color: #b98c50 #efe0bd;
@@ -487,7 +492,7 @@
   .slot.sel { outline: 2px solid #6b9ee8; outline-offset: -2px; }
   .slotlist.store { max-height: 92px; overflow-y: auto; background: #efe2c8; border-top: 1px dashed #c9a877; }
   .storehead { padding: 4px 10px 0; font-size: 9px; font-weight: 900; color: #7a5c36; }
-  .bparty { display: flex; flex-direction: column; gap: 2px; padding: 2px 0 3px; }
+  .bparty { flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; padding: 2px 0 3px; }
   .bparty .bp { display: flex; align-items: center; gap: 4px; font-size: 8.5px; color: var(--ink); }
   .bparty .bp b { flex: 0 0 52px; font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bparty .bp .bpbar { flex: 1 1 auto; height: 4px; background: #7a5c36; border-radius: 2px; overflow: hidden; }
