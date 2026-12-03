@@ -5564,6 +5564,7 @@ function drawJangseung(g, o) {
 }
 
 function drawHerbPatch(g, o, t) {
+  if (o.gone) return;
   const x = o.x * T, y = o.y * T;
   const sw = Math.round(Math.sin((t || 0) * 2 + o.x) * 1);
   R(g, x + 7, y + 12, 1, 4, '#3f7a34');
@@ -5580,6 +5581,7 @@ function drawHerbPatch(g, o, t) {
 }
 
 function drawWildOre(g, o, t) {
+  if (o.gone) return;
   const x = o.x * T, y = o.y * T;
   R(g, x + 1, y + 7, 14, 8, '#7f8177');
   R(g, x + 3, y + 4, 10, 5, '#9a9c92');
@@ -5596,6 +5598,7 @@ function drawWildOre(g, o, t) {
 }
 
 function drawFishSpot(g, o, t) {
+  if (o.gone) return;
   const x = o.x * T, y = o.y * T;
   const tt = t || 0;
   R(g, x + 3, y + 12, 6, 1, 'rgba(230,248,255,0.7)');
@@ -5871,7 +5874,7 @@ function buildStaticEnts(map) {
     }
   }
   (map.objects || []).forEach(o => {
-    if (o.gone && o.t !== 'woodtree' && o.t !== 'spiritfruit') return;
+    /* gone 인 채집물도 목록에 두고 그리기에서 숨긴다 (하루가 지나면 다시 보인다) */
     if (o.t === 'flowerbed' || o.t === 'garden' || o.t === 'campfire' || o.t === 'bridge' || o.t === 'lily') return;
     const dep = o.t === 'gatearch' ? (o.y + 1) * T - 40 : objectDepth(o);
     list.push({ k: 'obj', o, depth: dep });
