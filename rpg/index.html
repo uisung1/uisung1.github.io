@@ -6573,6 +6573,15 @@ function drawDungeonRow(t) {
     g.restore();
   }
 
+  /* 마지막 주사위 눈금 (항상 보이게) */
+  if (d.dice > 0 && !(d.diceFlash > 0 || d.diceRoll > 0)) {
+    drawPipDie(g, W - 34, 5, 20, d.dice, 0);
+    g.fillStyle = 'rgba(255,240,210,0.72)';
+    g.font = 'bold 7px "Noto Sans KR", sans-serif';
+    g.textAlign = 'right';
+    g.fillText('마지막 주사위', W - 38, 18);
+  }
+
   /* 주사위 : 실제 눈금(도트)이 굴러가고 멈춘다 */
   if (d.diceFlash > 0 || d.diceRoll > 0) {
     const rolling = d.diceRoll > 0;
