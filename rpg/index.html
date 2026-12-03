@@ -4807,24 +4807,29 @@ function drawLoomShed(g, o, t) {
   R(g, x + 4, y + 16, w - 8, 1, '#8a6444');
 }
 
-/* ---------- 벌목 나무 표시 : 도끼 + 장작 ---------- */
+/* ---------- 벌목 나무 표시 : 도끼 + 장작 (나무 위 작은 팻말) ---------- */
 function drawWoodcutBadge(g, x, y, t) {
   const bob = Math.round(Math.sin((t || 0) * 2.2 + x * 0.1) * 1);
-  const bx = x - 9, by = y - 6 + bob;
-  /* 작은 나무판 */
-  R(g, bx, by, 17, 12, 'rgba(40,28,16,0.72)');
-  R(g, bx, by, 17, 1, 'rgba(255,240,200,0.25)');
-  /* 장작 두 개 */
-  R(g, bx + 2, by + 7, 7, 3, '#a5763f');
-  R(g, bx + 2, by + 7, 7, 1, '#d0a060');
-  R(g, bx + 3, by + 9, 1, 1, '#6b4526');
-  R(g, bx + 8, by + 4, 3, 3, '#8a5a33');
-  R(g, bx + 8, by + 4, 3, 1, '#c99a5a');
-  /* 도끼 */
-  R(g, bx + 9, by + 2, 2, 7, '#8a5a33');
-  R(g, bx + 11, by + 1, 5, 4, '#c8d0d8');
-  R(g, bx + 11, by + 1, 5, 1, '#eef4fa');
-  R(g, bx + 12, by + 4, 4, 1, '#9aa8b8');
+  const bx = x - 9, by = y - 15 + bob;
+  /* 밝은 나무 팻말 (어두운 숲에서도 또렷하게) */
+  R(g, bx, by, 20, 14, '#5a3c20');
+  R(g, bx + 1, by + 1, 18, 12, '#f6e6bc');
+  R(g, bx + 1, by + 1, 18, 1, '#fff8e0');
+  R(g, bx + 7, by + 13, 4, 2, '#5a3c20');
+  /* 장작 두 단 */
+  R(g, bx + 2, by + 7, 9, 4, '#a5763f');
+  R(g, bx + 2, by + 7, 9, 1, '#d0a060');
+  R(g, bx + 3, by + 10, 7, 1, '#7a5230');
+  R(g, bx + 1, by + 4, 5, 3, '#c99a5a');
+  R(g, bx + 1, by + 4, 5, 1, '#e8c080');
+  R(g, bx + 6, by + 5, 3, 3, '#b9884f');
+  /* 도끼 : 자루 + 쇠날 */
+  R(g, bx + 11, by + 3, 2, 9, '#8a5a33');
+  R(g, bx + 11, by + 3, 1, 9, '#b9884f');
+  R(g, bx + 12, by + 2, 6, 4, '#c8d0d8');
+  R(g, bx + 12, by + 2, 6, 1, '#eef4fa');
+  R(g, bx + 13, by + 5, 5, 1, '#9aa8b8');
+  R(g, bx + 17, by + 3, 1, 2, '#7f8a98');
 }
 
 /* ---------- 돌탑 살짝 키운 그림 (마을용) ---------- */
@@ -5505,7 +5510,7 @@ function drawWoodTree(g, o, t) {
   R(g, x + 9, y + 5, 8, 1, '#eef4fa');
   R(g, x + 8, y + 6, 2, 3, '#9aa8b8');
   /* 도끼 + 장작 표식 : 한눈에 벌목 나무임을 알린다 */
-  drawWoodcutBadge(g, x + 18, y + 12, t);
+  drawWoodcutBadge(g, x + 8, y + 1, t);
 }
 
 function drawGreenhouse(g, o, t) {
