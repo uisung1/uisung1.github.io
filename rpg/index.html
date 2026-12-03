@@ -4577,37 +4577,44 @@ function drawGiwaRoof(g, x, y, w, rh, tone) {
 
 /* ---------- 초가지붕 : 짚을 엮은 둥근 지붕 ---------- */
 function drawThatchRoof(g, x, y, w, rh) {
-  const dark = '#a8823f';
+  const dark = '#9a7434';
   const mid = '#c9a45e';
-  const light = '#e0c078';
+  const light = '#e2c47e';
+  const pale = '#f0d898';
+  /* 지붕 몸 : 아래로 갈수록 넓어지는 사다리꼴 */
   for (let i = 0; i < rh; i++) {
     const t = i / Math.max(1, rh - 1);
-    const grow = Math.round(2 + t * 6);
+    const grow = Math.round(2 + t * 7);
     const yy = y + Math.round((1 - t) * 2) + i;
-    R(g, x - grow, yy, w + grow * 2, 1, i < 2 ? mid : (i % 4 === 0 ? mid : light));
-    if (i % 4 === 2) R(g, x - grow + 2, yy, w + grow * 2 - 4, 1, dark);
+    R(g, x - grow, yy, w + grow * 2, 1, i < 2 ? mid : (i % 5 === 0 ? mid : light));
+    if (i % 5 === 2) R(g, x - grow + 2, yy, w + grow * 2 - 4, 1, '#ddbd76');
   }
-  /* 짚 결 (비스듬한 선) */
-  for (let gx = x - 6; gx < x + w + 6; gx += 4) {
-    R(g, gx, y + 3 + ((gx * 7) % 3), 1, rh - 4, 'rgba(120,88,36,0.28)');
+  /* 짚 결 : 비스듬히 흘러내리는 결 */
+  for (let gx = x - 8; gx < x + w + 8; gx += 4) {
+    const off = (gx * 7) % 4;
+    R(g, gx, y + 4 + off, 1, rh - 6, 'rgba(120,86,30,0.22)');
+    if (gx % 8 === 0) R(g, gx + 1, y + 6 + off, 1, rh - 9, 'rgba(255,236,170,0.35)');
   }
-  /* 용마루 (새끼줄로 묶은 마루) */
-  R(g, x + 3, y - 3, w - 6, 2, '#8a6a33');
-  R(g, x + 4, y - 4, w - 8, 1, '#d8b46e');
-  for (let gx = x + 5; gx < x + w - 4; gx += 6) R(g, gx, y - 3, 1, 3, '#6f5227');
-  /* 처마 : 짚단 끝이 가지런히 */
-  R(g, x - 8, y + rh - 1, w + 16, 2, dark);
-  for (let gx = x - 8; gx < x + w + 8; gx += 3) R(g, gx, y + rh + 1, 2, 1, '#b8924a');
+  /* 용마루 : 새끼줄로 묶은 두툼한 마루 */
+  R(g, x + 2, y - 4, w - 4, 3, '#8a6a33');
+  R(g, x + 3, y - 5, w - 6, 1, '#e8c880');
+  for (let gx = x + 4; gx < x + w - 3; gx += 7) R(g, gx, y - 4, 1, 4, '#6f5227');
+  /* 처마 : 짚단 끝 + 그늘 */
+  R(g, x - 9, y + rh - 2, w + 18, 2, dark);
+  R(g, x - 9, y + rh, w + 18, 2, 'rgba(70,48,18,0.35)');
+  for (let gx = x - 9; gx < x + w + 9; gx += 3) R(g, gx, y + rh, 2, 2, '#b8924a');
   /* 맨 끝 살짝 들기 */
-  R(g, x - 10, y + rh - 3, 3, 2, mid);
-  R(g, x + w + 7, y + rh - 3, 3, 2, mid);
+  R(g, x - 11, y + rh - 5, 3, 3, mid);
+  R(g, x + w + 8, y + rh - 5, 3, 3, mid);
+  R(g, x - 11, y + rh - 6, 3, 1, pale);
+  R(g, x + w + 8, y + rh - 6, 3, 1, pale);
 }
 
 /* ---------- 한옥 건물 ----------
    opt: { wall, wood, roof:'giwa'|'thatch', tone, sign:'anvil'|'leaf'|'thread'|'coin'|'brush'|'home'|'chief', doorX, chimney } */
 function drawHanok(g, o, opt, t) {
   const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
-  const rh = Math.max(12, Math.round(h * 0.4));
+  const rh = Math.max(13, Math.round(h * (opt.roof === 'thatch' ? 0.52 : 0.46)));
   const wall = opt.wall || '#efe7d2';
   const wallD = shade(wall, -0.12);
   const wood = opt.wood || '#6e4a2a';
@@ -4620,8 +4627,9 @@ function drawHanok(g, o, opt, t) {
   R(g, x + 1, y + h - 5, w - 2, 1, '#b6b0a2');
   for (let i = 0; i < w; i += 7) R(g, x + 3 + i, y + h - 4, 1, 4, 'rgba(80,74,64,0.28)');
 
-  /* 벽체 */
+  /* 벽체 (처마 그늘) */
   R(g, x + 4, eaveY + 2, w - 8, h - rh - 6, wall);
+  R(g, x + 3, eaveY + 2, w - 6, 3, 'rgba(40,28,14,0.20)');
   R(g, x + 4, eaveY + 2, w - 8, 1, shade(wall, 0.1));
   R(g, x + 4, eaveY + 2, 1, h - rh - 6, wallD);
   R(g, x + w - 5, eaveY + 2, 1, h - rh - 6, wallD);
@@ -7996,7 +8004,7 @@ function buildCabin() {
     id: 'cabin', name: '내 오두막', w, h, g, objects,
     theme: 'cabin', pal: 'hub', bgm: 'town_forest', indoor: true,
     spawn: { tx: 8, ty: 9, dir: 'up' },
-    gates: { s: { tx: 8, ty: 11, to: 'map', map: 'town', dtx: 22, dty: 6, dir: 'down' } },
+    gates: { s: { tx: 8, ty: 11, to: 'map', map: 'town', dtx: 32, dty: 34, dir: 'down' } },
     desc: '침대 · 창고 · 서고 · 주방이 있는 따뜻한 방'
   };
 }
@@ -8012,7 +8020,7 @@ function enterCabin() {
 function cabinExit() {
   AudioSys.sfx('door');
   mode = 'field';
-  fadeTo(() => setMap('town', 22, 6, 'down'));
+  fadeTo(() => setMap('town', 32, 34, 'down'));
 }
 
 /* ---------- 침대 ---------- */
@@ -8791,16 +8799,16 @@ function marketSell() {
 function forgeDialog() {
   AudioSys.sfx('ui');
   const choices = [
-    { label: '🔨 장비 만들기', cost: '재료', fn: () => craftDialog('대장장이 무쇠', '“목재와 쇳돌, 비늘을 가져오면 만들어 주지.”', CRAFT_RECIPES) },
+    { label: '🔨 장비 만들기', cost: '재료', fn: () => craftDialog('돌을 모으는 소년 돌돌', '“돌과 쇠, 나무를 가져오면 내가 뚝딱 만들어 줄게!”', CRAFT_RECIPES) },
     { label: '✨ 장비 강화 (+1~+' + enhanceMax() + ')', cost: '광석 · 원석 · G', fn: enhanceMenu },
-    { label: '🗨 무쇠의 이야기', cost: storyProgress('smith') + '/3장', fn: () => storyDialog('smith') },
+    { label: '🗨 돌돌의 이야기', cost: storyProgress('smith') + '/3장', fn: () => storyDialog('smith') },
     { label: '나가기', fn: closeDialog }
   ];
   openDialog({
-    name: '대장장이 무쇠',
+    name: '돌을 모으는 소년 돌돌',
     pages: [
-      '“불은 아직 뜨겁다. 무엇을 맡기겠나?”\n(가진 골드 ' + won(gold) + ' · 광석 ' + bagCount('ore') + ' · 원석 ' + bagCount('gem') + ')' +
-      (lands.forgefurnace ? '\n“새 용광로 덕에 쇠가 더 잘 물렁해지네.”' : '')
+      '“불은 아직 뜨거워! 무엇을 맡길래?”\n(가진 골드 ' + won(gold) + ' · 광석 ' + bagCount('ore') + ' · 원석 ' + bagCount('gem') + ')' +
+      (lands.forgefurnace ? '\n“새 용광로 덕에 쇠가 더 잘 물렁해졌어!”' : '')
     ],
     choices
   });
@@ -8849,12 +8857,12 @@ function sharpen(kind) {
 function hallDialog() {
   AudioSys.sfx('ui');
   openDialog({
-    name: '마법사 별하',
+    name: '수련장의 별하',
     pages: ['“기초는 이미 알고 있겠네요. 더 강한 기술과 마법을 가르쳐 드릴게요.”' +
       (flags.rescue_mage ? ' “얼음 동굴에서 구해 주셔서 고마워요.”' : '') + '\n(가진 골드 ' + won(gold) + ')'],
     choices: [
-      { label: '기술 배우기', cost: 'Lv · G', fn: () => learnDialog('마법사 별하', '기술을 가르쳐 드릴게요.', TRAIN_SKILLS, 'skill') },
-      { label: '마법 배우기', cost: 'Lv · G', fn: () => learnDialog('마법사 별하', '마법의 결을 따라오세요.', TRAIN_MAGIC, 'magic') },
+      { label: '기술 배우기', cost: 'Lv · G', fn: () => learnDialog('수련장의 별하', '기술을 가르쳐 드릴게요.', TRAIN_SKILLS, 'skill') },
+      { label: '마법 배우기', cost: 'Lv · G', fn: () => learnDialog('수련장의 별하', '마법의 결을 따라오세요.', TRAIN_MAGIC, 'magic') },
       { label: '치유 받기 (20G)', cost: 'HP·MP 완전 회복', disabled: gold < 20, fn: () => {
         if (gold < 20) return;
         gold -= 20;
@@ -9058,7 +9066,8 @@ const ARTISANS = {
     shopDesc: '이슬이 직접 만든 약초와 물약입니다.',
     stock: [
       { key: 'herb', price: 6 }, { key: 'herb_tea', price: 20 }, { key: 'dew', price: 24 },
-      { key: 'potion', price: 24 }, { key: 'light_potion', price: 48 }, { key: 'vital', price: 18 }
+      { key: 'potion', price: 24 }, { key: 'light_potion', price: 48 }, { key: 'vital', price: 18 },
+      { key: 'ring_reed', price: 30 }
     ],
     storyLabel: '이슬의 이야기'
   },
@@ -9100,7 +9109,7 @@ function talkTo(npc) {
         '“골드가 무거우면 광장의 신비로운 항아리에 맡겨 두게. 죽어도 항아리는 잊지 않으니.”'
       ],
       choices: [
-        { label: '🌳 정령 나무 살펴보기', cost: TREE_STEPS[spiritTree.lv].name, fn: inspectTree },
+        { label: '🌳 당산나무 살펴보기', cost: TREE_STEPS[spiritTree.lv].name, fn: inspectTree },
         { label: '알겠어요', fn: closeDialog }
       ]
     });
