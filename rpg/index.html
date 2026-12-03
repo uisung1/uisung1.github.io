@@ -2961,9 +2961,10 @@ function drawDollCloth(g, x, by, look, dir, side, back, cloth, clothD, clothL, a
     R(g, x + 6, by + 8, 4, 1, accent);
     if (side) { R(g, x + 6, by + 9, 5, 6, roleCloth); }
   }
-  /* 가슴 끈 · 목도리 */
+  /* 가슴 끈 · 목도리 : 짧은 목도리만 */
   if (!look.apron && hat !== 'hood' && hat !== 'wizard') {
-    R(g, x + 4, by + 9, 8, 1, accent);
+    R(g, x + 6, by + 9, 4, 1, accent);
+    R(g, x + 6, by + 10, 1, 1, accent);
   }
 }
 
@@ -2987,10 +2988,12 @@ function drawDollHat(g, hat, x, by, dir, side, back, cloth, clothD, clothL, acce
       R(g, x + 3, hy + 2, 2, 5, cloth);
       R(g, x + 4, hy + 8, 5, 2, clothD);
     } else {
-      R(g, x + 4, hy + 1, 8, 1, shade(cloth, -0.2));
+      R(g, x + 4, hy + 1, 8, 1, shade(cloth, -0.16));
       R(g, x + 3, hy + 1, 1, 5, clothD);
       R(g, x + 12, hy + 1, 1, 5, clothD);
-      R(g, x + 4, hy + 7, 8, 1, clothD);
+      /* 후드 아래로 머리카락 한 줄 */
+      R(g, x + 5, hy + 2, 6, 1, hair);
+      /* 턱은 후드로 덮지 않고 목이 보이게 */
     }
     /* 꼭대기 꼬리 */
     R(g, x + 6, hy - 4, 4, 2, cloth);
