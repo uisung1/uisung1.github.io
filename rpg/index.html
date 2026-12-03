@@ -2535,34 +2535,40 @@ function applyTownGrowth() {
   const tier = townTier();
   let changed = false;
   const add = (o, ch) => {
-    if (!canPlace(m.g, o.x, o.y, o.w || 1, o.h || 1)) return false;
-    markSolid(m.g, o.x, o.y, o.w || 1, o.h || 1, ch);
+    const w = o.w || 1, h = o.h || 1;
+    /* 자라난 나무는 베어 내고 자리를 만든다 */
+    for (let j = o.y; j < o.y + h; j++) for (let i = o.x; i < o.x + w; i++) {
+      if (m.g[j] && m.g[j][i] === 'T') m.g[j][i] = '.';
+    }
+    if (!canPlace(m.g, o.x, o.y, w, h)) return false;
+    markSolid(m.g, o.x, o.y, w, h, ch);
     m.objects.push(o);
     changed = true;
     return true;
   };
   if (tier >= 1 && !m.growth1) {
     m.growth1 = true;
-    add({ t: 'lamp', x: 30, y: 18 }, 'b');
-    add({ t: 'flowerbed', x: 32, y: 18, w: 2, h: 1 }, 'b');
+    add({ t: 'lamp', x: 24, y: 18 }, 'b');
+    add({ t: 'flowerbed', x: 26, y: 18, w: 2, h: 1 }, 'b');
+    m.objects.push({ t: 'flowerbed', x: 21, y: 19, w: 2, h: 1 });
   }
   if (tier >= 2 && !m.growth2) {
     m.growth2 = true;
-    add({ t: 'tent', x: 21, y: 12, w: 2, h: 2 }, 'M');
-    add({ t: 'barrel', x: 23, y: 12 }, 'b');
-    m.objects.push({ t: 'flowerbed', x: 23, y: 18, w: 1, h: 1 });
+    add({ t: 'tent', x: 36, y: 19, w: 2, h: 2 }, 'M');
+    add({ t: 'barrel', x: 38, y: 19 }, 'b');
+    m.objects.push({ t: 'flowerbed', x: 28, y: 19, w: 2, h: 1 });
   }
   if (tier >= 3 && !m.growth3) {
     m.growth3 = true;
-    add({ t: 'banner', x: 37, y: 6 }, 'b');
-    add({ t: 'lamp', x: 26, y: 6 }, 'b');
-    add({ t: 'tent', x: 41, y: 18, w: 2, h: 2 }, 'M');
+    add({ t: 'lamp', x: 28, y: 18 }, 'b');
+    add({ t: 'bench', x: 29, y: 19 }, 'b');
+    add({ t: 'banner', x: 21, y: 18 }, 'b');
   }
   if (tier >= 4 && !m.growth4) {
     m.growth4 = true;
-    add({ t: 'lamp', x: 34, y: 19 }, 'b');
-    add({ t: 'flowerbed', x: 36, y: 18, w: 2, h: 1 }, 'b');
-    add({ t: 'bench', x: 25, y: 19 }, 'b');
+    add({ t: 'lamp', x: 35, y: 19 }, 'b');
+    m.objects.push({ t: 'flowerbed', x: 33, y: 19, w: 2, h: 1 });
+    add({ t: 'bench', x: 26, y: 19 }, 'b');
   }
   if (changed) {
     invalidateBg('town');
