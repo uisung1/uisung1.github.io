@@ -2106,7 +2106,7 @@ function spawnWildMonsters() {
     [80, 58], [82, 52], [66, 58], [30, 60], [48, 54]
   ];
   const m = MAPS.town;
-  const mapSolid = (x, y) => !m || !m.g[y] || SOLID.includes(m.g[y][x]) || m.g[y][x] === '~' || inTownArea(x, y) || inRuinArea(x, y);
+  const mapSolid = (x, y) => !m || !m.g[y] || SOLID.includes(m.g[y][x]) || m.g[y][x] === '~' || inTownArea(x, y) || inGateArea(x, y) || inRuinArea(x, y);
   const freeSpot = (x, y) => {
     for (let r = 0; r <= 5; r++) {
       for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
@@ -2186,7 +2186,7 @@ function startWildBattle(m) {
 
 function monsterCanStand(m, x, y) {
   if (x < 1 || y < 1 || x >= WORLD_W - 1 || y >= WORLD_H - 1) return false;
-  if (inTownArea(x, y) || inRuinArea(x, y)) return false;   /* 몬스터는 마을·유적에 들어오지 않는다 */
+  if (inTownArea(x, y) || inGateArea(x, y) || inRuinArea(x, y)) return false;   /* 몬스터는 마을·게이트·유적에 들어오지 않는다 */
   const ch = tileAt(x, y);
   if (SOLID.includes(ch) || ch === 'E') return false;
   if (ch === ',' || ch === 'S') return false;      /* 몬스터는 길로 나오지 않는다 */
@@ -4882,13 +4882,21 @@ function drawSpiritTree(g, o, t) {
   R(g, x + 6, y - 6, 11, 6, '#5e3f22');
   R(g, x - 11, y - 5, 6, 4, '#6b4526');
   R(g, x + 5, y - 4, 7, 4, '#6b4526');
-  /* 줄기 (굵고 높게) */
-  const trunkW = 9 + st * 2;
+  /* 줄기 (밑동이 넓은 참나무) */
+  const trunkW = 13 + st * 2;
   const trunkH = 46 + st * 5;
-  R(g, x - Math.round(trunkW / 2), y - trunkH, trunkW, trunkH, '#6b4526');
-  R(g, x - Math.round(trunkW / 2) + 2, y - trunkH, 3, trunkH, '#8a5a33');
-  R(g, x - Math.round(trunkW / 2), y - trunkH, trunkW, 2, '#9a6a3e');
-  R(g, x - Math.round(trunkW / 2) + trunkW - 2, y - trunkH + 3, 2, trunkH - 6, '#57371c');
+  for (let i = 0; i < trunkH; i++) {
+    const k = i / trunkH;
+    const w = Math.round((9 + st) + (trunkW - (9 + st)) * k);
+    R(g, x - Math.round(w / 2), y - trunkH + i, w, 1, i % 7 === 0 ? '#63401f' : '#6b4526');
+  }
+  R(g, x - Math.round(trunkW / 2) + 2, y - 4, 3, 4, '#8a5a33');
+  R(g, x - Math.round(trunkW / 2) + 1, y - trunkH + 3, 2, trunkH - 8, '#8a5a33');
+  R(g, x + Math.round(trunkW / 2) - 3, y - trunkH + 5, 2, trunkH - 10, '#57371c');
+  /* 나뭇결 · 옹이 */
+  R(g, x - 3, y - Math.round(trunkH * 0.58), 3, 6, '#57371c');
+  R(g, x - 2, y - Math.round(trunkH * 0.52), 2, 3, '#8a5a33');
+  R(g, x + 3, y - Math.round(trunkH * 0.3), 1, 8, '#57371c');
   /* 가지 */
   R(g, x - 16, y - 38 - st * 4, 10, 3, '#5e3f22');
   R(g, x + 6, y - 34 - st * 4, 10, 3, '#5e3f22');
@@ -4964,24 +4972,30 @@ function drawTreeSpirits(t) {
   const cy = (tree.y + (tree.h || 3)) * T - 64 - st * 6 - Math.round(camY);
   if (cx < -60 || cx > VIEW_W + 60 || cy < -60 || cy > VIEW_H + 60) return;
   for (let i = 0; i < n; i++) {
-    const a = t * (0.55 + i * 0.05) + i * (Math.PI * 2 / n);
-    const r = 32 + st * 4 + Math.sin(t * 1.7 + i) * 5;
+    const a = t * (0.5 + i * 0.04) + i * (Math.PI * 2 / n);
+    const r = 44 + st * 4 + Math.sin(t * 1.7 + i) * 5;
     const sx = cx + Math.cos(a) * r;
-    const sy = cy + Math.sin(a) * r * 0.55 + Math.sin(t * 2.2 + i * 2) * 3;
-    const flick = 0.6 + 0.35 * Math.sin(t * 6 + i);
+    const sy = cy + Math.sin(a) * r * 0.6 + Math.sin(t * 2.2 + i * 2) * 3;
+    const flick = 0.7 + 0.3 * Math.sin(t * 6 + i);
     const col = i % 3 === 0 ? '#d8ffd0' : i % 3 === 1 ? '#fff0b0' : '#bfe8ff';
     /* 꼬리 */
-    for (let k = 4; k >= 1; k--) {
-      const aa = a - k * 0.12;
-      g.globalAlpha = flick * (0.07 + (4 - k) * 0.05);
-      R(g, cx + Math.cos(aa) * r - 2, cy + Math.sin(aa) * r * 0.55 + Math.sin(t * 2.2 + i * 2) * 3, 3 + k, 3, col);
+    for (let k = 5; k >= 1; k--) {
+      const aa = a - k * 0.1;
+      g.globalAlpha = flick * (0.06 + (5 - k) * 0.045);
+      R(g, cx + Math.cos(aa) * r - 2, cy + Math.sin(aa) * r * 0.6 + Math.sin(t * 2.2 + i * 2) * 3, 4 + k, 4, col);
     }
     /* 빛무리 */
-    g.globalAlpha = flick * 0.18;
-    R(g, sx - 7, sy - 7, 14, 14, col);
-    g.globalAlpha = flick;
-    R(g, sx - 3, sy - 3, 6, 6, col);
-    R(g, sx - 1, sy - 1, 3, 3, '#ffffff');
+    g.globalAlpha = flick * 0.22;
+    R(g, sx - 10, sy - 10, 20, 20, col);
+    g.globalAlpha = flick * 0.45;
+    R(g, sx - 6, sy - 6, 12, 12, col);
+    g.globalAlpha = Math.min(1, flick + 0.15);
+    R(g, sx - 4, sy - 4, 8, 8, col);
+    R(g, sx - 2, sy - 2, 4, 4, '#ffffff');
+    /* 십자 반짝임 */
+    g.globalAlpha = flick * 0.8;
+    R(g, sx - 7, sy, 14, 1, col);
+    R(g, sx, sy - 7, 1, 14, col);
     g.globalAlpha = 1;
   }
 }
@@ -5060,9 +5074,13 @@ function drawWoodTree(g, o, t) {
   g.beginPath(); g.arc(x + 8, y + 5 + sway, 7, 0, Math.PI * 2); g.fill();
   g.fillStyle = '#6fb85e';
   g.beginPath(); g.arc(x + 6, y + 3 + sway, 4, 0, Math.PI * 2); g.fill();
-  /* 도끼 자국 : 작은 밝은 홈 하나 */
-  R(g, x + 6, y + 12, 4, 3, '#e8c48a');
-  R(g, x + 7, y + 13, 2, 2, '#b98a55');
+  /* 도끼 자국 : 작은 밝은 홈 + 박힌 도끼 */
+  R(g, x + 5, y + 11, 5, 4, '#e8c48a');
+  R(g, x + 6, y + 12, 3, 3, '#b98a55');
+  R(g, x + 13, y + 9, 2, 6, '#8a5a33');
+  R(g, x + 11, y + 7, 6, 3, '#c8d0d8');
+  R(g, x + 11, y + 7, 6, 1, '#e8f0f8');
+  R(g, x + 10, y + 8, 2, 2, '#9aa8b8');
 }
 
 function drawGreenhouse(g, o, t) {
@@ -5391,8 +5409,8 @@ function drawGateArch(g, o, t) {
   g.closePath();
   g.fill();
 
-  const deep = on ? '#2b4fb0' : done ? '#28506f' : '#1f2844';
-  const mid = on ? '#4f86e8' : done ? '#3f7a9c' : '#2c3a5e';
+  const deep = on ? '#2b4fb0' : done ? '#28506f' : '#263f78';
+  const mid = on ? '#4f86e8' : done ? '#3f7a9c' : '#496fce';
   g.fillStyle = deep;
   g.beginPath();
   g.moveTo(cx - innerR + 2, portalBottom);
@@ -5401,7 +5419,7 @@ function drawGateArch(g, o, t) {
   g.lineTo(cx + innerR - 2, portalBottom);
   g.closePath();
   g.fill();
-  g.globalAlpha = on ? 0.85 : 0.5;
+  g.globalAlpha = on ? 0.85 : 0.55;
   g.fillStyle = mid;
   g.beginPath();
   g.moveTo(cx - innerR + 5, portalBottom);
@@ -5411,14 +5429,32 @@ function drawGateArch(g, o, t) {
   g.closePath();
   g.fill();
   g.globalAlpha = 1;
+  /* 닫혀 있어도 푸른 빛의 테두리는 항상 보인다 */
+  g.strokeStyle = on ? '#bfe8ff' : '#8fb8ff';
+  g.lineWidth = 2;
+  g.globalAlpha = on ? 0.9 : 0.55;
+  g.beginPath();
+  g.moveTo(cx - innerR, portalBottom);
+  g.lineTo(cx - innerR, portalTop);
+  g.arc(cx, portalTop, innerR, Math.PI, 0);
+  g.lineTo(cx + innerR, portalBottom);
+  g.stroke();
+  g.globalAlpha = 1;
 
   /* 소용돌이 · 별빛 */
   for (let i = 0; i < 3; i++) {
     const a = t * 0.9 + i * 2.1;
     const rx = innerR * (0.35 + 0.2 * Math.sin(t + i));
     const ry = 12 + 2 * Math.cos(t * 0.8 + i);
-    g.globalAlpha = on ? 0.55 : 0.25;
+    g.globalAlpha = on ? 0.65 : 0.4;
     R(g, cx + Math.cos(a) * rx - 1, portalTop + 9 + Math.sin(a) * ry, 2, 2, '#cfe8ff');
+    g.globalAlpha = 1;
+  }
+  /* 돌에 새긴 룬 */
+  for (const [rx2, ry2] of [[x + 5, topY - 12], [x + w - 7, topY - 12], [x + 4, baseY - 10], [x + w - 8, baseY - 12]]) {
+    g.globalAlpha = 0.45 + 0.25 * Math.sin(t * 2.4 + rx2);
+    R(g, rx2, ry2, 3, 5, '#9fd8ff');
+    R(g, rx2 + 1, ry2 + 1, 1, 3, '#e8ffff');
     g.globalAlpha = 1;
   }
   if (on) {
@@ -5427,6 +5463,11 @@ function drawGateArch(g, o, t) {
     g.globalAlpha = 1;
     g.globalAlpha = 0.6 + 0.3 * Math.sin(t * 3.1);
     R(g, cx - 1, portalTop + 4, 2, 2, '#ffffff');
+    g.globalAlpha = 1;
+  } else {
+    /* 닫힌 날에도 은은한 푸른 기운 */
+    g.globalAlpha = 0.10 + 0.05 * Math.sin(t * 1.8);
+    R(g, x + 4, topY - outerR + 6, w - 8, h - 18, '#8fd8ff');
     g.globalAlpha = 1;
   }
 
@@ -10749,6 +10790,10 @@ function drawMapView(t) {
   g.lineWidth = 1;
   g.strokeRect(TOWN_AREA.x0 * SC + 0.5, TOWN_AREA.y0 * SC + 0.5,
     (TOWN_AREA.x1 - TOWN_AREA.x0 + 1) * SC - 1, (TOWN_AREA.y1 - TOWN_AREA.y0 + 1) * SC - 1);
+  /* 새벽 게이트 테두리 */
+  g.strokeStyle = 'rgba(159,216,255,0.65)';
+  g.strokeRect(GATE_AREA.x0 * SC + 0.5, GATE_AREA.y0 * SC + 0.5,
+    (GATE_AREA.x1 - GATE_AREA.x0 + 1) * SC - 1, (GATE_AREA.y1 - GATE_AREA.y0 + 1) * SC - 1);
 
   /* 표시물 */
   (m.objects || []).forEach(o => {
@@ -10794,8 +10839,8 @@ function drawMapView(t) {
   g.fillStyle = 'rgba(20,16,24,0.6)';
   const labels = [
     ['새벽골', 32 * SC, 8 * SC], ['수풀숲', 11 * SC, 18 * SC], ['바위 지대', 14 * SC, 50 * SC],
-    ['은빛 강', 61 * SC, 12 * SC], ['물빛 호수', 70 * SC, 46 * SC], ['고대 유적 · 게이트', 75 * SC, 4 * SC],
-    ['새벽 들판', 40 * SC, 28 * SC]
+    ['은빛 강', 61 * SC, 12 * SC], ['물빛 호수', 70 * SC, 46 * SC], ['고대 유적', 75 * SC, 4 * SC],
+    ['새벽 게이트', 39 * SC, 23 * SC], ['새벽 들판', 40 * SC, 30 * SC]
   ];
   labels.forEach(([txt, lx, ly]) => {
     const w = g.measureText(txt).width + 6;
@@ -11250,6 +11295,15 @@ function update(dt, t) {
   if ((mode === 'field' || mode === 'dungeon') && !player.moving) {
     idleAcc += dt;
     if (idleAcc >= 8) { idleAcc = 0; advanceClock(); }
+  }
+
+  /* 정령 나무의 축복 : 마을 안에서는 HP·MP가 천천히 저절로 회복된다 */
+  if (mode === 'field' && mapId === 'town' && inTownArea(player.tx, player.ty) && spiritTree.lv > 0) {
+    const tt = totals();
+    if (partner.hp < tt.maxHp) partner.hp = Math.min(tt.maxHp, partner.hp + dt * (0.45 + spiritTree.lv * 0.25));
+    if (partner.mp < tt.maxMp) partner.mp = Math.min(tt.maxMp, partner.mp + dt * (0.10 + spiritTree.lv * 0.05));
+    if (partner.st < tt.maxSt) partner.st = Math.min(tt.maxSt, partner.st + dt * 0.12);
+    updateHud();
   }
 
   if (mode === 'field' || mode === 'dungeon') updateCamera(dt);
