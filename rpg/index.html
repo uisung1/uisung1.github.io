@@ -4891,38 +4891,40 @@ function drawVillageGate(g, o, t) {
     R(g, lx - 4, ly - 3, 11, 11, '#ffb090');
     g.globalAlpha = 1;
   };
+  const roofH = (rx, ry, rw) => {
+    R(g, rx + 1, ry - 4, rw - 2, 2, '#4a5361');
+    R(g, rx, ry - 2, rw, 2, '#3f4753');
+    R(g, rx - 2, ry, rw + 4, 2, '#2c323c');
+    R(g, rx + 3, ry - 5, rw - 6, 1, '#6d7889');
+    R(g, rx - 2, ry + 2, 2, 2, '#3f4753');
+    R(g, rx + rw, ry + 2, 2, 2, '#3f4753');
+  };
   if (o.dir === 'v') {
-    /* 동·서 대문 : 벽을 따라 선 두 기둥 + 세로로 놓인 지붕 */
+    /* 동·서 대문 : 벽을 따라 선 기둥과 세로 지붕 */
     const cx = x + 5;
-    R(g, cx, y + 2, 5, 7, wood);          /* 북쪽 기둥 */
-    R(g, cx, y + h - 9, 5, 7, wood);
-    R(g, cx, y + 2, 1, 7, woodL);
-    R(g, cx, y + h - 9, 1, 7, woodL);
-    R(g, cx + 1, y + 8, 3, h - 16, woodD); /* 마루보 */
-    /* 지붕 : 세로 띠 */
-    R(g, x - 1, y - 2, w + 14, h + 4, '#3f4753');
-    R(g, x - 3, y - 1, 2, h + 4, '#2c323c');
-    R(g, x, y, w + 10, h, '#4a5361');
-    R(g, x + 2, y + 1, 1, h - 2, '#6d7889');
-    R(g, x - 1, y - 4, w + 16, 2, '#2c323c');
-    /* 등롱 */
-    lantern(cx + 6, y + 6);
-    lantern(cx + 6, y + h - 10);
+    R(g, cx, y - 6, 5, 12, wood);
+    R(g, cx, y + h - 6, 5, 12, wood);
+    R(g, cx, y - 6, 1, 12, woodL);
+    R(g, cx, y + h - 6, 1, 12, woodL);
+    R(g, cx + 1, y + 4, 3, h - 8, woodD);
+    R(g, x - 2, y - 14, w + 8, 10, '#3f4753');
+    R(g, x - 4, y - 6, w + 12, 2, '#2c323c');
+    R(g, x + 1, y - 13, w + 2, 8, '#4a5361');
+    R(g, x + 2, y - 12, 1, 6, '#6d7889');
+    lantern(cx + 7, y + 7);
+    lantern(cx + 7, y + h - 9);
     return;
   }
-  const py = y + 5;
-  R(g, x + 1, py, 3, h + 12, wood);
-  R(g, x + w - 4, py, 3, h + 12, wood);
-  R(g, x + 1, py, 1, h + 12, woodL);
-  R(g, x + w - 4, py, 1, h + 12, woodL);
-  R(g, x + 1, py - 2, w - 2, 3, woodD);
-  R(g, x + 1, py - 2, w - 2, 1, woodL);
-  R(g, x - 3, y - 2, w + 6, 3, '#3f4753');
-  R(g, x - 4, y + 1, w + 8, 2, '#2c323c');
-  R(g, x - 1, y - 4, w + 2, 2, '#4a5361');
-  R(g, x + 1, y - 5, w - 2, 1, '#6d7889');
-  lantern(x + 1, py + 4);
-  lantern(x + w - 4, py + 4);
+  /* 남·북 대문 : 두 기둥 + 지붕 */
+  R(g, x + 1, y - 6, 3, h + 26, wood);
+  R(g, x + w - 4, y - 6, 3, h + 26, wood);
+  R(g, x + 1, y - 6, 1, h + 26, woodL);
+  R(g, x + w - 4, y - 6, 1, h + 26, woodL);
+  R(g, x + 1, y - 8, w - 2, 3, woodD);
+  R(g, x + 1, y - 8, w - 2, 1, woodL);
+  roofH(x - 2, y - 8, w + 4);
+  lantern(x + 1, y + 2);
+  lantern(x + w - 4, y + 2);
 }
 
 
