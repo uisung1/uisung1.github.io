@@ -2215,7 +2215,7 @@ function buildWorld() {
   addObj(objects, g, { t: 'sign', x: 30, y: 20, w: 1, h: 1, label: '남문 · 들판' }, 'b');
 
   /* 광장 분수 · 가로등 · 벤치 · 꽃밭 (넓은 광장에 여유롭게) */
-  addObj(objects, g, { t: 'fountain', x: 31, y: 11, w: 2, h: 2 }, 'N');
+  addObj(objects, g, { t: 'fountain', x: 30, y: 10, w: 3, h: 3 }, 'N');
   addObj(objects, g, { t: 'lamp', x: 26, y: 9 }, 'b');
   addObj(objects, g, { t: 'lamp', x: 37, y: 9 }, 'b');
   addObj(objects, g, { t: 'lamp', x: 26, y: 14 }, 'b');
@@ -4304,7 +4304,7 @@ function paintGroundTile(g, map, x, y, ch, T2) {
   const stone = th === 'snow' ? ['#c0d0dc', '#b3c4d2', '#cddbe6']
     : th === 'volcano' ? ['#45322e', '#3c2a27', '#503832']
     : th === 'cabin' ? ['#a87c50', '#a2764c', '#b08458']
-    : ['#cbb78f', '#c0aa80', '#d6c49e'];
+    : ['#b7b2a2', '#ada797', '#c3beb0'];
 
   if (ch === 'f' || ch === 'r' || ch === 'm') {
     /* 들판 바닥 결 : 숲 흙 · 바위 자갈 · 물가 모래 */
@@ -4456,21 +4456,40 @@ function buildBg(map) {
   }
   /* 광장 모자이크 · 분수 자리 */
   if (map.id === 'town') {
-    const px = 32 * T, py = 11 * T;
-    g.strokeStyle = 'rgba(120,100,64,0.18)';
+    const px = 32 * T, py = 12 * T;
+    /* 광장 가장자리 짙은 테두리 */
+    g.strokeStyle = 'rgba(96,88,74,0.30)';
+    g.lineWidth = 3;
+    g.beginPath(); g.arc(px, py, 58, 0, Math.PI * 2); g.stroke();
+    /* 큰 원 · 안쪽 원 */
+    g.strokeStyle = 'rgba(96,88,74,0.22)';
     g.lineWidth = 2;
     g.beginPath(); g.arc(px, py, 46, 0, Math.PI * 2); g.stroke();
-    g.strokeStyle = 'rgba(255,246,220,0.16)';
+    g.strokeStyle = 'rgba(255,250,236,0.35)';
+    g.lineWidth = 2;
     g.beginPath(); g.arc(px, py, 38, 0, Math.PI * 2); g.stroke();
-    for (let i = 0; i < 12; i++) {
-      const a = i * Math.PI / 6;
-      R(g, px + Math.cos(a) * 42 - 1.5, py + Math.sin(a) * 42 - 1.5, 3, 3, 'rgba(140,116,78,0.35)');
+    /* 8방향 방사선 */
+    g.strokeStyle = 'rgba(96,88,74,0.18)';
+    g.lineWidth = 2;
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4 + Math.PI / 8;
+      g.beginPath();
+      g.moveTo(px + Math.cos(a) * 22, py + Math.sin(a) * 22);
+      g.lineTo(px + Math.cos(a) * 56, py + Math.sin(a) * 56);
+      g.stroke();
+    }
+    for (let i = 0; i < 16; i++) {
+      const a = i * Math.PI / 8;
+      R(g, px + Math.cos(a) * 46 - 1.5, py + Math.sin(a) * 46 - 1.5, 3, 3, 'rgba(255,250,236,0.4)');
     }
     /* 분수 아래 돌 테두리 */
-    const wx = 32 * T, wy = 11 * T;
-    g.strokeStyle = 'rgba(120,100,64,0.25)';
-    g.lineWidth = 2;
-    g.beginPath(); g.arc(wx, wy, 22, 0, Math.PI * 2); g.stroke();
+    const wx = 32 * T, wy = 12 * T;
+    g.strokeStyle = 'rgba(96,88,74,0.35)';
+    g.lineWidth = 3;
+    g.beginPath(); g.arc(wx, wy, 24, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = 'rgba(255,250,236,0.4)';
+    g.lineWidth = 1;
+    g.beginPath(); g.arc(wx, wy, 20, 0, Math.PI * 2); g.stroke();
   }
   /* 마을 성장 장식 (바닥) */
   if (map.id === 'town') {
@@ -5652,7 +5671,7 @@ function fieldTarget() {
     if (o.t === 'market') return { kind: 'market', cue: 'shop', tx, ty, label: '장터 구경하기', act: marketDialog };
     if (o.t === 'board') return { kind: 'board', cue: 'quest', tx, ty, label: '게시판 열기', act: () => questBoard() };
     if (o.t === 'treeoflife') return { kind: 'tree', cue: 'well', tx, ty, label: '세계수 살펴보기', act: inspectTree };
-    if (o.t === 'forge') return { kind: 'forge', cue: 'forge', tx, ty, label: '대장간 (제작 · 연마)', act: forgeDialog };
+    if (o.t === 'forge') return { kind: 'forge', cue: 'forge', tx, ty, label: '대장간 (제작 · 강화)', act: forgeDialog };
     if (o.t === 'hall') return { kind: 'hall', cue: 'magic', tx, ty, label: '수련장 (기술 · 마법)', act: hallDialog };
     if (o.t === 'starterchest') return { kind: 'chest', cue: 'gift', tx, ty, label: '여행자의 상자 열기', act: openStarterChest };
     if (o.t === 'dungeonmouth') {
