@@ -2532,10 +2532,12 @@ function buildWorld() {
     if (x >= 28 && x <= 51 && y >= 28 && y <= 51) continue;
     if (x >= 35 && x <= 46 && y >= 13 && y <= 27) continue;
     if (ch === 'f') {
-      if (hash(i, 55) > 0.62) continue;
+      if (hash(i, 55) > 0.34) continue;
     } else {
-      if (hash(i, 57) > 0.10) continue;
+      if (hash(i, 57) > 0.06) continue;
     }
+    /* 나무 사이에 걸어 다닐 틈을 남긴다 : 바로 옆 칸이 나무면 심지 않는다 */
+    if (g[y][x - 1] === 'T' || g[y][x + 1] === 'T' || g[y - 1][x] === 'T' || g[y + 1][x] === 'T') continue;
     g[y][x] = 'T';
     n++;
   }
