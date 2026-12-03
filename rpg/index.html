@@ -2412,16 +2412,49 @@ function drawArch(g, o) {
   R(g, x + 6, y + 2, 4, 3, '#8a7a5a');
 }
 
-function drawFountain(g, o) {
-  const x = o.x * T, y = o.y * T, w = o.w * T;
-  R(g, x + 1, y + 6, w - 2, 10, '#c9c1a8');
-  R(g, x + 1, y + 6, w - 2, 2, '#e0d8c0');
-  R(g, x + 3, y + 8, w - 6, 6, '#5aa0d8');
-  R(g, x + 3, y + 8, w - 6, 2, '#8fd0f0');
-  R(g, x + w / 2 - 1, y + 2, 2, 6, '#d8d0b8');
-  R(g, x + w / 2 - 3, y + 1, 6, 2, '#e8e0c8');
-  R(g, x + w / 2 + 2, y + 2, 1, 3, '#8fd0f0');
-  R(g, x + w / 2 - 3, y + 2, 1, 3, '#8fd0f0');
+function drawFountain(g, o, t) {
+  const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
+  const cx = x + w / 2, cy = y + h / 2 + 3;
+  const tt = t || 0;
+  /* 그림자 */
+  g.globalAlpha = 0.2;
+  g.fillStyle = '#000';
+  g.beginPath(); g.ellipse(cx, y + h - 3, w * 0.46, 5, 0, 0, Math.PI * 2); g.fill();
+  g.globalAlpha = 1;
+  /* 돌 테두리 */
+  g.fillStyle = '#cfc6b0';
+  g.beginPath(); g.ellipse(cx, cy, w * 0.46, h * 0.34, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#b8ae96';
+  g.beginPath(); g.ellipse(cx, cy + 2, w * 0.44, h * 0.30, 0, 0, Math.PI * 2); g.fill();
+  /* 물 */
+  g.fillStyle = '#4f9ad0';
+  g.beginPath(); g.ellipse(cx, cy + 1, w * 0.37, h * 0.23, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#7fc8ee';
+  g.beginPath(); g.ellipse(cx, cy, w * 0.33, h * 0.19, 0, 0, Math.PI * 2); g.fill();
+  /* 물결 */
+  for (let i = 0; i < 3; i++) {
+    const a = (tt * 0.8 + i * 0.34) % 1;
+    g.globalAlpha = 0.5 * (1 - a);
+    g.strokeStyle = '#e8fbff';
+    g.lineWidth = 1;
+    g.beginPath();
+    g.ellipse(cx, cy, 3 + a * w * 0.34, 1.5 + a * h * 0.18, 0, 0, Math.PI * 2);
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+  /* 중앙 기둥 · 물줄기 */
+  R(g, cx - 2, y + 6, 4, h - 14, '#ded4bc');
+  R(g, cx - 1, y + 6, 1, h - 14, '#f2ead6');
+  R(g, cx - 5, y + 4, 10, 3, '#cfc6b0');
+  R(g, cx - 4, y + 3, 8, 2, '#efe8d4');
+  R(g, cx - 1, y + 1, 2, 3, '#8fd8ff');
+  const drip = Math.round(Math.sin(tt * 3) * 1);
+  R(g, cx - 6, y + 7 + drip, 1, 3, '#a8e4ff');
+  R(g, cx + 5, y + 7 - drip, 1, 3, '#a8e4ff');
+  /* 가장자리 하이라이트 */
+  g.strokeStyle = 'rgba(255,250,232,0.55)';
+  g.lineWidth = 1;
+  g.beginPath(); g.ellipse(cx, cy - 1, w * 0.44, h * 0.31, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
 }
 
 
@@ -3647,16 +3680,23 @@ function buildBg(map) {
       }
     }
   }
-  /* 분수 돌 테두리 */
+  /* 광장 모자이크 · 분수 자리 */
   if (map.id === 'town') {
-    const wx = (18) * T, wy = (10) * T;
-    g.strokeStyle = 'rgba(120,100,64,0.30)';
+    const px = 15 * T, py = 10.5 * T;
+    g.strokeStyle = 'rgba(120,100,64,0.18)';
     g.lineWidth = 2;
-    g.beginPath(); g.arc(wx, wy, 17, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(px, py, 30, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = 'rgba(255,246,220,0.16)';
+    g.beginPath(); g.arc(px, py, 24, 0, Math.PI * 2); g.stroke();
     for (let i = 0; i < 8; i++) {
       const a = i * Math.PI / 4;
-      R(g, wx + Math.cos(a) * 17 - 2, wy + Math.sin(a) * 17 - 1, 4, 2, 'rgba(150,132,96,0.5)');
+      R(g, px + Math.cos(a) * 27 - 1.5, py + Math.sin(a) * 27 - 1.5, 3, 3, 'rgba(140,116,78,0.35)');
     }
+    /* 분수 아래 돌 테두리 */
+    const wx = 18 * T, wy = 10 * T;
+    g.strokeStyle = 'rgba(120,100,64,0.25)';
+    g.lineWidth = 2;
+    g.beginPath(); g.arc(wx, wy, 18, 0, Math.PI * 2); g.stroke();
   }
   /* 마을 성장 장식 (바닥) */
   if (map.id === 'town') {
@@ -8955,6 +8995,15 @@ function bindUI() {
     if (e.target && e.target.tagName === 'BUTTON') return;
     AudioSys.unlock();
     pressA();
+  });
+  /* 대화 상자를 눌러도 다음 페이지 (모바일) */
+  const dlgEl = $('ovDialog');
+  if (dlgEl) dlgEl.addEventListener('pointerdown', e => {
+    if (e.target && e.target.closest && e.target.closest('button')) return;
+    if (mode !== 'dialog') return;
+    e.preventDefault();
+    AudioSys.unlock();
+    advanceDialog();
   });
   /* A 안내 띠를 눌러도 A */
   const ctxEl = $('ctxLine');
