@@ -8090,7 +8090,7 @@ function storyDialog(npcId) {
   if (!ch) {
     openDialog({
       name: s.npcName + ' · ' + s.title,
-      pages: ['「' + s.title + '」 이야기를 모두 마쳤다.\\n' + s.npcName + '은(는) 이제 새벽골의 든든한 이웃이다.'],
+      pages: ['「' + s.title + '」 이야기를 모두 마쳤다.\n' + s.npcName + '은(는) 이제 새벽골의 든든한 이웃이다.'],
       choices: [{ label: '닫기', fn: closeDialog }]
     });
     return;
@@ -8132,7 +8132,7 @@ function villageDialog() {
   openDialog({
     name: '마을 가꾸기',
     pages: [
-      '목재와 돌, 골드를 들여 새벽골을 넓힌다.\\n지금: ' + TIER_NAMES[lv] + ' (' + lv + '/' + VILLAGE_STEPS.length + '단계)',
+      '목재와 돌, 골드를 들여 새벽골을 넓힌다.\n지금: ' + TIER_NAMES[lv] + ' (' + lv + '/' + VILLAGE_STEPS.length + '단계)',
       '가진 것: 목재 ' + bagCount('wood') + ' · 광석 ' + bagCount('ore') + ' · 통나무 ' + bagCount('hardwood') + ' · 원석 ' + bagCount('gem') + ' · ' + won(gold)
     ],
     choices
@@ -9105,7 +9105,7 @@ function bagDrop() {
   if (!key) { bagMsg = '버릴 물건을 골라 주세요.'; renderBag(); return; }
   const list = bagUI.pane === 'bag' ? inv : storage;
   const name = ITEMS[key].name;
-  showConfirm(name + josa(name, '을', '를') + ' 정말 버릴까요?\\n버린 물건은 되돌릴 수 없어요.', () => {
+  showConfirm(name + josa(name, '을', '를') + ' 정말 버릴까요?\n버린 물건은 되돌릴 수 없어요.', () => {
     const s = list.find(x => x.key === key);
     if (s) { s.n--; if (s.n <= 0) list.splice(list.indexOf(s), 1); }
     bagMsg = name + josa(name, '을', '를') + ' 버렸습니다.';
