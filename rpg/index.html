@@ -4937,8 +4937,17 @@ function monsterStep(m, dx, dy) {
   m.dir = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up';
   return true;
 }
+function playerAtSafeSpot() {
+  const m = MAPS.town;
+  if (!m) return false;
+  return (m.objects || []).some(o => {
+    if (o.t !== 'herbpatch' && o.t !== 'orerock' && o.t !== 'fishspot' && o.t !== 'campfire') return false;
+    return Math.abs(o.x - player.tx) <= 1 && Math.abs(o.y - player.ty) <= 1;
+  });
+}
 function updateWildMonsters(dt) {
   if (mapId !== 'town' || mode !== 'field' || trans.active) return;
+  const safe = playerAtSafeSpot();
   for (const m of wildMonsters) {
     if (m.gone > 0) { m.gone -= dt; continue; }
     /* 부드럽게 따라오기 */
@@ -4950,7 +4959,7 @@ function updateWildMonsters(dt) {
     m.cd = 1.1 + Math.random() * 1.0;
     const dist = Math.abs(m.x - player.tx) + Math.abs(m.y - player.ty);
     m.alert = dist <= 3 ? 1 : 0;
-    if (dist <= 4 && !inTownArea(player.tx, player.ty)) {
+    if (dist <= 3 && !safe && !inTownArea(player.tx, player.ty)) {
       const dx = Math.sign(player.tx - m.x), dy = Math.sign(player.ty - m.y);
       const steps = Math.abs(player.tx - m.x) >= Math.abs(player.ty - m.y)
         ? [[dx, 0], [0, dy]] : [[0, dy], [dx, 0]];
