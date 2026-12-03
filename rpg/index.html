@@ -6075,7 +6075,7 @@ async function rollDungeonDice() {
   dungeon.dice = n;
   dungeon.diceRoll = 0;
   dungeon.rolls++;
-  dungeon.diceFlash = 0.85;
+  dungeon.diceFlash = 1.8;
   hungerDecay(0.5);
   AudioSys.sfx('dice');
   dgLog('🎲 주사위 · ' + n + '칸', 'hi');
@@ -6576,7 +6576,7 @@ function drawDungeonRow(t) {
   /* 주사위 : 실제 눈금(도트)이 굴러가고 멈춘다 */
   if (d.diceFlash > 0 || d.diceRoll > 0) {
     const rolling = d.diceRoll > 0;
-    const a = rolling ? 1 : Math.min(1, d.diceFlash / 0.25);
+    const a = rolling ? 1 : Math.min(1, d.diceFlash / 0.5);
     const jitterX = rolling ? Math.round(Math.sin(t * 26) * 4) : 0;
     const jitterY = rolling ? Math.round(Math.cos(t * 31) * 3) : 0;
     const s2 = rolling ? 36 : 40;
