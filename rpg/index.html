@@ -11099,7 +11099,7 @@ function saveGame() {
     const spos = isDungeon ? surfacePos
       : { map: safeMap, tx: player.tx, ty: player.ty, dir: player.dir };
     localStorage.setItem(SAVE_KEY, JSON.stringify({
-      v: 11, map: safeMap,
+      v: 12, layout: 12, map: safeMap,
       tx: spos.tx, ty: spos.ty, dir: spos.dir,
       gold, bank: bank.gold, day: clock.day, phase: clock.phase, tick: clock.tick, hunger,
       lv: partner.lv, hp: partner.hp, maxHp: partner.maxHp,
@@ -11246,6 +11246,8 @@ function loadGame() {
     let tx = clamp(d.tx || m.spawn.tx, 0, m.w - 1);
     let ty = clamp(d.ty || m.spawn.ty, 0, m.h - 1);
     if (legacy || (d.v || 0) < 10) { tx = m.spawn.tx; ty = m.spawn.ty; }
+    /* v1.2에서 지도가 80×80·정중앙 마을로 바뀌었다 : 옛 좌표는 새 시작점으로 */
+    if (map === 'town' && d.layout !== 12) { tx = m.spawn.tx; ty = m.spawn.ty; }
     if (SOLID.includes(m.g[ty][tx])) { tx = m.spawn.tx; ty = m.spawn.ty; }
     const out = { map, tx, ty, dir: d.dir || 'up', migrated: legacy };
     return out;
