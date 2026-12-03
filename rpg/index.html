@@ -6569,7 +6569,7 @@ function fieldTarget() {
     if (o.t === 'stonewall') return { kind: 'wall', cue: 'well', tx, ty, label: '돌담 살펴보기', act: () => showToast('마을을 두른 돌담. 손때가 묻어 반들반들하다.', 1800) };
     if (o.t === 'loom') return { kind: 'loom', cue: 'shop', tx, ty, label: '베틀방 (옷 · 천)', act: () => artisanDialog('weaver') };
     if (o.t === 'market') return { kind: 'market', cue: 'shop', tx, ty, label: '장터 구경하기', act: marketDialog };
-    if (o.t === 'treeoflife') return { kind: 'tree', cue: 'well', tx, ty, label: '정령 나무 살펴보기', act: inspectTree };
+    if (o.t === 'treeoflife') return { kind: 'tree', cue: 'well', tx, ty, label: '당산나무 살펴보기', act: inspectTree };
     if (o.t === 'spiritfruit') return o.gone ? null
       : { kind: 'fruit', cue: 'gift', tx, ty, label: '영험한 열매 줍기', act: () => pickSpiritFruit(o) };
     if (o.t === 'cairn') return { kind: 'cairn', cue: 'well', tx, ty, label: '돌탑 살펴보기', act: () => showToast('여행자의 돌탑. 지나가는 이의 무사함을 빈다.', 2000) };
@@ -8692,7 +8692,7 @@ function onNewDay() {
   if (spiritTree.lv >= 1) fruit = spawnSpiritFruit(true);
   if (gateOpenToday()) showToast('🌌 새벽 게이트가 열렸다! 북문 밖 빛나는 돌길로 가자', 3000);
   else showToast('🌅 아침이다.' + (back ? ' · 들판의 약초·나무·광맥이 다시 자랐다' : '') +
-    (fruit ? ' · 정령 나무 아래에 영험한 열매가 맺혔다' : ''), 2600);
+    (fruit ? ' · 당산나무 아래에 영험한 열매가 맺혔다' : ''), 2600);
 }
 
 /* ---------- 오프닝 · 상자 ---------- */
@@ -9257,7 +9257,7 @@ function archiveDialog() {
     name: '서고 · 모험의 기록',
     pages: [
       '오두막 서고. 여행의 기록이 책으로 꽂혀 있다.\n' +
-      '만난 정령 ' + mon + '종 · 정화한 던전 ' + cleared + '/4 · 마을 이야기 ' + doneStories + '/6 · 랜드마크 ' + landN + '/' + Object.keys(LANDMARKS).length,
+      '만난 정령 ' + mon + '종 · 정화한 던전 ' + cleared + '/4 · 마을 이야기 ' + doneStories + '/' + STORY_ORDER.length + ' · 랜드마크 ' + landN + '/' + Object.keys(LANDMARKS).length,
       '이야기:\n' + storyLines.join('\n'),
       '기록: 전투 ' + stats.wins + '승 · 상자 ' + (stats.chests || 0) + ' · 채집 ' + (stats.gathered || 0) + ' · 벌목 ' + (stats.woodcut || 0) +
       ' · 낚시 ' + (stats.fish || 0) + '\n정령 나무: ' + TREE_STEPS[spiritTree.lv].name + ' · 기운 ' + spiritTree.energy + ' · 열매 ' + treeFruitCount() + ' · 창고 ' + storageMax + '칸'
