@@ -5180,6 +5180,8 @@ function enterDungeon(id, opts) {
   dungeon.boss = { defeated: false };
   dungeon.t = 0;
   dungeon.logs = [];
+  dungeon.msg = '';
+  dungeon.last = '';
   dungeon.viewX = 0;
   dungeon.returnTo = opts.returnTo || { map: mapId, tx: player.tx, ty: player.ty, dir: player.dir };
   dungeon.enteredFrom = opts.from || (id === 'gate' ? 'gate' : 'mouth');
@@ -5311,7 +5313,7 @@ function resolveSpace(node) {
   if (!node) return;
   if (node.used && node.kind !== 'entry') return;
   node.used = true;
-  dungeon.msg = TRACK_LABELS[node.kind] || '길';
+  dungeon.msg = (node.i + 1) + '번 칸 · ' + (TRACK_LABELS[node.kind] || '길');
   if (node.kind === 'entry' || node.kind === 'empty') {
     AudioSys.sfx('ui');
     dgLog(node.kind === 'empty' ? '조용한 길이다. 잠시 숨을 고른다.' : '입구의 돌계단을 밟았다.');
