@@ -6075,7 +6075,7 @@ async function rollDungeonDice() {
   dungeon.dice = n;
   dungeon.diceRoll = 0;
   dungeon.rolls++;
-  dungeon.diceFlash = 1.8;
+  dungeon.diceFlash = 2.2;
   hungerDecay(0.5);
   AudioSys.sfx('dice');
   dgLog('🎲 주사위 · ' + n + '칸', 'hi');
@@ -6575,11 +6575,13 @@ function drawDungeonRow(t) {
 
   /* 마지막 주사위 눈금 (항상 보이게) */
   if (d.dice > 0 && !(d.diceFlash > 0 || d.diceRoll > 0)) {
-    drawPipDie(g, W - 34, 5, 20, d.dice, 0);
-    g.fillStyle = 'rgba(255,240,210,0.72)';
-    g.font = 'bold 7px "Noto Sans KR", sans-serif';
+    drawPipDie(g, W - 44, 4, 26, d.dice, 0);
+    g.fillStyle = 'rgba(255,240,210,0.8)';
+    g.font = 'bold 8px "Noto Sans KR", sans-serif';
     g.textAlign = 'right';
-    g.fillText('마지막 주사위', W - 38, 18);
+    g.fillText('마지막 주사위', W - 48, 15);
+    g.fillStyle = 'rgba(255,220,150,0.9)';
+    g.fillText(d.dice + '칸', W - 48, 26);
   }
 
   /* 주사위 : 실제 눈금(도트)이 굴러가고 멈춘다 */
