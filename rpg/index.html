@@ -5361,7 +5361,7 @@ function resolveSpace(node) {
     const key = dungeon.region === 'forest' ? 'herb_tea' : dungeon.region === 'coast' ? 'pearl' : dungeon.region === 'snow' ? 'ice_shard' : 'lava_core';
     giveItem(key);
     AudioSys.sfx('bless');
-    dgLog('축복의 샘! 완전히 회복하고 ' + ITEMS[key].name + '을(를) 얻었다', 'good');
+    dgLog('축복의 샘! 완전히 회복하고 ' + ITEMS[key].name + josa(ITEMS[key].name, '을', '를') + ' 얻었다', 'good');
     updateHud();
     return;
   }
@@ -5425,7 +5425,7 @@ function dungeonBossBattle() {
   dgLog('수호자 「' + enemy.name + '」가 길을 막아선다!', 'bad');
   startBattle(dungeon.region, enemy.shape, {
     enemy,
-    intro: dungeon.def.boss.name + '이(가) 게이트 앞을 막아선다!',
+    intro: dungeon.def.boss.name + josa(dungeon.def.boss.name, '이', '가') + ' 게이트 앞을 막아선다!',
     onWin: () => onGateBossWin()
   });
 }
@@ -5510,7 +5510,7 @@ function rescueNpc(id, opts) {
   if (!opts.quiet) {
     AudioSys.sfx('bless');
     const nm = def ? def.name : (VILLAGERS.find(v => v.id === id) || {}).name || '마을 사람';
-    showToast(nm + '을(를) 구출했다! 새벽골로 돌아간다', 3000);
+    showToast(nm + josa(nm, '을', '를') + ' 구출했다! 새벽골로 돌아간다', 3000);
   }
   return true;
 }
@@ -5809,7 +5809,7 @@ function gateDialog(fromNotice) {
   const boss = DUNGEONS[region].boss.name;
   const pages = [];
   pages.push('새벽골 남쪽, 길가에 서 있는 푸른 게이트.\n' + GATE_CYCLE + '일마다 크게 열리고, 지금은 ' + gateLabel() + '.');
-  pages.push('게이트 안에는 한 줄로 이어진 16개의 디딤돌이 있다.\n주사위를 굴려 몬스터 · 보물 · 쉼터를 지나, 끝의 수호자 「' + boss + '」을(를) 물리치면 마을이 안전해진다.');
+  pages.push('게이트 안에는 한 줄로 이어진 16개의 디딤돌이 있다.\n주사위를 굴려 몬스터 · 보물 · 쉼터를 지나, 끝의 수호자 「' + boss + '」' + josa(boss, '을', '를') + ' 물리치면 마을이 안전해진다.');
   pages.push('수호자를 물리치면 게이트에 갇혀 있던 마을 사람이 나온다.\n그 사람은 새벽골에 살며, 여관에서 동료로 맞이할 수 있다.');
   const choices = [];
   choices.push({
@@ -6656,7 +6656,7 @@ function questBoard() {
           AudioSys.sfx('bless');
           openDialog({
             name: '게시판',
-            pages: ['의뢰를 완료했습니다!\n' + (parts || '보상') + '을(를) 받았습니다.'],
+            pages: ['의뢰를 완료했습니다!\n' + (parts || '보상') + josa(parts || '보상', '을', '를') + ' 받았습니다.'],
             choices: [{ label: '다른 의뢰 보기', fn: questBoard }, { label: '닫기', fn: closeDialog }]
           });
         }
@@ -7984,7 +7984,7 @@ async function hurtAlly(target, dmg) {
   updateBattleUI();
   await sleep(420);
   if (target.hp <= 0) {
-    setBattleMsg(target.name + '이(가) 쓰러졌다...');
+    setBattleMsg(target.name + josa(target.name, '이', '가') + ' 쓰러졌다...');
     updateBattleUI();
     await sleep(420);
   }
