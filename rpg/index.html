@@ -5692,7 +5692,15 @@ function drawDungeonRow(t) {
     R(g, sx, 11 + fl, 1, 3, '#fff0b0');
   }
 
-  /* 바닥 */
+  /* 발판 아래 어둠 · 잔돌 · 바닥 */
+  const shade2 = g.createLinearGradient(0, TRACK_TOP + TRACK_H, 0, H);
+  shade2.addColorStop(0, 'rgba(0,0,0,0)');
+  shade2.addColorStop(1, 'rgba(0,0,0,0.55)');
+  g.fillStyle = shade2;
+  g.fillRect(0, TRACK_TOP + TRACK_H, W, H - TRACK_TOP - TRACK_H);
+  for (let i = 0; i < 26; i++) {
+    R(g, (i * 53 + 17 - cam) % (W + 40) - 20, TRACK_TOP + TRACK_H + 5 + (i % 6) * 3, 2, 1, 'rgba(255,255,255,0.055)');
+  }
   R(g, 0, H - 22, W, 22, '#151019');
   R(g, 0, H - 22, W, 2, 'rgba(255,255,255,0.05)');
 
