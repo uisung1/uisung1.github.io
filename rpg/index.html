@@ -2814,7 +2814,7 @@ function drawDoll(g, x, y, look, dir, walk, t) {
   g.globalAlpha = 1;
 
   /* ---------- 다리 ---------- */
-  const legX = side ? [x + 6, x + 9] : [x + 4, x + 9];
+  const legX = side ? [x + 6, x + 10] : [x + 4, x + 10];
   const legW = side ? 3 : 3;
   R(g, legX[0], by + 15, legW, 5 - (swing > 0 ? 1 : 0), DOLL.body);
   R(g, legX[1], by + 15, legW, 5 - (swing < 0 ? 1 : 0), DOLL.body);
@@ -2838,8 +2838,9 @@ function drawDoll(g, x, y, look, dir, walk, t) {
     R(g, x + 3, by + 9, 10, 5, DOLL.body);
     R(g, x + 4, by + 14, 8, 2, DOLL.body);
     R(g, x + 4, by + 15, 8, 1, DOLL.shade);
+    R(g, x + 4, by + 9, 1, 6, DOLL.shade);
+    R(g, x + 11, by + 9, 1, 6, DOLL.shade);
     R(g, x + 3, by + 13, 1, 2, DOLL.shade);
-    R(g, x + 12, by + 9, 1, 6, DOLL.shade);
     /* 허리 악센트 */
     R(g, x + 4, by + 13, 8, 1, accent);
   }
@@ -2891,6 +2892,8 @@ function drawDoll(g, x, y, look, dir, walk, t) {
     R(g, hx + 1, hy, 6, 1, shade(hair, 0.08));
     R(g, hx, hy + 2, 1, 2, hair);
     R(g, hx + 7, hy + 2, 1, 2, hair);
+    /* 아주 옅은 코 그늘 (얼굴이 실루엣으로 읽히게) */
+    R(g, hx + 4, hy + 4, 1, 1, DOLL.shade);
   }
 
   /* ---------- 옷 악센트 ---------- */
@@ -2906,12 +2909,15 @@ function drawDollCloth(g, x, by, look, dir, side, back, cloth, clothD, clothL, a
   const roleCloth = look.apron ? '#f6f1e2' : null;
   /* 어깨 망토 (후드 계열) */
   if (hat === 'hood') {
+    /* 어깨 망토는 짧게 : 몸통은 아이보리로 보이게 */
     R(g, x + 2, by + 8, 12, 1, clothL);
-    R(g, x + 2, by + 9, 12, 3, cloth);
-    R(g, x + 2, by + 11, 1, 1, clothD);
-    R(g, x + 13, by + 9, 1, 2, clothD);
-    if (back) R(g, x + 4, by + 9, 8, 4, clothD);
-    if (side) R(g, x + 5, by + 9, 7, 3, cloth);
+    R(g, x + 1, by + 9, 4, 2, cloth);
+    R(g, x + 11, by + 9, 4, 2, cloth);
+    R(g, x + 4, by + 9, 8, 1, clothD);
+    R(g, x + 2, by + 10, 2, 1, clothD);
+    R(g, x + 12, by + 10, 2, 1, clothD);
+    if (back) R(g, x + 4, by + 9, 8, 3, clothD);
+    if (side) R(g, x + 5, by + 9, 7, 2, cloth);
   } else if (hat === 'wizard' || look.robe) {
     R(g, x + 4, by + 8, 8, 7, cloth);
     R(g, x + 4, by + 8, 8, 1, clothL);
@@ -2946,9 +2952,10 @@ function drawDollHat(g, hat, x, by, dir, side, back, cloth, clothD, clothL, acce
       R(g, x + 5, hy + 2, 6, 1, cloth);
       R(g, x + 7, hy + 5, 2, 2, shade(cloth, -0.34));
     } else if (side) {
-      R(g, x + 3, hy + 1, 4, 6, clothD);
+      /* 옆모습 : 뒤통수와 목덜미만 덮고, 앞얼굴은 아이보리로 남긴다 */
+      R(g, x + 3, hy + 1, 5, 6, clothD);
+      R(g, x + 3, hy + 2, 2, 5, cloth);
       R(g, x + 4, hy + 8, 5, 2, clothD);
-      R(g, x + 7, hy + 2, 4, 4, clothD);
     } else {
       R(g, x + 4, hy + 2, 8, 1, shade(cloth, -0.2));
       R(g, x + 3, hy + 1, 1, 5, clothD);
@@ -4927,7 +4934,7 @@ function boardEnterNode(node) {
 }
 
 /* ---------- 카메라 · 렌더 ---------- */
-const BOARD_TOP = 30, BOARD_BOT = 26;
+const BOARD_TOP = 22, BOARD_BOT = 23;
 const BOARD_SCALE = 0.66;               /* 16px 타일을 10.5px로 그려 대륙 전체가 한눈에 들어오게 */
 const boardCam = { x: 0, y: 0 };
 function boardViewH() { return VIEW_H - BOARD_TOP - BOARD_BOT; }
@@ -5268,7 +5275,7 @@ function gateNextIn() {
 }
 function gateDaysLeft() { return gateNextIn(); }
 function gateLabel() {
-  if (gateClearedToday()) return '게이트 방어 완료';
+  if (gateClearedToday()) return '방어 완료 D-' + gateNextIn();
   if (gateOpenToday()) return '게이트 열림!';
   return '게이트 D-' + gateDaysLeft();
 }
@@ -5314,6 +5321,11 @@ function buildTrack() {
   dungeon.track = list;
 }
 
+function roomsToBoss() {
+  if (dungeon.pos === 'S') return 20 - 9;
+  if (typeof dungeon.pos === 'number') return 20 - dungeon.pos;
+  return 0;
+}
 function trackNode(id) {
   return dungeon.track.find(n => n.i === id) || null;
 }
@@ -5412,7 +5424,7 @@ async function rollDungeonDice() {
 }
 
 async function hopLoop() {
-  while (dungeon.pendingSteps > 0 && dungeon.pos !== 20) {
+  while (dungeon.active && dungeon.pendingSteps > 0 && dungeon.pos !== 20) {
     if (dungeon.pos === 6 && dungeon.route === 'none') {
       dungeon.awaitRoute = true;
       openDialog({
@@ -5421,7 +5433,13 @@ async function hopLoop() {
         choices: [
           { label: '지름길로 간다', cost: '강적 · 1칸 절약', fn: () => pickDungeonRoute('short') },
           { label: '넓은 길로 간다', cost: '함정 주의', fn: () => pickDungeonRoute('main') }
-        ]
+        ],
+        onEnd: () => {
+          if (!dungeon.awaitRoute) return;
+          dungeon.awaitRoute = false;
+          dungeon.route = 'main';
+          hopLoop();
+        }
       });
       return;
     }
@@ -5432,6 +5450,7 @@ async function hopLoop() {
     AudioSys.sfx('step');
     updateCtxLine();
     await sleep(110);
+    if (!dungeon.active) return;
   }
   finishMove();
 }
@@ -5446,6 +5465,7 @@ function pickDungeonRoute(r) {
 }
 
 function finishMove() {
+  if (!dungeon.active) return;
   dungeon.busy = false;
   dungeon.pendingSteps = 0;
   if (dungeon.pos === 20) { dungeonBossBattle(); return; }
@@ -5667,6 +5687,7 @@ function rescueNpc(id, opts) {
 /* ---------- 탈출 · 귀환 ---------- */
 function dungeonEscapeDialog() {
   if (!dungeon.active) return;
+  if (dungeon.busy) { showToast('이동 중이다. 잠시 기다리자', 1200); return; }
   AudioSys.sfx('ui');
   openDialog({
     name: '게이트 밖으로',
@@ -5714,7 +5735,7 @@ function dungeonTarget() {
   if (mode !== 'dungeon' || trans.active) return null;
   if (dungeon.busy) return { kind: 'wait', label: '주사위가 굴러가는 중...', enabled: false, act: () => {} };
   if (dungeon.pos >= 20) return { kind: 'boss', label: '수호자와 싸운다', act: dungeonBossBattle };
-  return { kind: 'roll', label: '🎲 주사위를 굴린다 (' + gateDiceHint() + ')', act: rollDungeonDice };
+  return { kind: 'roll', label: '🎲 주사위를 굴린다', act: rollDungeonDice };
 }
 function gateDiceHint() {
   return dungeon.last || 'A';
@@ -5886,19 +5907,29 @@ function drawDungeon(t) {
     ctx.globalAlpha = 1;
   });
 
+  /* 길 위 점선 (칸 사이 틈에 보이게) */
+  const dotPairs = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20]];
+  dotPairs.forEach(([a, b]) => {
+    const A = trackNode(a), B = trackNode(b);
+    if (!A || !B) return;
+    const mx = (A.x + A.w / 2 + B.x + B.w / 2) / 2;
+    const my = (A.y + A.h / 2 + B.y + B.h / 2) / 2;
+    R(ctx, mx - 1, my - 1, 3, 3, 'rgba(255,255,255,0.35)');
+  });
   /* 지름길 이름표 */
   if (short) {
     ctx.fillStyle = 'rgba(20,16,24,0.7)';
     ctx.font = 'bold 7px "Noto Sans KR", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('지름길', short.x + short.w / 2, short.y - 3);
+    ctx.textAlign = 'right';
+    ctx.fillText('지름길', short.x - 3, short.y + 9);
+    ctx.textAlign = 'left';
   }
 
   /* 말 (플레이어) */
   const here = trackNode(dungeon.pos) || trackNode(0);
   if (here) {
     const px = here.x + here.w / 2 - 8;
-    const py = here.y + here.h / 2 - 15;
+    const py = here.short ? here.y - 9 : here.y + here.h - 24;
     const bob = Math.round(Math.sin(t * 4) * 1);
     drawFigure(ctx, px, py + bob, HERO_LOOK, dungeon.pos === 6 ? 'down' : 'right', 0, t);
   }
@@ -5913,7 +5944,7 @@ function drawDungeon(t) {
   ctx.fillText((dungeon.def.gate ? '🌌 ' : '') + dungeon.def.name, 6, 12);
   ctx.fillStyle = '#c9b48a';
   ctx.font = '7px "Noto Sans KR", sans-serif';
-  const roomsLeft = Math.max(0, 20 - (typeof dungeon.pos === 'number' ? dungeon.pos : 20));
+  const roomsLeft = Math.max(0, roomsToBoss());
   ctx.fillText('수호자까지 ' + roomsLeft + '칸 · 주사위 ' + dungeon.rolls + '번', 108, 12);
   /* 주사위 */
   const ds = 14, dx = VIEW_W - ds - 6, dy = 2;
@@ -5963,6 +5994,8 @@ function drawDungeon(t) {
 
 /* ---------- 게이트 정보 창 ---------- */
 function gateDialog(fromNotice) {
+  if (mode === 'battle' || mode === 'confirm') return;
+  if (dungeon.active && dungeon.busy) { showToast('게이트 안에서는 잠시 기다리자', 1200); return; }
   const cleared = gateClearedToday();
   const open = gateOpenToday();
   const region = gateRegion();
