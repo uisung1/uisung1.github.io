@@ -527,6 +527,8 @@
     font-size: 10px; line-height: 1.5; color: #5a4022;
     border-top: 2px solid #d9bf8f;
   }
+  .dglog { scrollbar-width: none; }
+  .dglog::-webkit-scrollbar { width: 0; height: 0; }
   .dglog div { margin-bottom: 2px; }
   .dglog div.hi { color: #a7681c; font-weight: 900; }
   .dglog div.bad { color: #bb3f2b; font-weight: 800; }
@@ -5649,9 +5651,12 @@ function drawDungeonRow(t) {
 
   /* 캐릭터 */
   if (here) {
-    const sx = here.x - cam + here.w / 2 - 8;
     const bob = Math.round(Math.sin(t * 4) * 1);
-    drawFigure(g, sx, here.y - 10 + bob, HERO_LOOK, 'down', 0, t);
+    g.save();
+    g.translate(here.x - cam + here.w / 2 - 10, here.y - 6 + bob);
+    g.scale(1.3, 1.3);
+    drawFigure(g, 0, 0, HERO_LOOK, 'down', 0, t);
+    g.restore();
   }
 
   /* 주사위 결과 */
@@ -8956,6 +8961,7 @@ function update(dt, t) {
   if (mode === 'field' || mode === 'dungeon') updateCamera(dt);
   if (mode === 'mapview' && mapOpen) drawMapView(t);
   if (mode === 'dungeon') updateDungeon(dt);
+  if (typeof syncDungeonUI === 'function') syncDungeonUI();
   updateWildMonsters(dt);
 
   if (areaBanner.t > 0) areaBanner.t = Math.max(0, areaBanner.t - dt);
