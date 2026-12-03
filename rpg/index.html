@@ -4593,6 +4593,7 @@ function boardGen() {
           const nx = x + dx, ny = y + dy;
           if (nx < 1 || ny < 1 || nx >= BW - 1 || ny >= BH - 1) continue;
           if (BOARD_BLOCK.includes(g[ny][nx]) || used.has(nx + ',' + ny)) continue;
+          if (g[ny][nx] === 'W' || g[ny][nx] === 'S') continue;   /* 물 위에는 서지 않는다 */
           if (!waterNear(nx, ny)) continue;
           spot = { x: nx, y: ny };
         }
@@ -5405,7 +5406,7 @@ function enterDungeon(id, opts) {
   dungeon.boss = { defeated: false };
   dungeon.t = 0;
   dungeon.last = '주사위를 굴려 길을 나선다';
-  dungeon.msg = def.desc;
+  dungeon.msg = def.gate ? '마을을 지키는 주사위 길' : '지역을 정화하는 주사위 길';
   buildTrack();
   dungeon.returnTo = opts.returnTo || {
     map: id === 'gate' ? 'town' : (id === 'coast' ? 'coastpost' : id === 'frost' ? 'snowpost' : id === 'volcano' ? 'volcanopost' : 'town')
@@ -6604,7 +6605,8 @@ function advanceClock() {
 }
 function onNewDay() {
   resetBoardEvents();
-  if (hunger < 30) showToast('아침이다. 배가 고프다 — 음식을 챙기자', 2600);
+  if (gateOpenToday()) showToast('🌌 새벽 게이트가 열렸다! 남문 밖 게이트로 가자', 3000);
+  else if (hunger < 30) showToast('아침이다. 배가 고프다 — 음식을 챙기자', 2600);
 }
 
 /* ---------- 오프닝 · 상자 ---------- */
@@ -7056,7 +7058,7 @@ function renderMenuBody() {
       ['동료', party.length ? party.map(c => c.name + ' ' + Math.ceil(c.hp) + '/' + c.maxHp).join(' · ') : '없음 (여관에서 영입)'],
       ['마을', TIER_NAMES[townTier()] + ' · 주민 ' + returned + '명'],
       ['정화한 던전', DUNGEON_ORDER.filter(id => flags['clear_' + id]).map(id => DUNGEONS[id].name).join(', ') || '아직 없음'],
-      ['게이트', gateLabel() + ' · ' + (gateOpenToday() ? '들어갈 수 있다' : gateClearedToday() ? '오늘 방어 완료' : gateNextIn() + '일 뒤 개방')],
+      ['게이트', gateLabel() + ' · ' + (gateOpenToday() ? '들어갈 수 있다' : '다음 개방 D-' + gateNextIn())],
       ['기록', '전투 ' + stats.wins + '승 · 상자 ' + stats.chests + ' · 채집 ' + (stats.gathered || 0) + ' · 의뢰 ' + stats.quests],
       ['날짜', phaseLabel() + (night.fatigued ? ' · 🌙 밤샘 피로' : '')]
     ];
@@ -8486,61 +8488,61 @@ const AudioSys = (function () {
   const SCENES = {
     /* 파헬벨 캐논풍 — D 장조, 느긋한 하프 아르페지오 */
     town_forest: {
-      bpm: 66, root: 62, wave: 'triangle', padWave: 'sine', vol: 0.040,
+      bpm: 66, root: 62, wave: 'triangle', padWave: 'sine', vol: 0.050,
       prog: [[0, 4, 7, 12], [7, 11, 14, 19], [9, 12, 16, 21], [6, 9, 13, 18],
              [5, 9, 12, 17], [0, 4, 7, 12], [5, 9, 12, 17], [7, 11, 14, 19]],
       arp: [0, 1, 2, 3, 2, 1, 2, 1], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.020
     },
     /* 바다 초소 — A 장조의 잔잔한 왈츠풍 */
     town_coast: {
-      bpm: 76, root: 69, wave: 'triangle', padWave: 'sine', vol: 0.038,
+      bpm: 76, root: 69, wave: 'triangle', padWave: 'sine', vol: 0.046,
       prog: [[0, 4, 7, 12], [5, 9, 12, 17], [7, 11, 14, 19], [0, 4, 7, 12],
              [9, 12, 16, 21], [5, 9, 12, 17], [7, 11, 14, 19], [0, 4, 7, 12]],
       arp: [0, 2, 1, 3, 2, 1, 3, 2], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.018
     },
     /* 눈길 초소 — F 장조 오르골 자장가 */
     town_snow: {
-      bpm: 62, root: 65, wave: 'sine', padWave: 'sine', vol: 0.040,
+      bpm: 62, root: 65, wave: 'sine', padWave: 'sine', vol: 0.048,
       prog: [[0, 4, 7, 12], [9, 12, 16, 21], [5, 9, 12, 17], [7, 11, 14, 19],
              [0, 4, 7, 12], [5, 9, 12, 17], [7, 11, 14, 19], [0, 4, 7, 12]],
       arp: [3, 2, 1, 2, 3, 2, 1, 0], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.022, bell: true
     },
     /* 잿빛 초소 — D 단조 녹턴 */
     volcano: {
-      bpm: 56, root: 62, wave: 'triangle', padWave: 'sine', vol: 0.036,
+      bpm: 56, root: 62, wave: 'triangle', padWave: 'sine', vol: 0.044,
       prog: [[0, 3, 7, 12], [8, 12, 15, 20], [5, 8, 12, 17], [7, 11, 14, 19],
              [0, 3, 7, 12], [3, 7, 10, 15], [8, 12, 15, 20], [7, 11, 14, 19]],
       arp: [0, 1, 2, 3, 2, 1, 0, 1], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.022
     },
     /* 쉼터 — C 장조 목가풍 */
     shelter: {
-      bpm: 60, root: 60, wave: 'sine', padWave: 'sine', vol: 0.040,
+      bpm: 60, root: 60, wave: 'sine', padWave: 'sine', vol: 0.048,
       prog: [[0, 4, 7, 12], [5, 9, 12, 17], [9, 12, 16, 21], [7, 11, 14, 19]],
       arp: [0, 2, 3, 2, 1, 2, 3, 2], bass: [0, 1, 2, 3], pad: 0.022
     },
     /* 대륙 여정 — 바흐 미뉴에트풍 G 장조 */
     world: {
-      bpm: 84, root: 67, wave: 'triangle', padWave: 'sine', vol: 0.036,
+      bpm: 84, root: 67, wave: 'triangle', padWave: 'sine', vol: 0.044,
       prog: [[0, 4, 7, 12], [7, 11, 14, 19], [4, 7, 11, 16], [11, 14, 18, 23],
              [5, 9, 12, 17], [0, 4, 7, 12], [2, 5, 9, 14], [7, 11, 14, 19]],
       arp: [0, 2, 1, 3, 1, 2, 0, 1], bass: [0, 1, 2, 3, 4, 5, 6, 7], pad: 0.016, pluck: 0.030
     },
     /* 주사위 길 — 쇼팽 녹턴풍 E 단조 */
     dungeon: {
-      bpm: 56, root: 64, wave: 'triangle', padWave: 'sine', vol: 0.038,
+      bpm: 56, root: 64, wave: 'triangle', padWave: 'sine', vol: 0.046,
       prog: [[0, 3, 7, 12], [8, 12, 15, 20], [3, 7, 10, 15], [7, 11, 14, 17],
              [5, 9, 12, 17], [0, 3, 7, 12], [8, 12, 15, 20], [7, 11, 14, 19]],
       arp: [0, 1, 2, 3, 2, 1, 2, 1], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.024, sparse: true
     },
     /* 전투 — 비발디 봄풍, 경쾌한 현악 아르페지오 */
     battle: {
-      bpm: 124, root: 65, wave: 'triangle', padWave: 'sine', vol: 0.032,
+      bpm: 124, root: 65, wave: 'triangle', padWave: 'sine', vol: 0.042,
       prog: [[0, 4, 7, 12], [7, 11, 14, 19], [9, 12, 16, 21], [5, 9, 12, 17]],
       arp: [0, 2, 1, 3, 2, 1, 3, 2], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.012, pluck: 0.028
     },
     /* 보스 — D 단조의 긴장된 아르페지오 */
     boss: {
-      bpm: 132, root: 57, wave: 'triangle', padWave: 'sine', vol: 0.034,
+      bpm: 132, root: 57, wave: 'triangle', padWave: 'sine', vol: 0.044,
       prog: [[0, 3, 7, 12], [8, 12, 15, 20], [5, 8, 12, 17], [7, 11, 14, 19]],
       arp: [0, 2, 1, 3, 2, 1, 3, 2], bass: [0, 0, 1, 1, 2, 2, 3, 3], pad: 0.014, pluck: 0.030
     }
@@ -8555,7 +8557,7 @@ const AudioSys = (function () {
     if (!AC) return;
     try { ac = new AC(); } catch (e) { ac = null; return; }
     master = ac.createGain();
-    master.gain.value = muted ? 0 : 0.85;
+    master.gain.value = muted ? 0 : 0.95;
     master.connect(ac.destination);
 
     /* 따뜻하게 : 저역 통과 + 짧은 잔향 */
@@ -8644,7 +8646,7 @@ const AudioSys = (function () {
       if (beat % 2 === 0) {
         const bi = S.bass[Math.floor((bar * 8 + beat) / 8) % S.bass.length];
         const bc = S.prog[bi % S.prog.length];
-        envNote(mtof(S.root + bc[0] - 24), eighth * 3.6, 'sine', 0.032, nextTime, musicGain, 0.03);
+        envNote(mtof(S.root + bc[0] - 24), eighth * 3.6, 'sine', 0.040, nextTime, musicGain, 0.03);
       }
       nextTime += eighth;
       step++;
@@ -8689,7 +8691,7 @@ const AudioSys = (function () {
     isMuted: () => muted,
     setMuted(m) {
       muted = !!m;
-      if (master) master.gain.value = muted ? 0 : 0.85;
+      if (master) master.gain.value = muted ? 0 : 0.95;
       return muted;
     },
     isMusicOn: () => musicOn,
