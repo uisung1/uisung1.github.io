@@ -5509,10 +5509,7 @@ function buildStaticEnts(map) {
     if (o.t !== 'flowerbed' && o.t !== 'garden' && o.t !== 'campfire') return;
     list.push({ k: 'obj', o, depth: objectDepth(o) });
   });
-  (map.objects || []).forEach(o => {
-    if (o.t !== 'bridge' && o.t !== 'lily') return;
-    list.push({ k: 'obj', o, depth: -1000 + (o.y || 0) });
-  });
+
   list.sort((a, b) => a.depth - b.depth);
   return list;
 }
@@ -5563,6 +5560,16 @@ function drawField(t) {
   }
   dyn.push({ depth: player.py + T, draw: drawPlayerFigure });
   dyn.sort((a, b) => a.depth - b.depth);
+
+  /* 다리 · 수련잎은 바닥 위, 사람 아래 */
+  (map.objects || []).forEach(o => {
+    if (o.t !== 'bridge' && o.t !== 'lily') return;
+    const ox = o.x * T;
+    if (ox > cx + VIEW_W + 96 || ox + (o.w || 1) * T < cx - 96) return;
+    const oy = o.y * T;
+    if (oy > cy + VIEW_H + 96 || oy < cy - 96) return;
+    drawTownObject(o, t);
+  });
 
   const list = ensureStatic(mapId);
   const lo = staticStart(list, cy - 220);
