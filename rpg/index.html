@@ -2375,6 +2375,34 @@ function buildWorld() {
     else if (r < 0.62) objects.push({ t: 'pebble', x, y });
   }
 
+  /* 물가 갈대 · 호수 수련잎 (장식, 통행에 지장 없음) */
+  const waterNear2 = (x, y) => {
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const row = g[y + dy];
+      if (row && row[x + dx] === '~') return true;
+    }
+    return false;
+  };
+  for (let i = 0; i < 900; i++) {
+    const x = 2 + Math.floor(hash(i * 19 + 7, 301) * (w - 4));
+    const y = 2 + Math.floor(hash(i * 23 + 11, 303) * (h - 4));
+    const ch = g[y][x];
+    if (ch !== 'm' && ch !== '.') continue;
+    if (!waterNear2(x, y)) continue;
+    if (busy(x, y) || nearPath(x, y)) continue;
+    if (hash(i, 305) > 0.3) continue;
+    objects.push({ t: 'reed', x, y, v: i % 3 });
+  }
+  for (let i = 0; i < 1200; i++) {
+    const x = 2 + Math.floor(hash(i * 13 + 3, 401) * (w - 4));
+    const y = 2 + Math.floor(hash(i * 29 + 5, 403) * (h - 4));
+    if (g[y][x] !== '~') continue;
+    const inner = g[y - 1] && g[y - 1][x] === '~' && g[y + 1] && g[y + 1][x] === '~';
+    if (!inner) continue;
+    if (hash(i, 405) > 0.07) continue;
+    objects.push({ t: 'lily', x, y, v: i % 2 });
+  }
+
   /* 들판 표지판 */
   addObj(objects, g, { t: 'sign', x: 34, y: 26, w: 1, h: 1, label: '숲 ↔ 새벽골 ↔ 강 · 호수' }, 'b');
   addObj(objects, g, { t: 'sign', x: 17, y: 13, w: 1, h: 1, label: '서쪽 수풀숲 · 벌목' }, 'b');
@@ -4330,9 +4358,33 @@ function paintGroundTile(g, map, x, y, ch, T2) {
     return;
   }
   if (ch === '~') {
-    R(g, sx, sy, T, T, th === 'volcano' ? '#e05a2a' : '#3f86c4');
-    R(g, sx, sy + 2, T, 3, th === 'volcano' ? '#ff8a4a' : '#5fa8e0');
-    R(g, sx + 3, sy + 9, 5, 1, 'rgba(255,255,255,0.35)');
+    const nb = (dx, dy) => {
+      const row = map.g[y + dy];
+      return row && row[x + dx] !== undefined ? row[x + dx] : '#';
+    };
+    const wUp = nb(0, -1) === '~', wDn = nb(0, 1) === '~';
+    const wLf = nb(-1, 0) === '~', wRt = nb(1, 0) === '~';
+    const deep = wUp && wDn && wLf && wRt;
+    if (th === 'volcano') {
+      R(g, sx, sy, T, T, deep ? '#c8441e' : '#e05a2a');
+      R(g, sx, sy + 2, T, 3, '#ff8a4a');
+    } else {
+      R(g, sx, sy, T, T, deep ? '#3579b8' : '#4f97cf');
+      /* 잔물결 */
+      R(g, sx + 2, sy + 5, 5, 1, 'rgba(180,226,255,0.35)');
+      R(g, sx + 9, sy + 11, 4, 1, 'rgba(180,226,255,0.28)');
+      if (h > 0.7) R(g, sx + 4, sy + 9, 2, 1, 'rgba(235,250,255,0.5)');
+      /* 얕은 물빛 (가장자리 안쪽) */
+      if (!wUp) R(g, sx, sy, T, 3, 'rgba(150,215,245,0.42)');
+      if (!wDn) R(g, sx, sy + T - 3, T, 3, 'rgba(150,215,245,0.34)');
+      if (!wLf) R(g, sx, sy, 3, T, 'rgba(150,215,245,0.36)');
+      if (!wRt) R(g, sx + T - 3, sy, 3, T, 'rgba(150,215,245,0.36)');
+      /* 물가 거품선 */
+      if (!wUp) { R(g, sx, sy, T, 1, 'rgba(240,252,255,0.75)'); R(g, sx + 3, sy + 1, 4, 1, 'rgba(240,252,255,0.45)'); }
+      if (!wDn) { R(g, sx, sy + T - 1, T, 1, 'rgba(240,252,255,0.6)'); }
+      if (!wLf) { R(g, sx, sy, 1, T, 'rgba(240,252,255,0.6)'); }
+      if (!wRt) { R(g, sx + T - 1, sy, 1, T, 'rgba(240,252,255,0.6)'); }
+    }
     return;
   }
   if (ch === ',' || ch === 'S' || ch === 'E') {
@@ -4902,6 +4954,27 @@ function drawWoodDock(g, o) {
   R(g, x, y + 2, w, 1, '#d8a86a');
 }
 
+function drawReed(g, o) {
+  const x = o.x * T, y = o.y * T, v = o.v || 0;
+  const col = v === 1 ? '#6f9a4a' : v === 2 ? '#8a9a52' : '#5f8a4a';
+  R(g, x + 4, y + 6, 1, 10, col);
+  R(g, x + 7, y + 4, 1, 12, col);
+  R(g, x + 11, y + 7, 1, 9, col);
+  R(g, x + 6, y + 3, 2, 2, '#a8c070');
+  R(g, x + 10, y + 5, 2, 2, '#b8d080');
+  R(g, x + 3, y + 14, 11, 1, 'rgba(30,50,30,0.18)');
+}
+function drawLily(g, o) {
+  const x = o.x * T, y = o.y * T, v = o.v || 0;
+  g.fillStyle = '#3f8a52';
+  g.beginPath(); g.ellipse(x + 8, y + 9, 5, 3, 0, 0, Math.PI * 2); g.fill();
+  R(g, x + 8, y + 6, 2, 3, 'rgba(60,140,110,0.9)');
+  if (v === 1) {
+    R(g, x + 7, y + 7, 2, 2, '#f8d0e0');
+    R(g, x + 6, y + 8, 4, 1, '#f8b0cc');
+  }
+}
+
 /* ---------- 오브젝트 렌더 디스패치 ---------- */
 function drawTownObject(o, t) {
   const P = pal(currentMap);
@@ -4931,6 +5004,8 @@ function drawTownObject(o, t) {
     case 'stall': drawStall(ctx, o, P); break;
     case 'tent': drawTent(ctx, o); break;
     case 'dock': drawWoodDock(ctx, o); break;
+    case 'reed': drawReed(ctx, o); break;
+    case 'lily': drawLily(ctx, o); break;
     case 'boat': drawBoat(ctx, o); break;
     case 'crystal': drawCrystal(ctx, o); break;
     case 'ice': drawIce(ctx, o); break;
@@ -4951,6 +5026,8 @@ function drawTownObject(o, t) {
     case 'annex': drawAnnex(ctx, o); break;
     case 'cache': drawCache(ctx, o, t); break;
     case 'dock': drawWoodDock(ctx, o); break;
+    case 'reed': drawReed(ctx, o); break;
+    case 'lily': drawLily(ctx, o); break;
     case 'bridge': drawBridge(ctx, o, t); break;
     case 'bush': drawBush(ctx, o, t); break;
     case 'stump': drawStump(ctx, o); break;
@@ -5400,7 +5477,7 @@ function buildStaticEnts(map) {
   }
   (map.objects || []).forEach(o => {
     if (o.gone && o.t !== 'woodtree') return;
-    if (o.t === 'flowerbed' || o.t === 'garden' || o.t === 'campfire' || o.t === 'bridge') return;
+    if (o.t === 'flowerbed' || o.t === 'garden' || o.t === 'campfire' || o.t === 'bridge' || o.t === 'lily') return;
     const dep = o.t === 'gatearch' ? (o.y + 1) * T - 40 : objectDepth(o);
     list.push({ k: 'obj', o, depth: dep });
   });
@@ -5409,8 +5486,8 @@ function buildStaticEnts(map) {
     list.push({ k: 'obj', o, depth: objectDepth(o) });
   });
   (map.objects || []).forEach(o => {
-    if (o.t !== 'bridge') return;
-    list.push({ k: 'obj', o, depth: -1000 });
+    if (o.t !== 'bridge' && o.t !== 'lily') return;
+    list.push({ k: 'obj', o, depth: -1000 + (o.y || 0) });
   });
   list.sort((a, b) => a.depth - b.depth);
   return list;
@@ -7097,7 +7174,7 @@ function cabinSleep() {
   AudioSys.sfx('bless');
   openDialog({
     name: '오두막',
-    pages: ['푹 잤다. HP·ST·MP가 가득 찼고 배고픔도 조금 채워졌다.\n' + clock.day + '일째 아침이다.' + (gateOpenToday() ? '\n🌌 오늘 새벽 게이트가 열린다! 남문 밖 게이트로 가자.' : '')],
+    pages: ['푹 잤다. HP·ST·MP가 가득 찼고 배고픔도 조금 채워졌다.\n' + clock.day + '일째 아침이다.' + (gateOpenToday() ? '\n🌌 오늘 새벽 게이트가 열린다! 북동쪽 고대 유적으로 가자.' : '')],
     choices: [{ label: '일어난다', fn: closeDialog }]
   });
 }
@@ -7649,9 +7726,9 @@ function inspectTree() {
 
 function signDialog(o) {
   const text = inTownArea(player.tx, player.ty)
-    ? '← 서쪽 숲길 · ↑ 마을 광장 · ↓ 남문(새벽 게이트)\n' +
-      '남문을 나서면 들판이 그대로 이어진다. 숲에는 약초, 바위 지대에는 광맥, 강가에는 낚시터가 있다.\n' +
-      '새벽 게이트: ' + gateLabel() + ' · SELECT(지도)로 주변을 살펴보자.'
+    ? '← 서쪽 수풀숲 · ↑ 마을 광장 · ↓ 남문(들판)\n' +
+      '남문을 나서면 들판이 그대로 이어진다. 숲에는 약초와 벌목 나무, 바위 지대에는 광맥, 강과 호수에는 낚시터가 있다.\n' +
+      '새벽 게이트는 북동쪽 고대 유적에 있다: ' + gateLabel() + ' · SELECT(지도)로 주변을 살펴보자.'
     : '← 숲길 · → 강과 다리 · ↑ 새벽골\n' +
       '들판을 걸으면 시간이 흐른다 (아침 → 점심 → 저녁 → 밤).\n' +
       '밤에는 모닥불에서 쉬거나 오두막 침대에서 잘 수 있다. 새벽 게이트: ' + gateLabel() + '.';
@@ -8249,7 +8326,7 @@ function renderMenuBody() {
       ['골드', won(gold) + ' (은행 ' + won(bank.gold) + ')'],
       ['배고픔', (hungerTier() === 2 ? '바닥! ATK·SPD 크게 감소' : hungerTier() === 1 ? '배고픔 · ATK·SPD 감소' : '든든함') + ' (' + Math.round(hunger) + '/100)'],
       ['동료', party.length ? party.map(c => c.name + ' ' + Math.ceil(c.hp) + '/' + c.maxHp).join(' · ') : '없음 (여관에서 영입)'],
-      ['마을', TIER_NAMES[townTier()] + ' · 주민 ' + returned + '명'],
+      ['마을', TIER_NAMES[townTier()] + ' · ' + village.lv + '/4단계 · 창고 ' + storageMax + '칸'],
       ['정화한 던전', DUNGEON_ORDER.filter(id => flags['clear_' + id]).map(id => DUNGEONS[id].name).join(', ') || '아직 없음'],
       ['게이트', gateLabel() + ' · ' + (gateOpenToday() ? '들어갈 수 있다' : '다음 개방 D-' + gateNextIn())],
       ['기록', '전투 ' + stats.wins + '승 · 상자 ' + stats.chests + ' · 채집 ' + (stats.gathered || 0) + ' · 의뢰 ' + stats.quests],
@@ -10590,10 +10667,10 @@ function startGame() {
       openDialog({
         name: '새벽골',
         pages: [
-          '돌광장과 분수, 장터 · 대장간 · 수련장 · 은행 · 여관이 모인 작은 마을 새벽골.\n마을 밖으로 길이 끊김 없이 이어지는 하나의 들판이다.',
-          '남문으로 나가면 숲 · 바위 지대 · 강이 이어진다. 약초와 광맥, 물가 낚시터, 모닥불이 곳곳에 있다.\n걸음을 옮길수록 아침 → 점심 → 저녁 → 밤으로 하루가 흐른다.',
-          '남쪽 길가의 푸른 새벽 게이트는 3일마다 크게 열린다.\n한 줄로 놓인 16개의 디딤돌을 주사위로 건너, 끝의 수호자를 물리치면 마을 사람을 구하게 된다.',
-          '오두막에서 잠들고 요리하고, 여관에서 동료를 영입하자.\n쓰러지면 가방의 물건과 들고 있던 골드를 모두 잃으니, 은행에 맡겨 두자.'
+          '돌광장과 분수, 장터 · 대장간 · 수련장 · 은행 · 여관이 모인 작은 마을 새벽골.\n마을 밖으로 길이 끊김 없이 이어지는 84×64 타일의 하나의 들판이다.',
+          '남문으로 나가면 서쪽 수풀숲 · 바위 지대 · 은빛 강 · 물빛 호수가 이어진다.\n도끼로 나무를 베고, 곡괭이로 광석을 캐고, 낚싯대로 물고기를 낚는다. 걸을수록 하루가 흐른다.',
+          '북동쪽 고대 유적 공터에 푸른 새벽 게이트가 서 있다. 3일마다 크게 열리고,\n16개의 디딤돌을 도트 주사위로 건너 수호자를 물리치면 유적의 보물을 얻는다.',
+          '마을 사람들마다 사연이 있다. 대장장이 · 약초꾼 · 여관 · 목수 · 은행 · 수련관의 이야기를 따라가면\n새 기술과 랜드마크가 생긴다. 게시판에는 매일 새 의뢰가 붙는다.'
         ],
         choices: [{ label: '모험을 시작한다', fn: closeDialog }]
       });
