@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v1.3</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v1.3. 사방이 야생으로 둘러싸인 정중앙의 동양풍 마을, 기와집·초가집·돌담·당산나무, 세 장인, 오르골 5음계 BGM, 도트 주사위 게이트." />
+<title>도트 RPG · 새벽골 v1.4</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v1.4. 사방이 야생으로 둘러싸인 정중앙의 동양풍 마을, 기와집·초가집·돌담·당산나무, 세 장인, 오르골 5음계 BGM, 도트 주사위 게이트." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v1.3" />
+<meta property="og:title" content="도트 RPG · 새벽골 v1.4" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b2922" />
@@ -777,7 +777,7 @@
 
 <div class="device">
   <div class="brand">
-    <span class="logo">PIXEL TALE · v1.3</span>
+    <span class="logo">PIXEL TALE · v1.4</span>
     <span class="brandr">
       <a class="home" href="../">← 홈</a>
     </span>
@@ -1010,13 +1010,66 @@ function josa(word, withTail, withoutTail) {
   return (c - 0xac00) % 28 ? withTail : withoutTail;
 }
 function won(n) { return Math.round(n).toLocaleString('ko-KR') + 'G'; }
+/* ---------- 5단 팔레트 (v1.4) ----------
+   빛 받는 면은 파스텔(0·1), 그늘은 차갑게 진하게(3·4). 회색으로 죽이지 않고 단계만 오르내린다.
+   0 하이라이트 · 1 밝은 면 · 2 기본 · 3 그림자 · 4 깊은 그늘 (돌은 5 = 밤 그늘) */
+const PAL_RAMP = {
+  skin:   ['#ece4dc', '#ecd7c2', '#f0c49c', '#dc8519', '#615110'],
+  wood:   ['#cbc9c1', '#b48d69', '#8a5a33', '#583d1d', '#322512'],
+  gold:   ['#ecd7c2', '#dcc899', '#e0b45a', '#a98519', '#615110'],
+  green:  ['#cbc9c1', '#98bb8b', '#6aa84f', '#3b6a2f', '#203d1c'],
+  blue:   ['#cbc9c1', '#92a6bf', '#5681b0', '#314b71', '#1d2a41'],
+  red:    ['#cbc9c1', '#c9998c', '#c2604a', '#8a5a33', '#322512'],
+  purple: ['#dfdedc', '#ccb4d7', '#b78ad0', '#813a9d', '#4d225a'],
+  stone:  ['#ecd7c2', '#cbc9c1', '#b8b2a4', '#7a735d', '#474437', '#2b2922']
+};
+const PAL_LOOKUP = {};      /* hex -> [계열, 단계] */
+const PAL_LAB = [];         /* 램프 밖 색이 들어오면 가장 가까운 램프 색으로 붙인다 */
+(function buildPalette() {
+  const lin = c => (c /= 255) <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  const lab = hex => {
+    const n = parseInt(hex.slice(1), 16);
+    const r = lin((n >> 16) & 255), g = lin((n >> 8) & 255), b = lin(n & 255);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+            1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+            0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+  };
+  for (const fam in PAL_RAMP) {
+    PAL_RAMP[fam].forEach(function (hex, step) {
+      PAL_LOOKUP[hex] = [fam, step];
+      PAL_LAB.push([hex, fam, step, lab(hex)]);
+    });
+  }
+  PAL_LAB.lab = lab;
+})();
+function palEntry(hex) {
+  const key = String(hex).toLowerCase();
+  if (PAL_LOOKUP[key]) return PAL_LOOKUP[key];
+  if (!/^#[0-9a-f]{6}$/.test(key)) return null;
+  const p = PAL_LAB.lab(key);
+  let best = null, bd = 1e9;
+  for (const e of PAL_LAB) {
+    const d = (p[0] - e[3][0]) ** 2 + (p[1] - e[3][1]) ** 2 + (p[2] - e[3][2]) ** 2;
+    if (d < bd) { bd = d; best = e; }
+  }
+  return [best[1], best[2]];
+}
+/* tint(색, 단계) : 계열은 두고 단계만 절대값으로 */
+function tint(hex, step) {
+  const e = palEntry(hex);
+  if (!e) return hex;
+  const arr = PAL_RAMP[e[0]];
+  return arr[clamp(step, 0, arr.length - 1)];
+}
+/* shade(색, 양) : 양수는 밝게(0 쪽), 음수는 어둡게(4 쪽). 한 단계 ≈ 0.115 */
 function shade(hex, amt) {
-  const n = parseInt(hex.slice(1), 16);
-  let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-  r = clamp(Math.round(r + 255 * amt), 0, 255);
-  g = clamp(Math.round(g + 255 * amt), 0, 255);
-  b = clamp(Math.round(b + 255 * amt), 0, 255);
-  return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+  const e = palEntry(hex);
+  if (!e) return hex;
+  const arr = PAL_RAMP[e[0]];
+  return arr[clamp(e[1] - Math.round(amt / 0.115), 0, arr.length - 1)];
 }
 function mulberry32(a) {
   return function () {
