@@ -418,20 +418,30 @@
   }
   .broot { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
   .broot button {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    min-height: 38px;
-    padding: 4px 6px;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 34px;
+    padding: 3px 5px;
     border-radius: 8px;
     border: 2px solid #8a5a33;
     background: linear-gradient(#ece4dc, #e4ddce);
     color: var(--ink);
-    font: inherit; font-size: clamp(11px, 3.3vw, 13px); font-weight: 900;
+    font: inherit; font-size: clamp(11px, 3.2vw, 13px); font-weight: 900;
     box-shadow: inset 0 -3px 0 #dcc899, 0 2px 0 rgba(0, 0, 0, .12);
     cursor: pointer;
   }
   .broot button .ic { font-size: 1.1em; }
   .broot button.sel, .broot button:active { background: #e4ddce; border-color: #b48d69; }
   .broot button.run { color: #8a5a33; }
+  /* 강타 : 붉은 기운의 기술 (일반 공격과 색으로 구분) */
+  .broot button.smash {
+    border-color: #803f27;
+    color: #803f27;
+    background: linear-gradient(#ecd7c2, #dbcdc9);
+    box-shadow: inset 0 -3px 0 #c9998c, 0 2px 0 rgba(0, 0, 0, .12);
+  }
+  .broot button.smash.sel, .broot button.smash:active { background: #dbcdc9; border-color: #492817; }
+  .broot button.smash .bcost { font-size: .8em; font-weight: 700; color: #803f27; opacity: .85; }
+  .broot button.locked-skill { opacity: .72; }
   .broot.locked, .blist.locked { opacity: .55; pointer-events: none; }
 
   .blist {
@@ -827,7 +837,9 @@
           <div class="bparty" id="bParty"></div>
           <div class="bmsg" id="bMsg">무엇을 할까?</div>
           <div class="broot" id="bRoot">
-            <button data-act="fight"><span class="ic">⚔</span>전투</button>
+            <button data-act="attack" class="sel"><span class="ic">⚔</span>베기</button>
+            <button data-act="smash" class="smash"><span class="ic">🔥</span>강타<b class="bcost">ST 7</b></button>
+            <button data-act="guard"><span class="ic">🛡</span>방어</button>
             <button data-act="skill"><span class="ic">✦</span>스킬</button>
             <button data-act="item"><span class="ic">🎒</span>아이템</button>
             <button data-act="run" class="run"><span class="ic">💨</span>도망</button>
@@ -998,6 +1010,19 @@ function hash(x, y) {
   let n = Math.imul(x + 31, 374761393) ^ Math.imul(y + 57, 668265263);
   n = Math.imul(n ^ (n >>> 13), 1274126177);
   return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+}
+/* 부드러운 값 잡음 : 격자 사이를 이어 칠해 숲바닥 같은 자연 경계를 만든다 */
+function smoothNoise(x, y, scale, seed) {
+  const fx = x / scale, fy = y / scale;
+  const x0 = Math.floor(fx), y0 = Math.floor(fy);
+  const tx = fx - x0, ty = fy - y0;
+  const sm = t => t * t * (3 - 2 * t);
+  const u = sm(tx), v = sm(ty);
+  const a = hash(x0 + (seed || 0), y0 + (seed || 0) * 3 + 1);
+  const b = hash(x0 + 1 + (seed || 0), y0 + (seed || 0) * 3 + 1);
+  const c = hash(x0 + (seed || 0), y0 + 1 + (seed || 0) * 3 + 1);
+  const dd = hash(x0 + 1 + (seed || 0), y0 + 1 + (seed || 0) * 3 + 1);
+  return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + dd * u) * v;
 }
 const rand = (a, b) => a + Math.random() * (b - a);
 const irand = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
@@ -1512,7 +1537,7 @@ const BOSS_MAGIC = {
 /* ---------- 기술 · 마법 ---------- */
 const SKILLS = {
   leaf:  { name: '잎날가르기', st: 4, mult: 1.7, desc: '잎을 휘둘러 크게 벤다' },
-  heavy: { name: '강타', st: 7, mult: 2.5, desc: '온 힘을 실어 내리친다' },
+  heavy: { name: '강타', st: 7, mult: 2.5, smash: true, desc: '온 힘을 실어 내리친다' },
   twin:  { name: '연속 베기', st: 8, mult: 1.15, hits: 2, desc: '두 번 빠르게 벤다' },
   pierce:{ name: '관통 찌르기', st: 9, mult: 1.9, pierce: true, desc: '방어를 무시하고 찌른다' },
   whirl: { name: '회오리 베기', st: 12, mult: 1.2, hits: 3, desc: '세 번 연달아 휘두른다' },
@@ -2384,14 +2409,16 @@ function buildWorld() {
   const objects = [];
   gborder(g, '#');
 
-  /* ===== 바탕 결 : 서·북 숲, 남쪽 바위 지대, 물가 모래 ===== */
+  /* ===== 바탕 결 : 남쪽 바위 지대의 자갈만 먼저 깔아 둔다.
+     숲바닥은 나무를 심은 뒤 ‘나무가 모인 자리’를 따라 칠한다 (아래 숲바닥 결). */
   for (let y = 1; y < h - 1; y++) {
     for (let x = 1; x < w - 1; x++) {
-      const inForest = (y < 30 && x < 76) || (x < 30 && y < 76) ||
-        (x > 49 && y < 30 && !inRuinArea(x, y));
-      const inRock = (y > 49 && x < 35);
-      if (inForest && hash(x * 5 + 3, y * 7 + 1) < 0.62) g[y][x] = 'f';
-      else if (inRock) g[y][x] = hash(x * 3 + 9, y * 11 + 5) < 0.9 ? 'r' : '.';
+      if (!(y > 49 && x < 35)) continue;
+      /* 바위 지대는 테두리로 갈수록 자갈이 드문드문해져 풀과 섞인다 */
+      const edge = Math.max(0, Math.min(1, Math.min((y - 49) / 5, (35 - x) / 5, (76 - y) / 4)));
+      const blob = hash(((x / 4) | 0) + 11, ((y / 4) | 0) + 7) * 0.68 +
+                   hash(((x / 2) | 0) + 3, ((y / 2) | 0) + 5) * 0.32;
+      if (blob < 0.34 + 0.44 * edge) g[y][x] = 'r';
     }
   }
 
@@ -2561,7 +2588,9 @@ function buildWorld() {
   /* ===== 다리 (강 위) ===== */
   objects.push({ t: 'bridge', x: 57, y: 38, w: 9, h: 3 });
 
-  /* ===== 나무 심기 : 숲은 촘촘하게, 들판은 드물게 ===== */
+  /* ===== 나무 심기 : 같은 종이 모인 작은 숲 덩어리 =====
+     낱개로 흩뿌리지 않고, 한 자리에 2~3그루씩 묶어 심은 뒤
+     주변을 비워 숲 → 빈 들판 → 숲의 리듬을 만든다. */
   const busy = (x, y) => objects.some(o => inRect(x, y, o.x, o.y, o.w || 1, o.h || 1));
   const nearPath = (x, y) => {
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
@@ -2570,26 +2599,78 @@ function buildWorld() {
     }
     return false;
   };
-  let n = 0;
-  for (let i = 0; i < 9000 && n < 1500; i++) {
-    const x = 1 + Math.floor(hash(i * 7 + 3, 41) * (w - 2));
-    const y = 1 + Math.floor(hash(i * 3 + 11, 47) * (h - 2));
-    const ch = g[y][x];
-    if (ch !== '.' && ch !== 'f') continue;
-    if (busy(x, y) || nearPath(x, y)) continue;
-    if (inTownArea(x, y) || inRuinArea(x, y) || inGateArea(x, y)) continue;
+  const solidCell = (x, y) => {
+    const c = g[y] && g[y][x];
+    return c === undefined || c === 'T' || c === '#' || SOLID.includes(c);
+  };
+  const treeOK = (x, y) => {
+    if (x < 2 || y < 2 || x >= w - 2 || y >= h - 2) return false;
+    const c = g[y][x];
+    if (c !== '.' && c !== 'f') return false;
+    if (busy(x, y) || nearPath(x, y)) return false;
+    if (inTownArea(x, y) || inRuinArea(x, y) || inGateArea(x, y)) return false;
     /* 마을 · 게이트 둘레 한 칸은 비워 두어 담장이 묻히지 않게 */
-    if (x >= 28 && x <= 51 && y >= 28 && y <= 51) continue;
-    if (x >= 35 && x <= 46 && y >= 13 && y <= 27) continue;
-    if (ch === 'f') {
-      if (hash(i, 55) > 0.34) continue;
-    } else {
-      if (hash(i, 57) > 0.06) continue;
+    if (x >= 28 && x <= 51 && y >= 28 && y <= 51) return false;
+    if (x >= 35 && x <= 46 && y >= 13 && y <= 27) return false;
+    /* 2×2가 모두 막히면 길이 끊긴다 : 한 칸은 반드시 비운다 */
+    let blocked = 0;
+    for (const [ax, ay] of [[x - 1, y - 1], [x, y - 1], [x - 1, y]]) if (solidCell(ax, ay)) blocked++;
+    if (blocked >= 3) return false;
+    return true;
+  };
+  /* 덩어리 모양 : ㄱ자 · 대각선 · 세 그루 줄 — 한 칸씩 띄어 수관만 겹치게 */
+  const GROVES = [[[0, 0], [1, 0]], [[0, 0], [0, 1]], [[0, 0], [1, 1]],
+                  [[0, 0], [1, 0], [1, 1]], [[0, 0], [1, 1], [2, 0]], [[0, 0], [1, -1], [0, 1]]];
+  let planted = 0;
+  for (let i = 0; i < 2600 && planted < 720; i++) {
+    const x = 2 + Math.floor(hash(i * 7 + 3, 41) * (w - 4));
+    const y = 2 + Math.floor(hash(i * 3 + 11, 47) * (h - 4));
+    if (!treeOK(x, y)) continue;
+    const dens = hash(i, 55);
+    const forestZone = (y < 30 && x < 76) || (x < 30 && y < 76) || (x > 49 && y < 30 && !inRuinArea(x, y));
+    if (dens > (forestZone ? 0.62 : 0.08)) continue;
+    /* 세 덩이 중 하나는 홑나무 */
+    const solo = hash(i * 3 + 7, 61) < 0.32;
+    const cells = solo ? [[0, 0]] : GROVES[Math.floor(hash(i * 5 + 1, 59) * GROVES.length)];
+    for (const [dx, dy] of cells) {
+      const tx = x + dx, ty = y + dy;
+      if (!treeOK(tx, ty)) continue;
+      g[ty][tx] = 'T';
+      planted++;
     }
-    /* 나무 사이에 걸어 다닐 틈을 남긴다 : 바로 옆 칸이 나무면 심지 않는다 */
-    if (g[y][x - 1] === 'T' || g[y][x + 1] === 'T' || g[y - 1][x] === 'T' || g[y + 1][x] === 'T') continue;
-    g[y][x] = 'T';
-    n++;
+  }
+  /* 숲 덩어리가 길을 막아 고립된 빈터가 생기면, 나무 한 그루를 열어 길을 낸다 */
+  openSealedPockets(g, w, h);
+
+  /* ===== 숲바닥 결 : 나무가 모인 자리를 따라간다 =====
+     나무 셋 이상 돌러싸인 땅은 숲 흙, 나무가 하나도 없는 숲 흙은 풀로 되돌린다.
+     그래서 숲의 테두리가 나무를 따라 자연스럽고 규칙적으로 이어진다. */
+  {
+    const src = g.map(row => row.slice());
+    /* 가장 가까운 나무까지의 거리(유클리드)로 부드럽게 짙어진다 */
+    const treeField = (x, y) => {
+      let best = 99;
+      for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+        const row = src[y + dy];
+        if (!row || row[x + dx] !== 'T') continue;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < best) best = d2;
+      }
+      if (best > 12) return 0;
+      const dist = Math.sqrt(best);
+      return Math.max(0, Math.min(1, 1 - (dist - 0.7) / 2.3));
+    };
+    for (let y = 2; y < h - 2; y++) {
+      for (let x = 2; x < w - 2; x++) {
+        if (src[y][x] !== '.' && src[y][x] !== 'f') continue;
+        if (inTownArea(x, y) || inRuinArea(x, y) || inGateArea(x, y)) continue;
+        /* 나무 밑동은 넓게, 숲 테두리는 잡음을 따라 한 칸씩 흣뿌려진다 */
+        const field = smoothNoise(x, y, 5.5, 11) * 0.52 + smoothNoise(x, y, 2.4, 29) * 0.48;
+        const thr = 0.05 + 0.85 * treeField(x, y);
+        const wob = hash(x * 7 + 3, y * 5 + 9);
+        g[y][x] = field < thr - 0.08 ? 'f' : (field < thr + 0.08 && wob < 0.5 ? 'f' : '.');
+      }
+    }
   }
   /* 바위 지대의 돌 */
   for (let i = 0; i < 900; i++) {
@@ -2598,7 +2679,7 @@ function buildWorld() {
     const ch = g[y][x];
     if (ch !== 'r') continue;
     if (busy(x, y) || nearPath(x, y)) continue;
-    if (hash(i, 87) > 0.22) continue;
+    if (hash(i, 87) > 0.10) continue;
     g[y][x] = 'o';
   }
 
@@ -2663,21 +2744,68 @@ function buildWorld() {
     objects.push({ t: tt, x: tx, y: ty, kind, gone: false, day: 0 });
   });
 
-  /* 들판 장식 : 덤불 · 그루터기 · 작은 돌 */
-  for (let i = 0; i < 900; i++) {
-    const x = 2 + Math.floor(hash(i * 17 + 3, 101) * (w - 4));
-    const y = 2 + Math.floor(hash(i * 29 + 7, 103) * (h - 4));
+  /* 들판 장식 : 낱개로 흩뿌리지 않고 나무 밑 · 길 모퉁이에 덩어리로만 놓는다.
+     (혼잡함을 덜고 여백을 남긴다) */
+  const nearTree = (x, y, r) => {
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      const row = g[y + dy];
+      if (row && row[x + dx] === 'T') return true;
+    }
+    return false;
+  };
+  const nearPath2 = (x, y, r) => {
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      const c = g[y + dy] && g[y + dy][x + dx];
+      if (c === ',' || c === 'S') return true;
+    }
+    return false;
+  };
+  const OPEN_CH = '..frm';
+  const openTile = (x, y) => { const c = g[y] && g[y][x]; return c !== undefined && OPEN_CH.indexOf(c) >= 0; };
+  const BUSH_CLUMPS = [[[0, 0], [1, 0], [0, 1]], [[0, 0], [-1, 0], [0, -1]],
+                       [[0, 0], [1, 1]], [[0, 0], [1, 0]], [[0, 0]]];
+  const STONE_LINES = [[[0, 0], [1, 0]], [[0, 0], [0, 1], [1, 1]], [[0, 0], [1, 1]]];
+  let clumps = 0;
+  for (let i = 0; i < 2400 && clumps < 96; i++) {
+    const x = 3 + Math.floor(hash(i * 17 + 3, 101) * (w - 6));
+    const y = 3 + Math.floor(hash(i * 29 + 7, 103) * (h - 6));
     const ch = g[y][x];
-    if (ch !== '.' && ch !== 'f' && ch !== 'r' && ch !== 'm') continue;
+    if (ch !== '.' && ch !== 'f' && ch !== 'r') continue;
     if (busy(x, y) || nearPath(x, y)) continue;
     if (inTownArea(x, y) || inRuinArea(x, y) || inGateArea(x, y)) continue;
-    const r = hash(i, 107);
-    if (r < 0.34) objects.push({ t: 'bush', x, y, v: i % 3 });
-    else if (r < 0.5) objects.push({ t: 'stump', x, y });
-    else if (r < 0.62) objects.push({ t: 'pebble', x, y });
+    /* 의미 있는 자리에만 : 나무 밑 6할, 길모퉁이 2할, 나머지는 드문 빈터 */
+    const where = hash(i, 105);
+    const byTree = nearTree(x, y, 2), byPath = nearPath2(x, y, 2);
+    const wantTree = where < 0.6, wantPath = where >= 0.6 && where < 0.8;
+    if (wantTree && !byTree) continue;
+    if (wantPath && !byPath) continue;
+    if (!wantTree && !wantPath && where < 0.94) continue;
+    const pickKind = hash(i * 7 + 5, 109);
+    if (pickKind < 0.66) {
+      const pat = BUSH_CLUMPS[Math.floor(hash(i * 3 + 1, 111) * BUSH_CLUMPS.length)];
+      pat.forEach(([dx, dy], j) => {
+        if (!openTile(x + dx, y + dy)) return;
+        if (busy(x + dx, y + dy) || nearPath(x + dx, y + dy)) return;
+        objects.push({ t: 'bush', x: x + dx, y: y + dy, v: (i + j) % 3 });
+      });
+    } else if (pickKind < 0.84) {
+      /* 그루터기 옆에 돌 하나 */
+      objects.push({ t: 'stump', x, y });
+      const sx2 = x + (hash(i, 113) < 0.5 ? 1 : -1);
+      if (g[y] && g[y][sx2] !== undefined && (g[y][sx2] === '.' || g[y][sx2] === 'f' || g[y][sx2] === 'r')) {
+        objects.push({ t: 'pebble', x: sx2, y });
+      }
+    } else {
+      const pat = STONE_LINES[Math.floor(hash(i * 5 + 2, 115) * STONE_LINES.length)];
+      pat.forEach(([dx, dy]) => {
+        if (!openTile(x + dx, y + dy) || busy(x + dx, y + dy)) return;
+        objects.push({ t: 'pebble', x: x + dx, y: y + dy });
+      });
+    }
+    clumps++;
   }
 
-  /* 물가 갈대 · 수련잎 */
+  /* 물가 갈대 · 수련잎 : 물가 한 자리에 두세 포기씩 모아 심는다 */
   const waterNear2 = (x, y) => {
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
       const row = g[y + dy];
@@ -2685,24 +2813,36 @@ function buildWorld() {
     }
     return false;
   };
-  for (let i = 0; i < 1200; i++) {
+  let reedSpots = 0;
+  for (let i = 0; i < 2400 && reedSpots < 7; i++) {
     const x = 2 + Math.floor(hash(i * 19 + 7, 301) * (w - 4));
     const y = 2 + Math.floor(hash(i * 23 + 11, 303) * (h - 4));
     const ch = g[y][x];
     if (ch !== 'm' && ch !== '.') continue;
     if (!waterNear2(x, y)) continue;
     if (busy(x, y) || nearPath(x, y)) continue;
-    if (hash(i, 305) > 0.28) continue;
-    objects.push({ t: 'reed', x, y, v: i % 3 });
+    if (inTownArea(x, y) || inGateArea(x, y)) continue;
+    if (reedSpots > 0 && hash(i, 305) > 0.30) continue;
+    const n2 = 2 + Math.floor(hash(i, 307) * 2);
+    for (let j = 0; j < n2; j++) {
+      const rx = x + (j === 0 ? 0 : j === 1 ? 1 : -1);
+      if (!g[y] || g[y][rx] === undefined) continue;
+      if (g[y][rx] !== 'm' && g[y][rx] !== '.') continue;
+      objects.push({ t: 'reed', x: rx, y, v: j % 3 });
+    }
+    reedSpots++;
   }
-  for (let i = 0; i < 1500; i++) {
+  let lilies = 0;
+  for (let i = 0; i < 2400 && lilies < 9; i++) {
     const x = 2 + Math.floor(hash(i * 13 + 3, 401) * (w - 4));
     const y = 2 + Math.floor(hash(i * 29 + 5, 403) * (h - 4));
     if (g[y][x] !== '~') continue;
     const inner = g[y - 1] && g[y - 1][x] === '~' && g[y + 1] && g[y + 1][x] === '~';
     if (!inner) continue;
-    if (hash(i, 405) > 0.06) continue;
+    if (lilies > 0 && hash(i, 405) > 0.35) continue;
+    if (objects.some(o => o.t === 'lily' && Math.abs(o.x - x) + Math.abs(o.y - y) < 3)) continue;
     objects.push({ t: 'lily', x, y, v: i % 2 });
+    lilies++;
   }
 
   /* 들판 표지판 · 돌탑 이정표 */
@@ -2736,6 +2876,58 @@ function buildWorld() {
 }
 
 /* ---------- 채집 · 벌목 자리로 가는 길 보장 ---------- */
+/* 숲 덩어리(grove)가 길을 둘러막아 갈 수 없는 빈터가 생기면,
+   그 빈터와 이어진 나무 한 그루를 '숲바닥'으로 바꿔 길을 낸다.
+   (맵을 바꿀 때 한 번만 돌고, 플레이 중에는 아무 일도 하지 않는다) */
+function openSealedPockets(g, w, h) {
+  const walk = (x, y) => {
+    const c = g[y] && g[y][x];
+    return c !== undefined && c !== '#' && !SOLID.includes(c);
+  };
+  for (let pass = 0; pass < 60; pass++) {
+    const seen = new Uint8Array(w * h);
+    const q = [[40, 43]];
+    if (!walk(40, 43)) return;
+    seen[43 * w + 40] = 1;
+    while (q.length) {
+      const [x, y] = q.pop();
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+        const i = ny * w + nx;
+        if (seen[i] || !walk(nx, ny)) continue;
+        seen[i] = 1;
+        q.push([nx, ny]);
+      }
+    }
+    /* 갈 수 없는 빈터를 한 칸씩 찾아 나무를 연다 */
+    let opened = 0;
+    for (let y = 2; y < h - 2 && !opened; y++) {
+      for (let x = 2; x < w - 2 && !opened; x++) {
+        const i = y * w + x;
+        if (seen[i] || !walk(x, y)) continue;
+        /* 이 빈터에 닿은 나무 중, 갈 수 있는 땅과도 닿은 나무를 찾는다 */
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const tx = x + dx, ty = y + dy;
+          if (!g[ty] || g[ty][tx] !== 'T') continue;
+          let link = false;
+          for (const [ex, ey] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            if (ex === -dx && ey === -dy) continue;
+            const nx = tx + ex, ny = ty + ey;
+            if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+            if (seen[ny * w + nx] && walk(nx, ny)) { link = true; break; }
+          }
+          if (!link) continue;
+          g[ty][tx] = (ty >= 50 ? 'r' : 'f');   /* 나무 한 그루를 숲바닥으로 : 길이 열린다 */
+          opened++;
+          break;
+        }
+      }
+    }
+    if (!opened) return;
+  }
+}
+
 function carveNodeAccess(g, objects, w, h) {
   const walk = (x, y) => g[y] && g[y][x] !== undefined && !SOLID.includes(g[y][x]) && g[y][x] !== 'E';
   const blockedCh = 'HQNxbCM~';
@@ -4262,109 +4454,210 @@ function drawFigureProp(g, x, y, prop, t, dir) {
   }
 }
 
-/* ---------- 나무 ---------- */
+/* ---------- 나무 (v1.5) ----------
+   실루엣 3종 — 둥근 활엽수 · 층진 침엽수 · 갸름한 버드나무,
+   크기 2단(큰나무 · 작은나무), 색 변주 3종(초록 · 가을 · 꽃/열매).
+   그리는 코드는 3벌이지만 눈에 보이는 나무는 18가지가 넘는다.
+   색은 모두 5단 팔레트(PAL_RAMP) 안에서만 고른다. */
 const treeCache = {};
-function treeSprite(theme, kind, v) {
-  const key = theme + '_' + kind + '_' + v;
+
+/* 테마 × 변주 → [그늘, 기본, 빛, 강조, 줄기, 줄기 밝은면] */
+function treeColors(theme, variant) {
+  const v = ((variant | 0) % 3 + 3) % 3;
+  if (theme === 'snow') {
+    return [
+      ['#314b71', '#5681b0', '#92a6bf', '#ece4dc', '#583d1d', '#8a5a33'],
+      ['#314b71', '#5681b0', '#cad0d8', '#ffffff', '#583d1d', '#b48d69'],
+      ['#203d1c', '#3b6a2f', '#98bb8b', '#ece4dc', '#322512', '#583d1d']
+    ][v];
+  }
+  if (theme === 'volcano') {
+    return [
+      ['#492817', '#803f27', '#c2604a', '#dc8519', '#322512', '#583d1d'],
+      ['#322512', '#583d1d', '#8a5a33', '#dc8519', '#322512', '#492817'],
+      ['#492817', '#474437', '#7a735d', '#f0c49c', '#322512', '#583d1d']
+    ][v];
+  }
+  if (theme === 'coast') {
+    return [
+      ['#3b6a2f', '#6aa84f', '#98bb8b', '#e0b45a', '#583d1d', '#8a5a33'],
+      ['#203d1c', '#3b6a2f', '#6aa84f', '#dcc899', '#583d1d', '#8a5a33'],
+      ['#203d1c', '#3b6a2f', '#98bb8b', '#ccb4d7', '#583d1d', '#8a5a33']
+    ][v];
+  }
+  /* hub · forest */
+  return [
+    ['#3b6a2f', '#6aa84f', '#98bb8b', '#cbd6c8', '#583d1d', '#8a5a33'],
+    ['#a98519', '#e0b45a', '#dcc899', '#c2604a', '#583d1d', '#8a5a33'],
+    ['#203d1c', '#6aa84f', '#98bb8b', '#b78ad0', '#583d1d', '#8a5a33']
+  ][v];
+}
+
+function treeSprite(theme, kind, size, variant) {
+  const kk = kind || 'round', sz = size === 'sm' ? 1 : 0;
+  const key = (theme || 'hub') + '_' + kk + '_' + sz + '_' + (variant | 0);
   if (treeCache[key]) return treeCache[key];
-  const W = 34, H = 46;
+  const W = 42, H = 56;                       /* 모든 나무가 같은 캔버스를 쓴다 (밑동 정렬) */
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d');
   g.imageSmoothingEnabled = false;
   const cx = W / 2, base = H - 2;
-  const round = kind === 'round';
-  let trunk = '#583d1d', dark = '#3b6a2f', mid = '#6aa84f', light = '#6aa84f', snow = false;
-  if (theme === 'snow') { dark = '#314b71'; mid = '#3b6a2f'; light = '#98bb8b'; snow = true; }
-  if (theme === 'coast') { dark = '#3b6a2f'; mid = '#3b6a2f'; light = '#6aa84f'; }
-  if (theme === 'volcano') { dark = '#2b2922'; mid = '#492817'; light = '#583d1d'; trunk = '#322512'; }
-  if (theme === 'hub') { dark = '#3b6a2f'; mid = '#6aa84f'; light = '#98bb8b'; }
+  const ks = sz ? 0.7 : 1;                    /* 크기 2단 : 큰나무 1.0 · 작은나무 0.7 */
+  const col = treeColors(theme || 'hub', variant);
+  const dark = col[0], mid = col[1], light = col[2], accent = col[3], trunk = col[4], trunk2 = col[5];
+  /* 밑동 기준 y(위로) → 캔버스 y */
+  const py = u => Math.round(base - u * ks);
+  const P = (u, v, w, h, cc) => R(g, Math.round(cx + u * ks - (w * ks) / 2), py(v + h), Math.max(1, Math.round(w * ks)), Math.max(1, Math.round(h * ks)), cc);
+  const row = (u, v, w, cc) => P(u, v, w, 1, cc);
 
-  g.globalAlpha = 0.34;
+  /* 그림자 */
+  g.globalAlpha = 0.30;
   g.fillStyle = '#2b2922';
-  g.beginPath(); g.ellipse(cx, base, 10, 3, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(cx, base, 11 * ks, 3 * ks, 0, 0, Math.PI * 2); g.fill();
   g.globalAlpha = 1;
-  R(g, cx - 2, base - 12, 4, 12, trunk);
-  R(g, cx - 1, base - 12, 1, 12, shade(trunk, 0.18));
-  if (round) {
-    const blobs = [[0, -22, 12], [-8, -16, 9], [8, -16, 9], [-4, -27, 8], [5, -26, 8]];
-    blobs.forEach(([dx, dy, r]) => {
-      g.fillStyle = dark;
-      g.beginPath(); g.arc(cx + dx, base + dy + 2, r, 0, Math.PI * 2); g.fill();
-    });
-    blobs.forEach(([dx, dy, r]) => {
-      g.fillStyle = mid;
-      g.beginPath(); g.arc(cx + dx - 1, base + dy, r - 1, 0, Math.PI * 2); g.fill();
-    });
-    blobs.slice(0, 3).forEach(([dx, dy, r]) => {
-      g.fillStyle = light;
-      g.beginPath(); g.arc(cx + dx - 3, base + dy - 3, r * 0.5, 0, Math.PI * 2); g.fill();
-    });
-    if (snow) {
-      blobs.forEach(([dx, dy, r]) => {
-        R(g, cx + dx - r * 0.5, base + dy - r * 0.7, r, 2, '#ece4dc');
-      });
+
+  /* (u, v중심, 반지름, 색, 위/아래 비율) — 둥근 덩어리를 가로줄로 채운다 (안티에일리어싱 없음) */
+  const ell = (u, v0, r, cc, f0, f1) => {
+    const n = Math.max(3, Math.round(r * 2));
+    const i0 = Math.round(n * (f0 == null ? 0 : f0));
+    const i1 = Math.round(n * (f1 == null ? 1 : f1));
+    for (let i = i0; i < i1; i++) {
+      const dy = (i + 0.5 - n / 2) / (n / 2);
+      const w = 2 * r * Math.sqrt(Math.max(0, 1 - dy * dy));
+      if (w < 1) continue;
+      row(u, v0 - r + (2 * r) * (i / n), w, cc);
     }
-    if (theme === 'hub' || theme === 'coast') {
-      for (let i = 0; i < 4; i++) R(g, cx - 8 + i * 5, base - 20 + (i % 2) * 6, 2, 2, i % 2 ? '#e0b45a' : '#b78ad0');
+  };
+
+  if (kk === 'pine') {
+    /* 층진 침엽수 : 네 층의 삼각형. 윗층이 아랫층에 살짝 걸쳐 어깨선이 보인다 */
+    P(0, 0, 4, 10, trunk);
+    P(-1, 0, 1, 9, trunk2);
+    const tiers = [[1, 13, 11], [8, 20, 8.5], [15, 26, 6], [22, 32, 3.5]];
+    tiers.forEach(([v0, v1, half]) => {
+      const n = v1 - v0;
+      for (let i = 0; i < n; i++) {
+        const tt = n > 1 ? i / (n - 1) : 0;
+        let w = Math.round(half * 2 * (1 - tt)) + 1;
+        if (w % 2 === 0) w += 1;                       /* 홀수 폭 : 중심 1px 정렬 */
+        row(0, v0 + i, w, mid);
+        if (w > 3) {
+          P(-w / 2 + 0.5, v0 + i, 1, 1, light);
+          P(w / 2 - 0.5, v0 + i, 1, 1, dark);
+        }
+      }
+      row(0, v0, half * 2 + 1, dark);                  /* 층 아래 그늘 단 */
+      if (theme === 'snow') row(0, v0 + 2, half * 1.6, '#ece4dc');    });
+    row(0, 32, 3, light);
+    row(0, 33, 1, light);
+    if (theme === 'snow') row(0, 33, 2, '#ffffff');
+    if (variant === 2 && theme !== 'snow') row(0, 4, 2, accent);
+  } else if (kk === 'birch') {
+    /* 갸름한 버드나무 : 가는 흰 줄기 + 세로로 긴 잎 수관 + 늘어진 가지 끝 */
+    P(0, 0, 3, 18, trunk);
+    P(-1, 0, 1, 17, trunk2);
+    P(-1.5, 4, 1, 1, theme === 'snow' ? '#ffffff' : '#d2c7bc');
+    P(2, 8, 1, 1, theme === 'snow' ? '#ffffff' : '#d2c7bc');
+    P(-1, 12, 1, 1, theme === 'snow' ? '#ffffff' : '#d2c7bc');
+    /* 수관 : 좁고 길게, 위로 갈수록 뾰족하게 */
+    const canopy = [[13, 3], [14, 4.5], [15, 5.5], [16, 6], [17, 6], [18, 6], [19, 5.5], [20, 5.5],
+                    [21, 5], [22, 5], [23, 4.5], [24, 4], [25, 3.5], [26, 3], [27, 2.5], [28, 2], [29, 1]];
+    canopy.forEach(([v0, hw]) => {
+      row(0, v0, hw * 2, mid);
+      P(-hw + 0.5, v0, 1, 1, light);
+      if (hw > 3) P(hw - 0.5, v0, 1, 1, dark);
+    });
+    /* 밑동은 살짝 팔랑거리는 잎단 */
+    [[-5, 14.5], [5, 14.5], [-3.5, 13], [3.5, 13]].forEach(([u, v0]) => P(u, v0, 2, 1, dark));
+    if (variant === 2) {
+      [[-2, 22], [2, 20], [0, 25], [3, 17]].forEach(([u, v0]) => P(u, v0, 2, 2, accent));
     }
+    if (theme === 'snow') row(0, 29, 3, '#ffffff');
   } else {
-    /* 침엽수 */
-    for (let i = 0; i < 4; i++) {
-      const w = 12 - i * 2.2, yy = base - 12 - i * 6;
-      g.fillStyle = i % 2 ? dark : mid;
-      g.beginPath();
-      g.moveTo(cx, yy - 10);
-      g.lineTo(cx + w, yy + 3);
-      g.lineTo(cx - w, yy + 3);
-      g.closePath();
-      g.fill();
-      if (snow) R(g, cx - w * 0.55, yy - 2, w * 1.1, 2, '#ece4dc');
-      g.fillStyle = shade(mid, 0.12);
-      g.beginPath();
-      g.moveTo(cx, yy - 8);
-      g.lineTo(cx + w * 0.45, yy + 1);
-      g.lineTo(cx - 1, yy + 1);
-      g.closePath();
-      g.fill();
+    /* 둥근 활엽수 : 겹친 둥근 수관, 왼쪽 위가 밝고 오른쪽 아래가 그늘 */
+    P(0, 0, 4, 12, trunk);
+    P(-1, 0, 1, 11, trunk2);
+    P(-4.5, 9, 2, 2, trunk);
+    P(3.5, 10, 2, 2, trunk);
+    const blobs = [[0, 20, 10.5], [-8.5, 16, 7.5], [8.5, 16.5, 7.5], [-4.5, 25, 7], [4.5, 24.5, 6.5]];
+    blobs.forEach(([u, v0, r]) => ell(u + 0.8, v0 - 0.6, r + 0.9, dark));   /* 그늘 */
+    blobs.forEach(([u, v0, r]) => ell(u, v0, r, mid));                      /* 기본 면 */
+    /* 빛 : 왼쪽 위 테두리를 따라 작게 */
+    blobs.forEach(([u, v0, r]) => ell(u - r * 0.46, v0 + r * 0.34, r * 0.44, light, 0.05, 0.62));
+    blobs.slice(0, 3).forEach(([u, v0, r]) => P(u - r * 0.62, v0 + r * 0.52, r * 0.34, r * 0.22, light));
+    if (variant === 2) {
+      [[-6, 23], [5, 25], [-1, 28], [9, 19], [-9, 18]].forEach(([u, v0], i) =>
+        P(u, v0, 2, 2, i % 2 ? accent : light));
+    } else if (variant === 1) {
+      [[-5, 24], [6, 21], [0, 27]].forEach(([u, v0]) => P(u, v0, 2, 2, accent));
     }
+    if (theme === 'snow') blobs.forEach(([u, v0, r]) => row(u, v0 + r * 0.55, r * 1.1, '#ece4dc'));
   }
   const spr = { c, ax: cx, ay: base };
   treeCache[key] = spr;
   return spr;
 }
 
-function drawTreeAt(x, y, theme, kind, v, alpha) {
-  const s = treeSprite(theme, kind || 'round', v | 0);
+function drawTreeAt(x, y, theme, kind, size, variant, alpha) {
+  const s = treeSprite(theme, kind || 'round', size, variant | 0);
   if (alpha != null) ctx.globalAlpha = alpha;
   ctx.drawImage(s.c, Math.round(x + T / 2 - s.ax), Math.round(y + T - s.ay));
   ctx.globalAlpha = 1;
 }
 
-/* ---------- 들풀 · 꽃 · 돌 (바닥 장식) ---------- */
-function drawGroundTuft(g, x, y, theme, h) {
+/* ---------- 들풀 · 꽃 · 돌 (바닥 장식) ----------
+   v1.5 : 타일마다 흔들리는 난수 대신 몇 가지 모양만 쓴다.
+   v 값으로 모양을 고르고(bottom 정렬), 바닥을 칠할 때 결 단위로 하나씩만 놓는다. */
+function drawGroundTuft(g, x, y, theme, v) {
+  const kind = v > 0.9 ? 0 : v > 0.84 ? 1 : 2;
   if (theme === 'snow') {
-    if (h > 0.72) { R(g, x + 4, y + 11, 4, 1, '#ffffff'); R(g, x + 10, y + 8, 3, 1, '#ece4dc'); }
+    if (kind === 0) { R(g, x + 4, y + 11, 4, 1, '#ffffff'); R(g, x + 10, y + 8, 3, 1, '#ece4dc'); }
+    else if (kind === 1) { R(g, x + 7, y + 12, 3, 1, '#ffffff'); R(g, x + 9, y + 9, 2, 1, '#ece4dc'); }
+    else { R(g, x + 6, y + 10, 6, 1, '#ffffff'); }
     return;
   }
   if (theme === 'volcano') {
-    if (h > 0.8) { R(g, x + 6, y + 10, 2, 1, '#dc8519'); R(g, x + 5, y + 12, 4, 1, '#492817'); }
-    else if (h > 0.66) { R(g, x + 8, y + 6, 3, 2, '#492817'); }
+    if (kind === 0) { R(g, x + 6, y + 10, 2, 1, '#dc8519'); R(g, x + 5, y + 12, 4, 1, '#492817'); }
+    else if (kind === 1) { R(g, x + 8, y + 6, 3, 2, '#492817'); R(g, x + 7, y + 9, 2, 1, '#803f27'); }
+    else { R(g, x + 4, y + 11, 3, 1, '#583d1d'); R(g, x + 10, y + 11, 3, 1, '#583d1d'); }
     return;
   }
   if (theme === 'coast') {
-    if (h > 0.82) { R(g, x + 5, y + 11, 2, 1, '#ece4dc'); R(g, x + 10, y + 7, 2, 1, '#ecd7c2'); }
-    else if (h > 0.7) { R(g, x + 7, y + 9, 1, 3, '#6aa84f'); }
+    if (kind === 0) { R(g, x + 5, y + 11, 2, 1, '#ece4dc'); R(g, x + 10, y + 7, 2, 1, '#ecd7c2'); }
+    else if (kind === 1) { R(g, x + 7, y + 9, 1, 3, '#6aa84f'); R(g, x + 9, y + 11, 1, 2, '#3b6a2f'); }
+    else { R(g, x + 6, y + 12, 4, 1, '#ecd7c2'); }
     return;
   }
-  if (h > 0.88) {
+  /* 숲 · 들판 */
+  if (kind === 0) {
+    /* 풀 포기 : 긴 잎 두 장이 살짝 벌어짐 */
     R(g, x + 6, y + 9, 1, 4, '#3b6a2f');
-    R(g, x + 8, y + 10, 1, 3, '#6aa84f');
-    R(g, x + 6, y + 7, 2, 2, h > 0.96 ? '#e0b45a' : '#b78ad0');
-  } else if (h > 0.76) {
-    R(g, x + 4, y + 11, 3, 1, '#6aa84f');
-    R(g, x + 9, y + 8, 3, 1, '#6aa84f');
+    R(g, x + 9, y + 10, 1, 3, '#6aa84f');
+    R(g, x + 7, y + 8, 1, 1, '#6aa84f');
+    R(g, x + 4, y + 12, 4, 1, '#3b6a2f');
+  } else if (kind === 1) {
+    /* 옆으로 팬 풀 */
+    R(g, x + 4, y + 11, 4, 1, '#3b6a2f');
+    R(g, x + 9, y + 11, 4, 1, '#6aa84f');
+    R(g, x + 7, y + 9, 1, 2, '#3b6a2f');
+  } else {
+    R(g, x + 5, y + 12, 2, 1, '#3b6a2f');
+    R(g, x + 9, y + 12, 2, 1, '#3b6a2f');
   }
+}
+
+/* 꽃 한 무리 : 결의 한 칸에만 피게 해서 꽃밭처럼 몰려 보이게 (k = 0~2 색) */
+function drawFlowerClump(g, x, y, theme, k) {
+  const petal = theme === 'snow' ? '#ffffff'
+    : theme === 'volcano' ? '#f0c49c'
+    : k === 0 ? '#e0b45a' : k === 1 ? '#b78ad0' : '#ece4dc';
+  const center = k === 2 ? '#e0b45a' : '#ece4dc';
+  R(g, x + 5, y + 10, 1, 3, '#3b6a2f');
+  R(g, x + 4, y + 8, 3, 2, petal);
+  R(g, x + 5, y + 9, 1, 1, center);
+  R(g, x + 10, y + 12, 1, 2, '#3b6a2f');
+  R(g, x + 9, y + 11, 3, 1, petal);
 }
 
 /* ---------- 미궁 소품 ---------- */
@@ -4575,6 +4868,177 @@ function drawDragon(g, x, y, t) {
 let battleShake = 0;
 let floaters = [];
 
+/* ---------- v1.5 전투 이펙트 ----------
+   일반 공격(베기)은 은빛 검궤적이 짧게 스치고,
+   강타(스킬)는 붉은 기운이 모였다가 터지는 섬광 · 충격파를 낸다.
+   모든 색은 5단 팔레트(red · gold · stone) 안에서만 고른다. */
+let battleFx = [];
+function startBattleFx(kind, opts) {
+  const dur = kind === 'smash' ? 0.86 : kind === 'slash' ? 0.36 : 0.5;
+  battleFx.push(Object.assign({ kind, age: 0, dur }, opts || {}));
+  if (battleFx.length > 6) battleFx = battleFx.slice(-6);
+}
+function updateBattleFx(dt) {
+  for (const f of battleFx) f.age += dt;
+  battleFx = battleFx.filter(f => f.age < f.dur);
+}
+/* 적의 몸통 중심 : 적 그림 크기에 맞춰 잡는다 */
+function battleFoeCenter() {
+  const e = battle.enemy;
+  let h = 41;
+  if (e) {
+    const spr = e.art ? specialSprite(e.art) : monsterSprite(e.region, e.shape, e.boss, e.tint);
+    const sc = e.art ? 1.2 : (e.boss ? 1.85 : 2.6);
+    h = spr.height * sc;
+  }
+  return [VIEW_W / 2 + 14, Math.max(34, 84 - h * 0.38)];
+}
+
+/* 베기 : 왼위 → 오른아래로 은빛 호가 스친다 (3프레임 남짓) */
+function drawSlashFx(f, cx, cy) {
+  const p = clamp(f.age / f.dur, 0, 1);
+  const a0 = -2.40, a1 = 0.45;
+  const head = a0 + (a1 - a0) * clamp(p / 0.55, 0, 1);
+  const tail = a0 + (a1 - a0) * clamp((p - 0.28) / 0.72, 0, 1);
+  const fade = p > 0.80 ? (1 - p) / 0.20 : 1;
+  const rad = f.r || 34;
+  const n = 20;
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    const a = tail + (head - tail) * t;
+    /* 꼬리는 가늘게, 칼끝으로 갈수록 두껍게 : 초생달 모양 검기 */
+    const thick = 1.5 + 5 * t * t;
+    const edge = t > 0.72;
+    ctx.globalAlpha = fade * (0.45 + 0.55 * t);
+    for (let j = 0; j <= Math.round(thick); j++) {
+      const rr = rad - thick + j;
+      const x = cx + Math.cos(a) * rr;
+      const y = cy + Math.sin(a) * rr * 0.8;
+      R(ctx, x - 1, y - 1, 2, 2, j >= Math.round(thick) - 1 ? '#ece4dc' : '#dfdedc');
+    }
+    if (edge) {
+      const x = cx + Math.cos(a) * (rad + 2), y = cy + Math.sin(a) * (rad + 2) * 0.8;
+      R(ctx, x, y, 1, 1, '#e0b45a');
+    }
+  }
+  ctx.globalAlpha = fade * 0.9;
+  /* 칼끝이 지나간 자리 : 짧은 잔광 + 금빛 불티 */
+  const hx = cx + Math.cos(head) * rad, hy = cy + Math.sin(head) * rad * 0.8;
+  R(ctx, hx - 1, hy - 4, 1, 8, '#e4ddce');
+  R(ctx, hx + 1, hy - 1, 2, 1, '#e0b45a');
+  R(ctx, hx + 1, hy + 2, 2, 1, '#e0b45a');
+  ctx.globalAlpha = 1;
+  /* 허공을 가르는 바람선 */
+  if (p < 0.7) {
+    ctx.globalAlpha = (1 - p / 0.7) * 0.5;
+    R(ctx, cx - rad - 10, cy + 4, 14, 1, '#dfdedc');
+    R(ctx, cx - rad - 16, cy + 9, 10, 1, '#cbc9c1');
+    ctx.globalAlpha = 1;
+  }
+}
+
+/* 강타 : 붉은 기운이 모였다가 → 섬광 · 충격파 · 불티 */
+function drawSmashFx(f, cx, cy) {
+  const p = clamp(f.age / f.dur, 0, 1);
+  if (p < 0.26) {
+    /* 모으기 : 바깥에서 안으로 조여드는 붉은 고리 + 몸을 감싸는 붉은 기운 */
+    const k = p / 0.26;
+    const r = 46 - 22 * k;
+    ctx.globalAlpha = 0.10 + 0.12 * k;
+    R(ctx, cx - 18, cy - 18, 36, 36, '#c2604a');
+    for (let i = 0; i < 14; i++) {
+      const a = i * Math.PI / 7 - k * 1.8;
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.75;
+      ctx.globalAlpha = 0.45 + 0.55 * k;
+      R(ctx, x - 1, y - 1, 3, 3, i % 3 === 0 ? '#c2604a' : '#803f27');
+    }
+    /* 검이 물드는 붉은 빛 (히어로 쪽) */
+    ctx.globalAlpha = 0.24 + 0.45 * k;
+    R(ctx, 44, 46, 2, 22 + k * 4, '#c2604a');
+    R(ctx, 47, 50, 1, 12, '#c9998c');
+    ctx.globalAlpha = 1;
+    return;
+  }
+  if (p < 0.50) {
+    /* 터짐 : 흰 중심 + 붉은 방사선 + 금빛 불티 + 가로로 지나간 붉은 검기 */
+    const k = (p - 0.26) / 0.24;
+    ctx.globalAlpha = 0.18 * (1 - k);
+    R(ctx, 0, 0, VIEW_W, VIEW_H, '#c2604a');
+    ctx.globalAlpha = 1 - k * 0.15;
+    /* 검기가 가로로 베고 지나간 자리 */
+    for (let i = 0; i < 8; i++) {
+      const dx = -28 + i * 8;
+      R(ctx, cx + dx, cy - 5 + (i % 2), 8, 3, i % 3 === 0 ? '#dbcdc9' : '#c9998c');
+      R(ctx, cx + dx + 1, cy + 5 - (i % 2), 6, 2, '#803f27');
+    }
+    /* 별 모양으로 뻗는 충격 */
+    for (let i = 0; i < 4; i++) {
+      const a = i * Math.PI / 2 + 0.22;
+      for (let j = 0; j < 6; j++) {
+        const rr = 4 + j * 5.5;
+        const w = Math.max(1, 7 - j);
+        R(ctx, cx + Math.cos(a) * rr - w / 2, cy + Math.sin(a) * rr * 0.9 - w / 2, w, w, j < 4 ? '#c2604a' : '#c9998c');
+      }
+    }
+    const core = 9 + 8 * k;
+    R(ctx, cx - core / 2, cy - core / 2, core, core, '#ece4dc');
+    R(ctx, cx - core / 2 - 1, cy - core / 2 - 1, core + 2, 2, '#dbcdc9');
+    R(ctx, cx - core / 2 - 1, cy + core / 2 - 1, core + 2, 2, '#dbcdc9');
+    R(ctx, cx - core / 2 + 1, cy - core / 2 + 1, core - 2, core - 2, '#e4ddce');
+    for (let i = 0; i < 10; i++) {
+      const a = i * Math.PI / 5 + 0.18;
+      const len = 16 + 40 * k + (i % 2) * 6;
+      const steps = Math.max(2, Math.round(len / 4));
+      for (let j = 0; j < steps; j++) {
+        const rr = core * 0.5 + (len * j) / steps;
+        const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr * 0.85;
+        const w = j > steps - 3 ? 1 : (j < steps * 0.4 ? 3 : 2);
+        R(ctx, x, y, w, w, j < steps - 1 ? '#c2604a' : '#e0b45a');
+      }
+    }
+    ctx.globalAlpha = 1;
+    return;
+  }
+  if (p < 0.76) {
+    /* 충격파 : 바깥으로 퍼지는 두 겹 붉은 고리 */
+    const k = (p - 0.50) / 0.26;
+    const r = 18 + 64 * k;
+    for (let j = 0; j < 3; j++) {
+      const rr = r - j * 5;
+      if (rr < 8) continue;
+      ctx.globalAlpha = clamp((1 - k) * 1.9, 0, 1) * (1 - j * 0.2);
+      for (let i = 0; i < 28; i++) {
+        const a = i * Math.PI / 14;
+        const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr * 0.72;
+        R(ctx, x - 1, y - 1, j === 0 ? 4 : 3, j === 0 ? 4 : 3,
+          i % 6 === 0 ? '#dbcdc9' : (i % 3 === 0 ? '#c9998c' : '#c2604a'));
+      }
+    }
+    ctx.globalAlpha = 1;
+    return;
+  }
+  /* 남은 불티가 흩날리며 사라진다 */
+  const k = (p - 0.76) / 0.24;
+  for (let i = 0; i < 14; i++) {
+    const a = i * Math.PI / 7 + 0.4;
+    const rr = 16 + 26 * k;
+    const x = cx + Math.cos(a) * rr;
+    const y = cy + Math.sin(a) * rr * 0.6 - 16 * k + 30 * k * k;
+    ctx.globalAlpha = 1 - k;
+    R(ctx, x - 1, y - 1, i % 2 ? 3 : 2, 3, i % 3 === 0 ? '#e0b45a' : (i % 2 ? '#c2604a' : '#803f27'));
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawBattleFx(t) {
+  if (!battleFx.length) return;
+  const [cx, cy] = battleFoeCenter();
+  for (const f of battleFx) {
+    if (f.kind === 'smash') drawSmashFx(f, cx, cy);
+    else if (f.kind === 'slash') drawSlashFx(f, cx, cy + (f.dy || 0));
+  }
+}
+
 const BATTLE_SKY = {
   forest: ['#314b71', '#98bb8b'],
   coast: ['#5681b0', '#cad0d8'],
@@ -4648,7 +5112,8 @@ function drawBattle(t) {
     const spr = e.art ? specialSprite(e.art) : monsterSprite(e.region, e.shape, e.boss, e.tint);
     const sc = e.art ? 1.2 : (e.boss ? 1.85 : 2.6);
     const w = spr.width * sc, h = spr.height * sc;
-    const ex = VIEW_W / 2 + 14 - w / 2;
+    const knock = e.knock > 0 ? Math.round(Math.sin(t * 62) * 4 * Math.min(1, e.knock)) : 0;
+    const ex = VIEW_W / 2 + 14 - w / 2 + knock;
     const ey = 84 - h + Math.sin(t * 2.2) * 2;
     ctx.globalAlpha = 0.34;
     ctx.fillStyle = '#2b2922';
@@ -4661,6 +5126,15 @@ function drawBattle(t) {
     }
     ctx.drawImage(spr, Math.round(ex), Math.round(ey), Math.round(w), Math.round(h));
     ctx.globalAlpha = 1;
+    /* 강타가 터질 때 : 몹이 좌우로 겹쳐 보이며 맞은 충격을 보여 준다 */
+    const smashHit = battleFx.find(f => f.kind === 'smash' && f.age > f.dur * 0.30 && f.age < f.dur * 0.46);
+    if (smashHit) {
+      const k = 3 - Math.round(Math.abs(Math.sin(t * 50)) * 2);
+      ctx.globalAlpha = 0.38;
+      ctx.drawImage(spr, Math.round(ex - k), Math.round(ey), Math.round(w), Math.round(h));
+      ctx.drawImage(spr, Math.round(ex + k), Math.round(ey), Math.round(w), Math.round(h));
+      ctx.globalAlpha = 1;
+    }
     /* 그림자 링 */
     if (e.boss) {
       ctx.globalAlpha = 0.4;
@@ -4709,10 +5183,13 @@ function drawBattle(t) {
   }
   ctx.restore();
 
+  /* v1.5 : 검궤적 · 강타 이펙트 (적과 아군 위, 숫자 아래) */
+  drawBattleFx(t);
+
   /* 떠오르는 숫자 */
   for (const f of floaters) {
     ctx.globalAlpha = clamp(f.life, 0, 1);
-    ctx.font = 'bold 12px monospace';
+    ctx.font = 'bold ' + (f.size || 12) + 'px monospace';
     ctx.fillStyle = f.color;
     ctx.fillText(f.text, f.x, f.y);
     ctx.globalAlpha = 1;
@@ -5126,10 +5603,22 @@ function drawVillageGate(g, o, t) {
    ========================================================= */
 
 /* ---------- 바닥 ---------- */
+/* ---------- 바닥 패턴 (v1.5) ----------
+   타일마다 난수로 흩뿌리던 잡초·돌을 3×3칸 한 '결'로 묶는다.
+   결마다 소수 패턴(빈 땅 · 풀 포기 · 꽃 무리 · 돌 한 줄)만 돌려 쓰고,
+   경계(풀↔숲바닥 · 길↔풀 · 물가)는 이웃 칸을 보고 이어 그린다. */
+function patchHash(x, y, salt) {
+  return hash(((x / 3) | 0) * 17 + salt, ((y / 3) | 0) * 11 + salt * 5);
+}
+function patchCell(x, y) {
+  return [((x % 3) + 3) % 3, ((y % 3) + 3) % 3];
+}
+
 function paintGroundTile(g, map, x, y, ch, T2) {
   const sx = x * T, sy = y * T;
   const h = hash(x * 3 + 1, y * 5 + 2);
   const th = map.theme;
+  const at = (dx, dy) => { const r = map.g[y + dy]; return r ? r[x + dx] : '#'; };
   const grass = th === 'snow' ? ['#dfdedc', '#dfdedc', '#cbc9c1']
     : th === 'coast' ? ['#dcc899', '#dcc899', '#cbc9c1']
     : th === 'volcano' ? ['#322512', '#322512', '#474437']
@@ -5144,28 +5633,60 @@ function paintGroundTile(g, map, x, y, ch, T2) {
     : th === 'volcano' ? ['#322512', '#322512', '#474437']
     : th === 'cabin' ? ['#b48d69', '#b48d69', '#d2c7bc']
     : ['#b8b2a4', '#b8b2a4', '#cbc9c1'];
+  const [mx, my] = patchCell(x, y);
 
   if (ch === 'f' || ch === 'r' || ch === 'm') {
     /* 들판 바닥 결 : 숲 흙 · 바위 자갈 · 물가 모래 */
+    const m = patchHash(x, y, ch === 'f' ? 3 : ch === 'r' ? 5 : 7);
     if (ch === 'f') {
-      R(g, sx, sy, T, T, h > 0.55 ? '#3b6a2f' : '#3b6a2f');
-      R(g, sx, sy, T, 1, 'rgba(30,60,26,0.18)');
-      if (h > 0.62) { R(g, sx + 4, sy + 9, 3, 1, '#3b6a2f'); R(g, sx + 10, sy + 6, 2, 1, '#6aa84f'); }
-      if (h > 0.9) { R(g, sx + 7, sy + 12, 2, 2, '#e0b45a'); R(g, sx + 5, sy + 3, 2, 1, '#98bb8b'); }
+      R(g, sx, sy, T, T, '#3b6a2f');
+      /* 숲바닥이 아닌 이웃 칸에만 그늘 테두리 : 숲이 한 덩어리로 이어져 보인다 */
+      const isF = (dx, dy) => { const c = at(dx, dy); return c === 'f' || c === 'T'; };
+      if (!isF(0, -1)) R(g, sx, sy, T, 1, 'rgba(30,60,26,0.22)');
+      if (!isF(0, 1)) R(g, sx, sy + T - 1, T, 1, 'rgba(30,60,26,0.14)');
+      if (!isF(-1, 0)) R(g, sx, sy, 1, T, 'rgba(30,60,26,0.16)');
+      if (!isF(1, 0)) R(g, sx + T - 1, sy, 1, T, 'rgba(30,60,26,0.16)');
+      /* 이끼 · 낙엽 · 버섯 : 3칸 결에 한 점씩만 */
+      if (m < 0.46) return;
+      if (m < 0.74) {
+        if (mx === 1 && my === 1) { R(g, sx + 4, sy + 9, 3, 1, '#6aa84f'); R(g, sx + 9, sy + 6, 2, 1, '#98bb8b'); }
+      } else if (m < 0.9) {
+        if ((mx + my) % 3 === 0) { R(g, sx + 9, sy + 11, 3, 1, '#98bb8b'); R(g, sx + 3, sy + 4, 2, 1, '#6aa84f'); }
+      } else if (mx === 2 && my === 2) {
+        R(g, sx + 5, sy + 11, 1, 3, '#ecd7c2'); R(g, sx + 4, sy + 9, 3, 2, '#c2604a');
+        R(g, sx + 10, sy + 12, 1, 2, '#ecd7c2'); R(g, sx + 9, sy + 11, 3, 1, '#c9998c');
+      }
       return;
     }
     if (ch === 'r') {
-      R(g, sx, sy, T, T, h > 0.5 ? '#7a735d' : '#7a735d');
-      R(g, sx, sy, T, 1, 'rgba(50,44,36,0.16)');
-      if (h > 0.55) R(g, sx + 3, sy + 5, 4, 2, '#b8b2a4');
-      if (h > 0.8) R(g, sx + 9, sy + 10, 3, 2, '#7a735d');
-      if (h < 0.12) R(g, sx + 11, sy + 4, 2, 1, '#b8b2a4');
+      R(g, sx, sy, T, T, '#7a735d');
+      const isR = (dx, dy) => { const c = at(dx, dy); return c === 'r' || c === 'o'; };
+      if (!isR(0, -1)) R(g, sx, sy, T, 1, 'rgba(50,44,36,0.20)');
+      if (!isR(-1, 0)) R(g, sx, sy, 1, T, 'rgba(50,44,36,0.16)');
+      if (!isR(1, 0)) R(g, sx + T - 1, sy, 1, T, 'rgba(50,44,36,0.14)');
+      if (m < 0.55) return;
+      if (m < 0.8) {
+        if (mx === 1 && my === 1) { R(g, sx + 3, sy + 6, 4, 2, '#b8b2a4'); R(g, sx + 9, sy + 11, 3, 2, '#b8b2a4'); }
+      } else if (m < 0.92) {
+        if (mx === 0 && my === 2) { R(g, sx + 5, sy + 10, 3, 1, '#3b6a2f'); R(g, sx + 6, sy + 11, 2, 1, '#6aa84f'); }
+      } else if (mx === 2 && my === 0) {
+        R(g, sx + 7, sy + 4, 1, 5, '#474437'); R(g, sx + 8, sy + 8, 3, 1, '#474437');
+      }
       return;
     }
-    R(g, sx, sy, T, T, h > 0.5 ? '#dcc899' : '#dcc899');
-    R(g, sx, sy, T, 1, 'rgba(120,100,60,0.12)');
-    if (h > 0.6) R(g, sx + 4, sy + 10, 3, 1, '#dcc899');
-    if (h > 0.85) R(g, sx + 9, sy + 5, 2, 1, '#ecd7c2');
+    /* 물가 모래 */
+    R(g, sx, sy, T, T, '#dcc899');
+    const near = (dx, dy) => at(dx, dy) === '~';
+    if (near(0, -1)) R(g, sx, sy, T, 2, '#ecd7c2');
+    if (near(0, 1)) R(g, sx, sy + T - 2, T, 2, 'rgba(150,215,245,0.30)');
+    if (near(-1, 0)) R(g, sx, sy, 2, T, '#ecd7c2');
+    if (near(1, 0)) R(g, sx + T - 2, sy, 2, T, '#ecd7c2');
+    if (m < 0.62) return;
+    if (m < 0.86) {
+      if (mx === 2 && my === 0) { R(g, sx + 4, sy + 10, 3, 1, '#ecd7c2'); R(g, sx + 10, sy + 6, 2, 1, '#b48d69'); }
+    } else if (mx === 0 && my === 2) {
+      R(g, sx + 6, sy + 11, 2, 1, '#ece4dc'); R(g, sx + 9, sy + 12, 1, 1, '#c9998c');
+    }
     return;
   }
   if (ch === '#' || ch === 'C') {
@@ -5214,10 +5735,10 @@ function paintGroundTile(g, map, x, y, ch, T2) {
       R(g, sx, sy + 2, T, 3, '#dc8519');
     } else {
       R(g, sx, sy, T, T, deep ? '#5681b0' : '#5681b0');
-      /* 잔물결 */
-      R(g, sx + 2, sy + 5, 5, 1, 'rgba(180,226,255,0.35)');
-      R(g, sx + 9, sy + 11, 4, 1, 'rgba(180,226,255,0.28)');
-      if (h > 0.7) R(g, sx + 4, sy + 9, 2, 1, 'rgba(235,250,255,0.5)');
+      /* 잔물결 : 결마다 한 줄씩만 */
+      R(g, sx + 2, sy + 5, 5, 1, 'rgba(180,226,255,0.30)');
+      if (patchHash(x, y, 15) > 0.5) R(g, sx + 9, sy + 11, 4, 1, 'rgba(180,226,255,0.26)');
+      if (patchHash(x, y, 17) > 0.7 && mx === 1 && my === 1) R(g, sx + 4, sy + 9, 2, 1, 'rgba(235,250,255,0.5)');
       /* 얕은 물빛 (가장자리 안쪽) */
       if (!wUp) R(g, sx, sy, T, 3, 'rgba(150,215,245,0.42)');
       if (!wDn) R(g, sx, sy + T - 3, T, 3, 'rgba(150,215,245,0.34)');
@@ -5241,11 +5762,12 @@ function paintGroundTile(g, map, x, y, ch, T2) {
       R(g, sx, sy, 1, 8, 'rgba(120,100,64,0.18)');
       R(g, sx + ((off + 4) % 8), sy, 1, 8, 'rgba(120,100,64,0.14)');
       R(g, sx, sy + 7, 8, 1, 'rgba(255,246,220,0.16)');
-      if (h > 0.72) R(g, sx + 2, sy + 3, 3, 1, shade(pal2[1], -0.08));
-      if (h < 0.14) R(g, sx + 9, sy + 10, 3, 2, 'rgba(90,120,70,0.35)');  /* 이끼 */
+      if (patchHash(x, y, 13) < 0.14) R(g, sx + 9, sy + 10, 3, 2, 'rgba(90,120,70,0.35)');  /* 이끼 */
     } else if (ch === ',') {
-      if (h > 0.86) R(g, sx + 4, sy + 6, 5, 2, shade(pal2[1], -0.12));
-      if (h < 0.16) R(g, sx + 10, sy + 11, 3, 2, shade(pal2[0], 0.1));
+      /* 흠집 · 마른 자갈 : 3칸 결에 한 점씩, 아주 드물게 */
+      if (patchHash(x, y, 11) > 0.82 && mx === 1 && my === 2) {
+        R(g, sx + 4, sy + 6, 5, 2, shade(pal2[1], -0.12));
+      }
     }
     return;
   }
@@ -5257,16 +5779,34 @@ function paintGroundTile(g, map, x, y, ch, T2) {
     if (h > 0.7) R(g, sx + 3, sy + 3, 9, 1, 'rgba(150,100,60,0.18)');
     return;
   }
-  R(g, sx, sy, T, T, grass[h > 0.66 ? 0 : h > 0.33 ? 1 : 2]);
+  /* 풀바닥 : 2×2칸 결로 아주 약하게 명암을 달리한다 (타일 난수 금지) */
+  const b = hash(((x / 2) | 0) * 7 + 3, ((y / 2) | 0) * 11 + 5);
+  R(g, sx, sy, T, T, grass[th === 'snow' ? (b > 0.6 ? 0 : 2) : 1]);
   if (th === 'snow') {
-    if (h > 0.8) { R(g, sx + 4, sy + 10, 4, 1, '#ffffff'); R(g, sx + 10, sy + 6, 3, 1, '#ece4dc'); }
-  } else if (th === 'volcano') {
-    if (h > 0.86) { R(g, sx + 5, sy + 9, 6, 1, '#dc8519'); R(g, sx + 7, sy + 10, 2, 1, '#f0c49c'); }
-    else if (h > 0.7) R(g, sx + 3, sy + 5, 4, 2, '#2b2922');
-  } else {
-    if (h > 0.84) drawGroundTuft(g, sx, sy, th, h);
-    else if (h < 0.12) R(g, sx + 3, sy + 5, 2, 1, shade(grass[1], -0.12));
+    if (b > 0.82) R(g, sx, sy, T, T, 'rgba(255,255,255,0.20)');
+    if (patchHash(x, y, 9) < 0.24 && (mx === 1 || my === 1)) { R(g, sx + 4, sy + 10, 4, 1, '#ffffff'); R(g, sx + 10, sy + 6, 3, 1, '#ece4dc'); }
+    return;
   }
+  if (th === 'volcano') {
+    const m2 = patchHash(x, y, 9);
+    if (m2 < 0.66) return;
+    if (m2 < 0.86) { if (mx === 1 && my === 1) { R(g, sx + 5, sy + 9, 6, 1, '#dc8519'); R(g, sx + 7, sy + 10, 2, 1, '#f0c49c'); } }
+    else if (mx === 2 && my === 2) R(g, sx + 3, sy + 5, 4, 2, '#2b2922');
+    return;
+  }
+  /* hub · forest · coast : 들풀은 3칸 결에 한 무리만, 나머지는 빈 땅으로 둔다 */
+  const m = patchHash(x, y, 9);
+  if (th === 'coast') {
+    if (m < 0.74) return;
+    if (m < 0.9) { if (mx === 2 && my === 0) { R(g, sx + 5, sy + 11, 2, 1, '#ece4dc'); R(g, sx + 10, sy + 7, 2, 1, '#ecd7c2'); } }
+    else if (mx === 0 && my === 1) R(g, sx + 7, sy + 9, 1, 3, '#6aa84f');
+    return;
+  }
+  if (m < 0.46) return;                                  /* 빈 들판 */
+  if (m < 0.72) { if (mx === my) drawGroundTuft(g, sx, sy, th, 0.94); }
+  else if (m < 0.86) { if ((mx + my) % 3 === 1) drawFlowerClump(g, sx, sy, th, (mx + my) % 3); }
+  else if (m < 0.95) { if (mx === 0 && my === 1) { R(g, sx + 4, sy + 11, 3, 1, '#b8b2a4'); R(g, sx + 10, sy + 9, 2, 1, '#7a735d'); } }
+  else if (mx === 2 && my === 2) drawGroundTuft(g, sx, sy, th, 0.78);
 }
 
 function buildBg(map) {
@@ -5282,15 +5822,26 @@ function buildBg(map) {
     }
   }
   if (map.theme === 'cabin') return c;
-  /* 길 가장자리 */
+  /* 길 가장자리 : 이웃을 보고 한 방향으로만 테두리를 그어 길이 이어져 보이게 */
   const isP = ch => ch === ',' || ch === 'S' || ch === 'E';
+  const pathNbr = (x, y) => {
+    const row = map.g[y];
+    return row && row[x] !== undefined && isP(row[x]);
+  };
   for (let y = 1; y < map.h - 1; y++) {
     for (let x = 1; x < map.w - 1; x++) {
       if (!isP(map.g[y][x])) continue;
       const up = map.g[y - 1][x];
+      /* 흙길 위쪽 단면 그늘 + 드문드문 풀 입 */
       if (!isP(up) && up !== '#' && up !== 'H' && up !== 'Q' && up !== 'b' && up !== 'D' && up !== 'x' && up !== 'M') {
         R(g, x * T, y * T, T, 1, 'rgba(80,60,30,0.18)');
+        if ((x % 3) === 1) R(g, x * T + 5, y * T - 1, 4, 1, '#3b6a2f');
       }
+      /* 길 왼쪽 그늘 · 오른쪽 밝은 단 : 규칙적인 입체감 */
+      if (!pathNbr(x - 1, y)) R(g, x * T, y * T, 1, T, 'rgba(80,60,30,0.14)');
+      if (!pathNbr(x + 1, y)) R(g, x * T + T - 1, y * T, 1, T, 'rgba(255,246,220,0.12)');
+      /* 아래쪽 끝 : 밟아 다진 밝은 띠 */
+      if (!pathNbr(x, y + 1)) R(g, x * T, y * T + T - 1, T, 1, 'rgba(255,246,220,0.16)');
     }
   }
   /* 작은 광장 모자이크 · 정령 나무 자리 */
@@ -5325,18 +5876,20 @@ function buildBg(map) {
     g.fillStyle = 'rgba(83,138,70,0.18)';
     g.beginPath(); g.arc(px, py + 4, 23, 0, Math.PI * 2); g.fill();
   }
-  /* 정령 나무 성장에 따른 바닥 꽃 (v1.1) */
+  /* 정령 나무 성장에 따른 바닥 꽃 (v1.5 : 나무 둘레에 규칙적인 고리로) */
   if (map.id === 'town') {
     const tier = (typeof spiritTree !== 'undefined') ? spiritTree.lv : 0;
     for (let i = 0; i < 5 + tier * 7; i++) {
-      const x = 21 + Math.floor(hash(i * 5 + 11, 7) * 22);
-      const y = 7 + Math.floor(hash(i * 3 + 5, 13) * 13);
-      const ch = map.g[y][x];
-      if (ch !== '.') continue;
+      const ring = i % 3;
+      const a = i * 2.399963;                    /* 황금각 : 고리가 겹치지 않게 */
+      const rad = (2.0 + ring * 0.55) * T;
+      const x = Math.round(40 + Math.cos(a) * rad / T);
+      const y = Math.round(40 + Math.sin(a) * rad / T);
+      if (!map.g[y] || map.g[y][x] !== '.') continue;
       const sx = x * T, sy = y * T;
-      R(g, sx + 5, sy + 8, 2, 3, '#6aa84f');
+      R(g, sx + 5, sy + 8, 2, 3, '#3b6a2f');
       R(g, sx + 5, sy + 6, 2, 2, i % 3 === 0 ? '#e0b45a' : i % 3 === 1 ? '#b78ad0' : '#ece4dc');
-      if (tier >= 2 && i % 2 === 0) R(g, sx + 10, sy + 10, 2, 1, '#98bb8b');
+      if (tier >= 2 && i % 2 === 0) R(g, sx + 10, sy + 10, 2, 1, '#6aa84f');
     }
   }
   return c;
@@ -6568,14 +7121,25 @@ function invalidateStatic(id) {
   if (id) staticCache[id] = null;
   else for (const k in staticCache) staticCache[k] = null;
 }
+/* 나무 한 그루의 생김새 — 3×3 칸 결마다 같은 종이 모여 자라고,
+   크기와 색 변주는 칸마다 달라 같은 숲이라도 다른 느낌이 난다. */
+function treeLookAt(x, y) {
+  const cr = hash(((x / 3) | 0) * 19 + 5, ((y / 3) | 0) * 31 + 7);
+  const kind = cr < 0.46 ? 'round' : cr < 0.74 ? 'pine' : 'birch';
+  const size = hash(x * 7 + 3, y * 11 + 5) < 0.42 ? 'sm' : 'lg';
+  const h2 = hash(x * 13 + 9, y * 3 + 1);
+  const variant = h2 < 0.62 ? 0 : h2 < 0.86 ? 1 : 2;
+  return { kind, size, variant };
+}
+
 function buildStaticEnts(map) {
   const list = [];
   for (let y = 0; y < map.h; y++) {
     const row = map.g[y];
     for (let x = 0; x < map.w; x++) {
       if (row[x] !== 'T') continue;
-      const v = Math.floor(hash(x, y) * 3);
-      list.push({ k: 'tree', x, y, v, kind: v === 2 ? 'pine' : 'round', depth: y * T + T - 2 });
+      const look = treeLookAt(x, y);
+      list.push({ k: 'tree', x, y, kind: look.kind, size: look.size, variant: look.variant, depth: y * T + T - 2 });
     }
   }
   (map.objects || []).forEach(o => {
@@ -6606,7 +7170,7 @@ function staticStart(list, depth) {
   return lo;
 }
 function drawStaticEnt(map, e, t) {
-  if (e.k === 'tree') { drawTreeAt(e.x * T, e.y * T, map.theme, e.kind, e.v); return; }
+  if (e.k === 'tree') { drawTreeAt(e.x * T, e.y * T, map.theme, e.kind, e.size, e.variant); return; }
   drawTownObject(e.o, t);
 }
 
@@ -9905,6 +10469,8 @@ async function companionTurn(c) {
   if (Math.random() < 0.12) dmg = Math.round(dmg * 1.5);
   e.hp = Math.max(0, e.hp - dmg);
   e.hurt = 0.5;
+  e.knock = Math.max(e.knock || 0, 0.3);
+  startBattleFx('slash', { r: 24, dy: 4 });
   battleShake = Math.max(battleShake, 3);
   const moveName = c.role === 'healer' && !hurt.length ? '지팡이 치기' : (c.skill || '공격');
   setBattleMsg(c.name + '의 ' + moveName + '! ' + dmg + ' 피해');
@@ -10370,7 +10936,9 @@ function updateBattleUI() {
 }
 
 const ROOT_ACTS = [
-  { act: 'fight', label: '전투', icon: '⚔' },
+  { act: 'attack', label: '베기', icon: '⚔' },
+  { act: 'smash', label: '강타', icon: '🔥', hot: true },
+  { act: 'guard', label: '방어', icon: '🛡' },
   { act: 'skill', label: '스킬', icon: '✦' },
   { act: 'item', label: '아이템', icon: '🎒' },
   { act: 'run', label: '도망', icon: '💨' }
@@ -10387,8 +10955,11 @@ function renderBattleMenu() {
       const b = document.createElement('button');
       b.dataset.act = a.act;
       if (a.act === 'run') b.className = 'run';
+      if (a.act === 'smash') b.className = 'smash' + (learnedSkills.heavy ? '' : ' locked-skill');
       if (battle.sel === i) b.classList.add('sel');
-      b.innerHTML = '<span class="ic">' + a.icon + '</span>' + a.label;
+      const cost = a.act === 'smash' ? '<span class="ic">' + a.icon + '</span>강타<b class="bcost">ST ' + SKILLS.heavy.st + '</b>'
+        : '<span class="ic">' + a.icon + '</span>' + a.label;
+      b.innerHTML = cost;
       b.addEventListener('click', () => { battle.sel = i; doRootAct(a.act); });
       root.appendChild(b);
     });
@@ -10418,6 +10989,24 @@ function doRootAct(act) {
   if (battle.busy || !battle.active) return;
   AudioSys.sfx('ui');
   if (act === 'run') { tryFlee(); return; }
+  if (act === 'attack') { playerAttack(); return; }
+  if (act === 'guard') { playerGuard(); return; }
+  if (act === 'smash') {
+    if (!learnedSkills.heavy) {
+      setBattleMsg('강타를 아직 익히지 않았다 — 수련장의 별하에게 기술을 배우자');
+      AudioSys.sfx('ui');
+      updateBattleUI();
+      return;
+    }
+    if (partner.st < SKILLS.heavy.st) {
+      setBattleMsg('기력이 모자란다 (강타 ST ' + SKILLS.heavy.st + ')');
+      AudioSys.sfx('ui');
+      updateBattleUI();
+      return;
+    }
+    playerSkill('heavy');
+    return;
+  }
   if (act === 'fight') {
     battle.menu = 'fight';
     battle.sel = 0;
@@ -10498,15 +11087,17 @@ function calcPlayerDamage(mult, magic) {
   return { dmg: Math.max(2, Math.round(base)), crit };
 }
 
-async function applyEnemyDamage(amount, crit, magic) {
+async function applyEnemyDamage(amount, crit, magic, power) {
   const e = battle.enemy;
   e.hp = Math.max(0, e.hp - amount);
   e.hurt = 0.5;
-  battleShake = crit ? 7 : 4;
-  floaters.push({ x: VIEW_W / 2 + 10, y: 74, text: (crit ? '!' : '') + amount, color: crit ? '#e4ddce' : '#ece4dc', life: 1 });
+  e.knock = Math.max(e.knock || 0, power === 2 ? 1 : 0.42);
+  battleShake = crit ? 7 : (power === 2 ? 8 : 4);
+  floaters.push({ x: VIEW_W / 2 + 10, y: 74, text: (crit ? '!' : '') + amount,
+    color: power === 2 ? '#c9998c' : crit ? '#e4ddce' : '#ece4dc', life: 1, size: power === 2 ? 15 : 12 });
   AudioSys.sfx(magic ? 'magic' : 'hit');
   updateBattleUI();
-  await sleep(180);
+  await sleep(power === 2 ? 260 : 180);
 }
 
 function calcEnemyDamage(mult, magic, target) {
@@ -10578,9 +11169,10 @@ async function playerAttack() {
   renderBattleMenu();
   battle.guard = false;
   setBattleMsg(partner.name + '의 공격!');
-  await sleep(240);
+  startBattleFx('slash');
+  await sleep(200);
   const { dmg, crit } = calcPlayerDamage(1, false);
-  await applyEnemyDamage(dmg, crit, false);
+  await applyEnemyDamage(dmg, crit, false, 1);
   if (battle.enemy.hp <= 0) { await battleVictory(); return; }
   await afterPlayerAction();
 }
@@ -10630,11 +11222,24 @@ async function playerSkill(key) {
   partner.st -= s.st;
   setBattleMsg(partner.name + '의 ' + s.name + '!');
   updateBattleUI();
-  await sleep(280);
   const hits = s.hits || 1;
-  for (let i = 0; i < hits; i++) {
+  if (s.smash && hits === 1) {
+    /* 강타 : 붉은 기운이 모였다가 터진다 */
+    startBattleFx('smash');
+    AudioSys.sfx('guard');
+    await sleep(300);
     const { dmg, crit } = calcPlayerDamage(s.mult, false);
-    await applyEnemyDamage(dmg, crit, false);
+    await applyEnemyDamage(dmg, crit, false, 2);
+    if (battle.enemy.hp <= 0) { await battleVictory(); return; }
+    await afterPlayerAction();
+    return;
+  }
+  await sleep(240);
+  for (let i = 0; i < hits; i++) {
+    startBattleFx('slash', { r: hits > 1 ? 26 : 30, dy: hits > 1 ? (i % 2 ? 6 : -6) : 0 });
+    await sleep(hits > 1 ? 120 : 150);
+    const { dmg, crit } = calcPlayerDamage(s.mult, false);
+    await applyEnemyDamage(dmg, crit, false, 1);
     if (battle.enemy.hp <= 0) break;
   }
   if (battle.enemy.hp <= 0) { await battleVictory(); return; }
@@ -11612,8 +12217,10 @@ function pressB() {
 function battleNav(d) {
   if (battle.busy || !battle.active) return;
   if (battle.menu === 'root') {
-    if (d === 'left' || d === 'right') battle.sel = battle.sel % 2 === 0 ? battle.sel + 1 : battle.sel - 1;
-    else battle.sel = (battle.sel + 2) % 4;
+    const n = ROOT_ACTS.length;
+    if (d === 'left' || d === 'right') {
+      battle.sel = battle.sel % 2 === 0 ? (battle.sel + 1 < n ? battle.sel + 1 : battle.sel) : battle.sel - 1;
+    } else battle.sel = (battle.sel + 2) % n;
   } else {
     const n = battle.rows.length;
     if (!n) return;
@@ -11823,7 +12430,11 @@ function update(dt, t) {
   battleShake = Math.max(0, battleShake - dt * 22);
   floaters = floaters.filter(f => f.life > 0);
   for (const f of floaters) { f.life -= dt * 1.15; f.y -= dt * 26; }
-  if (battle.enemy) battle.enemy.hurt = Math.max(0, battle.enemy.hurt - dt);
+  if (battle.enemy) {
+    battle.enemy.hurt = Math.max(0, battle.enemy.hurt - dt);
+    battle.enemy.knock = Math.max(0, (battle.enemy.knock || 0) - dt * 2.6);
+  }
+  updateBattleFx(dt);
 
   const tickNow = clock.tick * 0.001 + clock.day * 4 + clock.phase;
   if (tickNow !== lastTickShown) { lastTickShown = tickNow; updateHud(); }
