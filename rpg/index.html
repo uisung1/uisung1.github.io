@@ -1014,14 +1014,14 @@ function won(n) { return Math.round(n).toLocaleString('ko-KR') + 'G'; }
    빛 받는 면은 파스텔(0·1), 그늘은 차갑게 진하게(3·4). 회색으로 죽이지 않고 단계만 오르내린다.
    0 하이라이트 · 1 밝은 면 · 2 기본 · 3 그림자 · 4 깊은 그늘 (돌은 5 = 밤 그늘) */
 const PAL_RAMP = {
-  skin:   ['#ece4dc', '#ecd7c2', '#f0c49c', '#dc8519', '#615110'],
-  wood:   ['#cbc9c1', '#b48d69', '#8a5a33', '#583d1d', '#322512'],
-  gold:   ['#ecd7c2', '#dcc899', '#e0b45a', '#a98519', '#615110'],
-  green:  ['#cbc9c1', '#98bb8b', '#6aa84f', '#3b6a2f', '#203d1c'],
-  blue:   ['#cbc9c1', '#92a6bf', '#5681b0', '#314b71', '#1d2a41'],
-  red:    ['#cbc9c1', '#c9998c', '#c2604a', '#8a5a33', '#322512'],
-  purple: ['#dfdedc', '#ccb4d7', '#b78ad0', '#813a9d', '#4d225a'],
-  stone:  ['#ecd7c2', '#cbc9c1', '#b8b2a4', '#7a735d', '#474437', '#2b2922']
+  skin:   ['#ece4dc', '#ecd7c2', '#f0c49c', '#dc8519', '#7e5210'],
+  wood:   ['#d2c7bc', '#b48d69', '#8a5a33', '#583d1d', '#322512'],
+  gold:   ['#e4ddce', '#dcc899', '#e0b45a', '#a98519', '#615110'],
+  green:  ['#cbd6c8', '#98bb8b', '#6aa84f', '#3b6a2f', '#203d1c'],
+  blue:   ['#cad0d8', '#92a6bf', '#5681b0', '#314b71', '#1d2a41'],
+  red:    ['#dbcdc9', '#c9998c', '#c2604a', '#803f27', '#492817'],
+  purple: ['#dfd7e3', '#ccb4d7', '#b78ad0', '#813a9d', '#4d225a'],
+  stone:  ['#dfdedc', '#cbc9c1', '#b8b2a4', '#7a735d', '#474437', '#2b2922']
 };
 const PAL_LOOKUP = {};      /* hex -> [계열, 단계] */
 const PAL_LAB = [];         /* 램프 밖 색이 들어오면 가장 가까운 램프 색으로 붙인다 */
@@ -1281,14 +1281,14 @@ const LOOK = {
   silbi:   { skin: '#f0c49c', hair: '#322512', cloth: '#5681b0', accent: '#ece4dc', pants: '#314b71', hat: 'bun', prop: 'none', skirt: true },
   herbalist:{ skin: '#f0c49c', hair: '#8a5a33', cloth: '#6aa84f', accent: '#dcc899', hat: 'straw', prop: 'basket', skirt: true },
   smith:   { skin: '#f0c49c', hair: '#322512', cloth: '#7a735d', accent: '#e0b45a', hat: 'band', prop: 'hammer', apron: true },
-  mage:    { skin: '#f0c49c', hair: '#ecd7c2', cloth: '#813a9d', accent: '#cbc9c1', hat: 'wizard', prop: 'staff' },
+  mage:    { skin: '#f0c49c', hair: '#dfdedc', cloth: '#813a9d', accent: '#cad0d8', hat: 'wizard', prop: 'staff' },
   cook:    { skin: '#f0c49c', hair: '#583d1d', cloth: '#ece4dc', accent: '#c2604a', hat: 'chef', prop: 'ladle', apron: true },
   villager:{ skin: '#f0c49c', hair: '#583d1d', cloth: '#7a735d', accent: '#e0b45a', hat: 'none', prop: 'none' },
   coastmerchant:{ skin: '#f0c49c', hair: '#322512', cloth: '#5681b0', accent: '#e0b45a', hat: 'bandana', prop: 'rod' },
   snowkeeper:{ skin: '#f0c49c', hair: '#dcc899', cloth: '#5681b0', accent: '#ece4dc', hat: 'hood', prop: 'lantern' },
-  ashkeeper:{ skin: '#f0c49c', hair: '#322512', cloth: '#8a5a33', accent: '#e0b45a', hat: 'band', prop: 'lantern' },
+  ashkeeper:{ skin: '#f0c49c', hair: '#322512', cloth: '#803f27', accent: '#e0b45a', hat: 'band', prop: 'lantern' },
   banker:  { skin: '#f0c49c', hair: '#2b2922', cloth: '#314b71', accent: '#e0b45a', hat: 'cap', prop: 'none' },
-  innkeeper:{ skin: '#f0c49c', hair: '#583d1d', cloth: '#8a5a33', accent: '#e0b45a', hat: 'bandana', prop: 'ladle' },
+  innkeeper:{ skin: '#f0c49c', hair: '#583d1d', cloth: '#803f27', accent: '#e0b45a', hat: 'bandana', prop: 'ladle' },
   monk:    { skin: '#f0c49c', hair: '#2b2922', cloth: '#cbc9c1', accent: '#e0b45a', hat: 'none', prop: 'staff' },
   archer:  { skin: '#f0c49c', hair: '#322512', cloth: '#3b6a2f', accent: '#e0b45a', hat: 'hood', prop: 'none' },
   guard:   { skin: '#f0c49c', hair: '#322512', cloth: '#314b71', accent: '#cbc9c1', hat: 'gat', prop: 'lantern' }
@@ -1443,9 +1443,9 @@ const SHAPES = {
 /* ---------- 전투 배경 · 지역 팔레트 ---------- */
 const THEMES = {
   forest: { ground: ['#203d1c', '#98bb8b', '#6aa84f', '#3b6a2f'], sky: ['#314b71', '#98bb8b'] },
-  coast:  { ground: ['#314b71', '#92a6bf', '#98bb8b', '#314b71'], sky: ['#5681b0', '#cbc9c1'] },
-  snow:   { ground: ['#92a6bf', '#cbc9c1', '#ecd7c2', '#92a6bf'], sky: ['#5681b0', '#ece4dc'] },
-  volcano:{ ground: ['#8a5a33', '#322512', '#8a5a33', '#322512'], sky: ['#322512', '#8a5a33'] },
+  coast:  { ground: ['#314b71', '#92a6bf', '#98bb8b', '#314b71'], sky: ['#5681b0', '#cad0d8'] },
+  snow:   { ground: ['#92a6bf', '#cbc9c1', '#dfdedc', '#92a6bf'], sky: ['#5681b0', '#ece4dc'] },
+  volcano:{ ground: ['#803f27', '#492817', '#803f27', '#492817'], sky: ['#492817', '#803f27'] },
   hub:    { ground: ['#203d1c', '#98bb8b', '#6aa84f', '#3b6a2f'], sky: ['#314b71', '#98bb8b'] }
 };
 
@@ -5130,19 +5130,19 @@ function paintGroundTile(g, map, x, y, ch, T2) {
   const sx = x * T, sy = y * T;
   const h = hash(x * 3 + 1, y * 5 + 2);
   const th = map.theme;
-  const grass = th === 'snow' ? ['#ecd7c2', '#ecd7c2', '#cbc9c1']
+  const grass = th === 'snow' ? ['#dfdedc', '#dfdedc', '#cbc9c1']
     : th === 'coast' ? ['#dcc899', '#dcc899', '#cbc9c1']
     : th === 'volcano' ? ['#322512', '#322512', '#474437']
     : th === 'cabin' ? ['#b48d69', '#b48d69', '#8a5a33']
     : ['#98bb8b', '#98bb8b', '#98bb8b'];
-  const path = th === 'snow' ? ['#ecd7c2', '#cbc9c1', '#ece4dc']
+  const path = th === 'snow' ? ['#dfdedc', '#cad0d8', '#ece4dc']
     : th === 'coast' ? ['#dcc899', '#dcc899', '#ecd7c2']
     : th === 'volcano' ? ['#2b2922', '#2b2922', '#322512']
-    : th === 'cabin' ? ['#b48d69', '#cbc9c1', '#dcc899']
+    : th === 'cabin' ? ['#b48d69', '#d2c7bc', '#dcc899']
     : ['#dcc899', '#dcc899', '#b48d69'];
-  const stone = th === 'snow' ? ['#cbc9c1', '#cbc9c1', '#ecd7c2']
+  const stone = th === 'snow' ? ['#cbc9c1', '#cad0d8', '#dfdedc']
     : th === 'volcano' ? ['#322512', '#322512', '#474437']
-    : th === 'cabin' ? ['#b48d69', '#b48d69', '#cbc9c1']
+    : th === 'cabin' ? ['#b48d69', '#b48d69', '#d2c7bc']
     : ['#b8b2a4', '#b8b2a4', '#cbc9c1'];
 
   if (ch === 'f' || ch === 'r' || ch === 'm') {
