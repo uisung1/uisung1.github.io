@@ -2415,10 +2415,13 @@ function buildWorld() {
     for (let x = 1; x < w - 1; x++) {
       if (!(y > 49 && x < 35)) continue;
       /* 바위 지대는 테두리로 갈수록 자갈이 드문드문해져 풀과 섞인다 */
-      const edge = Math.max(0, Math.min(1, Math.min((y - 49) / 5, (35 - x) / 5, (76 - y) / 4)));
+      const edge = Math.max(0, Math.min(1, Math.min((y - 49) / 4, (35 - x) / 4, (76 - y) / 4)));
       const blob = hash(((x / 4) | 0) + 11, ((y / 4) | 0) + 7) * 0.68 +
                    hash(((x / 2) | 0) + 3, ((y / 2) | 0) + 5) * 0.32;
-      if (blob < 0.34 + 0.44 * edge) g[y][x] = 'r';
+      const thr = 0.58 + 0.36 * edge;
+      const wob = hash(x * 3 + 1, y * 5 + 7);
+      /* 테두리는 반쯤 섞어 자갈이 풀 사이로 흘러들 듯 */
+      if (blob < thr - 0.09 || (blob < thr + 0.09 && wob < 0.5)) g[y][x] = 'r';
     }
   }
 
@@ -5635,9 +5638,9 @@ function paintGroundTile(g, map, x, y, ch, T2) {
     : ['#b8b2a4', '#b8b2a4', '#cbc9c1'];
   const [mx, my] = patchCell(x, y);
 
-  if (ch === 'f' || ch === 'r' || ch === 'm') {
+  if (ch === 'f' || ch === 'r' || ch === 'm' || ch === 'o') {
     /* 들판 바닥 결 : 숲 흙 · 바위 자갈 · 물가 모래 */
-    const m = patchHash(x, y, ch === 'f' ? 3 : ch === 'r' ? 5 : 7);
+    const m = patchHash(x, y, ch === 'f' ? 3 : ch === 'm' ? 7 : 5);
     if (ch === 'f') {
       R(g, sx, sy, T, T, '#3b6a2f');
       /* 숲바닥이 아닌 이웃 칸에만 그늘 테두리 : 숲이 한 덩어리로 이어져 보인다 */
@@ -5658,12 +5661,22 @@ function paintGroundTile(g, map, x, y, ch, T2) {
       }
       return;
     }
-    if (ch === 'r') {
+    if (ch === 'r' || ch === 'o') {
       R(g, sx, sy, T, T, '#7a735d');
       const isR = (dx, dy) => { const c = at(dx, dy); return c === 'r' || c === 'o'; };
       if (!isR(0, -1)) R(g, sx, sy, T, 1, 'rgba(50,44,36,0.20)');
       if (!isR(-1, 0)) R(g, sx, sy, 1, T, 'rgba(50,44,36,0.16)');
       if (!isR(1, 0)) R(g, sx + T - 1, sy, 1, T, 'rgba(50,44,36,0.14)');
+      if (ch === 'o') {
+        /* 큰 돌 : 막힌 칸임이 한눈에 보이게 바닥에 박아 그린다 */
+        R(g, sx + 1, sy + 4, 14, 9, '#474437');
+        R(g, sx + 2, sy + 2, 12, 8, '#7a735d');
+        R(g, sx + 3, sy + 2, 9, 4, '#b8b2a4');
+        R(g, sx + 4, sy + 3, 4, 2, '#dfdedc');
+        R(g, sx + 1, sy + 13, 14, 2, 'rgba(30,26,20,0.28)');
+        if (h > 0.6) R(g, sx + 3, sy + 10, 4, 1, '#474437');
+        return;
+      }
       if (m < 0.55) return;
       if (m < 0.8) {
         if (mx === 1 && my === 1) { R(g, sx + 3, sy + 6, 4, 2, '#b8b2a4'); R(g, sx + 9, sy + 11, 3, 2, '#b8b2a4'); }
@@ -5796,6 +5809,14 @@ function paintGroundTile(g, map, x, y, ch, T2) {
   }
   /* hub · forest · coast : 들풀은 3칸 결에 한 무리만, 나머지는 빈 땅으로 둔다 */
   const m = patchHash(x, y, 9);
+  /* 바위 지대에 섞인 풀 : 자갈 부스러기를 섞어 경계가 튀지 않게 */
+  if (at(1, 0) === 'r' || at(-1, 0) === 'r' || at(0, 1) === 'r' || at(0, -1) === 'r') {
+    R(g, sx, sy, T, T, 'rgba(122,115,93,0.22)');
+    R(g, sx + 3, sy + 11, 2, 1, '#7a735d');
+    R(g, sx + 11, sy + 5, 2, 1, '#b8b2a4');
+    if (h > 0.45) R(g, sx + 7, sy + 13, 3, 1, '#b8b2a4');
+    if (h > 0.9) R(g, sx + 12, sy + 12, 2, 1, '#7a735d');
+  }
   if (th === 'coast') {
     if (m < 0.74) return;
     if (m < 0.9) { if (mx === 2 && my === 0) { R(g, sx + 5, sy + 11, 2, 1, '#ece4dc'); R(g, sx + 10, sy + 7, 2, 1, '#ecd7c2'); } }
