@@ -3711,21 +3711,36 @@ function paintMotif(g, region, shape, cx, cy, r, body, dark, light, boss) {
    ========================================================= */
 
 /* ---------- 동양풍 인물 ----------
-   down=정면 · up=뒷모습 · left/right=옆모습
+   down=정면 · up=뒷모습 · right=오른쪽 · left=왼쪽(오른쪽 그림의 좌표 반전)
    머리 8px · 몸 8px 의 2등신, 한복 저고리와 바지/치마, 1px 눈.
-   모든 인물은 같은 몸집을 쓰고 피부·머리·옷 색과 모자로 구분한다. */
+   네 방향 모두 4프레임 걷기(왼발 앞 · 지나감 · 오른발 앞 · 지나감)를 쓴다. */
 function drawFigure(g, x, y, look, dir, walk, t) {
   look = look || HERO_LOOK;
   dir = dir || 'down';
   if (dir === 'left') {
-    g.save();
-    g.translate(x * 2 + 16, 0);
-    g.scale(-1, 1);
-    drawChibi(g, x, y, look, 'right', walk, t);
-    g.restore();
+    /* 왼쪽 : 오른쪽 그림을 스프라이트 중심(x+8) 기준으로 좌표만 뒤집는다.
+       캔버스 scale(-1,1) 대신 좌표를 정수로 뒤집어 1px 밀림 · 번짐이 없다. */
+    drawChibi(mirrorPen(g, Math.round(x) + 8), Math.round(x), y, look, 'right', walk, t);
     return;
   }
   drawChibi(g, x, y, look, dir, walk, t);
+}
+
+/* x 좌표만 중심 cx 기준으로 뒤집는 그리기 도구 (R · ellipse 만 쓰므로 이것만 있으면 된다) */
+function mirrorPen(g, cx) {
+  const pen = {
+    get fillStyle() { return g.fillStyle; },
+    set fillStyle(v) { g.fillStyle = v; },
+    get globalAlpha() { return g.globalAlpha; },
+    set globalAlpha(v) { g.globalAlpha = v; },
+    fillRect(x, y, w, h) { g.fillRect(Math.round(2 * cx - x - w), y, w, h); },
+    beginPath() { g.beginPath(); },
+    ellipse(x, y, rx, ry, rot, a0, a1) { g.ellipse(2 * cx - x, y, rx, ry, rot, a0, a1); },
+    arc(x, y, r, a0, a1) { g.arc(2 * cx - x, y, r, a0, a1); },
+    fill() { g.fill(); },
+    save() { g.save(); }, restore() { g.restore(); }
+  };
+  return pen;
 }
 
 function drawChibi(g, x, y, look, dir, walk, t) {
@@ -3742,163 +3757,238 @@ function drawChibi(g, x, y, look, dir, walk, t) {
   const clothL = shade(cloth, 0.14);
   const accent = look.accent || '#f0c060';
   const pants = look.pants || shade(cloth, -0.38);
+  const pantsD = shade(pants, -0.2);
   const boot = look.boot || '#2f2620';
   const hat = look.hat || 'none';
   const skirt = !!look.skirt;
-  const f = walk > 0 ? Math.floor(walk * 9) % 4 : 0;
-  /* 0 왼발 앞 · 1 지나감 · 2 오른발 앞 · 3 지나감 */
-  const stepL = f === 0 ? 1 : f === 1 ? 0 : -1;
-  const stepR = -stepL;
-  const bob = (f === 1 || f === 3) ? -1 : 0;
-  const by = y + bob;
+  const sleeve = look.sleeve || cloth;
 
-  /* 그림자 */
+  /* 4프레임 걷기 : 0 왼발 앞 · 1 지나감 · 2 오른발 앞 · 3 지나감
+     한 걸음 0.13초 · 두 걸음에 4프레임이 맞도록 초당 15프레임으로 넘긴다.
+     walk 가 0이면(서 있는 자세) 두 발을 나란히 둔다. */
+  const moving = walk > 0;
+  const f = moving ? Math.floor(walk * 15) % 4 : 0;
+  const bob = moving && (f === 1 || f === 3) ? -1 : 0;
+  const by = y + bob;
+  const stepL = moving ? (f === 0 ? 1 : f === 2 ? -1 : 0) : 0;   /* +1 = 왼발이 앞으로 */
+  const stepR = -stepL;
+
+  /* 그림자 : 방향별로 폭을 달리하고, 떠 있는 프레임에서는 조금 작게 */
   g.globalAlpha = 0.2;
   g.fillStyle = '#000';
   g.beginPath();
-  g.ellipse(x + 8, y + 22.5, side ? 3.8 : 4.8, 1.7, 0, 0, Math.PI * 2);
+  g.ellipse(x + 8, y + 22.5, (side ? 3.6 : 5.0) - (bob ? 0.3 : 0), 1.7, 0, 0, Math.PI * 2);
   g.fill();
   g.globalAlpha = 1;
 
-  /* ---------- 다리 · 버선 · 신발 ---------- */
-  const legL = x + (side ? 6 : 5), legR = x + (side ? 8 : 9);
-  const lyL = by + 17 + (stepL > 0 ? 0 : 1);
-  const lyR = by + 17 + (stepR > 0 ? 0 : 1);
-  if (skirt) {
-    /* 치마 아래로 살짝 보이는 버선 */
-    R(g, x + 5 + stepL, by + 18, 3, 3, '#f4efe2');
-    R(g, x + 9 + stepR, by + 18, 3, 3, '#e8e2d2');
-    R(g, x + 5 + stepL, by + 21, 3, 1, boot);
-    R(g, x + 9 + stepR, by + 21, 3, 1, boot);
+  /* ================= 다리 · 버선 · 고무신 ================= */
+  if (side) {
+    /* 옆모습 : 앞다리와 뒷다리가 2px씩 교차한다 */
+    const nx = x + 8 + stepL;          /* 가까운 다리 (진행 방향 쪽이 밝다) */
+    const fx = x + 7 - stepL;          /* 먼 다리 */
+    if (skirt) {
+      R(g, fx, by + 19, 2, 2, '#e8e2d2');
+      R(g, nx + 1, by + 19, 2, 2, '#f4efe2');
+      R(g, fx - 1, by + 21, 3, 1, shade(boot, 0.1));
+      R(g, nx + 1, by + 21, 3, 1, boot);
+    } else {
+      R(g, fx, by + 17, 2, 4, pantsD);                 /* 먼 다리 */
+      R(g, fx, by + 20, 2, 1, '#d8d2c2');
+      R(g, fx - 1, by + 21, 3, 1, shade(boot, 0.12));
+      R(g, nx, by + 17, 3, 4, pants);                  /* 가까운 다리 */
+      R(g, nx + 2, by + 17, 1, 4, pantsD);
+      R(g, nx, by + 17, 2, 1, shade(pants, 0.12));
+      R(g, nx, by + 20, 3, 1, '#f4efe2');
+      R(g, nx, by + 21, 3, 1, boot);
+      R(g, nx + 2, by + 21, 1, 1, shade(boot, 0.14));
+    }
+  } else if (skirt) {
+    /* 치마 아래로 살짝 보이는 버선 · 고무신 */
+    const uL = stepL < 0 ? 1 : 0, uR = stepR < 0 ? 1 : 0;
+    R(g, x + 5, by + 19 - uL, 2, 2, '#f4efe2');
+    R(g, x + 9, by + 19 - uR, 2, 2, '#e8e2d2');
+    R(g, x + 4, by + 21 - uL, 3, 1, boot);
+    R(g, x + 9, by + 21 - uR, 3, 1, boot);
   } else {
-    R(g, legL + (side ? stepL : 0), lyL, 2, 4, pants);
-    R(g, legR + (side ? stepR : 0), lyR, 2, 4, pants);
-    R(g, legL + (side ? stepL : 0), lyL + 3, 2, 1, shade(pants, -0.14));
-    R(g, legR + (side ? stepR : 0), lyR + 3, 2, 1, shade(pants, -0.14));
-    /* 버선코 · 고무신 */
-    R(g, legL + (side ? stepL : 0) - (side ? 1 : 0), lyL + 4, 3, 1, '#f2ecdc');
-    R(g, legR + (side ? stepR : 0) - (side ? 1 : 0), lyR + 4, 3, 1, '#f2ecdc');
-    R(g, legL + (side ? stepL : 0) - (side ? 1 : 0), lyL + 5, 3, 1, boot);
-    R(g, legR + (side ? stepR : 0) - (side ? 1 : 0), lyR + 5, 3, 1, boot);
+    /* 정면 · 뒷모습 : 두 다리가 번갈아 들린다 */
+    const uL = stepL < 0 ? 1 : 0, uR = stepR < 0 ? 1 : 0;
+    R(g, x + 4, by + 17 - uL, 3, 3 - uL, pants);
+    R(g, x + 4, by + 17 - uL, 1, 3 - uL, shade(pants, 0.1));
+    R(g, x + 4, by + 20 - uL, 3, 1, '#f2ecdc');        /* 버선 */
+    R(g, x + 4, by + 21 - uL, 3, 1, boot);             /* 고무신 */
+    R(g, x + 9, by + 17 - uR, 3, 3 - uR, pants);
+    R(g, x + 9, by + 17 - uR, 1, 3 - uR, shade(pants, 0.1));
+    R(g, x + 9, by + 20 - uR, 3, 1, '#f2ecdc');
+    R(g, x + 9, by + 21 - uR, 3, 1, boot);
   }
 
-  /* ---------- 몸통 : 저고리 · 치마/바지 ---------- */
+  /* ================= 몸통 : 저고리 · 치마/바지 ================= */
   if (skirt) {
     /* 치마 : 허리에서 아래로 퍼지는 한복 실루엣 */
-    R(g, x + 4, by + 13, 8, 2, cloth);
-    R(g, x + 2, by + 15, 12, 4, cloth);
-    R(g, x + 1, by + 18, 14, 1, clothD);
-    R(g, x + 3, by + 15, 3, 3, clothL);
-    R(g, x + 6, by + 15, 1, 3, clothD);
-    R(g, x + 10, by + 16, 2, 2, clothD);
+    if (side) {
+      R(g, x + 4, by + 13, 7, 2, cloth);
+      R(g, x + 3, by + 15, 9, 4, cloth);
+      R(g, x + 3, by + 15, 1, 4, clothD);
+      R(g, x + 10, by + 15, 2, 3, clothL);
+      R(g, x + 11, by + 18, 1, 1, clothD);
+      R(g, x + 6, by + 16, 1, 3, clothD);
+    } else {
+      R(g, x + 4, by + 13, 8, 2, cloth);
+      R(g, x + 2, by + 15, 12, 4, cloth);
+      R(g, x + 1, by + 18, 14, 1, clothD);
+      R(g, x + 3, by + 15, 3, 3, clothL);
+      R(g, x + 6, by + 15, 1, 3, clothD);
+      R(g, x + 10, by + 16, 2, 2, clothD);
+      R(g, x + 7, by + 15, 4, 1, shade(cloth, 0.06));
+    }
   } else {
-    R(g, x + 4, by + 13, 8, 5, pants);
-    R(g, x + 4, by + 13, 8, 1, shade(pants, 0.12));
-    R(g, x + 7, by + 15, 2, 3, shade(pants, -0.18));
-    R(g, x + 3, by + 17, 10, 1, shade(pants, -0.2));
+    if (side) {
+      R(g, x + 5, by + 13, 6, 5, pants);
+      R(g, x + 5, by + 13, 6, 1, shade(pants, 0.12));
+      R(g, x + 9, by + 15, 2, 3, pantsD);
+      R(g, x + 4, by + 17, 8, 1, pantsD);
+    } else {
+      R(g, x + 4, by + 13, 8, 5, pants);
+      R(g, x + 4, by + 13, 8, 1, shade(pants, 0.12));
+      R(g, x + 7, by + 15, 2, 3, pantsD);
+      R(g, x + 3, by + 17, 10, 1, pantsD);
+    }
   }
   /* 저고리 상체 */
-  R(g, x + 4, by + 9, 8, 5, cloth);
-  R(g, x + 4, by + 9, 8, 1, clothL);
-  R(g, x + 3, by + 11, 1, 3, clothD);
-  R(g, x + 12, by + 11, 1, 3, clothD);
+  if (side) {
+    R(g, x + 5, by + 9, 6, 5, cloth);
+    R(g, x + 5, by + 9, 6, 1, clothL);
+    R(g, x + 4, by + 10, 1, 4, clothD);      /* 등 쪽 */
+    R(g, x + 10, by + 10, 1, 4, clothL);     /* 배 쪽 */
+  } else {
+    R(g, x + 4, by + 9, 8, 5, cloth);
+    R(g, x + 4, by + 9, 8, 1, clothL);
+    R(g, x + 3, by + 11, 1, 3, clothD);
+    R(g, x + 12, by + 11, 1, 3, clothD);
+  }
   /* 동정(흰 깃) · 깃섶 · 고름 */
-  if (!back) {
+  if (side) {
+    R(g, x + 8, by + 9, 3, 1, '#f8f4e8');
+    R(g, x + 10, by + 10, 1, 2, '#f8f4e8');
+    R(g, x + 9, by + 10, 1, 1, accent);
+    R(g, x + 9, by + 12, 2, 1, accent);
+    R(g, x + 8, by + 13, 1, 2, accent);
+  } else if (!back) {
     R(g, x + 5, by + 9, 6, 1, '#f8f4e8');
-    R(g, x + 7, by + 10, 1, 2, accent);
-    R(g, x + 6, by + 10, 1, 1, '#f8f4e8');
-    R(g, x + 10, by + 10, 1, 1, '#f8f4e8');
-    R(g, x + 8, by + 13, 1, 3, accent);
-    R(g, x + 7, by + 15, 3, 1, accent);
+    R(g, x + 6, by + 10, 1, 2, '#f8f4e8');
+    R(g, x + 9, by + 10, 1, 2, '#f8f4e8');
+    R(g, x + 7, by + 10, 2, 1, accent);
+    R(g, x + 7, by + 13, 1, 3, accent);
+    R(g, x + 8, by + 15, 3, 1, accent);
   } else {
     R(g, x + 5, by + 9, 6, 1, clothD);
+    R(g, x + 7, by + 10, 2, 4, clothD);
+    R(g, x + 6, by + 10, 1, 3, shade(cloth, -0.1));
+    R(g, x + 9, by + 10, 1, 3, shade(cloth, -0.1));
   }
   /* 허리띠 */
-  R(g, x + 4, by + 13, 8, 1, shade(accent, -0.1));
-  R(g, x + 7, by + 13, 2, 1, accent);
+  R(g, x + (side ? 5 : 4), by + 13, side ? 6 : 8, 1, shade(accent, -0.1));
+  R(g, x + (side ? 8 : 7), by + 13, 2, 1, accent);
   if (look.apron) {
-    R(g, x + 5, by + 11, 6, 4, '#efe6d0');
-    R(g, x + 5, by + 11, 6, 1, '#f8f2e2');
-    R(g, x + 7, by + 14, 2, 1, '#c9b894');
+    if (side) {
+      R(g, x + 6, by + 11, 5, 4, '#efe6d0');
+      R(g, x + 6, by + 11, 5, 1, '#f8f2e2');
+      R(g, x + 8, by + 14, 2, 1, '#c9b894');
+    } else {
+      R(g, x + 5, by + 11, 6, 4, '#efe6d0');
+      R(g, x + 5, by + 11, 6, 1, '#f8f2e2');
+      R(g, x + 7, by + 14, 2, 1, '#c9b894');
+    }
   }
 
-  /* ---------- 팔 (다리와 반대로 흔든다) ---------- */
+  /* ================= 팔 (다리와 반대로 흔든다) ================= */
   const armY = by + 9;
-  const aL = stepR > 0 ? 1 : 0, aR = stepL > 0 ? 1 : 0;
-  const sleeve = look.sleeve || cloth;
   if (side) {
-    R(g, x + 10, armY + aR, 3, 4, sleeve);
-    R(g, x + 10, armY + 3 + aR, 3, 1, clothD);
-    R(g, x + 9, armY + 4 + aR, 2, 2, skin);
+    /* 뒷팔은 몸 뒤에 1px, 앞팔은 몸 앞에서 앞뒤로 흔든다 */
+    const sF = stepL > 0 ? 1 : stepL < 0 ? -1 : 0;
+    R(g, x + 6, armY + 1, 1, 3, clothD);
+    R(g, x + 8 + sF, armY, 1, 4, clothD);                  /* 팔 뒤쪽 경계 */
+    R(g, x + 9 + sF, armY, 2, 4, sleeve);
+    R(g, x + 9 + sF, armY + 3, 2, 1, clothD);
+    R(g, x + 9 + sF, armY + 4, 2, 2, skin);
+    R(g, x + 10 + sF, armY + 5, 1, 1, skinD);
   } else {
+    const aL = stepR > 0 ? 1 : 0, aR = stepL > 0 ? 1 : 0;
     R(g, x + 2, armY + aL, 2, 4, sleeve);
+    R(g, x + 1, armY + 1 + aL, 1, 3, clothD);
     R(g, x + 2, armY + 3 + aL, 2, 1, clothD);
     R(g, x + 2, armY + 4 + aL, 2, 2, skin);
+    R(g, x + 2, armY + 5 + aL, 1, 1, skinD);
     R(g, x + 12, armY + aR, 2, 4, sleeve);
+    R(g, x + 14, armY + 1 + aR, 1, 3, clothD);
     R(g, x + 12, armY + 3 + aR, 2, 1, clothD);
     R(g, x + 12, armY + 4 + aR, 2, 2, skin);
+    R(g, x + 13, armY + 5 + aR, 1, 1, skinD);
   }
 
-  /* ---------- 머리 (8×8) ---------- */
+  /* ================= 머리 (8×8) ================= */
   const hx = x + 4, hy = by + 1;
   /* 목 */
-  R(g, hx + 3, hy + 7, 2, 2, skinD);
-  /* 얼굴 */
-  R(g, hx, hy + 1, 8, 1, skinL);
-  R(g, hx, hy + 2, 8, 6, skin);
-  R(g, hx + 1, hy + 7, 6, 1, skinD);
-  /* 귀 */
-  if (!back) {
-    if (!side) { R(g, hx - 1, hy + 4, 1, 2, skin); R(g, hx + 8, hy + 4, 1, 2, skin); }
-    else R(g, hx + 7, hy + 4, 1, 2, skin);
-  }
+  R(g, hx + (side ? 5 : 3), hy + 7, 2, 2, skinD);
 
   if (back) {
-    /* 뒷모습 : 머리 전체 */
+    /* 뒷모습 : 머리 전체가 머리카락, 얼굴 없음 */
     R(g, hx, hy, 8, 8, hair);
-    R(g, hx + 1, hy - 1, 6, 1, hairL);
     R(g, hx, hy + 6, 8, 2, hairD);
-    R(g, hx + 2, hy + 2, 1, 5, hairL);
-    R(g, hx + 5, hy + 1, 1, 4, hairL);
+    R(g, hx + 1, hy - 1, 6, 1, hairL);
+    R(g, hx + 2, hy + 1, 1, 5, hairD);
+    R(g, hx + 5, hy + 1, 1, 6, hairL);
+    R(g, hx + 3, hy + 7, 2, 1, skinD);
   } else if (side) {
-    /* 옆모습 : 뒤통수 + 앞머리, 눈 하나 */
-    R(g, hx, hy, 4, 8, hair);
-    R(g, hx, hy, 8, 3, hair);
-    R(g, hx + 5, hy + 3, 3, 2, hair);
-    R(g, hx + 1, hy + 1, 2, 2, hairL);
-    R(g, hx - 1, hy + 2, 2, 4, hairD);
-    /* 눈 · 볼 · 입 */
-    R(g, hx + 5, hy + 5, 1, 2, '#2b211c');
-    R(g, hx + 5, hy + 5, 1, 1, '#f8f4e8');
-    R(g, hx + 7, hy + 6, 1, 1, '#e79a86');
-    R(g, hx + 6, hy + 7, 1, 1, '#b56a5a');
-  } else {
-    /* 정면 : 앞머리 · 눈 · 볼 · 입 */
-    R(g, hx, hy - 1, 8, 3, hair);
+    /* 옆모습 : 뒤통수는 머리카락, 얼굴은 진행 방향(오른쪽) */
+    R(g, hx + 3, hy + 2, 5, 6, skin);        /* 얼굴 x+7..x+11 */
+    R(g, hx + 3, hy + 2, 4, 1, skinL);       /* 이마 */
+    R(g, hx + 4, hy + 7, 3, 1, skinD);       /* 턱 그늘 */
+    R(g, hx + 8, hy + 4, 1, 2, skin);        /* 코 x+12 */
+    R(g, hx + 8, hy + 6, 1, 1, skinD);       /* 코 그늘 */
+    R(g, hx, hy - 1, 8, 3, hair);            /* 윗머리 */
     R(g, hx + 1, hy - 2, 6, 1, hairL);
-    R(g, hx - 1, hy + 1, 2, 5, hair);
+    R(g, hx, hy + 1, 4, 7, hair);            /* 뒤통수 */
+    R(g, hx, hy + 1, 1, 7, hairD);
+    R(g, hx + 1, hy + 2, 1, 5, hairL);
+    R(g, hx + 3, hy + 1, 2, 2, hair);        /* 앞머리 */
+    R(g, hx + 5, hy + 4, 1, 2, '#2b211c');   /* 눈 */
+    R(g, hx + 5, hy + 4, 1, 1, '#f8f4e8');
+    R(g, hx + 4, hy + 6, 1, 1, '#eda08c');   /* 볼 */
+    R(g, hx + 6, hy + 7, 1, 1, '#b56a5a');   /* 입 */
+    R(g, hx + 6, hy + 1, 1, 1, skinL);       /* 이마 한 칸 */
+  } else {
+    /* 정면 : 앞머리 · 두 눈 · 볼 · 입 */
+    R(g, hx, hy + 1, 8, 6, skin);
+    R(g, hx, hy + 1, 8, 1, skinL);
+    R(g, hx + 1, hy + 7, 6, 1, skinD);
+    R(g, hx - 1, hy + 4, 1, 2, skin);        /* 귀 */
+    R(g, hx + 8, hy + 4, 1, 2, skin);
+    R(g, hx, hy - 1, 8, 3, hair);            /* 앞머리 */
+    R(g, hx + 1, hy - 2, 6, 1, hairL);
+    R(g, hx - 1, hy + 1, 2, 5, hair);        /* 옆머리 */
     R(g, hx + 7, hy + 1, 2, 5, hair);
-    R(g, hx + 2, hy + 1, 2, 1, hair);
+    R(g, hx + 2, hy + 1, 2, 1, hair);        /* 가르마 */
     R(g, hx + 5, hy + 1, 2, 1, hair);
-    /* 1px 눈 (아래 1px만 진하게) */
-    R(g, hx + 1, hy + 4, 1, 2, '#2b211c');
+    R(g, hx + 2, hy + 2, 1, 1, hairD);
+    R(g, hx + 5, hy + 2, 1, 1, hairD);
+    R(g, hx + 1, hy + 4, 1, 2, '#2b211c');   /* 눈 */
     R(g, hx + 6, hy + 4, 1, 2, '#2b211c');
     R(g, hx + 1, hy + 4, 1, 1, '#f8f4e8');
     R(g, hx + 6, hy + 4, 1, 1, '#f8f4e8');
-    /* 볼 · 입 */
-    R(g, hx, hy + 6, 1, 1, '#eda08c');
+    R(g, hx, hy + 6, 1, 1, '#eda08c');       /* 볼 */
     R(g, hx + 7, hy + 6, 1, 1, '#eda08c');
-    R(g, hx + 3, hy + 7, 2, 1, '#b56a5a');
+    R(g, hx + 3, hy + 7, 2, 1, '#b56a5a');   /* 입 */
   }
 
-  /* ---------- 모자 · 머리 장식 ---------- */
+  /* ================= 모자 · 머리 장식 ================= */
   drawChibiHat(g, hat, x, by, dir, side, back, hair, hairD, hairL, cloth, clothD, clothL, accent);
 
-  /* ---------- 소품 ---------- */
+  /* ================= 소품 ================= */
   drawFigureProp(g, x, by, look.prop, t, dir);
 }
 
-/* 모자 · 머리 장식 : 4방향 (동양풍) */
+/* 모자 · 머리 장식 : 네 방향 (동양풍) */
 function drawChibiHat(g, hat, x, by, dir, side, back, hair, hairD, hairL, cloth, clothD, clothL, accent) {
   const hx = x + 4, hy = by + 1;
   if (!hat || hat === 'none') {
@@ -3906,68 +3996,95 @@ function drawChibiHat(g, hat, x, by, dir, side, back, hair, hairD, hairL, cloth,
     return;
   }
   if (hat === 'gat') {
-    /* 갓 : 넓은 챙 + 검은 통 */
-    R(g, x + 0, hy, 16, 2, '#23222a');
-    R(g, x + 1, hy - 1, 14, 1, '#35343e');
+    /* 갓 : 넓은 챙 + 검은 통. 옆에서는 챙이 얼굴 쪽으로 나간다 */
+    const bx = side ? x + 2 : x, bw = side ? 14 : 16;
+    R(g, bx, hy, bw, 2, '#23222a');
+    R(g, bx + 1, hy - 1, bw - 2, 1, '#35343e');
+    R(g, bx, hy + 2, bw, 1, '#1a1920');
     R(g, hx + 1, hy - 5, 6, 5, '#2c2b34');
     R(g, hx + 2, hy - 5, 1, 4, '#44434e');
-    R(g, x + 0, hy + 2, 16, 1, '#1a1920');
     return;
   }
   if (hat === 'headband') {
+    /* 머리띠 : 옆 · 뒤에서는 매듭이 뒤통수에 */
     R(g, hx - 1, hy + 1, 10, 2, accent);
     R(g, hx - 1, hy + 1, 10, 1, shade(accent, 0.2));
-    if (back) R(g, hx + 1, hy + 3, 2, 4, accent);
+    if (back) { R(g, hx + 2, hy + 3, 2, 4, accent); R(g, hx + 4, hy + 3, 1, 3, shade(accent, -0.12)); }
+    else if (side) R(g, hx + 1, hy + 3, 2, 3, accent);
     else R(g, hx - 2, hy + 2, 2, 3, accent);
     return;
   }
   if (hat === 'bun') {
-    R(g, back ? hx + 2 : hx, hy - 3, 4, 3, hair);
-    R(g, hx + 3, hy - 3, 2, 1, hairL);
+    /* 쪽머리 : 뒤통수에 동그란 상투 */
+    if (side) {
+      R(g, hx - 1, hy + 1, 3, 4, hairD);
+      R(g, hx - 1, hy + 1, 2, 1, hair);
+    } else {
+      const bx = back ? hx + 2 : hx;
+      R(g, bx, hy - 3, 4, 3, hair);
+      R(g, bx + 1, hy - 3, 2, 1, hairL);
+    }
     R(g, hx - 1, hy + 2, 1, 3, hairD);
     R(g, hx + 8, hy + 2, 1, 3, hairD);
     return;
   }
   if (hat === 'long') {
-    /* 긴 머리 : 어깨까지 흘러내린 두 갈래 */
-    R(g, hx - 1, hy + 2, 2, 7, hair);
-    R(g, hx + 7, hy + 2, 2, 7, hair);
-    R(g, hx - 1, hy + 2, 2, 1, hairL);
-    R(g, hx + 7, hy + 3, 2, 1, hairL);
-    R(g, hx - 1, hy + 8, 2, 1, hairD);
-    R(g, hx + 7, hy + 8, 2, 1, hairD);
-    if (back) R(g, hx + 2, hy + 1, 4, 8, hair);
+    /* 긴 머리 : 어깨까지 흘러내린 갈래 (뒤에서는 등 전체로) */
+    if (side) {
+      R(g, hx - 1, hy + 2, 3, 7, hair);
+      R(g, hx - 1, hy + 2, 1, 4, hairL);
+      R(g, hx - 1, hy + 8, 3, 1, hairD);
+      R(g, hx + 2, hy + 3, 1, 5, hairD);
+    } else {
+      R(g, hx - 1, hy + 2, 2, 7, hair);
+      R(g, hx + 7, hy + 2, 2, 7, hair);
+      R(g, hx - 1, hy + 2, 2, 1, hairL);
+      R(g, hx + 7, hy + 3, 2, 1, hairL);
+      R(g, hx - 1, hy + 8, 2, 1, hairD);
+      R(g, hx + 7, hy + 8, 2, 1, hairD);
+      if (back) { R(g, hx + 1, hy + 1, 6, 8, hair); R(g, hx + 2, hy + 2, 1, 6, hairL); R(g, hx + 1, hy + 7, 6, 2, hairD); }
+    }
     return;
   }
   if (hat === 'straw' || hat === 'sakkat') {
     /* 삿갓 : 넓은 짚 챙 */
-    R(g, x - 1, hy, 18, 2, '#d8b46a');
-    R(g, x - 1, hy, 18, 1, '#efd48f');
+    const bx = side ? x + 1 : x - 1, bw = side ? 16 : 18;
+    R(g, bx, hy, bw, 2, '#d8b46a');
+    R(g, bx + 1, hy, bw - 2, 1, '#efd48f');
+    R(g, bx, hy + 2, bw, 1, '#b8934f');
     R(g, hx + 1, hy - 4, 6, 4, '#e0c078');
     R(g, hx + 1, hy - 4, 6, 1, '#f2dda0');
     R(g, hx + 1, hy - 1, 6, 1, accent);
     return;
   }
   if (hat === 'hood') {
+    /* 두건 : 얼굴을 감싸고 뒤로 늘어짐 */
     R(g, hx - 1, hy - 2, 10, 4, cloth);
     R(g, hx - 1, hy - 2, 10, 1, clothL);
     R(g, hx - 2, hy + 1, 2, 5, clothD);
     R(g, hx + 8, hy + 1, 2, 5, clothD);
-    if (!back && !side) {
-      R(g, hx + 1, hy + 1, 6, 1, hair);
-    } else {
-      R(g, hx, hy + 1, 8, 5, clothD);
+    if (side) {
+      R(g, hx - 1, hy + 1, 4, 5, cloth);
+      R(g, hx - 1, hy + 1, 1, 5, clothL);
+      R(g, hx - 2, hy + 5, 4, 2, clothD);
+    } else if (back) {
+      R(g, hx, hy + 1, 8, 6, clothD);
       R(g, hx + 2, hy + 2, 4, 1, cloth);
+      R(g, hx - 2, hy + 6, 12, 2, clothD);
+    } else {
+      R(g, hx + 1, hy + 1, 6, 1, hair);
     }
     return;
   }
   if (hat === 'wizard') {
+    /* 마법사 모자 : 옆에서는 끝이 앞으로 기운다 */
     R(g, hx - 2, hy, 12, 2, clothD);
     R(g, hx - 1, hy - 1, 10, 1, clothL);
     R(g, hx + 2, hy - 9, 4, 9, cloth);
     R(g, hx + 3, hy - 11, 2, 2, clothL);
-    R(g, hx + 4, hy - 6, 1, 3, accent);
+    R(g, hx + 4, hy - 7, 1, 3, accent);
     R(g, hx + 1, hy + 1, 6, 1, accent);
+    if (side) { R(g, hx + 5, hy - 6, 2, 5, cloth); R(g, hx + 6, hy - 4, 1, 2, accent); }
     return;
   }
   if (hat === 'chef') {
@@ -3975,6 +4092,7 @@ function drawChibiHat(g, hat, x, by, dir, side, back, hair, hairD, hairL, cloth,
     R(g, hx, hy - 2, 8, 2, '#fbfaf4');
     R(g, hx + 1, hy - 5, 6, 1, '#ffffff');
     R(g, hx, hy - 1, 8, 1, '#e8e2d2');
+    if (side) R(g, hx + 7, hy - 4, 1, 3, '#f2efe6');
     return;
   }
   if (hat === 'helmet') {
@@ -3982,26 +4100,36 @@ function drawChibiHat(g, hat, x, by, dir, side, back, hair, hairD, hairL, cloth,
     R(g, hx - 2, hy + 1, 12, 2, '#b8bec6');
     R(g, hx - 1, hy - 2, 10, 1, '#eef2f6');
     R(g, hx + 3, hy + 1, 2, 2, '#9aa1a9');
+    if (side) { R(g, hx + 8, hy - 1, 1, 3, '#eef2f6'); R(g, hx - 1, hy + 2, 2, 1, '#9aa1a9'); }
     return;
   }
   if (hat === 'cap') {
+    /* 챙모자 : 챙은 진행 방향으로 */
     R(g, hx - 1, hy - 2, 10, 3, accent);
-    R(g, hx - 2, hy + 1, 12, 1, shade(accent, -0.2));
-    R(g, hx, hy + 2, 7, 1, shade(accent, -0.3));
     R(g, hx, hy - 2, 8, 1, shade(accent, 0.16));
+    if (side) {
+      R(g, hx + 8, hy + 1, 3, 1, shade(accent, -0.2));
+      R(g, hx - 1, hy + 1, 2, 1, shade(accent, -0.3));
+    } else {
+      R(g, hx - 2, hy + 1, 12, 1, shade(accent, -0.2));
+      R(g, hx, hy + 2, 7, 1, shade(accent, -0.3));
+    }
     return;
   }
   if (hat === 'bandana') {
+    /* 반다나 : 뒤에서 묶은 자락 */
     R(g, hx - 1, hy, 10, 2, accent);
     R(g, hx - 1, hy, 10, 1, shade(accent, 0.16));
     R(g, hx - 1, hy + 2, 10, 1, shade(accent, -0.18));
     if (back) R(g, hx + 2, hy + 3, 2, 3, accent);
+    else if (side) R(g, hx + 1, hy + 2, 2, 3, shade(accent, -0.1));
     else R(g, hx + 8, hy + 2, 2, 3, accent);
     return;
   }
   if (hat === 'band') {
     R(g, hx - 1, hy + 1, 10, 1, accent);
-    R(g, hx + 8, hy + 2, 2, 2, accent);
+    if (side) R(g, hx + 1, hy + 2, 2, 2, accent);
+    else R(g, hx + 8, hy + 2, 2, 2, accent);
     return;
   }
   if (hat === 'captain') {
@@ -4009,6 +4137,7 @@ function drawChibiHat(g, hat, x, by, dir, side, back, hair, hairD, hairL, cloth,
     R(g, hx + 1, hy - 4, 6, 2, '#2f3a52');
     R(g, hx - 2, hy, 12, 1, '#20283a');
     R(g, hx + 2, hy - 1, 2, 1, accent);
+    if (side) { R(g, hx + 8, hy + 1, 2, 1, '#20283a'); R(g, hx - 2, hy + 1, 2, 1, '#20283a'); }
     return;
   }
 }
@@ -4016,11 +4145,24 @@ function drawChibiHat(g, hat, x, by, dir, side, back, hair, hairD, hairL, cloth,
 function drawFigureProp(g, x, y, prop, t, dir) {
   if (!prop || prop === 'none') return;
   const b = Math.round(Math.sin((t || 0) * 2 + x * 0.1) * 1);
+  const side = dir === 'right';
   const behind = dir === 'up';
+  /* 뒤모습은 왼손, 그 밖에는 오른손(옆모습은 진행 방향 앞손) */
   const px = behind ? x + 1 : x + 13;
+  if (prop === 'apron') {
+    if (side) {
+      R(g, x + 6, y + 11, 5, 5, '#f4efe2');
+      R(g, x + 7, y + 10, 3, 1, '#e8e2d0');
+    } else {
+      R(g, x + 5, y + 11, 6, 5, '#f4efe2');
+      R(g, x + 6, y + 10, 4, 1, '#e8e2d0');
+    }
+    return;
+  }
   switch (prop) {
     case 'staff':
       R(g, px, y + 2 + b, 1, 17, '#8a6a45');
+      R(g, px, y + 2 + b, 1, 5, '#a5834f');
       R(g, px - 1, y - 1 + b, 3, 3, '#9be3ff');
       R(g, px, y + b, 1, 1, '#f0fdff');
       break;
@@ -4044,6 +4186,7 @@ function drawFigureProp(g, x, y, prop, t, dir) {
       R(g, px, y + 9 + b, 3, 5, '#ffd88a');
       R(g, px, y + 9 + b, 3, 1, '#8a6a45');
       R(g, px + 1, y + 7 + b, 1, 2, '#8a6a45');
+      R(g, px + 1, y + 14 + b, 1, 1, '#c9a05a');
       break;
     case 'book':
       R(g, px - 1, y + 9, 5, 5, '#5a4a8a');
@@ -4062,10 +4205,6 @@ function drawFigureProp(g, x, y, prop, t, dir) {
     case 'pick':
       R(g, px, y + 6, 1, 12, '#7a5230');
       R(g, px - 3, y + 4, 7, 2, '#9aa3a8');
-      break;
-    case 'apron':
-      R(g, x + 5, y + 11, 6, 5, '#f4efe2');
-      R(g, x + 6, y + 10, 4, 1, '#e8e2d0');
       break;
   }
 }
