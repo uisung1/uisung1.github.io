@@ -400,7 +400,7 @@
 
   .bpanel {
     position: absolute; left: 0; right: 0; bottom: 0;
-    max-height: 80%;            /* v1.7 : 작은 화면에서도 6버튼 커맨드가 잘리지 않게 */
+    max-height: 76%;            /* v1.7 : 작은 화면에서도 6버튼 커맨드가 잘리지 않게 */
     display: flex; flex-direction: column;
     padding: 4px 6px 6px;
     background: linear-gradient(#ecd7c2, #e4ddce);
@@ -432,11 +432,12 @@
     color: #322512;
     font-weight: 600;
   }
-  .broot { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  /* v1.7 : 3열×2줄 — 작은 화면에서도 6버튼이 모두 보이면서 적 그림을 가리지 않게 */
+  .broot { flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .broot button {
-    display: flex; align-items: center; justify-content: center; gap: 4px;
-    min-height: 32px;
-    padding: 2px 4px;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    min-height: 30px;
+    padding: 2px 3px;
     border-radius: 8px;
     border: 2px solid #7a735d;
     background: #cbc9c1;
