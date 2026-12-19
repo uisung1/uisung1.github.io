@@ -5427,7 +5427,7 @@ function battleFoeCenter() {
   }
   return [VIEW_W / 2 + 16, Math.max(34, 84 - h * 0.38)];
 }
-const DRAGON_SCALE = 1.06;
+const DRAGON_SCALE = 0.62;   /* v1.7 : 작은 화면에서도 머리부터 꼬리까지 패널에 가리지 않게 */
 
 /* 보스 큰 기술 : 입에서 뿜어내는 불길이 아군 쪽으로 휩쓴다 */
 function drawBreathFx(f, cx, cy) {
