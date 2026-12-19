@@ -1763,21 +1763,21 @@ const VILLAGERS = [
    촌장 노을은 당산나무 앞 plaza(80,78), 마을 사람 8명은 각자 골목에 서서 동료로 모집할 수 있다. */
 const NPCS = [
   { id: 'chief', map: 'town', name: '마을지기 노을', look: LOOK.chief, role: 'chief', tx: 80, ty: 78 },
-  { id: 'merchant', map: 'town', name: '만물상 상인 보리', look: LOOK.merchant, role: 'merchant', tx: 87, ty: 73 },
+  { id: 'merchant', map: 'town', name: '만물상 상인 보리', look: LOOK.merchant, role: 'merchant', tx: 85, ty: 73 },
   { id: 'kid', map: 'town', name: '안내인 콩', look: LOOK.kid, role: 'kid', tx: 78, ty: 77 },
-  { id: 'smith', map: 'town', name: '대장간 소년 돌돌', look: LOOK.dol, role: 'smith', tx: 70, ty: 81 },
-  { id: 'miller', map: 'town', name: '방아꾼 메밀', look: LOOK.miller, role: 'miller', tx: 90, ty: 76 },
-  { id: 'herbalist', map: 'town', name: '약방 소녀 이슬', look: LOOK.iseul, role: 'herbalist', tx: 71, ty: 90 },
-  { id: 'tavernkeeper', map: 'town', name: '주막지기 누룩', look: LOOK.tavernkeeper, role: 'tavern', tx: 84, ty: 91 },
-  { id: 'weaver', map: 'town', name: '옷방 여인 실비', look: LOOK.silbi, role: 'weaver', tx: 91, ty: 87 },
-  { id: 'mage', map: 'town', name: '수련장 도사 별하', look: LOOK.mage, role: 'mage', tx: 89, ty: 82 },
+  { id: 'smith', map: 'town', name: '대장간 소년 돌돌', look: LOOK.dol, role: 'smith', tx: 70, ty: 83 },
+  { id: 'miller', map: 'town', name: '방아꾼 메밀', look: LOOK.miller, role: 'miller', tx: 91, ty: 73 },
+  { id: 'herbalist', map: 'town', name: '약방 소녀 이슬', look: LOOK.iseul, role: 'herbalist', tx: 70, ty: 90 },
+  { id: 'tavernkeeper', map: 'town', name: '주막지기 누룩', look: LOOK.tavernkeeper, role: 'tavern', tx: 84, ty: 90 },
+  { id: 'weaver', map: 'town', name: '옷방 여인 실비', look: LOOK.silbi, role: 'weaver', tx: 91, ty: 90 },
+  { id: 'mage', map: 'town', name: '수련장 도사 별하', look: LOOK.mage, role: 'mage', tx: 91, ty: 79 },
   { id: 'crier', map: 'town', name: '게이트지기 파수', look: LOOK.guard, role: 'crier', tx: 79, ty: 69 },
-  { id: 'v1', map: 'town', name: '나무꾼 팽이', look: VILLAGERS[0].look, role: 'villager', vid: 'v1', tx: 72, ty: 81 },
-  { id: 'v2', map: 'town', name: '물길잡이 여울', look: VILLAGERS[1].look, role: 'villager', vid: 'v2', tx: 82, ty: 84 },
-  { id: 'v3', map: 'town', name: '약초 할멈 솔', look: VILLAGERS[2].look, role: 'villager', vid: 'v3', tx: 73, ty: 90 },
-  { id: 'v4', map: 'town', name: '아이 땅콩', look: VILLAGERS[3].look, role: 'villager', vid: 'v4', tx: 81, ty: 75 },
-  { id: 'v5', map: 'town', name: '광부 두더', look: VILLAGERS[4].look, role: 'villager', vid: 'v5', tx: 74, ty: 82 },
-  { id: 'v6', map: 'town', name: '양치기 풀잎', look: VILLAGERS[5].look, role: 'villager', vid: 'v6', tx: 87, ty: 84 },
+  { id: 'v1', map: 'town', name: '나무꾼 팽이', look: VILLAGERS[0].look, role: 'villager', vid: 'v1', tx: 72, ty: 76 },
+  { id: 'v2', map: 'town', name: '물길잡이 여울', look: VILLAGERS[1].look, role: 'villager', vid: 'v2', tx: 83, ty: 84 },
+  { id: 'v3', map: 'town', name: '약초 할멈 솔', look: VILLAGERS[2].look, role: 'villager', vid: 'v3', tx: 75, ty: 89 },
+  { id: 'v4', map: 'town', name: '아이 땅콩', look: VILLAGERS[3].look, role: 'villager', vid: 'v4', tx: 82, ty: 75 },
+  { id: 'v5', map: 'town', name: '광부 두더', look: VILLAGERS[4].look, role: 'villager', vid: 'v5', tx: 75, ty: 82 },
+  { id: 'v6', map: 'town', name: '양치기 풀잎', look: VILLAGERS[5].look, role: 'villager', vid: 'v6', tx: 86, ty: 83 },
   { id: 'v7', map: 'town', name: '빵 굽는 효모', look: VILLAGERS[6].look, role: 'villager', vid: 'v7', tx: 79, ty: 89 },
   { id: 'v8', map: 'town', name: '어부 갈매기', look: VILLAGERS[7].look, role: 'villager', vid: 'v8', tx: 77, ty: 84 }
 ];
@@ -2002,7 +2002,7 @@ function auditTownAccess() {
     reachable: adjReach(n.tx, n.ty, 1, 1),
     onWalkable: !SOLID.includes(m.g[n.ty][n.tx])
   }));
-  const facilityTypes = ['cabin', 'market', 'forge', 'herbhut', 'weaver', 'chiefhouse', 'jar', 'hall', 'gatearch', 'dungeonmouth', 'starterchest', 'treeoflife', 'well'];
+  const facilityTypes = ['cabin', 'market', 'forge', 'herbhut', 'weaver', 'chiefhouse', 'jar', 'hall', 'gatearch', 'dungeonmouth', 'treeoflife'];
   const facilities = (m.objects || []).filter(o => facilityTypes.includes(o.t)).map(o => ({
     type: o.t, x: o.x, y: o.y, w: o.w || 1, h: o.h || 1,
     reachable: adjReach(o.x, o.y, o.w || 1, o.h || 1)
@@ -2802,13 +2802,12 @@ function buildWorld() {
     }
   }
 
-  /* ===== 새벽골 : 정중앙 30×26 ===== */
+  /* ===== 새벽골 : 정중앙 30×26 (전체 황토 마당) ===== */
   const T0 = TOWN_AREA;
-  for (let y = T0.y0; y <= T0.y1; y++) for (let x = T0.x0; x <= T0.x1; x++) g[y][x] = '.';
+  for (let y = T0.y0; y <= T0.y1; y++) for (let x = T0.x0; x <= T0.x1; x++) g[y][x] = ',';
 
-  /* 길 : 광장을 두르는 고리 길 + 꺾이고 굽은 골목길 (십자 길이 아니다) */
+  /* 길 : 광장을 두르는 고리 길 + 꺾이고 굽은 골목길 */
   const pathCell = (x, y) => { if (g[y] && g[y][x] !== undefined) g[y][x] = ','; };
-  rectSet(g, 76, 77, 10, 9, 'S');                 /* 중앙 돌광장 (당산나무 자리) */
   for (let x = 75; x <= 86; x++) { pathCell(x, 76); pathCell(x, 86); }     /* 고리 길 위·아래 */
   for (let y = 76; y <= 86; y++) { pathCell(75, y); pathCell(86, y); }     /* 고리 길 왼·오른 */
   /* 북문 → 고리 길 (꺾이며 내려온다) */
@@ -2836,28 +2835,26 @@ function buildWorld() {
   /* 옷방 길 */
   [[90,86],[90,87],[89,87],[88,87],[87,87],[86,87]].forEach(([x,y]) => pathCell(x,y));
 
-  /* 건물들 : 오두막 · 촌장 집 · 만물상 · 방앗간 · 대장간 · 수련장 · 약방 · 주막 · 옷방 */
+  /* 건물들 : 3단 기준선(y=70, y=78, y=87)으로 단정하게 정렬 */
   const bld = (o) => { addObj(objects, g, o, 'H'); if (o.door) put(g, o.door.x, o.door.y, ','); return o; };
   bld({ t: 'cabin', x: 68, y: 70, w: 4, h: 3, door: { x: 70, y: 72 } });
-  bld({ t: 'chiefhouse', x: 73, y: 69, w: 3, h: 3, door: { x: 74, y: 71 } });
-  bld({ t: 'market', x: 84, y: 70, w: 5, h: 3, door: { x: 86, y: 72 } });
-  bld({ t: 'mill', x: 89, y: 72, w: 4, h: 3, door: { x: 91, y: 74 } });
-  bld({ t: 'forge', x: 67, y: 77, w: 5, h: 3, door: { x: 69, y: 79 } });
-  bld({ t: 'hall', x: 88, y: 78, w: 4, h: 3, door: { x: 90, y: 80 } });
-  bld({ t: 'herbhut', x: 68, y: 86, w: 5, h: 3, door: { x: 70, y: 88 } });
-  bld({ t: 'tavern', x: 81, y: 88, w: 5, h: 3, door: { x: 83, y: 90 } });
-  bld({ t: 'weaver', x: 88, y: 84, w: 4, h: 3, door: { x: 90, y: 86 } });
+  bld({ t: 'chiefhouse', x: 73, y: 70, w: 3, h: 3, door: { x: 74, y: 72 } });
+  bld({ t: 'market', x: 84, y: 70, w: 4, h: 3, door: { x: 86, y: 72 } });
+  bld({ t: 'mill', x: 90, y: 70, w: 4, h: 3, door: { x: 92, y: 72 } });
+  bld({ t: 'forge', x: 68, y: 80, w: 5, h: 3, door: { x: 70, y: 82 } });
+  bld({ t: 'hall', x: 89, y: 76, w: 4, h: 3, door: { x: 91, y: 78 } });
+  bld({ t: 'herbhut', x: 69, y: 87, w: 4, h: 3, door: { x: 71, y: 89 } });
+  bld({ t: 'tavern', x: 83, y: 87, w: 4, h: 3, door: { x: 85, y: 89 } });
+  bld({ t: 'weaver', x: 89, y: 87, w: 4, h: 3, door: { x: 91, y: 89 } });
 
-  /* 마을 돌담 (네 문은 비워 둔다) */
+  /* 마을 돌담 (남북 문만 열고 좌우 벽은 막음) */
   const wall = (x, y, ww, hh) => addObj(objects, g, { t: 'stonewall', x, y, w: ww, h: hh }, 'b');
   wall(66, 68, 14, 1); wall(82, 68, 14, 1);        /* 북쪽 담 (문 80·81) */
   wall(66, 93, 14, 1); wall(82, 93, 14, 1);        /* 남쪽 담 */
-  wall(66, 69, 1, 11); wall(66, 82, 1, 11);        /* 서쪽 담 (문 80·81) */
-  wall(95, 69, 1, 11); wall(95, 82, 1, 11);        /* 동쪽 담 */
+  wall(66, 69, 1, 24);                             /* 서쪽 담 (전체 막음) */
+  wall(95, 69, 1, 24);                             /* 동쪽 담 (전체 막음) */
   objects.push({ t: 'villagate', x: 79, y: 68, w: 4, h: 1, dir: 'h' });
   objects.push({ t: 'villagate', x: 79, y: 93, w: 4, h: 1, dir: 'h' });
-  objects.push({ t: 'villagate', x: 66, y: 79, w: 1, h: 4, dir: 'v' });
-  objects.push({ t: 'villagate', x: 95, y: 79, w: 1, h: 4, dir: 'v' });
 
   /* ===== 당산나무 (정령 나무) 와 광장 ===== */
   const spiritObj = addObj(objects, g, { t: 'treeoflife', x: 79, y: 79, w: 3, h: 3 }, 'Q');
@@ -2865,19 +2862,10 @@ function buildWorld() {
   [[78, 82], [82, 82], [80, 83]].forEach(([fx, fy]) => {
     objects.push({ t: 'spiritfruit', x: fx, y: fy, gone: true, day: 0 });
   });
-  addObj(objects, g, { t: 'jar', x: 84, y: 84, w: 1, h: 1 }, 'b');
-  addObj(objects, g, { t: 'starterchest', x: 79, y: 75, w: 1, h: 1 }, 'b');
-  addObj(objects, g, { t: 'well', x: 83, y: 75, w: 1, h: 1 }, 'b');
+  addObj(objects, g, { t: 'jar', x: 81, y: 83, w: 1, h: 1 }, 'b');
 
-  /* 안내 표지판 : 어디로 가면 어느 가게 · 게이트인지 한눈에 */
+  /* 마을 안 표지판 · 우물 · 시작 상자 제거 (기본 물품은 촌장 노을이 지급) */
   const signs = [
-    [78, 69, '북문 ↑ 새벽 게이트'],
-    [78, 92, '남문 ↓ 잿빛 돌산 · 불의 땅'],
-    [68, 82, '← 대장간 · 서쪽 새벽숲'],
-    [93, 82, '은빛 강 → · 물의 정령'],
-    [72, 73, '오두막 ↖ 안에 목공대(가구 제작)'],
-    [75, 75, '만물상 ↑ · 방앗간 ↗ · 수련장 →'],
-    [73, 87, '약방 ↙ · 주막 ↓ · 옷방 ↘'],
     [82, 66, '새벽 게이트 ↑ (북문 밖 사당)'],
     [57, 79, '서쪽 새벽숲 · 숲의 정령'],
     [97, 78, '동쪽 은빛 물가 · 물의 정령'],
@@ -2885,26 +2873,41 @@ function buildWorld() {
     [85, 58, '북쪽 서리바람 설원 · 바람과 서리']
   ];
   signs.forEach(([sx, sy, label]) => {
-    if (g[sy] && g[sy][sx] === '.' && !objects.some(o => o.x === sx && o.y === sy)) addObj(objects, g, { t: 'sign', x: sx, y: sy, w: 1, h: 1, label }, 'b');
+    if (g[sy] && (g[sy][sx] === '.' || g[sy][sx] === ',') && !objects.some(o => o.x === sx && o.y === sy)) addObj(objects, g, { t: 'sign', x: sx, y: sy, w: 1, h: 1, label }, 'b');
   });
 
-  /* 청사초롱 · 돌탑 · 평상 · 꽃밭 · 소품 */
-  [[74, 76], [87, 76], [74, 85], [87, 86], [82, 73], [79, 74], [79, 90], [79, 88], [88, 82], [94, 79], [72, 79], [67, 82], [78, 67], [83, 67], [75, 90], [89, 79]].forEach(([lx, ly], i) => {
-    if (g[ly] && g[ly][lx] === '.' && !objects.some(o => o.x === lx && o.y === ly)) addObj(objects, g, { t: 'lamp', x: lx, y: ly, v: i % 2 }, 'b');
-  });
-  [[77, 83], [83, 83]].forEach(([bx, by]) => { if (g[by][bx] === 'S') addObj(objects, g, { t: 'bench', x: bx, y: by }, 'b'); });
-  [[77, 78], [83, 78], [78, 85], [82, 85]].forEach(([fx, fy]) => { if (g[fy][fx] === 'S') objects.push({ t: 'flowerbed', x: fx, y: fy, w: 1, h: 1 }); });
-  [[73, 71], [76, 72], [94, 76], [66, 86], [86, 92]].forEach(([cx, cy]) => {
-    if (g[cy] && g[cy][cx] === '.' && !objects.some(o => o.x === cx && o.y === cy)) addObj(objects, g, { t: 'cairn', x: cx, y: cy, v: cx % 2 }, 'b');
-  });
-  [[72, 71], [83, 71], [93, 73], [73, 79], [66, 83], [86, 91]].forEach(([px, py], i) => {
-    if (g[py] && g[py][px] === '.' && !objects.some(o => o.x === px && o.y === py)) addObj(objects, g, { t: i % 2 ? 'crate' : 'barrel', x: px, y: py }, 'b');
-  });
-  [[71, 70], [87, 71], [70, 85]].forEach(([bx, by]) => {
-    if (g[by] && g[by][bx] === '.' && !objects.some(o => o.x === bx && o.y === by)) addObj(objects, g, { t: 'banner', x: bx, y: by }, 'b');
-  });
-  objects.push({ t: 'garden', x: 73, y: 83, w: 2, h: 1 });
-  objects.push({ t: 'garden', x: 84, y: 75, w: 2, h: 1 });
+  /* 호롱불·돌탑·상자·깃발 제거 (깔끔한 황토 마당 유지) */
+  /* 왼쪽 위 두 집(서당·촌장집) 돌담 (서당 왼쪽 겹친 담 제거, 문 앞 70·74 비움) */
+  wall(67, 73, 3, 1); wall(71, 73, 3, 1); wall(75, 73, 2, 1); wall(76, 69, 1, 4);
+  /* 가운데 두 기와집(대장간·훈련장)을 두르는 테두리 돌담 (문 앞만 비움) */
+  wall(67, 79, 8, 1); wall(74, 80, 1, 5); wall(67, 84, 3, 1); wall(72, 84, 2, 1);
+  wall(87, 75, 8, 1); wall(87, 76, 1, 7); wall(88, 82, 2, 1); wall(92, 82, 3, 1);
+
+  /* 주막 앞 평상 4개 (문 좌우 2줄 대칭) + 각 집별 용도 소품 */
+  addObj(objects, g, { t: 'pyeongsang', x: 82, y: 90, w: 2, h: 1 }, 'b');
+  addObj(objects, g, { t: 'pyeongsang', x: 86, y: 90, w: 2, h: 1 }, 'b');
+  addObj(objects, g, { t: 'pyeongsang', x: 82, y: 91, w: 2, h: 1 }, 'b');
+  addObj(objects, g, { t: 'pyeongsang', x: 86, y: 91, w: 2, h: 1 }, 'b');
+  [
+    [72, 72, 'bookdesk', 1, 1],     /* 서당(오두막) */
+    [75, 74, 'noticeboard', 2, 1],  /* 촌장집 앞 마을 안내 게시판 */
+    [82, 73, 'stall_pot', 1, 1],    /* 만물상 도자기 진열대 (북문 길 옆) */
+    [83, 73, 'stall_cloth', 1, 1],  /* 만물상 비단 진열대 */
+    [84, 73, 'stall', 1, 1],        /* 만물상 잡화 진열대 (좌) */
+    [87, 73, 'stall_basket', 1, 1], /* 만물상 바구니 진열대 (우) */
+    [89, 73, 'strawbundle', 1, 1],  /* 방앗간 짚 꾸러미 (좌) */
+    [93, 73, 'strawbundle', 1, 1],  /* 방앗간 짚 꾸러미 (우) */
+    [67, 83, 'brazier', 2, 1],    /* 대장간 커다란 화로 */
+    [72, 83, 'workshop', 2, 1],   /* 대장간 공방 작업대 */
+    [88, 79, 'dummy', 1, 1],      /* 수련장 허수아비 1 (세로 위) */
+    [88, 81, 'dummy', 1, 1],      /* 수련장 허수아비 2 (세로 아래) */
+    [92, 80, 'swordrack', 2, 1],  /* 수련장 반대편 목검 거치대 + 목검 */
+    [67, 90, 'herbrack', 2, 2],   /* 약방 넓게 펼친 약초 건조 발(좌 2×2) */
+    [73, 90, 'herbrack', 2, 2],   /* 약방 넓게 펼친 약초 건조 발(우 2×2, 문 앞 비움) */
+    [82, 89, 'winejar', 1, 1],    /* 주막 술독 */
+    [89, 90, 'dyevat', 2, 1],     /* 옷방 염색통 대야(좌 2×1) */
+    [92, 90, 'fabricrack', 2, 1], /* 옷방 비단 걸이(우 2×1) */
+  ].forEach(([px, py, kind, ww, hh]) => addObj(objects, g, { t: 'shopprop', x: px, y: py, w: ww || 1, h: hh || 1, kind }, 'b'));
 
   /* ===== 새벽 게이트 : 북쪽 사당 ===== */
   for (let y = 45; y <= 61; y++) for (let x = 75; x <= 86; x++) if (g[y][x] !== '~' && g[y][x] !== 'w') g[y][x] = (wildZoneAt(x, y) === 'frost' ? 'i' : '.');
@@ -6192,42 +6195,39 @@ function drawGiwaRoof(g, x, y, w, rh, tone, dancheong) {
   }
 }
 
-/* ---------- 초가지붕 (v1.6) : 둥근 꼭대기 · 새끼줄 용마루 · 물결치는 짚단 처마 ---------- */
+/* ---------- 남부식 초가지붕 (낙안읍성 스타일) : 둥글게 굽은 이엉 곡선 · 유지기 용마루 · 낮은 처마 ---------- */
 function drawThatchRoof(g, x, y, w, rh) {
-  const dark = '#cb9634', mid = '#edc14e', light = '#f5df8c', pale = '#faf2d2', edge = '#936824';
-  /* 지붕 몸 : 위가 둥글고 아래로 넓게 퍼지는 사다리꼴 */
-  for (let i = 0; i < rh; i++) {
-    const t = i / Math.max(1, rh - 1);
-    const grow = Math.round(2 + t * 7);
-    const yy = y + i;
-    R(g, x - grow, yy, w + grow * 2, 1, mid);
+  const dark = '#936824', mid = '#d6b892', warm = '#edc14e', light = '#f5df8c', pale = '#faf2d2', edge = '#855d39';
+  /* 둥글고 부드러운 남부식 이엉 지붕 (가운데가 봉긋하고 양끝이 둥글게 내려앉는 실루엣) */
+  for (let i = 0; i < rh + 2; i++) {
+    const t = i / Math.max(1, rh + 1);
+    const dome = Math.sin(t * Math.PI * 0.52);
+    const grow = Math.round(dome * 8 - (1 - t) * 4);
+    const yy = y + i - 2;
+    R(g, x - grow, yy, w + grow * 2, 1, t < 0.35 ? light : t < 0.72 ? warm : mid);
   }
-  /* 윗면 볕 · 아래 그늘 */
+  /* 윗면 햇살 · 아래 처마 그늘 */
+  R(g, x + 6, y, w - 12, 2, pale);
   R(g, x + 4, y + 2, w - 8, 2, light);
-  R(g, x + 8, y + 1, w - 16, 1, pale);
-  R(g, x - 7, y + rh - 3, w + 14, 1, dark);
-  /* 짚 결 : 비스듬히 흘러내리는 가는 줄기 (밝은 결 · 어두운 결 교차) */
-  for (let gx = x - 8; gx < x + w + 8; gx += 3) {
+  R(g, x - 6, y + rh - 3, w + 12, 2, dark);
+  /* 짚 이엉 결 : 부채꼴로 흘러내리는 볏짚 줄기 */
+  for (let gx = x - 6; gx < x + w + 6; gx += 3) {
     const ofs = ((gx * 5) % 3) + 2;
-    R(g, gx, y + ofs, 1, rh - ofs - 1, (((gx / 3) | 0) % 2) ? 'rgba(120,86,30,0.30)' : 'rgba(255,236,170,0.30)');
+    R(g, gx, y + ofs, 1, rh - ofs - 1, (((gx / 3) | 0) % 2) ? 'rgba(133,93,57,0.28)' : 'rgba(250,242,210,0.32)');
   }
-  /* 용마루 : 새끼줄을 감은 두툼한 꼭대기 */
-  R(g, x + 2, y - 5, w - 4, 4, edge);
-  R(g, x + 3, y - 6, w - 6, 2, light);
-  for (let gx = x + 4; gx < x + w - 3; gx += 5) {
-    R(g, gx, y - 5, 1, 4, mid);
-    R(g, gx + 1, y - 4, 1, 2, edge);
+  /* 용마루 · 유지기 (남부식 초가 특징: 굵게 덮은 용구새와 양쪽 상투 매듭) */
+  R(g, x + 5, y - 5, w - 10, 4, edge);
+  R(g, x + 6, y - 6, w - 12, 2, light);
+  for (let gx = x + 7; gx < x + w - 7; gx += 4) {
+    R(g, gx, y - 5, 1, 4, warm);
   }
-  /* 처마 : 짚단 끝이 물결치듯 + 그늘 */
-  R(g, x - 9, y + rh - 2, w + 18, 2, dark);
-  for (let gx = x - 9; gx < x + w + 9; gx += 2) {
-    R(g, gx, y + rh, 2, 1 + (((gx % 4) + 4) % 4 === 0 ? 1 : 0), mid);
-    if (((gx % 6) + 6) % 6 === 0) R(g, gx, y + rh, 1, 2, dark);
+  R(g, x + 3, y - 6, 3, 4, dark); R(g, x + w - 6, y - 6, 3, 4, dark);
+  /* 두툼한 이엉 처마 끝 */
+  R(g, x - 8, y + rh - 1, w + 16, 2, dark);
+  for (let gx = x - 8; gx < x + w + 8; gx += 2) {
+    R(g, gx, y + rh + 1, 2, ((gx % 4) === 0 ? 2 : 1), mid);
   }
-  R(g, x - 9, y + rh, w + 18, 1, 'rgba(60,40,14,0.30)');
-  /* 맨 끝 살짝 들기 */
-  R(g, x - 11, y + rh - 5, 3, 4, mid); R(g, x - 11, y + rh - 6, 3, 1, pale);
-  R(g, x + w + 8, y + rh - 5, 3, 4, mid); R(g, x + w + 8, y + rh - 6, 3, 1, pale);
+  R(g, x - 8, y + rh + 1, w + 16, 1, 'rgba(60,40,14,0.28)');
 }
 
 /* ---------- 한옥 건물 (v1.6)
@@ -6235,7 +6235,7 @@ function drawThatchRoof(g, x, y, w, rh) {
    opt: { wall, wood, roof:'giwa'|'thatch', tone, dancheong, sign, chimney } */
 function drawHanok(g, o, opt, t) {
   const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
-  const rh = Math.max(13, Math.round(h * (opt.roof === 'thatch' ? 0.52 : 0.46)));
+  const rh = Math.max(13, Math.round(h * 0.46));
   const wall = opt.wall || '#fcf3ea';
   const wallD = shade(wall, -0.12);
   const wood = opt.wood || '#855d39';
@@ -6305,32 +6305,56 @@ function drawHanok(g, o, opt, t) {
   if (slotL1 - slotL0 >= 7) { const ww = Math.min(12, slotL1 - slotL0); drawWin(slotL0 + Math.floor((slotL1 - slotL0 - ww) / 2), ww); }
   if (slotR1 - slotR0 >= 7) { const ww = Math.min(12, slotR1 - slotR0); drawWin(slotR0 + Math.floor((slotR1 - slotR0 - ww) / 2), ww); }
 
-  /* ===== 하인방 (벽 아래 가로 부재) ===== */
+  /* ===== 하인방 / 툇마루 · 대청마루 (문 앞은 비워 문 높이를 기와 한옥과 동일하게 유지) ===== */
   R(g, x + 4, baseY - 2, w - 8, 2, wood);
   R(g, x + 4, baseY - 2, w - 8, 1, woodL);
+  if (opt.seodang || opt.veranda) {
+    if (dx - 2 > x + 4) {
+      R(g, x + 4, baseY - 3, (dx - 2) - (x + 4), 3, '#b38758');
+      R(g, x + 4, baseY - 3, (dx - 2) - (x + 4), 1, '#d6b892');
+    }
+    if (x + w - 4 > dx + doorW + 2) {
+      R(g, dx + doorW + 2, baseY - 3, (x + w - 4) - (dx + doorW + 2), 3, '#b38758');
+      R(g, dx + doorW + 2, baseY - 3, (x + w - 4) - (dx + doorW + 2), 1, '#d6b892');
+    }
+  }
 
-  /* ===== 문 (문틀 · 두 짝 · 문살 · 문고리) ===== */
-  R(g, dx - 2, doorTop - 2, doorW + 4, doorH + 2, woodD);
-  R(g, dx - 1, doorTop - 2, doorW + 2, 1, woodL);
-  R(g, dx, doorTop, doorW, doorH, '#b38758');
-  R(g, dx, doorTop, doorW, 1, '#cb9634');
-  R(g, dx, doorTop, 1, doorH, '#cb9634');
-  R(g, dx + doorW - 1, doorTop, 1, doorH, '#855d39');
-  R(g, dx + Math.floor(doorW / 2), doorTop, 1, doorH, '#855d39');       /* 두 짝 사이 */
-  for (let k = 1; k < 3; k++) R(g, dx, doorTop + Math.round(doorH * k / 3), doorW, 1, '#855d39');
-  R(g, dx + Math.floor(doorW / 2) - 2, doorTop + Math.round(doorH * 0.5), 2, 2, '#edc14e');   /* 문고리 */
-  R(g, dx + Math.floor(doorW / 2) + 1, doorTop + Math.round(doorH * 0.5), 2, 2, '#edc14e');
-  /* 문 앞 디딤돌 */
-  R(g, dx - 2, y + h - 3, doorW + 4, 2, '#f2efe4');
-  R(g, dx - 2, y + h - 3, doorW + 4, 1, '#e0dac8');
+  /* ===== 문 또는 열린 대청마루 입구 ===== */
+  if (opt.roof === 'thatch') {
+    /* 초가집 : 문짝 없이 트인 대청마루 입구 */
+    R(g, dx - 2, doorTop - 2, doorW + 4, 2, woodD);
+    R(g, dx - 1, doorTop - 2, doorW + 2, 1, woodL);
+    R(g, dx - 1, doorTop, doorW + 2, doorH - 3, '#593d26');         /* 트인 실내 그늘 */
+    R(g, dx, doorTop + 1, doorW, doorH - 5, '#2b2922');
+    R(g, dx - 2, baseY - 3, doorW + 4, 3, '#b38758');               /* 대청마루 바닥 */
+    R(g, dx - 2, baseY - 3, doorW + 4, 1, '#d6b892');
+    R(g, dx - 2, y + h - 3, doorW + 4, 2, '#f2efe4');               /* 디딤돌 */
+    R(g, dx - 2, y + h - 3, doorW + 4, 1, '#e0dac8');
+  } else {
+    R(g, dx - 2, doorTop - 2, doorW + 4, doorH + 2, woodD);
+    R(g, dx - 1, doorTop - 2, doorW + 2, 1, woodL);
+    R(g, dx, doorTop, doorW, doorH, '#b38758');
+    R(g, dx, doorTop, doorW, 1, '#cb9634');
+    R(g, dx, doorTop, 1, doorH, '#cb9634');
+    R(g, dx + doorW - 1, doorTop, 1, doorH, '#855d39');
+    R(g, dx + Math.floor(doorW / 2), doorTop, 1, doorH, '#855d39');       /* 두 짝 사이 */
+    for (let k = 1; k < 3; k++) R(g, dx, doorTop + Math.round(doorH * k / 3), doorW, 1, '#855d39');
+    R(g, dx + Math.floor(doorW / 2) - 2, doorTop + Math.round(doorH * 0.5), 2, 2, '#edc14e');   /* 문고리 */
+    R(g, dx + Math.floor(doorW / 2) + 1, doorTop + Math.round(doorH * 0.5), 2, 2, '#edc14e');
+    /* 문 앞 디딤돌 */
+    R(g, dx - 2, y + h - 3, doorW + 4, 2, '#f2efe4');
+    R(g, dx - 2, y + h - 3, doorW + 4, 1, '#e0dac8');
+  }
 
-  /* ===== 현판 : 문 위 · 기둥 사이 ===== */
-  const sx = x + Math.round(w / 2) - 10, sy = topY + 2;
-  R(g, sx, sy, 20, 9, woodD);
-  R(g, sx + 1, sy + 1, 18, 7, '#f5df8c');
-  R(g, sx + 1, sy + 1, 18, 1, '#faf2d2');
-  drawHanokSign(g, opt.sign, sx + 10, sy + 4);
-  R(g, sx - 1, sy - 1, 22, 1, woodL);                 /* 현판 위 들보 */
+  /* ===== 현판 : 문 위 · 기둥 사이 (sign이 있을 때만 표시) ===== */
+  if (opt.sign) {
+    const sx = x + Math.round(w / 2) - 10, sy = topY + 2;
+    R(g, sx, sy, 20, 9, woodD);
+    R(g, sx + 1, sy + 1, 18, 7, '#f5df8c');
+    R(g, sx + 1, sy + 1, 18, 1, '#faf2d2');
+    drawHanokSign(g, opt.sign, sx + 10, sy + 4);
+    R(g, sx - 1, sy - 1, 22, 1, woodL);                 /* 현판 위 들보 */
+  }
 
   /* ===== 지붕 ===== */
   if (opt.roof === 'thatch') drawThatchRoof(g, x, y, w, rh);
@@ -6457,61 +6481,44 @@ function drawMysticJar(g, o, t) {
   R(g, x + 15, y + 7, 3, 1, '#936824');
 }
 
-/* ---------- 돌담 · 성곽 담장 (v1.6)
-   수원 화성 성벽처럼 큰 장대석을 어긋쌓기 하고, 위를 작은 기와로 덮는다. ---------- */
+/* ---------- 한옥 마을 순수 돌담 (가로 · 세로 모두 기와 없이 자연석 막돌쌓기) ---------- */
 function drawStoneWall(g, o) {
   const x = o.x * T, y = o.y * T, w = (o.w || 1) * T, h = (o.h || 1) * T;
-  if (h >= 14) {
-    /* 가로 담장 : 장대석 두 켜 (어긋쌓기) + 기와 덮개 */
-    const capH = 4, bodyH = h - capH;
-    R(g, x, y + capH, w, bodyH, '#666153');                    /* 줄눈 그늘 */
-    const rows = bodyH >= 11 ? 2 : 1;
+  if (w >= h) {
+    /* 가로 돌담 (2단 자연석 쌓기) */
+    R(g, x, y + 2, w, h - 2, '#666153');
+    const bodyH = h - 3;
+    const rows = bodyH >= 10 ? 2 : 1;
     const rhh = Math.floor(bodyH / rows);
     for (let r = 0; r < rows; r++) {
-      const yy = y + capH + r * rhh;
+      const yy = y + 2 + r * rhh;
       const off = (r % 2) * 5;
-      for (let i = -off; i < w; i += 10) {
+      for (let i = -off; i < w; i += 9) {
         const hh = hash(o.x * 7 + ((i + 40) | 0), o.y * 5 + r);
-        const bx = Math.max(x, x + i), bw = Math.min(x + w, x + i + 9) - bx;
+        const bx = Math.max(x, x + i), bw = Math.min(x + w, x + i + 8) - bx;
         if (bw <= 0) continue;
         const cc = hh > 0.66 ? '#e0dac8' : hh > 0.3 ? '#c5beaa' : '#948d7a';
         R(g, bx, yy + 1, bw, rhh - 1, cc);
-        R(g, bx, yy + 1, bw, 1, hh > 0.3 ? '#f2efe4' : '#c5beaa');     /* 돌 윗면 볕 */
+        R(g, bx, yy + 1, bw, 1, hh > 0.3 ? '#f2efe4' : '#c5beaa');
         R(g, bx + bw - 1, yy + 1, 1, rhh - 1, 'rgba(71,68,55,0.35)');
-        if (hh > 0.78) R(g, bx + 1, yy + rhh - 2, 2, 1, '#bfe48b');    /* 이끼 */
+        if (hh > 0.80) R(g, bx + 1, yy + rhh - 2, 2, 1, '#bfe48b');
       }
     }
     R(g, x, y + h - 1, w, 1, '#666153');
-    /* 기와 덮개 (작은 수키와 줄) */
-    R(g, x, y, w, capH, '#458ab8');
-    R(g, x, y, w, 1, '#6eb8de');
-    for (let i = 3; i < w; i += 5) R(g, x + i, y + 1, 1, capH - 1, '#2f5f87');
-    R(g, x, y + capH, w, 1, 'rgba(29,42,65,0.42)');
-    /* 성벽의 총안 (작은 구멍) */
-    for (let i = 6; i < w - 4; i += 24) {
-      if (hash(o.x * 3 + i, o.y * 11) > 0.45) { R(g, x + i, y + capH + 3, 2, 3, '#2b2922'); R(g, x + i, y + capH + 3, 2, 1, '#666153'); }
-    }
     return;
   }
-  /* 세로 담장 (서 · 동쪽 1칸 폭) */
-  const capH = 4, bodyH = h - capH;
-  R(g, x, y + capH, w, bodyH, '#666153');
-  for (let r = 0; r * 10 < bodyH; r++) {
-    const yy = y + capH + r * 10;
-    const ch = Math.min(bodyH - r * 10, 10);
-    for (let i = 0; i < w; i += 8) {
-      const hh = hash(o.x * 7 + i, o.y * 5 + r);
-      const bx = Math.max(x, x + i + 1), bw = Math.min(x + w, x + i + 7) - bx;
-      if (bw <= 0) continue;
-      R(g, bx, yy + 1, bw, ch - 1, hh > 0.66 ? '#e0dac8' : hh > 0.3 ? '#c5beaa' : '#948d7a');
-      R(g, bx, yy + 1, bw, 1, '#f2efe4');
-    }
+  /* 세로 돌담 (좌우 자연석 막돌 쌓기) */
+  R(g, x + 2, y, w - 4, h, '#666153');
+  for (let yy = y; yy < y + h; yy += 7) {
+    const ch = Math.min(6, y + h - yy - 1);
+    if (ch <= 0) break;
+    const hh = hash(o.x * 11, yy * 3);
+    const cc = hh > 0.66 ? '#e0dac8' : hh > 0.3 ? '#c5beaa' : '#948d7a';
+    R(g, x + 3, yy + 1, 5, ch, cc);
+    R(g, x + 3, yy + 1, 5, 1, '#f2efe4');
+    R(g, x + 9, yy + 1, 4, ch, hh > 0.5 ? '#c5beaa' : '#948d7a');
+    R(g, x + 9, yy + 1, 4, 1, '#e0dac8');
   }
-  R(g, x, y, w, capH, '#458ab8');
-  R(g, x, y, w, 1, '#6eb8de');
-  for (let i = 4; i < w; i += 5) R(g, x + i, y + 1, 1, capH - 1, '#2f5f87');
-  R(g, x, y + capH, w, 1, 'rgba(29,42,65,0.42)');
-  R(g, x, y + h - 1, w, 1, '#666153');
 }
 
 /* ---------- 청사초롱 (붉은 등롱) ---------- */
@@ -6594,60 +6601,21 @@ function drawForgeEmber(g, o, t) {
   R(g, x + w - 12, y + h - 9, 3, 1, '#c5beaa');
 }
 
-/* ---------- 마을 나무 대문 (사방) ---------- */
+/* ---------- 마을 입구 석재 기둥 (남 · 북) ---------- */
 function drawVillageGate(g, o, t) {
   const x = o.x * T, y = o.y * T, w = (o.w || 1) * T, h = (o.h || 1) * T;
-  const wood = '#855d39', woodL = '#b38758', woodD = '#855d39';
-  const lantern = (lx, ly) => {
-    R(g, lx, ly, 3, 4, '#ee9274');
-    R(g, lx, ly, 3, 1, '#593d26');
-    R(g, lx, ly + 4, 3, 1, '#593d26');
-    g.globalAlpha = 0.28 + 0.12 * Math.sin((t || 0) * 2.4 + lx);
-    R(g, lx - 4, ly - 3, 11, 11, '#f5cfa8');
-    g.globalAlpha = 1;
+  const drawPillar = (px) => {
+    R(g, px - 1, y + h - 3, 12, 3, '#666153');      /* 기둥 받침 */
+    R(g, px, y - 5, 10, h + 3, '#948d7a');          /* 석재 기둥 몸통 */
+    R(g, px + 1, y - 4, 8, h + 1, '#c5beaa');
+    R(g, px + 2, y - 4, 3, h + 1, '#e0dac8');
+    for (let yy = y - 1; yy < y + h - 2; yy += 5) R(g, px + 1, yy, 8, 1, '#948d7a');
+    R(g, px - 1, y - 8, 12, 3, '#c5beaa');          /* 갓돌 머리 */
+    R(g, px, y - 9, 10, 1, '#f2efe4');
+    R(g, px - 1, y - 5, 12, 1, '#666153');
   };
-  const roofH = (rx, ry, rw) => {
-    R(g, rx + 3, ry - 6, rw - 6, 1, '#6eb8de');              /* 용마루 볕 */
-    R(g, rx + 1, ry - 5, rw - 2, 2, '#458ab8');
-    R(g, rx, ry - 3, rw, 3, '#458ab8');
-    for (let i = 4; i < rw - 4; i += 4) {
-      R(g, rx + i, ry - 4, 1, 3, '#2f5f87');                 /* 기와 골 */
-      R(g, rx + i - 1, ry - 4, 1, 2, '#6eb8de');
-    }
-    R(g, rx - 2, ry, rw + 4, 2, '#2f5f87');                  /* 처마 끝선 */
-    R(g, rx - 4, ry - 4, 2, 3, '#2f5f87'); R(g, rx - 4, ry - 5, 2, 1, '#6eb8de');   /* 양끝 치켜올림 */
-    R(g, rx + rw + 2, ry - 4, 2, 3, '#2f5f87'); R(g, rx + rw + 2, ry - 5, 2, 1, '#6eb8de');
-    R(g, rx, ry + 2, rw, 1, '#593d26');
-    for (let i = rx + 3; i < rx + rw - 3; i += 4) R(g, i, ry + 2, 2, 1, '#b38758');
-    R(g, rx - 2, ry + 2, 2, 2, '#666153');
-    R(g, rx + rw, ry + 2, 2, 2, '#666153');
-  };
-  if (o.dir === 'v') {
-    /* 동·서 대문 : 벽을 따라 선 기둥과 세로 지붕 */
-    const cx = x + 5;
-    R(g, cx, y - 6, 5, 12, wood);
-    R(g, cx, y + h - 6, 5, 12, wood);
-    R(g, cx, y - 6, 1, 12, woodL);
-    R(g, cx, y + h - 6, 1, 12, woodL);
-    R(g, cx + 1, y + 4, 3, h - 8, woodD);
-    R(g, x - 2, y - 14, w + 8, 10, '#666153');
-    R(g, x - 4, y - 6, w + 12, 2, '#2f5f87');
-    R(g, x + 1, y - 13, w + 2, 8, '#666153');
-    R(g, x + 2, y - 12, 1, 6, '#6eb8de');
-    lantern(cx + 7, y + 7);
-    lantern(cx + 7, y + h - 9);
-    return;
-  }
-  /* 남·북 대문 : 두 기둥 + 지붕 */
-  R(g, x + 1, y - 6, 3, h + 26, wood);
-  R(g, x + w - 4, y - 6, 3, h + 26, wood);
-  R(g, x + 1, y - 6, 1, h + 26, woodL);
-  R(g, x + w - 4, y - 6, 1, h + 26, woodL);
-  R(g, x + 1, y - 8, w - 2, 3, woodD);
-  R(g, x + 1, y - 8, w - 2, 1, woodL);
-  roofH(x - 2, y - 8, w + 4);
-  lantern(x + 1, y + 2);
-  lantern(x + w - 4, y + 2);
+  drawPillar(x + 3);
+  drawPillar(x + w - 13);
 }
 
 
@@ -6686,8 +6654,12 @@ function paintGroundTile(g, map, x, y, ch, T2) {
   const stone = th === 'snow' ? ['#e0dac8', '#e3f2f8', '#f2efe4']
     : th === 'volcano' ? ['#593d26', '#593d26', '#666153']
     : th === 'cabin' ? ['#d6b892', '#d6b892', '#ede2d2']
+    : th === 'hub' ? ['#e0dac8', '#e0dac8', '#ede2d2']
     : ['#c5beaa', '#c5beaa', '#e0dac8'];
   const [mx, my] = patchCell(x, y);
+  if (map.id === 'town' && x >= TOWN_AREA.x0 && x <= TOWN_AREA.x1 && y >= TOWN_AREA.y0 && y <= TOWN_AREA.y1 && ch !== '~' && ch !== 'w') {
+    ch = ',';
+  }
 
   if (ch === 'i') {
     /* 설원 : 눈바닥 — 옅은 눈결과 반짝임, 물가에는 눈더미 */
@@ -7109,59 +7081,6 @@ function buildBg(map) {
       }
     }
   }
-  /* 광장 모자이크 · 정령 나무 자리 (v2.0 : 30×26 새벽골의 넓은 돌광장) */
-  if (map.id === 'town') {
-    const treeO = (map.objects || []).find(o => o.t === 'treeoflife');
-    const px = treeO ? (treeO.x + (treeO.w || 3) / 2) * T : 81 * T;
-    const py = treeO ? (treeO.y + (treeO.h || 3) / 2) * T + 4 : Math.round(81.5 * T);
-    /* 광장 가장자리 짙은 테두리 */
-    g.strokeStyle = 'rgba(102,97,83,0.30)';
-    g.lineWidth = 3;
-    g.beginPath(); g.arc(px, py, 62, 0, Math.PI * 2); g.stroke();
-    /* 안쪽 원 */
-    g.strokeStyle = 'rgba(250,242,210,0.38)';
-    g.lineWidth = 2;
-    g.beginPath(); g.arc(px, py, 48, 0, Math.PI * 2); g.stroke();
-    /* 8방향 방사선 */
-    g.strokeStyle = 'rgba(102,97,83,0.16)';
-    g.lineWidth = 2;
-    for (let i = 0; i < 8; i++) {
-      const a = i * Math.PI / 4 + Math.PI / 8;
-      g.beginPath();
-      g.moveTo(px + Math.cos(a) * 30, py + Math.sin(a) * 30);
-      g.lineTo(px + Math.cos(a) * 60, py + Math.sin(a) * 60);
-      g.stroke();
-    }
-    for (let i = 0; i < 18; i++) {
-      const a = i * Math.PI / 9;
-      R(g, px + Math.cos(a) * 48 - 1.5, py + Math.sin(a) * 48 - 1.5, 3, 3, 'rgba(250,242,210,0.45)');
-    }
-    /* 나무 아래 이끼 · 돌 테두리 */
-    g.strokeStyle = 'rgba(102,97,83,0.34)';
-    g.lineWidth = 3;
-    g.beginPath(); g.arc(px, py, 36, 0, Math.PI * 2); g.stroke();
-    g.fillStyle = 'rgba(88,166,92,0.20)';
-    g.beginPath(); g.arc(px, py, 34, 0, Math.PI * 2); g.fill();
-  }
-  /* 정령 나무 성장에 따른 바닥 꽃 : 광장 바깥 풀밭에 규칙적인 고리로 */
-  if (map.id === 'town') {
-    const treeO = (map.objects || []).find(o => o.t === 'treeoflife');
-    const cx0 = treeO ? treeO.x + (treeO.w || 3) / 2 : 80.5;
-    const cy0 = treeO ? treeO.y + (treeO.h || 3) / 2 : 80.5;
-    const tier = (typeof spiritTree !== 'undefined') ? spiritTree.lv : 0;
-    for (let i = 0; i < 5 + tier * 7; i++) {
-      const ring = i % 3;
-      const a = i * 2.399963;
-      const rad = (6.6 + ring * 0.8) * T;
-      const x = Math.round(cx0 + Math.cos(a) * rad / T);
-      const y = Math.round(cy0 + Math.sin(a) * rad / T);
-      if (!map.g[y] || map.g[y][x] !== '.') continue;
-      const sx = x * T, sy = y * T;
-      R(g, sx + 5, sy + 8, 2, 3, '#58a65c');
-      R(g, sx + 5, sy + 6, 2, 2, i % 3 === 0 ? '#edc14e' : i % 3 === 1 ? '#ea9ab5' : '#fcf3ea');
-      if (tier >= 2 && i % 2 === 0) R(g, sx + 10, sy + 10, 2, 1, '#8cd063');
-    }
-  }
   return c;
 }
 const bgCache = {};
@@ -7350,41 +7269,51 @@ function drawHall(g, o, t) {
   }
 }
 
-/* 마을 한가운데 정령 나무 — 자랄수록 수관이 커지고 꽃 · 등불 · 별빛이 생긴다 */
+/* 마을 한가운데 당산나무 고목 — 굵게 갈라진 원줄기 · 노출 뿌리 · 풍성한 수관 */
 function drawSpiritTree(g, o, t) {
   const st = (typeof spiritTree !== 'undefined') ? spiritTree.lv : 0;
   const x = (o.x + (o.w || 3) / 2) * T;
   const y = (o.y + (o.h || 3)) * T;
-  const big = 1 + st * 0.15;
-  const rx = 29 * big, ry = 22 * big;
-  /* 돌단 (당산나무를 둘러싼 둥근 돌 제단) */
-  for (let i = 0; i < 9; i++) {
-    const a = Math.PI * (0.08 + i * 0.105);
-    const sx = x + Math.cos(a) * (30 + (i % 2) * 2);
+  const big = 1.24 + st * 0.14;
+  const rx = 34 * big, ry = 25 * big;
+  /* 돌단 (고목을 둘러싼 둥근 돌 제단) */
+  for (let i = 0; i < 11; i++) {
+    const a = Math.PI * (0.06 + i * 0.088);
+    const sx = x + Math.cos(a) * (34 + (i % 2) * 2);
     const sy = y - 2 + Math.sin(a) * 6;
     R(g, sx - 4, sy - 2, 9, 5, i % 2 ? '#c5beaa' : '#948d7a');
-    R(g, sx - 4, sy - 2, 9, 1, '#c5beaa');
+    R(g, sx - 4, sy - 2, 9, 1, '#e0dac8');
   }
-  R(g, x - 26, y - 1, 52, 2, 'rgba(110,104,92,0.55)');
-  /* 금줄 : 새끼줄과 흰 종이 매듭 */
-  R(g, x - 20, y - 31, 40, 1, '#edc14e');
-  R(g, x - 20, y - 30, 40, 1, '#cb9634');
-  for (let i = 0; i < 5; i++) {
-    const px2 = x - 16 + i * 8;
-    R(g, px2, y - 30, 1, 4, '#edc14e');
-    R(g, px2 - 1, y - 26, 3, 5, '#fcf3ea');
-    R(g, px2, y - 21, 1, 2, '#fae3ce');
-  }
-  /* 뿌리 둔덕 · 이끼 */
-  R(g, x - 23, y - 7, 46, 7, 'rgba(96,74,48,0.55)');
-  R(g, x - 19, y - 9, 38, 3, 'rgba(126,98,62,0.6)');
-  for (let i = 0; i < 8; i++) R(g, x - 21 + i * 5, y - 8 + (i % 2), 4, 2, i % 2 ? '#bfe48b' : '#8cd063');
-  g.globalAlpha = 0.34;
+  R(g, x - 30, y - 1, 60, 2, 'rgba(102,97,83,0.45)');
+  /* 노출 뿌리 · 이끼 */
+  g.globalAlpha = 0.28;
   g.fillStyle = '#2b2922';
-  g.beginPath(); g.ellipse(x, y, 27, 4, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(x, y + 1, 32, 5, 0, 0, Math.PI * 2); g.fill();
   g.globalAlpha = 1;
-  /* 뿌리 */
-  R(g, x - 17, y - 6, 11, 6, '#855d39');
+  R(g, x - 24, y - 6, 14, 6, '#855d39');
+  R(g, x - 26, y - 3, 8, 3, '#593d26');
+  R(g, x + 10, y - 6, 14, 6, '#855d39');
+  R(g, x + 18, y - 3, 8, 3, '#593d26');
+  R(g, x - 6, y - 4, 12, 5, '#b38758');
+  for (let i = 0; i < 6; i++) R(g, x - 20 + i * 7, y - 7 + (i % 2), 4, 2, i % 2 ? '#8cd063' : '#58a65c');
+  /* 굵고 울퉁불퉁한 고목 몸통 + 두 갈래 큰 가지 */
+  R(g, x - 10, y - 38, 20, 35, '#855d39');
+  R(g, x - 10, y - 38, 5, 35, '#b38758');
+  R(g, x + 5, y - 38, 5, 35, '#593d26');
+  /* 왼쪽 · 오른쪽 굵은 가지 */
+  R(g, x - 20, y - 48, 12, 11, '#855d39'); R(g, x - 20, y - 48, 4, 10, '#b38758');
+  R(g, x + 8, y - 47, 13, 10, '#855d39'); R(g, x + 16, y - 47, 5, 10, '#593d26');
+  /* 수피 결 */
+  R(g, x - 4, y - 30, 2, 10, '#593d26'); R(g, x + 2, y - 22, 2, 12, '#593d26');
+  /* 금줄 : 새끼줄과 흰 종이 매듭 */
+  R(g, x - 18, y - 28, 36, 1, '#edc14e');
+  R(g, x - 18, y - 27, 36, 1, '#cb9634');
+  for (let i = 0; i < 5; i++) {
+    const px2 = x - 14 + i * 7;
+    R(g, px2, y - 27, 1, 4, '#edc14e');
+    R(g, px2 - 1, y - 23, 3, 5, '#fcf3ea');
+    R(g, px2, y - 18, 1, 2, '#fae3ce');
+  }
   R(g, x + 6, y - 6, 11, 6, '#855d39');
   R(g, x - 11, y - 5, 6, 4, '#855d39');
   R(g, x + 5, y - 4, 7, 4, '#855d39');
@@ -7412,10 +7341,10 @@ function drawSpiritTree(g, o, t) {
   const dark = st >= 3 ? '#58a65c' : st >= 1 ? '#58a65c' : '#58a65c';
   const mid = st >= 3 ? '#8cd063' : st >= 1 ? '#8cd063' : '#58a65c';
   const light = st >= 4 ? '#e6f4c8' : st >= 2 ? '#bfe48b' : '#8cd063';
-  const cy = y - 62 - st * 6;
+  const cy = y - 60 - st * 6;
   const blobs = [
-    [0, 0, 25 * big], [-16 * big, 10, 15 * big], [16 * big, 9, 15 * big],
-    [-8 * big, -14 * big, 15 * big], [9 * big, -15 * big, 14 * big], [0, 18, 16 * big]
+    [0, -2, 24 * big], [-24 * big, 6, 17 * big], [24 * big, 5, 17 * big],
+    [-14 * big, -12 * big, 16 * big], [15 * big, -12 * big, 16 * big], [0, 14, 17 * big]
   ];
   blobs.forEach(([dx, dy, r]) => {
     g.fillStyle = dark;
@@ -7888,16 +7817,16 @@ function drawTownObject(o, t) {
   const P = pal(currentMap);
   switch (o.t) {
     case 'cabin':
-      drawHanok(ctx, o, { wall: '#fcf3ea', wood: '#855d39', roof: 'giwa', sign: 'home', chimney: true }, t);
+      drawHanok(ctx, o, { wall: '#fcf3ea', wood: '#855d39', roof: 'giwa', seodang: true, chimney: true }, t);
       break;
     case 'chiefhouse':
-      drawHanok(ctx, o, { wall: '#fcf3ea', wood: '#855d39', roof: 'giwa', tone: 'dark', dancheong: true, sign: 'chief' }, t);
+      drawHanok(ctx, o, { wall: '#fcf3ea', wood: '#855d39', roof: 'giwa', tone: 'dark', dancheong: true }, t);
       break;
     case 'herbhut':
-      drawHanok(ctx, o, { wall: '#fcf3ea', wood: '#b38758', roof: 'thatch', sign: 'leaf', chimney: true }, t);
+      drawHanok(ctx, o, { wall: '#fae3ce', wood: '#b38758', roof: 'thatch', veranda: true, chimney: true }, t);
       break;
     case 'weaver':
-      drawHanok(ctx, o, { wall: '#fcf3ea', wood: '#855d39', roof: 'thatch', sign: 'thread', chimney: true }, t);
+      drawHanok(ctx, o, { wall: '#fae3ce', wood: '#855d39', roof: 'thatch', veranda: true, chimney: true }, t);
       break;
     case 'jar': drawMysticJar(ctx, o, t); break;
     case 'stonewall': drawStoneWall(ctx, o); break;
@@ -7905,10 +7834,10 @@ function drawTownObject(o, t) {
     case 'loom': drawLoomShed(ctx, o, t); break;
     case 'bank': drawBankBuilding(ctx, o, t); break;
     case 'tavern':
-      drawHanok(ctx, o, { wall: '#fcf3ea', wood: '#855d39', roof: 'thatch', sign: 'cup', chimney: true }, t);
+      drawHanok(ctx, o, { wall: '#fae3ce', wood: '#855d39', roof: 'thatch', veranda: true, chimney: true }, t);
       break;
     case 'mill':
-      drawHanok(ctx, o, { wall: '#fcf3ea', wood: '#b38758', roof: 'giwa', sign: 'mill', chimney: true }, t);
+      drawHanok(ctx, o, { wall: '#fae3ce', wood: '#855d39', roof: 'thatch', veranda: true, chimney: true }, t);
       break;
     case 'dangerpost': drawDangerPost(ctx, o, t); break;
     case 'fruitdrop': drawFruitDrop(ctx, o, t); break;
@@ -7916,14 +7845,13 @@ function drawTownObject(o, t) {
     case 'rug': case 'mat': case 'window': case 'shelf': case 'fireplace': case 'archive':
       drawCabinObject(o, t); break;
     case 'market':
-      drawHanok(ctx, o, { wall: '#fcf3ea', wood: '#b38758', roof: 'giwa', sign: 'coin' }, t);
+      drawHanok(ctx, o, { wall: '#fae3ce', wood: '#b38758', roof: 'thatch', veranda: true, chimney: true }, t);
       break;
     case 'forge':
-      drawHanok(ctx, o, { wall: '#fae3ce', wood: '#855d39', roof: 'giwa', tone: 'dark', sign: 'anvil', chimney: true }, t);
-      drawForgeEmber(ctx, o, t);
+      drawHanok(ctx, o, { wall: '#fae3ce', wood: '#855d39', roof: 'giwa', tone: 'dark', chimney: true }, t);
       break;
     case 'hall':
-      drawHanok(ctx, o, { wall: '#fcf3ea', wood: '#855d39', roof: 'giwa', tone: 'dark', dancheong: true, sign: 'brush' }, t);
+      drawHanok(ctx, o, { wall: '#fcf3ea', wood: '#855d39', roof: 'giwa', tone: 'dark', dancheong: true }, t);
       break;
     case 'treeoflife': drawSpiritTree(ctx, o, t); break;
     case 'spiritfruit': drawSpiritFruit(ctx, o, t); break;
@@ -7988,9 +7916,160 @@ function drawTownObject(o, t) {
     case 'fountain': drawFountain(ctx, o); break;
     case 'arch': drawArch(ctx, o); break;
     case 'banner': drawBanner(ctx, o); break;
+    case 'pyeongsang': drawPyeongsang(ctx, o); break;
+    case 'shopprop': drawShopProp(ctx, o, t); break;
     case 'gatenotice': drawGateNotice(ctx, o, t); break;
     case 'house': drawHouse(ctx, o, P); break;
     default: break;
+  }
+}
+function drawPyeongsang(g, o) {
+  const x = o.x * T, y = o.y * T, w = (o.w || 2) * T;
+  /* 그림자 */
+  R(g, x + 2, y + 13, w - 4, 2, 'rgba(43,41,34,0.28)');
+  /* 네 다리 */
+  R(g, x + 3, y + 10, 3, 4, '#593d26');
+  R(g, x + w - 6, y + 10, 3, 4, '#593d26');
+  /* 넓은 나무 평상 상판 */
+  R(g, x + 1, y + 4, w - 2, 7, '#b38758');
+  R(g, x + 1, y + 4, w - 2, 2, '#d6b892');
+  R(g, x + 1, y + 10, w - 2, 1, '#855d39');
+  for (let i = 4; i < w - 3; i += 5) R(g, x + i, y + 5, 1, 5, '#855d39');
+  /* 돗자리/방석 포인트 */
+  R(g, x + 6, y + 5, 8, 4, '#e6f4c8');
+  R(g, x + 7, y + 6, 6, 2, '#bfe48b');
+}
+function drawShopProp(g, o, t) {
+  const x = o.x * T, y = o.y * T, w = (o.w || 1) * T;
+  R(g, x + 2, y + 13, w - 4, 2, 'rgba(43,41,34,0.25)');
+  switch (o.kind) {
+    case 'bookdesk': /* 서당 : 서책 · 붓통 책상 */
+      R(g, x + 3, y + 7, 10, 6, '#855d39');
+      R(g, x + 2, y + 6, 12, 2, '#d6b892');
+      R(g, x + 4, y + 4, 5, 2, '#fcf3ea'); R(g, x + 4, y + 5, 5, 1, '#458ab8');
+      R(g, x + 10, y + 3, 3, 3, '#948d7a'); R(g, x + 11, y + 1, 1, 2, '#2b2922');
+      break;
+    case 'drum': /* 촌장집 : 마을 북 */
+      R(g, x + 4, y + 9, 2, 5, '#593d26'); R(g, x + 10, y + 9, 2, 5, '#593d26');
+      R(g, x + 3, y + 4, 10, 7, '#c45032');
+      R(g, x + 4, y + 5, 8, 5, '#dc6d4a');
+      R(g, x + 6, y + 5, 4, 5, '#faf2d2');
+      break;
+    case 'noticeboard': /* 촌장집 앞 : 2×1 안내문 게시판 */
+      R(g, x + 4, y + 4, 2, 10, '#593d26'); R(g, x + w - 6, y + 4, 2, 10, '#593d26');
+      R(g, x + 2, y + 1, w - 4, 3, '#855d39'); R(g, x + 3, y, w - 6, 2, '#b38758');
+      R(g, x + 3, y + 4, w - 6, 7, '#b38758'); R(g, x + 4, y + 5, w - 8, 5, '#d6b892');
+      R(g, x + 6, y + 6, 6, 4, '#fcf3ea'); R(g, x + 7, y + 7, 4, 1, '#593d26');
+      R(g, x + 14, y + 6, 6, 4, '#fcf3ea'); R(g, x + 15, y + 7, 4, 1, '#c45032');
+      R(g, x + 22, y + 6, 4, 4, '#faf2d2');
+      break;
+    case 'strawbundle': /* 방앗간 : 짚으로 만든 꾸러미 */
+      R(g, x + 2, y + 7, 12, 7, '#cb9634');
+      R(g, x + 3, y + 5, 10, 8, '#edc14e');
+      R(g, x + 4, y + 4, 8, 3, '#faf2d2');
+      R(g, x + 2, y + 9, 12, 2, '#855d39');      /* 짚단 묶은 새끼줄 */
+      R(g, x + 5, y + 6, 1, 6, '#cb9634'); R(g, x + 10, y + 6, 1, 6, '#cb9634');
+      break;
+    case 'stall': /* 만물상 : 잡화 가판대 */
+      R(g, x + 2, y + 8, 12, 6, '#b38758'); R(g, x + 2, y + 8, 12, 2, '#d6b892');
+      R(g, x + 3, y + 5, 3, 3, '#edc14e'); R(g, x + 7, y + 5, 3, 3, '#ea9ab5'); R(g, x + 11, y + 5, 2, 3, '#6eb8de');
+      break;
+    case 'stall_pot': /* 만물상 : 도자기 · 항아리 진열대 */
+      R(g, x + 2, y + 8, 12, 6, '#855d39'); R(g, x + 2, y + 8, 12, 2, '#b38758');
+      R(g, x + 3, y + 4, 4, 4, '#6eb8de'); R(g, x + 4, y + 3, 2, 1, '#e3f2f8');
+      R(g, x + 9, y + 5, 4, 3, '#c45032'); R(g, x + 10, y + 4, 2, 1, '#dc6d4a');
+      break;
+    case 'stall_cloth': /* 만물상 : 비단 · 보자기 진열대 */
+      R(g, x + 2, y + 8, 12, 6, '#b38758'); R(g, x + 2, y + 8, 12, 2, '#d6b892');
+      R(g, x + 3, y + 5, 4, 3, '#ea9ab5'); R(g, x + 4, y + 4, 2, 1, '#fcf3ea');
+      R(g, x + 8, y + 5, 5, 3, '#8cd063'); R(g, x + 9, y + 4, 3, 1, '#bfe48b');
+      break;
+    case 'stall_basket': /* 만물상 : 곡물 · 과일 바구니 진열대 */
+      R(g, x + 2, y + 8, 12, 6, '#855d39'); R(g, x + 2, y + 8, 12, 2, '#d6b892');
+      R(g, x + 3, y + 5, 4, 3, '#cb9634'); R(g, x + 4, y + 4, 2, 2, '#dc6d4a');
+      R(g, x + 9, y + 5, 4, 3, '#cb9634'); R(g, x + 10, y + 4, 2, 2, '#edc14e');
+      break;
+    case 'millstone': /* 방앗간 : 맷돌 + 쌀가마니 */
+      R(g, x + 2, y + 8, 6, 6, '#e0dac8'); R(g, x + 3, y + 6, 4, 2, '#f2efe4');
+      R(g, x + 8, y + 7, 6, 7, '#948d7a'); R(g, x + 8, y + 7, 6, 2, '#c5beaa');
+      R(g, x + 10, y + 5, 2, 2, '#855d39');
+      break;
+    case 'anvil': /* 대장간 : 모루 + 불꽃 화덕 */
+      R(g, x + 3, y + 9, 10, 5, '#666153'); R(g, x + 2, y + 6, 12, 3, '#948d7a');
+      R(g, x + 3, y + 6, 10, 1, '#c5beaa');
+      R(g, x + 5, y + 3, 4, 3, '#dc6d4a'); R(g, x + 6, y + 2 + ((t * 4 | 0) % 2), 2, 2, '#edc14e');
+      break;
+    case 'brazier': /* 대장간 : 2×1 둥근 아궁이 화덕 */
+      R(g, x + 2, y + 3, w - 4, 11, '#666153');     /* 돌 · 흙 화덕 몸체 */
+      R(g, x + 4, y + 1, w - 8, 3, '#948d7a');       /* 둥근 화덕 지붕 */
+      R(g, x + 3, y + 3, w - 6, 9, '#948d7a');
+      R(g, x + 5, y + 2, w - 10, 2, '#c5beaa');
+      R(g, x + w - 8, y - 3, 4, 5, '#666153');       /* 짧은 굴뚝 */
+      R(g, x + w - 7, y - 3, 2, 4, '#948d7a');
+      R(g, x + 9, y + 6, 12, 8, '#2b2922');          /* 아궁이 입구 */
+      R(g, x + 10, y + 5, 10, 2, '#666153');
+      R(g, x + 11, y + 8, 8, 5, '#c45032');          /* 화덕 불길 */
+      R(g, x + 12, y + 9, 6, 4, '#dc6d4a');
+      R(g, x + 13, y + 10 + ((t * 4 | 0) % 2), 4, 2, '#edc14e');
+      break;
+    case 'workshop': /* 대장간 : 2×1 나무 가벽으로 둘러친 작은 공방실 */
+      R(g, x + 1, y + 2, w - 2, 4, '#855d39');       /* 나무 판자 지붕 */
+      R(g, x + 2, y + 1, w - 4, 2, '#b38758');
+      R(g, x + 2, y + 5, w - 4, 9, '#b38758');       /* 세로 판자 가벽 */
+      R(g, x + 2, y + 5, w - 4, 1, '#593d26');
+      for (let px = x + 5; px < x + w - 3; px += 4) R(g, px, y + 6, 1, 8, '#855d39');
+      R(g, x + 2, y + 13, w - 4, 1, '#593d26');
+      R(g, x + 12, y + 7, 7, 7, '#593d26');          /* 좁은 작업실 쪽문 */
+      R(g, x + 13, y + 8, 5, 6, '#855d39');
+      R(g, x + 14, y + 10, 1, 2, '#d6b892');
+      break;
+    case 'dummy': /* 수련장 : 나무 허수아비 */
+      R(g, x + 7, y + 4, 2, 10, '#855d39');
+      R(g, x + 3, y + 6, 10, 2, '#b38758');
+      R(g, x + 5, y + 2, 6, 4, '#d6b892');
+      R(g, x + 6, y + 8, 4, 4, '#edc14e');
+      break;
+    case 'swordrack': /* 수련장 : 2×1 목검 거치대 + 목검 3자루 */
+      R(g, x + 3, y + 3, 2, 11, '#593d26'); R(g, x + w - 5, y + 3, 2, 11, '#593d26');
+      R(g, x + 2, y + 12, 4, 2, '#855d39'); R(g, x + w - 6, y + 12, 4, 2, '#855d39');
+      R(g, x + 3, y + 5, w - 6, 2, '#855d39');
+      R(g, x + 3, y + 10, w - 6, 2, '#855d39');
+      [7, 15, 23].forEach((sx, idx) => {
+        R(g, x + sx, y + 1, 2, 11, '#d6b892');      /* 목검 날 */
+        R(g, x + sx + 1, y + 2, 1, 9, '#b38758');
+        R(g, x + sx - 1, y + 9, 4, 1, '#593d26');  /* 코등이 */
+        R(g, x + sx, y + 10, 2, 3, idx === 1 ? '#dc6d4a' : '#6eb8de'); /* 손잡이 */
+      });
+      break;
+    case 'herbrack': /* 약방 : 넓게 펼쳐진 대나무 발 약초·녹차 건조대 (2×2) */
+      R(g, x + 2, y + 3, w - 4, 1, '#855d39'); R(g, x + 2, y + 26, w - 4, 2, '#593d26');
+      R(g, x + 1, y + 4, w - 2, 22, '#b38758');
+      R(g, x + 2, y + 5, w - 4, 20, '#d6b892');
+      /* 대나무 발 가로줄 */
+      for (let yy = y + 7; yy < y + 24; yy += 3) R(g, x + 2, yy, w - 4, 1, '#b38758');
+      /* 넓게 펼쳐 말리는 약초 · 찻잎 무더기 */
+      R(g, x + 4, y + 6, 8, 6, '#58a65c'); R(g, x + 5, y + 7, 6, 4, '#8cd063');
+      R(g, x + 16, y + 6, 10, 7, '#58a65c'); R(g, x + 18, y + 7, 6, 5, '#bfe48b');
+      R(g, x + 5, y + 15, 11, 7, '#58a65c'); R(g, x + 7, y + 16, 7, 5, '#8cd063');
+      R(g, x + 19, y + 16, 8, 6, '#3a7a4f'); R(g, x + 20, y + 17, 6, 4, '#8cd063');
+      R(g, x + 13, y + 11, 3, 2, '#ea9ab5'); R(g, x + 22, y + 11, 3, 2, '#faf2d2');
+      break;
+    case 'winejar': /* 주막 : 막걸리 술독 */
+      R(g, x + 3, y + 6, 6, 8, '#855d39'); R(g, x + 4, y + 5, 4, 1, '#d6b892');
+      R(g, x + 9, y + 8, 5, 6, '#593d26'); R(g, x + 10, y + 7, 3, 1, '#b38758');
+      break;
+    case 'fabricrack': /* 옷방 : 2×1 넓은 색색 비단 걸이 */
+      R(g, x + 2, y + 2, 3, 12, '#855d39'); R(g, x + w - 5, y + 2, 3, 12, '#855d39');
+      R(g, x + 2, y + 2, w - 4, 2, '#d6b892');
+      R(g, x + 6, y + 4, 4, 8, '#ea9ab5'); R(g, x + 11, y + 4, 4, 8, '#6eb8de');
+      R(g, x + 16, y + 4, 4, 8, '#edc14e'); R(g, x + 21, y + 4, 4, 8, '#8cd063');
+      break;
+    case 'dyevat': /* 옷방 : 2×1 큰 쪽빛 · 홍빛 염색통 대야 */
+      R(g, x + 2, y + 5, 13, 9, '#855d39'); R(g, x + 3, y + 4, 11, 2, '#d6b892');
+      R(g, x + 4, y + 5, 9, 3, '#458ab8'); R(g, x + 5, y + 4, 7, 2, '#6eb8de');
+      R(g, x + 17, y + 5, 13, 9, '#855d39'); R(g, x + 18, y + 4, 11, 2, '#d6b892');
+      R(g, x + 19, y + 5, 9, 3, '#c86588'); R(g, x + 20, y + 4, 7, 2, '#ea9ab5');
+      break;
   }
 }
 function drawGateNotice(g, o, t) {
@@ -11964,18 +12043,25 @@ function tutorialStep(n) {
   choices.push({ label: '대화를 종료한다', fn: closeDialog });
   openDialog({ name: '촌장 노을 · 튜토리얼 (' + n + '/4) · ' + step.title, pages: step.pages, choices });
 }
+function grantStarterGear() {
+  if (flags.starterChest) return;
+  flags.starterChest = true;
+  ['tool_pick', 'tool_rod', 'tool_axe', 'tree_fruit', 'tree_fruit', 'tree_fruit', 'herb'].forEach(k => giveItem(k));
+}
 function skipTutorial() {
   flags.tutorialSkip = true;
   flags.tutorialDone = true;
+  grantStarterGear();
   AudioSys.sfx('ui');
   closeDialog();
-  showToast('튜토리얼을 건너뛰었다. 필요할 때 촌장 노을에게 다시 들을 수 있다.', 2800);
+  showToast('튜토리얼을 건너뛰었다. 촌장 노을이 기본 도구와 열매를 챙겨 주었다.', 2800);
   scheduleSave();
   updateHud();
 }
 function completeTutorial() {
   const first = !flags.tutorialDone;
   flags.tutorialDone = true;
+  grantStarterGear();
   if (first) {
     gold += 30;
     if (canAddItem('tree_fruit')) giveItem('tree_fruit', 3);
