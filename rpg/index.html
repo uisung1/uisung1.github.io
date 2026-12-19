@@ -12398,7 +12398,7 @@ function updateBattleUI() {
   $('bAllyMpTxt').textContent = Math.round(partner.mp);
   $('bAllyLv').textContent = 'Lv.' + partner.lv;
   /* v1.7 : 보스가 기운을 모으는 동안에는 적 칸에 경고를 띄운다 */
-  $('bEnemyTrait').textContent = (e.charging ? '⚡ 기운을 모으는 중! 다음 턴 큰 기술 · ' : '') + e.trait;
+  $('bEnemyTrait').textContent = e.charging ? '⚡ 기운을 모으는 중! 다음 턴 큰 기술 — 방어!' : e.trait;
   const epEl = $('ovBattle').querySelector ? $('ovBattle').querySelector('.ep') : null;
   if (epEl && epEl.classList) epEl.classList.toggle('charge', !!e.charging);
   /* 동료 패널 */
@@ -12628,13 +12628,13 @@ async function enemyTurn() {
         await hurtAlly(t, dmg);
       }
       if (battle.active) {
-        battle.turnMsg = battle.guard ? '방어 자세로 ' + bigName + josa(bigName, '을', '를') + ' 막아냈다! (피해 60% 감소)' : null;
+        battle.turnMsg = battle.guard ? '방어 자세로 ' + bigName + josa(bigName, '을', '를') + ' 막아냈다!' : null;
       }
       return;
     }
     battle.bossCharge = true;
     e.charging = true;
-    battle.turnMsg = '⚠ ' + e.name + josa(e.name, '이', '가') + ' 기운을 끌어모은다! 다음 턴 큰 기술 — 방어로 대비하자';
+    battle.turnMsg = '⚠ ' + e.name + josa(e.name, '이', '가') + ' 기운을 끌어모은다! 방어!';
     setBattleMsg(battle.turnMsg);
     AudioSys.sfx('guard');
     updateBattleUI();
