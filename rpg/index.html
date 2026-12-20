@@ -2763,6 +2763,143 @@ function carveFrostMountainRange(g, w, h) {
   }
 }
 
+/* ---------- v2.0.6 : 권역별 자연 테두리 ----------
+   세계 가장자리의 납작한 '#' 울타리 대신 권역에 맞는 2칸 두께의 자연 경계로 두른다.
+   · 위쪽·서리바람 설원 : 눈 절벽 'R' (y=0..1 전체, 양옆 x=0..1 / x=w-2..w-1 의 설원 구간)
+   · 서쪽 새벽숲 : 빽빽한 나무 'T' (x=0..1, y=46..111)
+   · 서쪽 잿빛 돌산·불의 땅 : 암벽 'R' (x=0..1, 해변까지)
+   · 동쪽 은빛 물가 : 풀밭 나무 'T' (y<=115) → 남동 해안 바위 'R' (y>115)
+   · 남쪽 은빛 바다 : 물 'w' (y>=147 의 양옆 + 맨 아랫줄)
+   안쪽 가장자리(y=2 / x=2 / x=w-3)는 물체·길이 없는 빈 들판 타일만 드문드문 1칸
+   튀어나오게 해 곧은 선 대신 자연스러운 굴곡을 준다. */
+function applyNaturalBorder(g, objects, w, h) {
+  const bus = (x, y) => {
+    for (let i = 0; i < objects.length; i++) {
+      const o = objects[i], ow = o.w || 1, oh = o.h || 1;
+      if (x >= o.x && x < o.x + ow && y >= o.y && y < o.y + oh) return true;
+    }
+    return false;
+  };
+  const nearPath = (x, y) => {
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const row = g[y + dy];
+      const c = row && row[x + dx];
+      if (c === ',' || c === 'S' || c === 'E') return true;
+    }
+    return false;
+  };
+  /* 안쪽 1칸 굴곡 — 7칸 안팎의 느린 물결에 약간의 난수를 섞어 뭉치게 튀어나온다 */
+  const bump = (t, side) => {
+    const wave = 0.5 + 0.5 * Math.sin(t * 0.85 + side * 2.3 + 0.6 * Math.sin(t * 0.31 + side));
+    const n = wave * 0.55 + hash(t * 7 + side * 3, side * 19 + 11) * 0.45;
+    return n > 0.70;
+  };
+  const openFor = (z, y, c) => {
+    if (z === 'frost') return c === 'i';
+    if (z === 'forest') return c === '.' || c === 'f';
+    if (z === 'rock') return c === 'r' || c === 'v' || c === '.';
+    if (z === 'water') return y > 115 ? (c === '.' || c === 'r' || c === 'v') : (c === '.' || c === 'f');
+    return false;
+  };
+
+  /* 1) 바깥 2칸 테두리 : 위(y=0..1) · 양옆(x=0..1 / x=w-2..w-1) · 남쪽 바다·맨 아랫줄 */
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const onTop = y <= 1, onLeft = x <= 1, onRight = x >= w - 2;
+      const onSouthSide = y >= 147 && (onLeft || onRight);
+      const onBottom = y === h - 1;
+      if (!onTop && !onLeft && !onRight && !onSouthSide && !onBottom) continue;
+      if (onTop) { g[y][x] = 'R'; continue; }           /* 위쪽 전체가 설원 → 눈 절벽 */
+      if (onBottom || onSouthSide) { g[y][x] = 'w'; continue; }
+      const z = wildZoneAt(x, y);
+      let ch;
+      if (onLeft) {
+        ch = z === 'forest' ? 'T' : 'R';                /* 설원 절벽 · 숲 나무 · 돌산 암벽 */
+      } else if (z === 'frost') {
+        ch = 'R';
+      } else if (z === 'water') {
+        ch = y <= 115 ? 'T' : 'R';                      /* 풀밭 나무 → 남동 해안 바위 */
+      } else {
+        ch = (z === 'forest' || z === 'plain') ? 'T' : 'R';
+      }
+      g[y][x] = ch;
+    }
+  }
+
+  /* 2) 안쪽 1칸 굴곡 (y=2 / x=2 / x=w-3) — 빈 땅만, 물체·길 곁은 건드리지 않는다 */
+  const bumps = [];
+  const inner = (x, y, side) => {
+    if (x < 2 || y < 2 || x > w - 3 || y > 146) return;
+    const c = g[y][x];
+    const z = wildZoneAt(x, y);
+    if (!openFor(z, y, c)) return;
+    if (bus(x, y) || bus(x + 1, y) || bus(x - 1, y) || bus(x, y + 1) || bus(x, y - 1)) return;
+    if (nearPath(x, y)) return;
+    const t = side === 0 ? x : y;
+    if (!bump(t, side)) return;
+    const ch = (z === 'forest' || (z === 'water' && y <= 115)) ? 'T' : 'R';
+    g[y][x] = ch;
+    bumps.push([x, y, c]);
+  };
+  for (let x = 2; x <= w - 3; x++) inner(x, 2, 0);
+  for (let y = 2; y <= 146; y++) inner(2, y, 1);
+  for (let y = 2; y <= 146; y++) inner(w - 3, y, 2);
+
+  /* 3) 굴곡이 작은 빈터를 가두지 않게 — 걸어 닿지 못하는 타일이 생기면 그 곁의 굴곡을 되돌린다 */
+  const walk = (x, y) => {
+    const c = g[y] && g[y][x];
+    if (c === undefined || c === '#' || c === 'E') return false;
+    if (c === '~') return wildZoneAt(x, y) === 'frost';
+    return !SOLID.includes(c);
+  };
+  const sx = TOWN_SPAWN.tx, sy = TOWN_SPAWN.ty;
+  const unreached = () => {
+    const seen = new Uint8Array(w * h);
+    const lost = new Set();
+    if (!walk(sx, sy)) return lost;
+    const q = [[sx, sy]];
+    seen[sy * w + sx] = 1;
+    while (q.length) {
+      const [x, y] = q.pop();
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+        const i = ny * w + nx;
+        if (seen[i] || !walk(nx, ny)) continue;
+        seen[i] = 1;
+        q.push([nx, ny]);
+      }
+    }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (walk(x, y) && !seen[y * w + x]) lost.add(x + ',' + y);
+    }
+    return lost;
+  };
+  for (let pass = 0; pass < 12; pass++) {
+    const lost = unreached();
+    if (!lost.size) break;
+    let reverted = 0;
+    for (let i = bumps.length - 1; i >= 0; i--) {
+      const b = bumps[i];
+      if (!b) continue;
+      if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => lost.has((b[0] + dx) + ',' + (b[1] + dy)))) {
+        g[b[1]][b[0]] = b[2];
+        bumps[i] = null;
+        reverted++;
+      }
+    }
+    if (!reverted) break;
+  }
+  /* 그래도 가장자리에 갇힌 1칸 빈터(나무와 테두리 사이)는 테두리 재질로 흡수한다 */
+  unreached().forEach(key => {
+    const [x, y] = key.split(',').map(Number);
+    if (!(x <= 2 || x >= w - 3 || y <= 2)) return;
+    if (bus(x, y)) return;
+    const z = wildZoneAt(x, y);
+    g[y][x] = (y > 2 && (z === 'forest' || (z === 'water' && y <= 115))) ? 'T' : 'R';
+  });
+}
+
 /* 지역 이름 (화면 배너 · 지도) */
 function worldZone(x, y) {
   if (inTownArea(x, y)) return '새벽골';
@@ -3450,6 +3587,8 @@ function buildWorld() {
 
   carveNodeAccess(g, objects, w, h);
   ensureGatherReach(g, objects, w, h);
+  /* v2.0.6 : 모든 물체·채집터 배치가 끝난 뒤 가장자리 '#' 울타리를 권역별 자연 테두리로 바꾼다 */
+  applyNaturalBorder(g, objects, w, h);
 
   MAPS.town = {
     id: 'town', name: '새벽골', w, h, g, objects,
