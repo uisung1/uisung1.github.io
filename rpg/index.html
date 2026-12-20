@@ -3556,7 +3556,9 @@ function applyTownGrowth() { return false; }
 function npcFree(map, x, y) {
   if (!map.g[y] || map.g[y][x] === undefined) return false;
   const ch = map.g[y][x];
-  if (SOLID.includes(ch) || ch === 'E' || ch === ',' || ch === 'S') return false;
+  if (SOLID.includes(ch) || ch === 'E' || ch === 'S') return false;
+  if (ch === ',' && !(map.id === 'town' && typeof inTownArea === 'function' && inTownArea(x, y))) return false;
+  if (map.doorTile && map.doorTile.x === x && map.doorTile.y === y) return false;
   return true;
 }
 function snapSpot(map, x, y, selfId) {
@@ -10481,7 +10483,7 @@ function buildCabin() {
     id: 'cabin', name: '내 오두막', w, h, g, objects,
     theme: 'cabin', pal: 'hub', bgm: 'town_forest', indoor: true,
     spawn: { tx: 8, ty: 9, dir: 'up' },
-    gates: { s: { tx: 8, ty: 11, to: 'map', map: 'town', dtx: 32, dty: 34, dir: 'down' } },
+    gates: { s: { tx: 8, ty: 11, to: 'map', map: 'town', dtx: 70, dty: 73, dir: 'down' } },
     desc: '침대 · 창고 · 서고 · 주방이 있는 따뜻한 방'
   };
 }
@@ -10497,7 +10499,7 @@ function enterCabin() {
 function cabinExit() {
   AudioSys.sfx('door');
   mode = 'field';
-  fadeTo(() => setMap('town', 32, 34, 'down'));
+  fadeTo(() => setMap('town', 70, 73, 'down'));
 }
 
 /* ---------- 침대 ---------- */
