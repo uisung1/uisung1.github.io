@@ -1760,9 +1760,10 @@ const VILLAGERS = [
     look: { skin: '#f5cfa8', hair: '#855d39', cloth: '#6eb8de', accent: '#edc14e', hat: 'captain', prop: 'rod' } }
 ];
 
-/* ---------- 마을 사람 (고정 · 처음부터 모두 마을에 산다) ----------
+/* ---------- 마을 사람 18명 (고정) ----------
    v2.0 : 30×26 으로 넓어진 새벽골 — 만물상 · 대장간 · 방앗간 · 약방 · 주막 · 수련장 · 옷방 · 오두막
-   촌장 노을은 당산나무 앞 plaza(80,78), 마을 사람 8명은 각자 골목에 서서 동료로 모집할 수 있다. */
+   촌장 노을은 당산나무 앞 plaza(80,78). 앞의 열 명(촌장·안내인·게이트지기·장인들)은 마을에 있고,
+   뒤의 여덟(v1~v8)은 v2.0.5부터 각자 어울리는 들판(숲·물가·절벽·설원·해변)에 살며 동료로 모입니다. */
 const NPCS = [
   { id: 'chief', map: 'town', name: '마을지기 노을', look: LOOK.chief, role: 'chief', tx: 80, ty: 78 },
   { id: 'merchant', map: 'town', name: '만물상 상인 보리', look: LOOK.merchant, role: 'merchant', tx: 85, ty: 73 },
@@ -1774,14 +1775,17 @@ const NPCS = [
   { id: 'weaver', map: 'town', name: '옷방 여인 실비', look: LOOK.silbi, role: 'weaver', tx: 91, ty: 90 },
   { id: 'mage', map: 'town', name: '수련장 도사 별하', look: LOOK.mage, role: 'mage', tx: 91, ty: 79 },
   { id: 'crier', map: 'town', name: '게이트지기 파수', look: LOOK.guard, role: 'crier', tx: 79, ty: 69 },
-  { id: 'v1', map: 'town', name: '나무꾼 팽이', look: VILLAGERS[0].look, role: 'villager', vid: 'v1', tx: 72, ty: 76 },
-  { id: 'v2', map: 'town', name: '물길잡이 여울', look: VILLAGERS[1].look, role: 'villager', vid: 'v2', tx: 83, ty: 84 },
-  { id: 'v3', map: 'town', name: '약초 할멈 솔', look: VILLAGERS[2].look, role: 'villager', vid: 'v3', tx: 75, ty: 89 },
-  { id: 'v4', map: 'town', name: '아이 땅콩', look: VILLAGERS[3].look, role: 'villager', vid: 'v4', tx: 82, ty: 75 },
-  { id: 'v5', map: 'town', name: '광부 두더', look: VILLAGERS[4].look, role: 'villager', vid: 'v5', tx: 75, ty: 82 },
-  { id: 'v6', map: 'town', name: '양치기 풀잎', look: VILLAGERS[5].look, role: 'villager', vid: 'v6', tx: 86, ty: 83 },
-  { id: 'v7', map: 'town', name: '빵 굽는 효모', look: VILLAGERS[6].look, role: 'villager', vid: 'v7', tx: 79, ty: 89 },
-  { id: 'v8', map: 'town', name: '어부 갈매기', look: VILLAGERS[7].look, role: 'villager', vid: 'v8', tx: 77, ty: 84 }
+  /* v2.0.5 : 필수 주민(촌장·아이·게이트지기·장인)만 마을에 두고, 나머지 여덟은 제 지형지물 곁으로 나갔다
+     — 나무꾼·약초꾼은 숲으로, 물길잡이는 물가로, 아이는 비석 길목으로, 광부는 화산 절벽으로,
+        양치기는 설원으로, 빵굽는 사람은 남문 갈림길로, 어부는 남쪽 해변으로. (자리 타일은 snapSpot 이 정한다) */
+  { id: 'v1', map: 'town', name: '나무꾼 팽이', look: VILLAGERS[0].look, role: 'villager', vid: 'v1', tx: 46, ty: 76 },
+  { id: 'v2', map: 'town', name: '물길잡이 여울', look: VILLAGERS[1].look, role: 'villager', vid: 'v2', tx: 121, ty: 108 },
+  { id: 'v3', map: 'town', name: '약초 할멈 솔', look: VILLAGERS[2].look, role: 'villager', vid: 'v3', tx: 54, ty: 62 },
+  { id: 'v4', map: 'town', name: '아이 땅콩', look: VILLAGERS[3].look, role: 'villager', vid: 'v4', tx: 77, ty: 63 },
+  { id: 'v5', map: 'town', name: '광부 두더', look: VILLAGERS[4].look, role: 'villager', vid: 'v5', tx: 35, ty: 134 },
+  { id: 'v6', map: 'town', name: '양치기 풀잎', look: VILLAGERS[5].look, role: 'villager', vid: 'v6', tx: 66, ty: 36 },
+  { id: 'v7', map: 'town', name: '빵 굽는 효모', look: VILLAGERS[6].look, role: 'villager', vid: 'v7', tx: 83, ty: 96 },
+  { id: 'v8', map: 'town', name: '어부 갈매기', look: VILLAGERS[7].look, role: 'villager', vid: 'v8', tx: 83, ty: 145 }
 ];
 
 /* ---------- 여정 (2D 대륙 보드 고정 거점) ---------- */
@@ -2680,6 +2684,85 @@ function addObj(objects, g, o, solidCh) {
 function riverCx(y) { return 108 + Math.round(Math.sin(y * 0.16) * 2.5); }
 function riverWidth(y) { return y >= 120 ? 5 : 4; }
 
+/* ---------- v2.0.5 : 구불구불한 2칸 길 ----------
+   (x0,y0)에서 (x1,y1)까지 폭 width(기본 2)칸의 흙길을 자연스럽게 굽이치게 낸다.
+   · 굽이는 폭 opts.amp(기본 2.4) · 굽이 수 opts.bends(기본 1.6) · 모양 opts.seed.
+   · 양 끝은 (x0,y0)·(x1,y1)에 정확히 붙고, 굽이는 양 끝에서 0으로 잦아든다.
+   · 가로 길은 y0..y0+1 두 줄, 세로 길은 x0..x0+1 두 칸을 차지한다.
+   · 'R' 절벽 · '~'/'w' 물 · '#' 테두리 · 건물/돌담/소품(SOLID·'S'·'E'·'D')은 덮어쓰지 않는다. */
+function carveWindingRoad(g, x0, y0, x1, y1, width, opts) {
+  opts = opts || {};
+  width = width || 2;
+  const H = g.length, W = g[0].length;
+  const amp = opts.amp == null ? 2.4 : opts.amp;
+  const bends = opts.bends == null ? 1.6 : opts.bends;
+  const seed = opts.seed || 1;
+  const TAO = 6.2831853;
+  const ph1 = hash(seed * 13 + 1, seed * 7 + 3) * TAO;
+  const ph2 = hash(seed * 5 + 7, seed * 11 + 2) * TAO;
+  const dx = x1 - x0, dy = y1 - y0;
+  const horiz = Math.abs(dx) >= Math.abs(dy);
+  const n = Math.abs(horiz ? dx : dy);
+  const put1 = (x, y) => {
+    if (x < 1 || y < 1 || x >= W - 1 || y >= H - 1) return;
+    const c = g[y][x];
+    if (c === undefined || c === '~' || c === 'w' || c === '#' || c === 'S' || c === 'E' || c === 'D') return;
+    if (SOLID.includes(c)) return;
+    g[y][x] = ',';
+  };
+  /* 굽이치는 줄기의 기준 좌표(가로 길은 행, 세로 길은 열) — 한 걸음에 1칸씩만 움직여 길이 끊기지 않게 한다 */
+  const target = horiz ? y1 : x1;
+  let prev = horiz ? y0 : x0;
+  for (let i = 0; i <= n; i++) {
+    const u = n === 0 ? 0 : i / n;
+    const taper = Math.sin(Math.PI * u);
+    const off = Math.round(amp * taper * (0.62 * Math.sin(TAO * bends * u + ph1) + 0.38 * Math.sin(TAO * bends * 1.7 * u + ph2)));
+    let pos = (horiz ? Math.round(y0 + dy * u) : Math.round(x0 + dx * u)) + off;
+    if (pos > prev + 1) pos = prev + 1;
+    if (pos < prev - 1) pos = prev - 1;
+    if (n - i < Math.abs(target - pos)) pos += Math.sign(target - pos);   /* 끝점에 정확히 닿도록 남은 걸음만큼 당긴다 */
+    prev = pos;
+    if (horiz) {
+      const cx = Math.round(x0 + dx * u);
+      for (let k = 0; k < width; k++) put1(cx, pos + k);
+    } else {
+      const cy = Math.round(y0 + dy * u);
+      for (let k = 0; k < width; k++) put1(pos + k, cy);
+    }
+  }
+}
+
+/* ---------- v2.0.5 : 설원과 숲을 가르는 산맥 ----------
+   새벽 비석 절벽 길(80,45~46) 하나만 열어 두고, 서리바람 설원의 남쪽·서쪽 경계를 산줄기('R')로 두른다.
+   - 서쪽 : x=1..73 가로 산줄기 (y=43~46, 2~4칸 두께로 높낮이가 바뀐다 — 비석 절벽 곁이 가장 높다)
+   - 동쪽 : 비석 절벽 동쪽 x=86..88 세로 산줄기 (y=46~67 → 마을 북쪽 돌담 y=68 까지 이어진다)
+   - 남쪽 : 동쪽 설원 가장자리 y=65..67 가로 산줄기 (x=89..158, 강물 '~'은 건너뛴다) */
+function carveFrostMountainRange(g, w, h) {
+  const rock = (x, y) => {
+    if (x < 1 || y < 1 || x >= w - 1 || y >= h - 1) return;
+    const c = g[y][x];
+    if (c === '~' || c === 'w' || c === '#' || c === 'S' || c === 'E' || c === 'D' || c === 'b' || c === 'H' || c === 'Q') return;
+    g[y][x] = 'R';
+  };
+  /* 1) 서쪽 가로 산줄기 : 설원(y<=45)과 숲(y>=46) 사이 — 2~4칸 두께, 비석 절벽 옆이 가장 높다 */
+  for (let x = 1; x <= 73; x++) {
+    const n = smoothNoise(x, 7, 6.0, 217) * 0.72 + smoothNoise(x, 2, 2.2, 223) * 0.28;
+    const top = n > 0.66 ? 43 : n > 0.47 ? 44 : 45;
+    for (let y = top; y <= 46; y++) rock(x, y);
+  }
+  /* 2) 비석 절벽 동쪽 세로 산줄기 : 절벽 동쪽 벽(x=85..86)에서 이어져 마을 북쪽 담까지 */
+  for (let y = 46; y <= 67; y++) {
+    const wd = smoothNoise(5, y, 4.6, 229) > 0.34 ? 3 : 2;
+    for (let x = 86; x < 86 + wd; x++) rock(x, y);
+  }
+  /* 3) 동쪽 설원 남쪽 가로 산줄기 : 은빛 강 권역·마을 북쪽 담과 동쪽 설원을 가른다 */
+  for (let x = 89; x <= w - 2; x++) {
+    const n = smoothNoise(x, 13, 6.4, 233) * 0.72 + smoothNoise(x, 4, 2.4, 239) * 0.28;
+    const top = n > 0.54 ? 65 : 66;
+    for (let y = top; y <= 67; y++) rock(x, y);
+  }
+}
+
 /* 지역 이름 (화면 배너 · 지도) */
 function worldZone(x, y) {
   if (inTownArea(x, y)) return '새벽골';
@@ -2921,6 +3004,10 @@ function buildWorld() {
   rectSet(g, 81, 55, 6, 2, 'R');       /* 남쪽 오른쪽 수평 절벽 */
   rectSet(g, 78, 48, 5, 6, 'S');       /* 비석 앞 돌 제단 마당 */
   rectSet(g, 80, 54, 1, 5, 'S');       /* 절벽 사이 좁은 돌길 */
+  /* v2.0.5 : 북쪽 출구도 남쪽 절벽 길처럼 1칸 통로(x=80, y=45~46)만 연다 — (80,46) 한 칸이 설원의 유일한 목구멍 */
+  put(g, 80, 45, ','); put(g, 80, 46, ',');
+  /* v2.0.5 : 설원과 숲을 가르는 산맥 — 비석 절벽 길을 뺀 설원 경계를 산줄기로 두른다 */
+  carveFrostMountainRange(g, w, h);
   addObj(objects, g, { t: 'gatenotice', x: 80, y: 48, w: 1, h: 1, gate: true }, 'b'); /* 사당 자리 비석 */
   addObj(objects, g, { t: 'sign', x: 78, y: 58, w: 1, h: 1, label: '새벽 비석 · 절벽 길' }, 'b');
   addObj(objects, g, { t: 'jangseung', x: 76, y: 49, w: 1, h: 1, v: 1 }, 'b');
@@ -2935,27 +3022,44 @@ function buildWorld() {
   addObj(objects, g, { t: 'statue', x: 127, y: 77, w: 2, h: 2 }, 'b');
   addObj(objects, g, { t: 'sign', x: 125, y: 82, w: 1, h: 1, label: '고대 유적 · 잊힌 제단' }, 'b');
 
-  /* ===== 사방으로 이어지는 큰길 · 작은 길 ===== */
-  rectSet(g, 80, 60, 2, 8, ',');        /* 마을 북문 → 게이트 광장 */
-  rectSet(g, 80, 8, 2, 39, ',');        /* 게이트 → 북부 설원 */
-  rectSet(g, 8, 80, 58, 2, ',');        /* 서쪽 숲 길 (왼쪽 돌담 x=66 바로 앞까지) */
-  rectSet(g, 95, 80, 60, 2, ',');       /* 동문 → 은빛 강 건너 유적 */
-  rectSet(g, 80, 93, 2, 53, ',');       /* 남문 → 남쪽 해변 */
-  /* 숲속 길 → 새벽숲 던전 입구 */
-  rectSet(g, 20, 56, 2, 24, ',');
-  rectSet(g, 18, 57, 3, 1, ',');
-  /* 돌산 길 → 화산 던전 */
-  rectSet(g, 36, 118, 46, 2, ',');
-  rectSet(g, 36, 118, 2, 18, ',');
-  rectSet(g, 30, 133, 8, 2, ',');
-  /* 설원 길 → 얼음 던전 */
-  rectSet(g, 82, 40, 46, 2, ',');
-  rectSet(g, 124, 26, 2, 16, ',');
-  rectSet(g, 124, 26, 3, 1, ',');
-  /* 남동 물가 길 → 해저 던전 (은빛 강 다리 · 호수 남쪽) */
-  rectSet(g, 80, 134, 64, 2, ',');
-  /* 설원 북부 다리 길 : 은빛 강 상류를 건너 동쪽 설원으로 */
-  rectSet(g, 98, 56, 32, 2, ',');
+  /* ===== v2.0.5 사방으로 이어지는 구불구불한 2칸 길 =====
+     마을 양옆 직선 큰길은 없앴다 (오른쪽 돌담 틈 95,80~81 만 기믹으로 열어 둔다).
+     다리 위만 반듯하게 2칸으로 지나고, 나머지는 모두 굽이치는 2칸 길이다. */
+  /* 북문 → 새벽 비석 절벽 길 */
+  carveWindingRoad(g, 80, 67, 80, 59, 2, { amp: 1.2, bends: 1.0, seed: 31 });
+  /* 비석 절벽 북쪽 출구(80,45~46) → 북부 설원 → 얼음 던전 */
+  put(g, 80, 45, ','); put(g, 80, 46, ',');
+  carveWindingRoad(g, 80, 45, 80, 30, 2, { amp: 2.6, bends: 1.8, seed: 5 });
+  carveWindingRoad(g, 80, 30, 125, 27, 2, { amp: 2.6, bends: 2.0, seed: 9 });
+  /* 서쪽 새벽숲 길 : 마을 서쪽 담에서 조금 떨어진 숲길 → 시내 다리 → 깊은 숲 */
+  carveWindingRoad(g, 60, 80, 37, 80, 2, { amp: 2.6, bends: 1.6, seed: 11 });
+  rectSet(g, 29, 80, 8, 2, ',');              /* 숲속 시내 다리 위 길 */
+  carveWindingRoad(g, 28, 80, 10, 80, 2, { amp: 2.4, bends: 1.5, seed: 13 });
+  /* 시내 다리 서쪽 → 새벽숲 던전 입구 */
+  carveWindingRoad(g, 28, 80, 18, 57, 2, { amp: 2.2, bends: 1.5, seed: 15 });
+  /* 남문 → 남쪽 해변 (은빛 바다) */
+  carveWindingRoad(g, 80, 94, 80, 145, 2, { amp: 7.0, bends: 2.6, seed: 41 });
+  /* 남쪽 길 → 잿빛 돌산 → 화산 던전 입구 */
+  carveWindingRoad(g, 84, 117, 43, 116, 2, { amp: 2.2, bends: 1.8, seed: 47 });
+  carveWindingRoad(g, 43, 116, 42, 133, 2, { amp: 1.2, bends: 1.2, seed: 53 });
+  carveWindingRoad(g, 42, 133, 32, 134, 2, { amp: 0.8, bends: 1.0, seed: 59 });
+  /* 동쪽 은빛 물가 : 오른쪽 돌담 틈(95,80~81) → 은빛 강 다리 → 고대 유적 → 물빛 호수 */
+  put(g, 95, 80, ','); put(g, 95, 81, ',');
+  carveWindingRoad(g, 96, 80, 102, 80, 2, { amp: 1.0, bends: 1.0, seed: 61 });
+  rectSet(g, 103, 80, 12, 2, ',');            /* 은빛 강 다리 위 길 */
+  carveWindingRoad(g, 115, 80, 125, 84, 2, { amp: 2.0, bends: 1.2, seed: 67 });
+  carveWindingRoad(g, 125, 84, 129, 103, 2, { amp: 2.2, bends: 1.4, seed: 71 });
+  /* 물빛 호수 북쪽 → 호수 동쪽 기슭 → 해저 던전 */
+  carveWindingRoad(g, 129, 103, 142, 104, 2, { amp: 1.2, bends: 1.0, seed: 83 });
+  carveWindingRoad(g, 143, 104, 145, 131, 2, { amp: 1.6, bends: 1.6, seed: 89 });
+  /* 남쪽 해변 길 → 은빛 강 하류 다리 → 해저 던전 */
+  carveWindingRoad(g, 84, 134, 102, 134, 2, { amp: 2.0, bends: 1.4, seed: 73 });
+  rectSet(g, 103, 134, 13, 2, ',');           /* 은빛 강 하류 다리 위 길 */
+  carveWindingRoad(g, 116, 134, 143, 135, 2, { amp: 2.0, bends: 1.5, seed: 79 });
+  /* 설원 북부 다리 : 비석 절벽 동쪽 설원 → 은빛 강 상류 다리 → 동쪽 설원 → 북쪽 길 */
+  carveWindingRoad(g, 102, 56, 98, 30, 2, { amp: 2.0, bends: 1.8, seed: 17 });
+  rectSet(g, 103, 56, 12, 2, ',');            /* 은빛 강 상류 다리 위 길 */
+  carveWindingRoad(g, 115, 56, 128, 60, 2, { amp: 1.4, bends: 1.0, seed: 23 });
 
   /* ===== 다리 : 강과 시내 위를 건넌다 (4곳 + 시내 다리) ===== */
   objects.push({ t: 'bridge', x: 29, y: 79, w: 8, h: 4 });                         /* 서쪽 길 · 숲속 시내 */
@@ -3307,11 +3411,11 @@ function buildWorld() {
     [79, 113, '깊은 돌산 · Lv.5~'],
     [83, 63, '북쪽 새벽숲 · Lv.2~'],
     [82, 44, '서리바람 설원 · 바람과 서리 Lv.4~'],
-    [40, 45, '설원 경계 · Lv.5~'],
+    [40, 42, '설원 경계 · Lv.5~'],
     [20, 113, '경계 · 불의 땅 Lv.6~'],
-    [52, 113, '돌산 깊은 곳 · Lv.5~'],
-    [102, 102, '물빛 호수 가는 길 · Lv.4~'],
-    [146, 104, '호수 동쪽 · Lv.6~'],
+    [54, 117, '돌산 깊은 곳 · Lv.5~'],
+    [126, 92, '물빛 호수 가는 길 · Lv.4~'],
+    [146, 106, '호수 동쪽 · Lv.6~'],
     [118, 140, '남쪽 물가 · Lv.6~'],
     [58, 47, '설원 경계 · Lv.5~']
   ];
@@ -3553,12 +3657,25 @@ function resetWildNodes() {
 function applyTownGrowth() { return false; }
 
 /* ---------- NPC 배치 ---------- */
+/* v2.0.5 : 주민이 채집터·표지판·모닥불 같은 자리에 서지 않도록 막는다 (풀숲·바위·눈밭·모래·흙길은 모두 걸을 수 있는 땅) */
+const NPC_DECOR = ['bush', 'pebble', 'reed', 'lily', 'stump'];
+function npcObjBlocked(map, x, y) {
+  const objs = map.objects || [];
+  for (let i = 0; i < objs.length; i++) {
+    const o = objs[i];
+    if (NPC_DECOR.indexOf(o.t) >= 0) continue;
+    const ow = o.w || 1, oh = o.h || 1;
+    if (x >= o.x && x < o.x + ow && y >= o.y && y < o.y + oh) return true;
+  }
+  return false;
+}
 function npcFree(map, x, y) {
   if (!map.g[y] || map.g[y][x] === undefined) return false;
   const ch = map.g[y][x];
   if (SOLID.includes(ch) || ch === 'E' || ch === 'S') return false;
   if (ch === ',' && !(map.id === 'town' && typeof inTownArea === 'function' && inTownArea(x, y))) return false;
   if (map.doorTile && map.doorTile.x === x && map.doorTile.y === y) return false;
+  if (map.id === 'town' && npcObjBlocked(map, x, y)) return false;
   return true;
 }
 function snapSpot(map, x, y, selfId) {
