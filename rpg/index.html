@@ -1284,6 +1284,8 @@ function solidAt(x, y) {
   if (!currentMap) return true;
   if (x < 0 || y < 0 || x >= MW || y >= MH) return true;
   const c = grid[y][x];
+  /* 설원 구역의 강물은 얼어붙어 걸어서 건널 수 있다 */
+  if (c === '~' && mapId === 'town' && typeof wildZoneAt === 'function' && wildZoneAt(x, y) === 'frost') return false;
   return SOLID.includes(c);
 }
 function tileAt(x, y) {
@@ -2002,7 +2004,7 @@ function auditTownAccess() {
     reachable: adjReach(n.tx, n.ty, 1, 1),
     onWalkable: !SOLID.includes(m.g[n.ty][n.tx])
   }));
-  const facilityTypes = ['cabin', 'market', 'forge', 'herbhut', 'weaver', 'chiefhouse', 'jar', 'hall', 'gatearch', 'dungeonmouth', 'treeoflife'];
+  const facilityTypes = ['cabin', 'market', 'forge', 'herbhut', 'weaver', 'chiefhouse', 'jar', 'hall', 'gatenotice', 'dungeonmouth', 'treeoflife'];
   const facilities = (m.objects || []).filter(o => facilityTypes.includes(o.t)).map(o => ({
     type: o.t, x: o.x, y: o.y, w: o.w || 1, h: o.h || 1,
     reachable: adjReach(o.x, o.y, o.w || 1, o.h || 1)
@@ -2909,18 +2911,21 @@ function buildWorld() {
     [92, 90, 'fabricrack', 2, 1], /* 옷방 비단 걸이(우 2×1) */
   ].forEach(([px, py, kind, ww, hh]) => addObj(objects, g, { t: 'shopprop', x: px, y: py, w: ww || 1, h: hh || 1, kind }, 'b'));
 
-  /* ===== 새벽 게이트 : 북쪽 사당 ===== */
-  for (let y = 45; y <= 61; y++) for (let x = 75; x <= 86; x++) if (g[y][x] !== '~' && g[y][x] !== 'w') g[y][x] = (wildZoneAt(x, y) === 'frost' ? 'i' : '.');
-  rectSet(g, 77, 49, 8, 11, 'S');
-  addObj(objects, g, { t: 'gatearch', x: 79, y: 47, w: 3, h: 3, gate: true }, 'b');
-  addObj(objects, g, { t: 'sign', x: 76, y: 58, w: 1, h: 1, label: '새벽 게이트 · 주사위 길' }, 'b');
-  addObj(objects, g, { t: 'gatenotice', x: 83, y: 56, w: 1, h: 1 }, 'b');
-  addObj(objects, g, { t: 'jangseung', x: 75, y: 50, w: 1, h: 1, v: 1 }, 'b');
-  addObj(objects, g, { t: 'jangseung', x: 86, y: 50, w: 1, h: 1 }, 'b');
-  [[77, 52], [84, 52], [77, 57], [84, 57]].forEach(([cx, cy], i) => {
-    if (g[cy][cx] === '.' || g[cy][cx] === 'i' || g[cy][cx] === 'S') addObj(objects, g, { t: 'cairn', x: cx, y: cy, v: i % 2 }, 'b');
-  });
-  [[79, 54], [81, 54], [80, 57], [79, 51], [81, 51]].forEach(([gx, gy]) => { objects.push({ t: 'glowstone', x: gx, y: gy }); });
+  /* ===== 새벽 게이트 : 수평 절벽 위 비석 (좁은 길 통과) ===== */
+  for (let y = 45; y <= 61; y++) for (let x = 74; x <= 86; x++) if (g[y][x] !== '~' && g[y][x] !== 'w') g[y][x] = (wildZoneAt(x, y) === 'frost' ? 'i' : '.');
+  /* 북쪽·남쪽을 가로(수평) 절벽 능선('R')으로 두르고, 남쪽 가운데(x=80)에만 좁은 돌길을 연다 */
+  rectSet(g, 74, 45, 13, 2, 'R');
+  rectSet(g, 74, 47, 2, 8, 'R');
+  rectSet(g, 85, 47, 2, 8, 'R');
+  rectSet(g, 74, 55, 6, 2, 'R');       /* 남쪽 왼쪽 수평 절벽 */
+  rectSet(g, 81, 55, 6, 2, 'R');       /* 남쪽 오른쪽 수평 절벽 */
+  rectSet(g, 78, 48, 5, 6, 'S');       /* 비석 앞 돌 제단 마당 */
+  rectSet(g, 80, 54, 1, 5, 'S');       /* 절벽 사이 좁은 돌길 */
+  addObj(objects, g, { t: 'gatenotice', x: 80, y: 48, w: 1, h: 1, gate: true }, 'b'); /* 사당 자리 비석 */
+  addObj(objects, g, { t: 'sign', x: 78, y: 58, w: 1, h: 1, label: '새벽 비석 · 절벽 길' }, 'b');
+  addObj(objects, g, { t: 'jangseung', x: 76, y: 49, w: 1, h: 1, v: 1 }, 'b');
+  addObj(objects, g, { t: 'jangseung', x: 84, y: 49, w: 1, h: 1 }, 'b');
+  [[79, 49], [81, 49], [79, 52], [81, 52]].forEach(([gx, gy]) => { objects.push({ t: 'glowstone', x: gx, y: gy }); });
 
   /* ===== 고대 유적 (동쪽, 은빛 강 건너) ===== */
   rectSet(g, RUIN_AREA.x0, RUIN_AREA.y0, 12, 10, 'S');
@@ -2972,6 +2977,8 @@ function buildWorld() {
   };
   clearRect(13, 54, 9, 7, '.');       /* 숲 던전 앞 */
   clearRect(26, 130, 7, 7, 'v');      /* 화산 던전 앞 (불의 땅) */
+  rectSet(g, 26, 129, 6, 4, 'R');     /* 화산 동굴에 바짝 붙인 수평 절벽 */
+  rectSet(g, 32, 130, 4, 2, 'R');     /* 오른쪽 절벽과 자연스럽게 연결 */
   clearRect(121, 22, 9, 7, 'i');      /* 얼음 던전 앞 (설원) */
   clearRect(140, 130, 8, 7, '.');     /* 해저 던전 앞 */
   [[18, 54, '새벽숲 던전 입구'], [31, 131, '화산 던전 입구'], [122, 23, '얼음 던전 입구'], [142, 131, '해저 던전 입구']].forEach(([sx, sy, label], i) => {
@@ -3277,14 +3284,15 @@ function buildWorld() {
     reedSpots++;
   }
   let lilies = 0;
-  for (let i = 0; i < 6000 && lilies < 34; i++) {
+  for (let i = 0; i < 6000 && lilies < 14; i++) {
     const x = 2 + Math.floor(hash(i * 13 + 3, 401) * (w - 4));
     const y = 2 + Math.floor(hash(i * 29 + 5, 403) * (h - 4));
     if (g[y][x] !== '~') continue;
+    if (wildZoneAt(x, y) === 'frost') continue;
     const inner = g[y - 1] && g[y - 1][x] === '~' && g[y + 1] && g[y + 1][x] === '~';
     if (!inner) continue;
     if (lilies > 0 && hash(i, 405) > 0.35) continue;
-    if (objects.some(o => o.t === 'lily' && Math.abs(o.x - x) + Math.abs(o.y - y) < 3)) continue;
+    if (objects.some(o => o.t === 'lily' && Math.abs(o.x - x) + Math.abs(o.y - y) < 5)) continue;
     objects.push({ t: 'lily', x, y, v: i % 2 });
     lilies++;
   }
@@ -6659,6 +6667,10 @@ function paintGroundTile(g, map, x, y, ch, T2) {
   const [mx, my] = patchCell(x, y);
   if (map.id === 'town' && x >= TOWN_AREA.x0 && x <= TOWN_AREA.x1 && y >= TOWN_AREA.y0 && y <= TOWN_AREA.y1 && ch !== '~' && ch !== 'w') {
     ch = ',';
+  } else if (map.id === 'town' && typeof wildZoneAt === 'function' && wildZoneAt(x, y) === 'frost' &&
+             ch !== ',' && ch !== '~' && ch !== 'w' && ch !== 'm' && ch !== 'S' && ch !== 'E' &&
+             ch !== 'R' && ch !== 'r' && ch !== 'o' && ch !== 'v' && ch !== '#' && ch !== 'C') {
+    ch = 'i';
   }
 
   if (ch === 'i') {
@@ -6675,14 +6687,14 @@ function paintGroundTile(g, map, x, y, ch, T2) {
     return;
   }
   if (ch === 'v') {
-    /* 불의 땅 : 검붉은 재 — 꺼져 가는 불씨 결 */
+    /* 불의 땅 : 선명하고 따뜻한 황토·살구빛 화산 지대 */
     const b2 = hash(((x / 2) | 0) * 7 + 5, ((y / 2) | 0) * 13 + 3);
-    R(g, sx, sy, T, T, b2 > 0.55 ? '#593d26' : '#855d39');
-    if (b2 < 0.25) R(g, sx, sy, T, T, 'rgba(43,41,34,0.22)');
+    R(g, sx, sy, T, T, b2 > 0.55 ? '#e5ad7d' : '#efb988');
+    if (b2 < 0.25) R(g, sx, sy, T, T, 'rgba(196,120,64,0.16)');
     const mV = patchHash(x, y, 53);
-    if (mV > 0.8 && mx === 1 && my === 1) { R(g, sx + 4, sy + 9, 5, 2, '#dc6d4a'); R(g, sx + 6, sy + 10, 2, 1, '#edc14e'); }
-    else if (mV > 0.62 && mx === 0 && my === 2) { R(g, sx + 8, sy + 6, 3, 1, '#ee9274'); }
-    else if (mV < 0.2 && mx === 2 && my === 2) { R(g, sx + 3, sy + 4, 2, 2, '#666153'); R(g, sx + 10, sy + 11, 2, 1, '#f2efe4'); }
+    if (mV > 0.8 && mx === 1 && my === 1) { R(g, sx + 4, sy + 9, 5, 2, '#ee9274'); R(g, sx + 6, sy + 10, 2, 1, '#edc14e'); }
+    else if (mV > 0.62 && mx === 0 && my === 2) { R(g, sx + 8, sy + 6, 3, 1, '#faf2d2'); }
+    else if (mV < 0.2 && mx === 2 && my === 2) { R(g, sx + 3, sy + 4, 2, 2, '#d6b892'); R(g, sx + 10, sy + 11, 2, 1, '#faf2d2'); }
     return;
   }
 
@@ -6690,19 +6702,13 @@ function paintGroundTile(g, map, x, y, ch, T2) {
     /* 들판 바닥 결 : 숲 흙 · 바위 자갈 · 물가 모래 */
     const m = patchHash(x, y, ch === 'f' ? 3 : ch === 'm' ? 7 : 5);
     if (ch === 'f') {
-      R(g, sx, sy, T, T, '#58a65c');
-      /* 숲바닥이 아닌 이웃 칸에만 그늘 테두리 : 숲이 한 덩어리로 이어져 보인다 */
-      const isF = (dx, dy) => { const c = at(dx, dy); return c === 'f' || c === 'T'; };
-      if (!isF(0, -1)) R(g, sx, sy, T, 1, 'rgba(30,60,26,0.22)');
-      if (!isF(0, 1)) R(g, sx, sy + T - 1, T, 1, 'rgba(30,60,26,0.14)');
-      if (!isF(-1, 0)) R(g, sx, sy, 1, T, 'rgba(30,60,26,0.16)');
-      if (!isF(1, 0)) R(g, sx + T - 1, sy, 1, T, 'rgba(30,60,26,0.16)');
-      /* 이끼 · 낙엽 · 버섯 : 3칸 결에 한 점씩만 */
+      R(g, sx, sy, T, T, '#bfe48b');
+      /* 이끼 · 낙엽 · 버섯 : 연두색 바닥 위에 가볍게 */
       if (m < 0.46) return;
       if (m < 0.74) {
-        if (mx === 1 && my === 1) { R(g, sx + 4, sy + 9, 3, 1, '#8cd063'); R(g, sx + 9, sy + 6, 2, 1, '#bfe48b'); }
+        if (mx === 1 && my === 1) { R(g, sx + 4, sy + 9, 3, 1, '#8cd063'); R(g, sx + 9, sy + 6, 2, 1, '#8cd063'); }
       } else if (m < 0.9) {
-        if ((mx + my) % 3 === 0) { R(g, sx + 9, sy + 11, 3, 1, '#bfe48b'); R(g, sx + 3, sy + 4, 2, 1, '#8cd063'); }
+        if ((mx + my) % 3 === 0) { R(g, sx + 9, sy + 11, 3, 1, '#8cd063'); R(g, sx + 3, sy + 4, 2, 1, '#8cd063'); }
       } else if (mx === 2 && my === 2) {
         R(g, sx + 5, sy + 11, 1, 3, '#fae3ce'); R(g, sx + 4, sy + 9, 3, 2, '#ee9274');
         R(g, sx + 10, sy + 12, 1, 2, '#fae3ce'); R(g, sx + 9, sy + 11, 3, 1, '#f6c4b1');
@@ -6710,10 +6716,10 @@ function paintGroundTile(g, map, x, y, ch, T2) {
       return;
     }
     if (ch === 'r' || ch === 'o') {
-      R(g, sx, sy, T, T, '#948d7a');
+      R(g, sx, sy, T, T, '#efe0a8');
       const isR = (dx, dy) => { const c = at(dx, dy); return c === 'r' || c === 'o'; };
-      if (!isR(0, -1)) R(g, sx, sy, T, 1, 'rgba(50,44,36,0.20)');
-      if (!isR(-1, 0)) R(g, sx, sy, 1, T, 'rgba(50,44,36,0.16)');
+      if (!isR(0, -1)) R(g, sx, sy, T, 1, 'rgba(179,135,88,0.28)');
+      if (!isR(-1, 0)) R(g, sx, sy, 1, T, 'rgba(179,135,88,0.22)');
       if (!isR(1, 0)) R(g, sx + T - 1, sy, 1, T, 'rgba(50,44,36,0.14)');
       if (ch === 'o') {
         /* 큰 돌 : 막힌 칸임이 한눈에 보이게 바닥에 박아 그린다 */
@@ -6813,6 +6819,23 @@ function paintGroundTile(g, map, x, y, ch, T2) {
     if (th === 'volcano') {
       R(g, sx, sy, T, T, '#ee9274');
       R(g, sx, sy + 2, T, 3, '#e5ad7d');
+    } else if (map.id === 'town' && typeof wildZoneAt === 'function' && wildZoneAt(x, y) === 'frost') {
+      /* 설원 : 꽁꽁 얼어붙은 빙판 강물 — 옅은 얼음빛 바닥과 하얀 얼음결 */
+      R(g, sx, sy, T, T, '#aed8ec');
+      const ph = patchHash(x, y, 15), ph2 = patchHash(x, y, 17);
+      if ((x + y) & 1) R(g, sx, sy, T, T, 'rgba(227,242,248,0.28)');
+      if (ph > 0.45) {
+        R(g, sx + 2, sy + 4, 4, 1, '#e3f2f8');
+        R(g, sx + 4, sy + 3, 3, 1, '#ffffff');
+      }
+      if (ph2 > 0.55) {
+        R(g, sx + 9, sy + 10, 4, 1, '#e3f2f8');
+        R(g, sx + 10, sy + 9, 2, 1, '#ffffff');
+      }
+      if (!wUp) R(g, sx, sy, T, 2, '#ffffff');
+      if (!wDn) R(g, sx, sy + T - 1, T, 1, '#ffffff');
+      if (!wLf) R(g, sx, sy, 2, T, '#ffffff');
+      if (!wRt) R(g, sx + T - 2, sy, 2, T, '#ffffff');
     } else {
       R(g, sx, sy, T, T, '#6eb8de');
       /* 흐르는 방향 : 위아래로 이어진 물은 세로 줄기(강), 좌우로 이어진 물은 가로 줄기(시내) */
@@ -6884,47 +6907,67 @@ function paintGroundTile(g, map, x, y, ch, T2) {
     return;
   }
   if (ch === 'R') {
-    /* 돌산 : 어긋이 쌓인 큰 바위 면. 위·왼쪽은 볕, 오른쪽·아래는 그늘 절벽 */
+    /* 자연 절벽 : 가로(수평) 암벽 층리 + 윗면 풀잎 턱 */
     const nb = (dx, dy) => { const row = map.g[y + dy]; return row && row[x + dx] !== undefined ? row[x + dx] : '#'; };
     const rUp = nb(0, -1) === 'R', rDn = nb(0, 1) === 'R', rLf = nb(-1, 0) === 'R', rRt = nb(1, 0) === 'R';
     const hh = hash(x * 7 + 3, y * 5 + 9), hh2 = hash(x * 3 + 11, y * 2 + 7);
-    R(g, sx, sy, T, T, '#666153');
-    /* 바위 덩어리 : 칸마다 이음매를 조금씩 어긋나게 */
-    const ox = hh2 > 0.5 ? 0 : 1, oy = hh > 0.35 ? 0 : 1;
-    R(g, sx + ox, sy + oy, T - ox - 1, T - oy - 1, '#948d7a');
-    /* 볕 받는 윗면 */
-    R(g, sx + ox + 1, sy + oy + 1, 5 + ((hh * 3) | 0), 4, '#c5beaa');
-    R(g, sx + ox + 1, sy + oy + 1, 3, 1, '#f2efe4');
-    R(g, sx + 7, sy + 5 + ((hh2 * 2) | 0), 5, 1, 'rgba(223,222,220,0.42)');
-    /* 그늘 지는 아랫면 · 오른면 */
-    R(g, sx + T - 6, sy + T - 6, 5, 5, '#666153');
-    R(g, sx + 2, sy + T - 4, 7, 2, 'rgba(43,41,34,0.55)');
-    /* 돌결 : 가로 층리와 세로 균열 */
-    R(g, sx + 1, sy + 8 + (hh > 0.5 ? 2 : 0), T - 3, 1, 'rgba(43,41,34,0.5)');
-    R(g, sx + (hh2 > 0.5 ? 4 : 1), sy + 12, 6, 1, 'rgba(43,41,34,0.35)');
-    if (hh > 0.72) R(g, sx + 6, sy + 1, 1, 5, 'rgba(43,41,34,0.55)');
-    /* 가장자리 : 능선 볕 · 오른 절벽 그늘 · 틈새 */
-    if (!rUp) { R(g, sx, sy, T, 2, '#e0dac8'); R(g, sx + 1, sy, T - 2, 1, '#f2efe4'); }
-    if (!rLf) { R(g, sx, sy, 2, T, '#c5beaa'); R(g, sx, sy, 1, T - 2, '#f2efe4'); }
-    else R(g, sx, sy, 1, T, 'rgba(184,178,164,0.5)');
-    if (!rRt) { R(g, sx + T - 3, sy, 3, T, '#666153'); R(g, sx + T - 1, sy, 1, T, '#2b2922'); }
-    else R(g, sx + T - 1, sy, 1, T, 'rgba(43,41,34,0.5)');
-    if (!rDn) { R(g, sx, sy + T - 2, T, 2, '#666153'); if (hh > 0.55) R(g, sx + 3, sy + T - 3, 2, 1, '#58a65c'); }
-    else R(g, sx, sy + T - 1, T, 1, 'rgba(43,41,34,0.5)');
+    const isFrost = typeof wildZoneAt === 'function' && wildZoneAt(x, y) === 'frost';
+    R(g, sx, sy, T, T, '#d6b892');
+    /* 수평 바위 층 (가로 결) */
+    R(g, sx, sy + 2, T, 3, 'rgba(239,224,168,0.34)');
+    R(g, sx, sy + 7, T, 2, 'rgba(179,135,88,0.28)');
+    R(g, sx, sy + 12, T, 2, 'rgba(133,93,57,0.24)');
+    R(g, sx + ((hh * 6) | 0), sy + 4, 6, 1, 'rgba(250,242,210,0.45)');
+    R(g, sx + ((hh2 * 7) | 0), sy + 10, 7, 1, 'rgba(179,135,88,0.35)');
+    /* 윗면 : 주변과 이어지는 풀밭(또는 눈) 턱 */
+    if (!rUp) {
+      R(g, sx, sy, T, 5, isFrost ? '#ffffff' : '#bfe48b');
+      R(g, sx, sy + 4, T, 2, isFrost ? '#aed8ec' : '#8cd063');
+      R(g, sx, sy + 6, T, 1, isFrost ? '#948d7a' : '#58a65c');
+      if (!isFrost && hh > 0.65) R(g, sx + 4, sy + 2, 2, 1, '#faf2d2');
+    }
+    /* 아랫면 : 절벽 밑단 그늘 */
+    if (!rDn) {
+      R(g, sx, sy + T - 3, T, 2, '#b38758');
+      R(g, sx, sy + T - 1, T, 1, '#855d39');
+    }
+    if (!rLf) {
+      R(g, sx, sy + (rUp ? 0 : 6), 2, T - (rUp ? 0 : 6), '#efe0a8');
+      R(g, sx, sy + (rUp ? 0 : 6), 1, T - (rUp ? 0 : 6), '#b38758');
+    }
+    if (!rRt) {
+      R(g, sx + T - 3, sy + (rUp ? 0 : 6), 2, T - (rUp ? 0 : 6), '#b38758');
+      R(g, sx + T - 1, sy + (rUp ? 0 : 6), 1, T - (rUp ? 0 : 6), '#855d39');
+    }
     return;
   }
   if (ch === ',' || ch === 'S' || ch === 'E') {
     const pal2 = ch === 'S' || ch === 'E' ? stone : path;
     R(g, sx, sy, T, T, pal2[h > 0.5 ? 0 : 1]);
     if (ch === 'S') {
-      /* 큰 돌바닥: 8px 블록을 엇맞춰 깐다 */
+      /* 노란빛 섞인 따뜻한 돌바닥: 8px 블록을 엇맞춰 깐다 */
+      R(g, sx, sy, T, T, h > 0.5 ? '#efe0a8' : '#e6d69c');
       const off = (y % 2) * 4;
-      R(g, sx, sy, 8, 1, 'rgba(120,100,64,0.22)');
-      R(g, sx, sy, 1, 8, 'rgba(120,100,64,0.18)');
-      R(g, sx + ((off + 4) % 8), sy, 1, 8, 'rgba(120,100,64,0.14)');
-      R(g, sx, sy + 7, 8, 1, 'rgba(255,246,220,0.16)');
-      if (patchHash(x, y, 13) < 0.14) R(g, sx + 9, sy + 10, 3, 2, 'rgba(90,120,70,0.35)');  /* 이끼 */
+      R(g, sx, sy, 8, 1, 'rgba(133,93,57,0.22)');
+      R(g, sx, sy, 1, 8, 'rgba(133,93,57,0.18)');
+      R(g, sx + ((off + 4) % 8), sy, 1, 8, 'rgba(133,93,57,0.14)');
+      R(g, sx, sy + 7, 8, 1, 'rgba(255,248,224,0.28)');
+      if (patchHash(x, y, 13) < 0.14) R(g, sx + 9, sy + 10, 3, 2, 'rgba(140,208,99,0.45)');  /* 이끼 */
     } else if (ch === ',') {
+      const isFrostRoad = th === 'snow' || (map.id === 'town' && typeof wildZoneAt === 'function' && wildZoneAt(x, y) === 'frost');
+      if (isFrostRoad) {
+        /* 설원 : 눈을 치운 길 — 다져진 회갈색 흙바닥과 양옆으로 밀려 쌓인 눈 */
+        const gph = patchHash(x, y, 11);
+        R(g, sx, sy, T, T, h > 0.55 ? '#d6b892' : '#c5beaa');
+        R(g, sx + ((x & 1) ? 2 : 5), sy + ((x % 3) * 4) + 2, 5, 1, 'rgba(242,239,228,0.55)');
+        R(g, sx + ((x & 1) ? 8 : 2), sy + (((x + 1) % 3) * 4) + 2, 4, 1, 'rgba(148,141,122,0.35)');
+        if (gph > 0.62 && mx === 1 && my === 1) { R(g, sx + 5, sy + 8, 3, 1, '#e0dac8'); R(g, sx + 10, sy + 12, 2, 1, '#f2efe4'); }
+        if (at(0, -1) === 'i') { R(g, sx, sy, T, 2, '#ffffff'); R(g, sx, sy + 2, T, 1, '#e3f2f8'); }
+        if (at(0, 1) === 'i') { R(g, sx, sy + T - 2, T, 2, '#ffffff'); R(g, sx, sy + T - 3, T, 1, '#e3f2f8'); }
+        if (at(-1, 0) === 'i') { R(g, sx, sy, 2, T, '#ffffff'); R(g, sx + 2, sy, 1, T, '#e3f2f8'); }
+        if (at(1, 0) === 'i') { R(g, sx + T - 2, sy, 2, T, '#ffffff'); R(g, sx + T - 3, sy, 1, T, '#e3f2f8'); }
+        return;
+      }
       /* 흙길 (v1.7) : 다져진 흙의 가로 결 · 자갈 · 길가 풀입 */
       const gph = patchHash(x, y, 11);
       const row = ((x % 3) + 3) % 3;
@@ -8074,23 +8117,27 @@ function drawShopProp(g, o, t) {
 }
 function drawGateNotice(g, o, t) {
   const x = o.x * T, y = o.y * T;
-  /* 돌 석비 */
-  R(g, x + 3, y + 3, 10, 13, '#948d7a');
-  R(g, x + 4, y + 2, 8, 2, '#c5beaa');
-  R(g, x + 2, y + 14, 12, 2, '#948d7a');
-  R(g, x + 5, y + 5, 6, 7, '#458ab8');
   const on = gateOpenToday();
-  const gl = 0.45 + 0.35 * Math.sin(t * 2.6);
-  g.globalAlpha = on ? gl : 0.55;
-  R(g, x + 6, y + 6, 4, 1, on ? '#e3f2f8' : '#6eb8de');
-  R(g, x + 7, y + 6, 1, 5, on ? '#e3f2f8' : '#6eb8de');
-  R(g, x + 6, y + 9, 4, 1, on ? '#e3f2f8' : '#6eb8de');
-  g.globalAlpha = 1;
+  const gl = 0.68 + 0.32 * Math.sin((t || 0) * 3.0);
+  /* 넓은 돌 제단 받침 + 웅장한 비석 */
+  R(g, x - 3, y + 12, 22, 4, '#666153');
+  R(g, x - 1, y + 10, 18, 3, '#948d7a');
+  R(g, x + 2, y - 8, 12, 19, '#948d7a');
+  R(g, x + 3, y - 10, 10, 3, '#c5beaa');
+  R(g, x + 4, y - 7, 8, 16, '#666153');
+  /* 새겨진 글자 (게이트가 열리면 푸르게 빛남) */
   if (on) {
-    g.globalAlpha = 0.16 + 0.1 * Math.sin(t * 3);
-    R(g, x + 1, y - 2, 14, 18, '#e3f2f8');
-    g.globalAlpha = 1;
+    g.globalAlpha = 0.24 + 0.14 * Math.sin((t || 0) * 3.2);
+    R(g, x - 2, y - 12, 20, 26, '#6eb8de');
+    g.globalAlpha = gl;
   }
+  const gc = on ? '#aee3f8' : '#948d7a';
+  const gh = on ? '#e3f2f8' : '#c5beaa';
+  /* 세로로 새겨진 글자 4획 */
+  R(g, x + 6, y - 5, 4, 1, gh); R(g, x + 7, y - 5, 1, 3, gc); R(g, x + 6, y - 3, 4, 1, gc);
+  R(g, x + 6, y, 4, 1, gc); R(g, x + 8, y, 1, 3, gh);
+  R(g, x + 6, y + 4, 4, 1, gh); R(g, x + 7, y + 4, 1, 3, gc); R(g, x + 6, y + 6, 4, 1, gc);
+  g.globalAlpha = 1;
 }
 
 function drawRock(g, o) {
@@ -8375,16 +8422,18 @@ function drawFishSpot(g, o, t) {
 function drawBush(g, o, t) {
   const x = o.x * T, y = o.y * T;
   const v = o.v || 0;
-  const dark = v === 1 ? '#58a65c' : v === 2 ? '#58a65c' : '#58a65c';
-  const mid = v === 1 ? '#8cd063' : v === 2 ? '#58a65c' : '#8cd063';
+  const isSnow = (currentMap && currentMap.theme === 'snow') ||
+                 (mapId === 'town' && typeof wildZoneAt === 'function' && wildZoneAt(o.x, o.y) === 'frost');
+  const dark = isSnow ? '#e3f2f8' : '#8cd063';
+  const mid = isSnow ? '#ffffff' : '#bfe48b';
   g.fillStyle = dark;
   g.beginPath(); g.ellipse(x + 8, y + 12, 7, 4, 0, 0, Math.PI * 2); g.fill();
   g.fillStyle = mid;
   g.beginPath(); g.ellipse(x + 7, y + 10, 5, 4, 0, 0, Math.PI * 2); g.fill();
   g.beginPath(); g.ellipse(x + 11, y + 11, 4, 3, 0, 0, Math.PI * 2); g.fill();
-  R(g, x + 5, y + 10, 2, 1, '#bfe48b');
-  if (v === 2) R(g, x + 9, y + 9, 2, 2, '#ee9274');
-  R(g, x + 4, y + 15, 8, 1, 'rgba(20,40,20,0.22)');
+  R(g, x + 5, y + 10, 2, 1, isSnow ? '#ffffff' : '#faf2d2');
+  if (v === 2) R(g, x + 9, y + 9, 2, 2, isSnow ? '#aed8ec' : '#ee9274');
+  R(g, x + 4, y + 15, 8, 1, isSnow ? 'rgba(146,166,191,0.22)' : 'rgba(40,70,28,0.16)');
 }
 function drawStump(g, o) {
   const x = o.x * T, y = o.y * T;
@@ -9040,11 +9089,30 @@ function drawAreaBanner() {
 /* ---------- 이동 ---------- */
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 
+function bridgeAt(x, y) {
+  const objs = currentMap && currentMap.objects;
+  if (!objs) return null;
+  for (let i = 0; i < objs.length; i++) {
+    const o = objs[i];
+    if (o.t !== 'bridge') continue;
+    const w = o.w || 1, h = o.h || 1;
+    if (x >= o.x && x < o.x + w && y >= o.y && y < o.y + h) return o;
+  }
+  return null;
+}
+
 function tryMove(d) {
   if (player.moving || trans.active) return;
   player.dir = d;
   const [dx, dy] = DIRS[d];
   const nx = player.tx + dx, ny = player.ty + dy;
+  /* 다리 난간(측면)에서는 다리 안팎으로 드나들 수 없다 */
+  const bCur = bridgeAt(player.tx, player.ty), bNext = bridgeAt(nx, ny);
+  if (bCur !== bNext) {
+    const b = bCur || bNext;
+    const horiz = (b.w || 1) >= (b.h || 1);
+    if ((horiz && dy !== 0) || (!horiz && dx !== 0)) return;
+  }
   if (solidAt(nx, ny)) {
     if (tileAt(nx, ny) === 'E') useGate(currentMap.gates ? currentMap.gates.s : null);
     return;
@@ -14319,9 +14387,9 @@ function drawMapView(t) {
   if (base !== cv2) { try { g.drawImage(base, 0, 0); } catch (e) { g.clearRect(0, 0, W, H); } }
   mapCacheKey = key;
 
-  /* 새벽 게이트 불빛 */
+  /* 새벽 게이트 불빛 (v2.0.2 : 사당 → 게이트 비석 gatenotice) */
   (m.objects || []).forEach(o => {
-    if (o.t !== 'gatearch') return;
+    if (o.t !== 'gatearch' && o.t !== 'gatenotice') return;
     const gx = (o.x + 1) * SC - SC / 2, gy = (o.y + 1) * SC - SC / 2;
     g.globalAlpha = 0.55 + 0.35 * Math.sin((t || 0) * 3);
     g.fillStyle = gateOpenToday() ? '#e3f2f8' : '#aed8ec';
