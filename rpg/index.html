@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v2.0</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v2.0 — 봄햇살 파스텔로 새단장한 새벽골. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기." />
+<title>도트 RPG · 새벽골 v2.1</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v2.1 — 버드 도트 에셋(1.3배 치비)과 타이틀 화면·저장 슬롯 3개로 새단장한 새벽골. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v2.0" />
+<meta property="og:title" content="도트 RPG · 새벽골 v2.1" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b2922" />
@@ -827,13 +827,126 @@
     .shellkeys .skey span { font-size: 7px; }
     .ctxline { display: none; }
   }
+
+  /* ================= v2.1 타이틀 화면 · 저장 슬롯 ================= */
+  #ovConfirm { z-index: 12; }
+  #ovToast { z-index: 13; }
+  #ovTitle {
+    z-index: 8;
+    background: #2b2922;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+  #ovTitle .titlebg {
+    position: absolute; inset: 0;
+    background: url("assets/v21/title/title_bg.webp") center 60% / cover no-repeat;
+  }
+  #ovTitle .titlebg::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(rgba(24,14,6,.34) 0%, rgba(24,14,6,0) 24%, rgba(24,14,6,0) 58%, rgba(24,14,6,.42) 100%);
+    pointer-events: none;
+  }
+  body.title-on .hud, body.title-on .ctxline { visibility: hidden; }
+  .titlelogo {
+    position: absolute; left: 50%; top: 3%; transform: translateX(-50%);
+    text-align: center; pointer-events: none; width: 100%;
+  }
+  .titlelogo b {
+    display: block; line-height: 1;
+    font-size: clamp(24px, 7.6vw, 38px); font-weight: 900; letter-spacing: .1em;
+    color: #fff7e6;
+    text-shadow: 2px 0 0 #2b2922, -2px 0 0 #2b2922, 0 2px 0 #2b2922, 0 -2px 0 #2b2922,
+                 2px 2px 0 #2b2922, -2px 2px 0 #2b2922, 2px -2px 0 #2b2922, -2px -2px 0 #2b2922,
+                 0 4px 0 #855d39, 0 7px 12px rgba(0, 0, 0, .5);
+  }
+  .titlelogo span {
+    display: inline-block; margin-top: 7px; padding: 2px 11px; border-radius: 999px;
+    background: rgba(43, 41, 34, .74); border: 1px solid #edc14e;
+    color: #fae3ce; font-size: clamp(8px, 2.6vw, 11px); font-weight: 800; letter-spacing: .16em;
+  }
+  .titlemenu {
+    position: absolute; left: 50%; top: 43%; transform: translateX(-50%);
+    width: min(54%, 184px); display: flex; flex-direction: column; gap: 6px;
+  }
+  .tbtn {
+    font: inherit; font-weight: 900; cursor: pointer; color: #593d26;
+    border-radius: 10px; border: 2px solid #855d39;
+    background: linear-gradient(#fcf3ea, #f5df8c);
+    box-shadow: 0 3px 0 #855d39, inset 0 -2px 0 #edc14e, 0 5px 12px rgba(0, 0, 0, .32);
+    padding: 7px 8px; font-size: clamp(11px, 3.5vw, 14px); letter-spacing: .05em;
+  }
+  .tbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 #855d39, inset 0 -2px 0 #edc14e; }
+  .tbtn.exit {
+    position: absolute; right: 4px; bottom: 4px;
+    padding: 5px 12px; font-size: clamp(10px, 3vw, 12px); letter-spacing: .08em;
+    border-radius: 8px; border-color: #593d26;
+    background: linear-gradient(#fae3ce, #e5ad7d);
+    box-shadow: 0 2px 0 #593d26, inset 0 -2px 0 #cb9634;
+  }
+  .tsheet {
+    position: absolute; left: 5%; right: 5%; top: 6%; bottom: 6%;
+    display: flex; flex-direction: column;
+    padding: 8px 9px; border-radius: 12px;
+    background: #fae3ce;
+    border: 3px solid #855d39;
+    box-shadow: inset 0 0 0 2px #fcf3ea, 0 8px 22px rgba(0, 0, 0, .5);
+    color: var(--ink);
+  }
+  .tstitle {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 1px 1px 7px; margin-bottom: 7px;
+    border-bottom: 2px solid #d6b892;
+    font-size: 13px; font-weight: 900; color: #593d26;
+  }
+  .tback {
+    font: inherit; font-size: 10px; font-weight: 900; cursor: pointer;
+    padding: 4px 9px; border-radius: 7px;
+    border: 2px solid #b38758; background: #fcf3ea; color: #593d26;
+    box-shadow: inset 0 -2px 0 #f5df8c;
+  }
+  .tslots { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 7px; overflow-y: auto; }
+  .tslot {
+    display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto;
+    column-gap: 9px; row-gap: 1px; align-items: center; text-align: left;
+    padding: 8px 9px; border-radius: 9px; cursor: pointer; font: inherit; color: var(--ink);
+    border: 2px solid #cb9634; background: #fcf3ea;
+    box-shadow: inset 0 -2px 0 #f5df8c, 0 2px 0 rgba(89, 61, 38, .18);
+  }
+  .tslot:active { transform: translateY(1px); }
+  .tslot .no {
+    grid-row: 1 / span 2; width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(#edc14e, #cb9634); border: 2px solid #855d39;
+    color: #593d26; font-size: 15px; font-weight: 900;
+  }
+  .tslot .sm { font-size: 11px; font-weight: 900; line-height: 1.3; }
+  .tslot .ss { font-size: 9px; font-weight: 700; color: #936824; line-height: 1.35; }
+  .tslot.empty { border-style: dashed; border-color: #c5beaa; background: #fae3ce; box-shadow: none; }
+  .tslot.empty .no { background: #e0dac8; border-color: #c5beaa; color: #948d7a; }
+  .tslot.empty .ss { color: #948d7a; }
+  .tsetbody { display: flex; flex-direction: column; gap: 4px; }
+  .tsetbody .mnhint { font-size: 9.5px; line-height: 1.55; color: #936824; font-weight: 700; white-space: pre-wrap; }
+  .tover {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: center; padding: 14px;
+    background: rgba(12, 8, 4, .82);
+  }
+  .tover .panel { width: 100%; max-width: 280px; padding: 12px; text-align: center; }
+  .tover .msg { font-size: 11.5px; line-height: 1.6; font-weight: 700; color: var(--ink); white-space: pre-wrap; margin-bottom: 10px; }
+  .tover button {
+    width: 100%; padding: 8px; border-radius: 8px; cursor: pointer; font: inherit;
+    font-size: 11px; font-weight: 900; color: #593d26;
+    border: 2px solid #b38758; background: linear-gradient(#fcf3ea, #f5df8c);
+    box-shadow: inset 0 -2px 0 #edc14e;
+  }
 </style>
 </head>
 <body>
 
 <div class="device">
   <div class="brand">
-    <span class="logo">PIXEL TALE · v2.0</span>
+    <span class="logo">PIXEL TALE · v2.1</span>
     <span class="brandr">
       <a class="home" href="../">← 홈</a>
     </span>
@@ -996,6 +1109,38 @@
 
       <!-- 알림 -->
       <div class="overlay" id="ovToast" hidden><span id="toastText"></span></div>
+
+      <!-- v2.1 타이틀 화면 -->
+      <div class="overlay" id="ovTitle" hidden>
+        <div class="titlebg"></div>
+        <div class="titlelogo"><b>새벽골</b><span>도트 RPG · v2.1</span></div>
+        <div class="titlemenu">
+          <button id="tBtnNew" class="tbtn">처음부터</button>
+          <button id="tBtnLoad" class="tbtn">불러오기</button>
+          <button id="tBtnSet" class="tbtn">설정</button>
+        </div>
+        <button id="tBtnExit" class="tbtn exit">종료</button>
+
+        <!-- 불러오기 · 저장 슬롯 3개 -->
+        <div class="tsheet" id="tLoadSheet" hidden>
+          <div class="tstitle"><span id="tLoadTitle">불러오기 · 저장 슬롯 3개</span><button id="tLoadBack" class="tback">← 뒤로</button></div>
+          <div class="tslots" id="tSlots"></div>
+        </div>
+
+        <!-- 설정 -->
+        <div class="tsheet" id="tSetSheet" hidden>
+          <div class="tstitle"><span>설정</span><button id="tSetBack" class="tback">← 뒤로</button></div>
+          <div class="tsetbody" id="tSetBody"></div>
+        </div>
+
+        <!-- 종료 안내 -->
+        <div class="tover" id="tExitOverlay" hidden>
+          <div class="panel">
+            <div class="msg">새벽골을 떠납니다.<br>브라우저 창을 닫거나 앱을 종료해 주세요.<br>(모험 기록은 고른 슬롯에 저장돼 있어요.)</div>
+            <button id="tExitBack">타이틀로 돌아가기</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1344,21 +1489,22 @@ function dateLineFull() { return dateLine() + ' (' + elapsedLabel() + ')'; }
 /* ---------- 사람들 ---------- */
 /* v2.0 주인공 : 마을 사람과 확실히 다른 실루엣 — 붉은 망토 · 금빛 머리띠 자락 · 허리 칼 · 파란 도복 */
 const HERO_LOOK = {
+  sprite: 'boy',
   skin: '#fae3ce', hair: '#593d26', cloth: '#6eb8de', cloth2: '#458ab8',
   pants: '#2f5f87', boot: '#855d39', accent: '#edc14e',
   cape: '#ee9274', capeD: '#dc6d4a',
   hat: 'headband', prop: 'sword', hero: true
 };
 const LOOK = {
-  chief:   { skin: '#f5cfa8', hair: '#e0dac8', cloth: '#948d7a', accent: '#edc14e', hat: 'gat', prop: 'staff' },
-  merchant:{ skin: '#f5cfa8', hair: '#855d39', cloth: '#b38758', accent: '#edc14e', hat: 'band', prop: 'basket' },
-  kid:     { skin: '#f5cfa8', hair: '#593d26', cloth: '#8cd063', accent: '#edc14e', hat: 'none', prop: 'none' },
-  dol:     { skin: '#f5cfa8', hair: '#2b2922', cloth: '#f5df8c', accent: '#6eb8de', pants: '#458ab8', hat: 'headband', prop: 'hammer', apron: true },
-  iseul:   { skin: '#f5cfa8', hair: '#855d39', cloth: '#ea9ab5', accent: '#f5df8c', pants: '#c86588', hat: 'long', prop: 'basket', skirt: true },
-  silbi:   { skin: '#f5cfa8', hair: '#593d26', cloth: '#6eb8de', accent: '#fcf3ea', pants: '#458ab8', hat: 'bun', prop: 'none', skirt: true },
+  chief:   { sprite: 'kim_jeongung', skin: '#f5cfa8', hair: '#e0dac8', cloth: '#948d7a', accent: '#edc14e', hat: 'gat', prop: 'staff' },
+  merchant:{ sprite: 'yun_narae', skin: '#f5cfa8', hair: '#855d39', cloth: '#b38758', accent: '#edc14e', hat: 'band', prop: 'basket' },
+  kid:     { sprite: 'park_min', skin: '#f5cfa8', hair: '#593d26', cloth: '#8cd063', accent: '#edc14e', hat: 'none', prop: 'none' },
+  dol:     { sprite: 'gang_dolsoe', skin: '#f5cfa8', hair: '#2b2922', cloth: '#f5df8c', accent: '#6eb8de', pants: '#458ab8', hat: 'headband', prop: 'hammer', apron: true },
+  iseul:   { sprite: 'han_iseul', skin: '#f5cfa8', hair: '#855d39', cloth: '#ea9ab5', accent: '#f5df8c', pants: '#c86588', hat: 'long', prop: 'basket', skirt: true },
+  silbi:   { sprite: 'seo_silbi', skin: '#f5cfa8', hair: '#593d26', cloth: '#6eb8de', accent: '#fcf3ea', pants: '#458ab8', hat: 'bun', prop: 'none', skirt: true },
   herbalist:{ skin: '#f5cfa8', hair: '#b38758', cloth: '#8cd063', accent: '#f5df8c', hat: 'straw', prop: 'basket', skirt: true },
   smith:   { skin: '#f5cfa8', hair: '#593d26', cloth: '#948d7a', accent: '#edc14e', hat: 'band', prop: 'hammer', apron: true },
-  mage:    { skin: '#f5cfa8', hair: '#f2efe4', cloth: '#fcf3ea', accent: '#6eb8de', pants: '#458ab8', hat: 'doja', prop: 'talisman' },
+  mage:    { sprite: 'baek_byulha', skin: '#f5cfa8', hair: '#f2efe4', cloth: '#fcf3ea', accent: '#6eb8de', pants: '#458ab8', hat: 'doja', prop: 'talisman' },
   cook:    { skin: '#f5cfa8', hair: '#855d39', cloth: '#fcf3ea', accent: '#ee9274', hat: 'chef', prop: 'ladle', apron: true },
   villager:{ skin: '#f5cfa8', hair: '#855d39', cloth: '#948d7a', accent: '#edc14e', hat: 'none', prop: 'none' },
   coastmerchant:{ skin: '#f5cfa8', hair: '#593d26', cloth: '#6eb8de', accent: '#edc14e', hat: 'bandana', prop: 'rod' },
@@ -1368,9 +1514,9 @@ const LOOK = {
   innkeeper:{ skin: '#f5cfa8', hair: '#855d39', cloth: '#dc6d4a', accent: '#edc14e', hat: 'bandana', prop: 'ladle' },
   monk:    { skin: '#f5cfa8', hair: '#2b2922', cloth: '#e0dac8', accent: '#edc14e', hat: 'none', prop: 'staff' },
   archer:  { skin: '#f5cfa8', hair: '#593d26', cloth: '#58a65c', accent: '#edc14e', hat: 'hood', prop: 'none' },
-  guard:   { skin: '#f5cfa8', hair: '#593d26', cloth: '#458ab8', accent: '#e0dac8', hat: 'gat', prop: 'lantern' },
-  miller:  { skin: '#f5cfa8', hair: '#b38758', cloth: '#f5df8c', accent: '#b38758', pants: '#855d39', hat: 'bandana', prop: 'none', apron: true },
-  tavernkeeper: { skin: '#f5cfa8', hair: '#593d26', cloth: '#ee9274', accent: '#edc14e', pants: '#855d39', hat: 'bandana', prop: 'ladle', apron: true }
+  guard:   { sprite: 'choi_bumsu', skin: '#f5cfa8', hair: '#593d26', cloth: '#458ab8', accent: '#e0dac8', hat: 'gat', prop: 'lantern' },
+  miller:  { sprite: 'jo_nami', skin: '#f5cfa8', hair: '#b38758', cloth: '#f5df8c', accent: '#b38758', pants: '#855d39', hat: 'bandana', prop: 'none', apron: true },
+  tavernkeeper: { sprite: 'song_gain', skin: '#f5cfa8', hair: '#593d26', cloth: '#ee9274', accent: '#edc14e', pants: '#855d39', hat: 'bandana', prop: 'ladle', apron: true }
 };
 
 /* ---------- 필드 오브젝트 팔레트 ---------- */
@@ -1381,6 +1527,111 @@ const PALETTES = {
   volcano: { wall: '#fae3ce', roof: '#dc6d4a', roof2: '#c45032', wood: '#b38758', stone: '#948d7a' }
 };
 function pal(map) { return PALETTES[(map && map.pal) || 'hub'] || PALETTES.hub; }
+
+
+/* ======================== v21_sprites.js ======================== */
+/* =========================================================
+   v2.1 버드 도트 캐릭터 스프라이트 (4×4 걷기 시트 · 64×64 셀)
+   =========================================================
+   - 1행 정면(down) · 2행 왼쪽(left) · 3행 오른쪽(right) · 4행 뒷면(up)
+   - 한 셀 64×64, 화면에는 30px(약 1.3배 비율)로 줄여 그린다
+   - 이미지가 아직 안 왔거나 파일이 없으면 기존 도트 인물(figures.js)로 그린다
+*/
+const CHAR_CELL = 64;
+const CHAR_DRAW = 30;
+const CHAR_SHEET_URL = {
+  boy: 'assets/v21/chars/boy.webp',           girl: 'assets/v21/chars/girl.webp',
+  /* 마을 핵심 주민 10명 */
+  kim_jeongung: 'assets/v21/chars/kim_jeongung.webp', yun_narae: 'assets/v21/chars/yun_narae.webp',
+  park_min: 'assets/v21/chars/park_min.webp',         gang_dolsoe: 'assets/v21/chars/gang_dolsoe.webp',
+  jo_nami: 'assets/v21/chars/jo_nami.webp',           han_iseul: 'assets/v21/chars/han_iseul.webp',
+  song_gain: 'assets/v21/chars/song_gain.webp',       seo_silbi: 'assets/v21/chars/seo_silbi.webp',
+  baek_byulha: 'assets/v21/chars/baek_byulha.webp',   choi_bumsu: 'assets/v21/chars/choi_bumsu.webp',
+  /* 들판 동료 8명 */
+  jang_bau: 'assets/v21/chars/jang_bau.webp',         yun_seul: 'assets/v21/chars/yun_seul.webp',
+  yu_sol: 'assets/v21/chars/yu_sol.webp',             yang_doyun: 'assets/v21/chars/yang_doyun.webp',
+  kwon_taesan: 'assets/v21/chars/kwon_taesan.webp',   cha_yeondu: 'assets/v21/chars/cha_yeondu.webp',
+  im_dajeong: 'assets/v21/chars/im_dajeong.webp',     ju_gangho: 'assets/v21/chars/ju_gangho.webp'
+};
+const CHAR_IMG = {};
+let charSpritesLoaded = false;
+
+/* 마을 건물 9동 (투명 PNG → WebP · 283~368px 원본) */
+const BLD_SHEET_URL = {
+  cabin: 'assets/v21/buildings/cabin.webp', chiefhouse: 'assets/v21/buildings/chiefhouse.webp',
+  market: 'assets/v21/buildings/market.webp', mill: 'assets/v21/buildings/mill.webp',
+  forge: 'assets/v21/buildings/forge.webp', hall: 'assets/v21/buildings/hall.webp',
+  herbhut: 'assets/v21/buildings/herbhut.webp', tavern: 'assets/v21/buildings/tavern.webp',
+  weaver: 'assets/v21/buildings/weaver.webp'
+};
+const BLD_IMG = {};
+
+function loadCharSprites() {
+  if (charSpritesLoaded) return;
+  if (typeof Image === 'undefined') return;     /* quickjs 테스트 환경 */
+  charSpritesLoaded = true;
+  for (const id in CHAR_SHEET_URL) {
+    const rec = { img: new Image(), ready: false };
+    rec.img.onload = () => { rec.ready = true; };
+    rec.img.src = CHAR_SHEET_URL[id];
+    CHAR_IMG[id] = rec;
+  }
+  for (const id in BLD_SHEET_URL) {
+    const rec = { img: new Image(), ready: false };
+    rec.img.onload = () => { rec.ready = true; };
+    rec.img.src = BLD_SHEET_URL[id];
+    BLD_IMG[id] = rec;
+  }
+}
+function bldSpriteReady(id) {
+  const s = id && BLD_IMG[id];
+  return !!(s && s.ready && s.img && s.img.width);
+}
+/* 건물 그림을 오브젝트 칸(가로 중앙 · 밑변 맞춤)에 맞춰 그린다. 없으면 false → 기존 도트 건물 */
+function drawTownBuildingSprite(g, o) {
+  const id = o && o.t;
+  if (!id || !BLD_SHEET_URL[id] || !bldSpriteReady(id)) return false;
+  const img = BLD_IMG[id].img;
+  const bw = (o.w + 0.5) * T, bh = (o.h + 0.25) * T;
+  const k = Math.min(bw / img.width, bh / img.height);
+  const dw = img.width * k, dh = img.height * k;
+  const cx = o.x * T + (o.w * T) / 2;
+  const bottom = (o.y + o.h) * T + 1;
+  const prev = g.imageSmoothingEnabled;
+  g.imageSmoothingEnabled = false;
+  g.drawImage(img, Math.round(cx - dw / 2), Math.round(bottom - dh), Math.round(dw), Math.round(dh));
+  g.imageSmoothingEnabled = prev;
+  return true;
+}
+function charSpriteReady(id) {
+  const s = id && CHAR_IMG[id];
+  return !!(s && s.ready && s.img && s.img.width);
+}
+/* (x, y) 는 기존 도트 인물과 같은 발밑 기준 좌표계 · x..x+16 상자 가운데 정렬 */
+function drawCharSprite(g, x, y, id, dir, walk) {
+  if (!charSpriteReady(id)) return false;
+  const img = CHAR_IMG[id].img;
+  const row = dir === 'up' ? 3 : dir === 'left' ? 1 : dir === 'right' ? 2 : 0;
+  const moving = walk > 0;
+  const cyc = moving ? (((walk % 1) + 1) % 1) : 0;
+  const f = moving ? Math.min(3, Math.floor(cyc * 4)) : 0;
+  const bounce = moving ? -Math.round(Math.abs(Math.sin(cyc * Math.PI * 2)) * 1.2) : 0;
+  /* 그림자 : 발밑(y+22.6)에 붙어 있다 */
+  g.globalAlpha = 0.34;
+  g.fillStyle = '#2b2922';
+  g.beginPath();
+  g.ellipse(x + 8, y + 22.6, (dir === 'left' || dir === 'right') ? 4.4 : 5.4, 1.7, 0, 0, Math.PI * 2);
+  g.fill();
+  g.globalAlpha = 1;
+  const S = CHAR_DRAW;
+  const dx = Math.round(x + 8 - S / 2);
+  const dy = Math.round(y + 23 - S * (62 / CHAR_CELL)) + bounce;
+  const prev = g.imageSmoothingEnabled;
+  g.imageSmoothingEnabled = false;
+  g.drawImage(img, f * CHAR_CELL, row * CHAR_CELL, CHAR_CELL, CHAR_CELL, dx, dy, S, S);
+  g.imageSmoothingEnabled = prev;
+  return true;
+}
 
 
 /* ======================== reuse_items.js ======================== */
@@ -1490,7 +1741,7 @@ const ITEMS = {
   /* --- v1.1 정령 나무의 영험한 열매 --- */
   spirit_fruit: { name: '영험한 열매', short: '영험열매', desc: 'HP 55 · ST 10 · MP 6 · 배고픔 20 회복 · 정령의 기운이 깃들어 있다', color: '#f5cfa8', heal: 55, st: 10, mp: 6, food: 20, value: 64 },
 
-  /* --- v1.7 동양풍 옷 · 갓 · 꽃신 (실비가 짜고, 대장간에서도 만들고, 실비 가게에서 산다) --- */
+  /* --- v1.7 동양풍 옷 · 갓 · 꽃신 (서실비가 짜고, 대장간에서도 만들고, 서실비 가게에서 산다) --- */
   top_mu:       { name: '무명 저고리', short: '저고리', desc: '상의 · DEF +1 최대 HP +3', color: '#f5df8c', equip: 'top', stats: { def: 1, maxHp: 3 }, value: 56 },
   top_nubi:     { name: '누비도포', short: '누비도포', desc: '상의 · DEF +2 최대 HP +4', color: '#aed8ec', equip: 'top', stats: { def: 2, maxHp: 4 }, value: 108 },
   top_cheongsa: { name: '청사도복', short: '청사복', desc: '상의 · DEF +3 SPD +1', color: '#6eb8de', equip: 'top', stats: { def: 3, spd: 1 }, value: 168 },
@@ -1709,7 +1960,7 @@ const DUNGEON_ORDER = ['forest', 'coast', 'frost', 'volcano'];
 /* ---------- 조난자 · 구출된 사람 ---------- */
 const RESCUE_DEFS = {
   herbalist: {
-    name: '약초꾼 이슬', look: LOOK.herbalist, role: 'herbalist', place: [27, 8],
+    name: '약초꾼 한이슬', look: LOOK.herbalist, role: 'herbalist', place: [27, 8],
     found: '이끼 틈에 몸을 숨기고 있었어요. 다행히 다친 데는 없네요.',
     thanks: '미궁의 약초는 아주 귀해요. 장터에서 약초와 물약을 팔게요.',
     unlock: '장터에 약초 코너가 열렸다'
@@ -1721,7 +1972,7 @@ const RESCUE_DEFS = {
     unlock: '대장간에 특별 제작이 열렸다'
   },
   mage: {
-    name: '도사 별하', look: LOOK.mage, role: 'mage', place: [23, 10],
+    name: '도사 백별하', look: LOOK.mage, role: 'mage', place: [23, 10],
     found: '얼음에 갇혀 있었지만 부적으로 버텼어요.',
     thanks: '수련장은 열려 있어요. 제가 더 강한 기술을 가르쳐 드릴게요.',
     unlock: '수련장에 상급 기술이 열렸다'
@@ -1734,58 +1985,58 @@ const RESCUE_DEFS = {
   }
 };
 const VILLAGERS = [
-  { id: 'v1', name: '나무꾼 팽이', role: 'attacker', skill: '장작 베기', desc: '도끼를 크게 휘둘러 큰 피해를 준다',
+  { id: 'v1', name: '나무꾼 장바우', role: 'attacker', skill: '장작 베기', desc: '도끼를 크게 휘둘러 큰 피해를 준다',
     atk: 8, def: 2, spd: 5, maxHp: 28, maxMp: 6, mult: 1.45,
-    look: { skin: '#f5cfa8', hair: '#855d39', cloth: '#936824', accent: '#edc14e', hat: 'cap', prop: 'none' } },
-  { id: 'v2', name: '물길잡이 여울', role: 'healer', skill: '맑은 물결', desc: '물의 기운으로 동료의 상처를 씻어 낸다',
+    look: { sprite: 'jang_bau', skin: '#f5cfa8', hair: '#855d39', cloth: '#936824', accent: '#edc14e', hat: 'cap', prop: 'none' } },
+  { id: 'v2', name: '물길잡이 윤슬', role: 'healer', skill: '맑은 물결', desc: '물의 기운으로 동료의 상처를 씻어 낸다',
     atk: 5, def: 3, spd: 5, maxHp: 28, maxMp: 14, heal: 0.32,
-    look: { skin: '#f5cfa8', hair: '#593d26', cloth: '#6eb8de', accent: '#e3f2f8', hat: 'bandana', prop: 'rod' } },
-  { id: 'v3', name: '약초 할멈 솔', role: 'healer', skill: '약초 찜질', desc: '따뜻한 약초로 동료를 낫게 한다',
+    look: { sprite: 'yun_seul', skin: '#f5cfa8', hair: '#593d26', cloth: '#6eb8de', accent: '#e3f2f8', hat: 'bandana', prop: 'rod' } },
+  { id: 'v3', name: '약초 할멈 유솔', role: 'healer', skill: '약초 찜질', desc: '따뜻한 약초로 동료를 낫게 한다',
     atk: 4, def: 3, spd: 3, maxHp: 30, maxMp: 16, heal: 0.38,
-    look: { skin: '#f5cfa8', hair: '#e0dac8', cloth: '#8cd063', accent: '#e6f4c8', hat: 'hood', prop: 'basket' } },
-  { id: 'v4', name: '아이 땅콩', role: 'attacker', skill: '돌팔매', desc: '빠른 몸놀림으로 돌을 던진다',
+    look: { sprite: 'yu_sol', skin: '#f5cfa8', hair: '#e0dac8', cloth: '#8cd063', accent: '#e6f4c8', hat: 'hood', prop: 'basket' } },
+  { id: 'v4', name: '아이 양도윤', role: 'attacker', skill: '돌팔매', desc: '빠른 몸놀림으로 돌을 던진다',
     atk: 6, def: 1, spd: 8, maxHp: 22, maxMp: 8, mult: 1.35,
-    look: { skin: '#f5cfa8', hair: '#593d26', cloth: '#edc14e', accent: '#f5df8c', hat: 'none', prop: 'none' } },
-  { id: 'v5', name: '광부 두더', role: 'tank', skill: '곡괭이 막기', desc: '단단한 몸으로 적의 주의를 끈다',
+    look: { sprite: 'yang_doyun', skin: '#f5cfa8', hair: '#593d26', cloth: '#edc14e', accent: '#f5df8c', hat: 'none', prop: 'none' } },
+  { id: 'v5', name: '광부 권태산', role: 'tank', skill: '곡괭이 막기', desc: '단단한 몸으로 적의 주의를 끈다',
     atk: 6, def: 6, spd: 3, maxHp: 44, maxMp: 6, block: true,
-    look: { skin: '#e5ad7d', hair: '#2b2922', cloth: '#948d7a', accent: '#d6b892', hat: 'helmet', prop: 'pick' } },
-  { id: 'v6', name: '양치기 풀잎', role: 'attacker', skill: '지팡이 휘두르기', desc: '지팡이를 휘둘러 꾸준히 공격한다',
+    look: { sprite: 'kwon_taesan', skin: '#e5ad7d', hair: '#2b2922', cloth: '#948d7a', accent: '#d6b892', hat: 'helmet', prop: 'pick' } },
+  { id: 'v6', name: '양치기 차연두', role: 'attacker', skill: '지팡이 휘두르기', desc: '지팡이를 휘둘러 꾸준히 공격한다',
     atk: 7, def: 3, spd: 5, maxHp: 30, maxMp: 8, mult: 1.4,
-    look: { skin: '#f5cfa8', hair: '#855d39', cloth: '#bfe48b', accent: '#faf2d2', hat: 'straw', prop: 'staff' } },
-  { id: 'v7', name: '빵 굽는 효모', role: 'healer', skill: '따뜻한 빵', desc: '갓 구운 빵으로 기운을 북돋운다',
+    look: { sprite: 'cha_yeondu', skin: '#f5cfa8', hair: '#855d39', cloth: '#bfe48b', accent: '#faf2d2', hat: 'straw', prop: 'staff' } },
+  { id: 'v7', name: '빵 굽는 임다정', role: 'healer', skill: '따뜻한 빵', desc: '갓 구운 빵으로 기운을 북돋운다',
     atk: 5, def: 3, spd: 4, maxHp: 28, maxMp: 12, heal: 0.30,
-    look: { skin: '#f5cfa8', hair: '#b38758', cloth: '#fcf3ea', accent: '#ee9274', hat: 'chef', prop: 'ladle' } },
-  { id: 'v8', name: '어부 갈매기', role: 'attacker', skill: '작살 던지기', desc: '멀리서 작살을 던져 큰 피해를 준다',
+    look: { sprite: 'im_dajeong', skin: '#f5cfa8', hair: '#b38758', cloth: '#fcf3ea', accent: '#ee9274', hat: 'chef', prop: 'ladle' } },
+  { id: 'v8', name: '어부 주강호', role: 'attacker', skill: '작살 던지기', desc: '멀리서 작살을 던져 큰 피해를 준다',
     atk: 9, def: 2, spd: 6, maxHp: 26, maxMp: 8, mult: 1.6,
-    look: { skin: '#f5cfa8', hair: '#855d39', cloth: '#6eb8de', accent: '#edc14e', hat: 'captain', prop: 'rod' } }
+    look: { sprite: 'ju_gangho', skin: '#f5cfa8', hair: '#855d39', cloth: '#6eb8de', accent: '#edc14e', hat: 'captain', prop: 'rod' } }
 ];
 
 /* ---------- 마을 사람 18명 (고정) ----------
    v2.0 : 30×26 으로 넓어진 새벽골 — 만물상 · 대장간 · 방앗간 · 약방 · 주막 · 수련장 · 옷방 · 오두막
-   촌장 노을은 당산나무 앞 plaza(80,78). 앞의 열 명(촌장·안내인·게이트지기·장인들)은 마을에 있고,
+   촌장 김정웅은 당산나무 앞 plaza(80,78). 앞의 열 명(촌장·안내인·게이트지기·장인들)은 마을에 있고,
    뒤의 여덟(v1~v8)은 v2.0.5부터 각자 어울리는 들판(숲·물가·절벽·설원·해변)에 살며 동료로 모입니다. */
 const NPCS = [
-  { id: 'chief', map: 'town', name: '마을지기 노을', look: LOOK.chief, role: 'chief', tx: 80, ty: 78 },
-  { id: 'merchant', map: 'town', name: '만물상 상인 보리', look: LOOK.merchant, role: 'merchant', tx: 85, ty: 73 },
-  { id: 'kid', map: 'town', name: '안내인 콩', look: LOOK.kid, role: 'kid', tx: 78, ty: 77 },
-  { id: 'smith', map: 'town', name: '대장간 소년 돌돌', look: LOOK.dol, role: 'smith', tx: 70, ty: 83 },
-  { id: 'miller', map: 'town', name: '방아꾼 메밀', look: LOOK.miller, role: 'miller', tx: 91, ty: 73 },
-  { id: 'herbalist', map: 'town', name: '약방 소녀 이슬', look: LOOK.iseul, role: 'herbalist', tx: 70, ty: 90 },
-  { id: 'tavernkeeper', map: 'town', name: '주막지기 누룩', look: LOOK.tavernkeeper, role: 'tavern', tx: 84, ty: 90 },
-  { id: 'weaver', map: 'town', name: '옷방 여인 실비', look: LOOK.silbi, role: 'weaver', tx: 91, ty: 90 },
-  { id: 'mage', map: 'town', name: '수련장 도사 별하', look: LOOK.mage, role: 'mage', tx: 91, ty: 79 },
-  { id: 'crier', map: 'town', name: '게이트지기 파수', look: LOOK.guard, role: 'crier', tx: 79, ty: 69 },
+  { id: 'chief', map: 'town', name: '촌장 김정웅', look: LOOK.chief, role: 'chief', tx: 80, ty: 78 },
+  { id: 'merchant', map: 'town', name: '만물상 윤나래', look: LOOK.merchant, role: 'merchant', tx: 85, ty: 73 },
+  { id: 'kid', map: 'town', name: '안내인 박민', look: LOOK.kid, role: 'kid', tx: 78, ty: 77 },
+  { id: 'smith', map: 'town', name: '대장장이 강돌쇠', look: LOOK.dol, role: 'smith', tx: 70, ty: 83 },
+  { id: 'miller', map: 'town', name: '방아꾼 조남이', look: LOOK.miller, role: 'miller', tx: 91, ty: 73 },
+  { id: 'herbalist', map: 'town', name: '약방 한이슬', look: LOOK.iseul, role: 'herbalist', tx: 70, ty: 90 },
+  { id: 'tavernkeeper', map: 'town', name: '주막지기 송가인', look: LOOK.tavernkeeper, role: 'tavern', tx: 84, ty: 90 },
+  { id: 'weaver', map: 'town', name: '옷방 서실비', look: LOOK.silbi, role: 'weaver', tx: 91, ty: 90 },
+  { id: 'mage', map: 'town', name: '수련장 백별하', look: LOOK.mage, role: 'mage', tx: 91, ty: 79 },
+  { id: 'crier', map: 'town', name: '게이트지기 최범수', look: LOOK.guard, role: 'crier', tx: 79, ty: 69 },
   /* v2.0.5 : 필수 주민(촌장·아이·게이트지기·장인)만 마을에 두고, 나머지 여덟은 제 지형지물 곁으로 나갔다
      — 나무꾼·약초꾼은 숲으로, 물길잡이는 물가로, 아이는 비석 길목으로, 광부는 화산 절벽으로,
         양치기는 설원으로, 빵굽는 사람은 남문 갈림길로, 어부는 남쪽 해변으로. (자리 타일은 snapSpot 이 정한다) */
-  { id: 'v1', map: 'town', name: '나무꾼 팽이', look: VILLAGERS[0].look, role: 'villager', vid: 'v1', tx: 46, ty: 76 },
-  { id: 'v2', map: 'town', name: '물길잡이 여울', look: VILLAGERS[1].look, role: 'villager', vid: 'v2', tx: 121, ty: 108 },
-  { id: 'v3', map: 'town', name: '약초 할멈 솔', look: VILLAGERS[2].look, role: 'villager', vid: 'v3', tx: 54, ty: 62 },
-  { id: 'v4', map: 'town', name: '아이 땅콩', look: VILLAGERS[3].look, role: 'villager', vid: 'v4', tx: 77, ty: 63 },
-  { id: 'v5', map: 'town', name: '광부 두더', look: VILLAGERS[4].look, role: 'villager', vid: 'v5', tx: 35, ty: 134 },
-  { id: 'v6', map: 'town', name: '양치기 풀잎', look: VILLAGERS[5].look, role: 'villager', vid: 'v6', tx: 66, ty: 36 },
-  { id: 'v7', map: 'town', name: '빵 굽는 효모', look: VILLAGERS[6].look, role: 'villager', vid: 'v7', tx: 83, ty: 96 },
-  { id: 'v8', map: 'town', name: '어부 갈매기', look: VILLAGERS[7].look, role: 'villager', vid: 'v8', tx: 83, ty: 145 }
+  { id: 'v1', map: 'town', name: '나무꾼 장바우', look: VILLAGERS[0].look, role: 'villager', vid: 'v1', tx: 46, ty: 76 },
+  { id: 'v2', map: 'town', name: '물길잡이 윤슬', look: VILLAGERS[1].look, role: 'villager', vid: 'v2', tx: 121, ty: 108 },
+  { id: 'v3', map: 'town', name: '약초 할멈 유솔', look: VILLAGERS[2].look, role: 'villager', vid: 'v3', tx: 54, ty: 62 },
+  { id: 'v4', map: 'town', name: '아이 양도윤', look: VILLAGERS[3].look, role: 'villager', vid: 'v4', tx: 77, ty: 63 },
+  { id: 'v5', map: 'town', name: '광부 권태산', look: VILLAGERS[4].look, role: 'villager', vid: 'v5', tx: 35, ty: 134 },
+  { id: 'v6', map: 'town', name: '양치기 차연두', look: VILLAGERS[5].look, role: 'villager', vid: 'v6', tx: 66, ty: 36 },
+  { id: 'v7', map: 'town', name: '빵 굽는 임다정', look: VILLAGERS[6].look, role: 'villager', vid: 'v7', tx: 83, ty: 96 },
+  { id: 'v8', map: 'town', name: '어부 주강호', look: VILLAGERS[7].look, role: 'villager', vid: 'v8', tx: 83, ty: 145 }
 ];
 
 /* ---------- 여정 (2D 대륙 보드 고정 거점) ---------- */
@@ -2259,7 +2510,7 @@ const TAVERN_RECIPES = [
   { give: 'roast_root', need: { root: 2, starch: 1 } }
 ];
 
-/* ---------- v1.7 옷 제작 조합법 (옷방 여인 실비) ---------- */
+/* ---------- v1.7 옷 제작 조합법 (옷방 서실비) ---------- */
 const CLOTH_RECIPES = [
   { give: 'top_mu', need: { bark: 2, sap: 1 } },
   { give: 'hat_gat', need: { wood: 1, sap: 1 } },
@@ -3089,7 +3340,7 @@ function buildWorld() {
   });
   addObj(objects, g, { t: 'jar', x: 81, y: 83, w: 1, h: 1 }, 'b');
 
-  /* 마을 안 표지판 · 우물 · 시작 상자 제거 (기본 물품은 촌장 노을이 지급) */
+  /* 마을 안 표지판 · 우물 · 시작 상자 제거 (기본 물품은 촌장 김정웅이 지급) */
   const signs = [
     [82, 66, '새벽 게이트 ↑ (북문 밖 사당)'],
     [57, 79, '서쪽 새벽숲 · 숲의 정령'],
@@ -4762,6 +5013,8 @@ function paintMotif(g, region, shape, cx, cy, r, body, dark, light, boss) {
 function drawFigure(g, x, y, look, dir, walk, t) {
   look = look || HERO_LOOK;
   dir = dir || 'down';
+  /* v2.1 : 버드 도트 걷기 시트가 준비되어 있으면 그 스프라이트로 그린다 (없으면 기존 도트 인물) */
+  if (look.sprite && typeof drawCharSprite === 'function' && drawCharSprite(g, x, y, look.sprite, dir, walk)) return;
   if (dir === 'left') {
     /* 왼쪽 : 오른쪽 그림을 스프라이트 중심(x+8) 기준으로 좌표만 뒤집는다.
        캔버스 scale(-1,1) 대신 좌표를 정수로 뒤집어 1px 밀림 · 번짐이 없다. */
@@ -6864,7 +7117,7 @@ function drawCheongsachorong(g, o, t) {
   g.globalAlpha = 1;
 }
 
-/* ---------- 베틀 오두막 (실비의 랜드마크) ---------- */
+/* ---------- 베틀 오두막 (서실비의 랜드마크) ---------- */
 function drawLoomShed(g, o, t) {
   const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T;
   R(g, x + 2, y + h - 4, w - 4, 4, '#c5beaa');
@@ -8194,6 +8447,8 @@ function drawFruitDrop(g, o, t) {
 /* ---------- 오브젝트 렌더 디스패치 ---------- */
 function drawTownObject(o, t) {
   const P = pal(currentMap);
+  /* v2.1 : 버드 도트 건물 그림이 준비되면 그 그림으로 먼저 그린다 (없으면 기존 도트 건물) */
+  if (typeof drawTownBuildingSprite === 'function' && drawTownBuildingSprite(ctx, o)) return;
   switch (o.t) {
     case 'cabin':
       drawHanok(ctx, o, { wall: '#fcf3ea', wood: '#855d39', roof: 'giwa', seodang: true, chimney: true }, t);
@@ -8986,7 +9241,11 @@ function drawTransitionMarks(t) {
   };
   if (mapId === 'town') {
     const m = currentMap;
-    if (m.doorTile) mark(m.doorTile.x, m.doorTile.y, 'rgba(255,206,120,0.85)', '🚪 오두막', m.doorTile.y * T - 16 - Math.round(camY));
+    if (m.doorTile) {
+      /* v2.1 : 오두막 건물 그림이 있으면 문이 그림에 또렷이 보이므로 글씨 이름표는 띄우지 않는다 (없으면 예전처럼 표시) */
+      const cabinChip = (typeof bldSpriteReady === 'function' && bldSpriteReady('cabin')) ? null : '🚪 오두막';
+      mark(m.doorTile.x, m.doorTile.y, 'rgba(255,206,120,0.85)', cabinChip, m.doorTile.y * T - 16 - Math.round(camY));
+    }
     (m.objects || []).forEach(o => {
       if (o.t === 'dungeonmouth') {
         mark(o.x + Math.floor(o.w / 2), o.y + o.h, 'rgba(150,220,255,0.8)', '🕳 동굴 입구', o.y * T - 16 - Math.round(camY));
@@ -9251,14 +9510,14 @@ function fieldTarget() {
   if (o) {
     if (o.t === 'cabin') return { kind: 'cabin', cue: 'door', tx, ty, label: '오두막에 들어가기', act: enterCabin };
     if (o.t === 'jar') return { kind: 'jar', cue: 'shop', tx, ty, label: '신비로운 항아리 (맡기기 · 꺼내기 · 골드)', act: jarDialog };
-    if (o.t === 'herbhut') return { kind: 'shop', cue: 'shop', tx, ty, label: '약방 · 이슬에게 말 걸기', act: () => talkToNpcId('herbalist') };
-    if (o.t === 'weaver') return { kind: 'shop', cue: 'shop', tx, ty, label: '옷방 · 실비에게 말 걸기', act: () => talkToNpcId('weaver') };
-    if (o.t === 'mill') return { kind: 'shop', cue: 'shop', tx, ty, label: '방앗간 · 메밀에게 말 걸기', act: () => talkToNpcId('miller') };
-    if (o.t === 'tavern') return { kind: 'shop', cue: 'shop', tx, ty, label: '주막 · 누룩에게 말 걸기', act: () => talkToNpcId('tavernkeeper') };
-    if (o.t === 'chiefhouse') return { kind: 'talk', cue: 'talk', tx, ty, label: '마을지기의 집', act: () => showToast('마을지기 노을의 집. 문 앞에 노을이 서 있다.', 2000) };
+    if (o.t === 'herbhut') return { kind: 'shop', cue: 'shop', tx, ty, label: '약방 · 한이슬에게 말 걸기', act: () => talkToNpcId('herbalist') };
+    if (o.t === 'weaver') return { kind: 'shop', cue: 'shop', tx, ty, label: '옷방 · 서실비에게 말 걸기', act: () => talkToNpcId('weaver') };
+    if (o.t === 'mill') return { kind: 'shop', cue: 'shop', tx, ty, label: '방앗간 · 조남이에게 말 걸기', act: () => talkToNpcId('miller') };
+    if (o.t === 'tavern') return { kind: 'shop', cue: 'shop', tx, ty, label: '주막 · 송가인에게 말 걸기', act: () => talkToNpcId('tavernkeeper') };
+    if (o.t === 'chiefhouse') return { kind: 'talk', cue: 'talk', tx, ty, label: '마을지기의 집', act: () => showToast('촌장 김정웅의 집. 문 앞에 김정웅이 서 있다.', 2000) };
     if (o.t === 'stonewall') return { kind: 'wall', cue: 'well', tx, ty, label: '돌담 살펴보기', act: () => showToast('마을을 두른 돌담. 손때가 묻어 반들반들하다.', 1800) };
     if (o.t === 'loom') return { kind: 'loom', cue: 'shop', tx, ty, label: '베틀방 (옷 · 천)', act: () => artisanDialog('weaver') };
-    if (o.t === 'market') return { kind: 'market', cue: 'shop', tx, ty, label: '만물상 · 보리에게 말 걸기', act: () => talkToNpcId('merchant') };
+    if (o.t === 'market') return { kind: 'market', cue: 'shop', tx, ty, label: '만물상 · 윤나래에게 말 걸기', act: () => talkToNpcId('merchant') };
     if (o.t === 'treeoflife') return { kind: 'tree', cue: 'well', tx, ty, label: '당산나무 살펴보기', act: inspectTree };
     if (o.t === 'spiritfruit') return o.gone ? null
       : { kind: 'fruit', cue: 'gift', tx, ty, label: '영험한 열매 줍기', act: () => pickSpiritFruit(o) };
@@ -9266,8 +9525,8 @@ function fieldTarget() {
     if (o.t === 'jangseung') return { kind: 'jangseung', cue: 'talk', tx, ty, label: '장승에게 인사', act: () => showToast('“새벽골로 가는 길은 이쪽이다.” 장승이 길을 알려 준다.', 2200) };
     if (o.t === 'statue') return { kind: 'statue', cue: 'well', tx, ty, label: '영웅의 석상 보기', act: () => showToast('석상 아래 작은 글씨 — “별을 따르는 자, 길을 잃지 않는다.” (최대 HP +5)', 3000) }; 
     if (o.t === 'glowstone') return null;
-    if (o.t === 'forge') return { kind: 'forge', cue: 'forge', tx, ty, label: '대장간 · 돌돌에게 말 걸기', act: () => talkToNpcId('smith') };
-    if (o.t === 'hall') return { kind: 'hall', cue: 'magic', tx, ty, label: '수련장 · 별하에게 말 걸기', act: () => talkToNpcId('mage') };
+    if (o.t === 'forge') return { kind: 'forge', cue: 'forge', tx, ty, label: '대장간 · 강돌쇠에게 말 걸기', act: () => talkToNpcId('smith') };
+    if (o.t === 'hall') return { kind: 'hall', cue: 'magic', tx, ty, label: '수련장 · 백별하에게 말 걸기', act: () => talkToNpcId('mage') };
     if (o.t === 'dangerpost') return { kind: 'danger', cue: 'talk', tx, ty, label: '위험도 표지판 읽기', act: () => showToast('⚠ ' + o.label, 2400) };
     if (o.t === 'fruitdrop') return o.gone ? null : { kind: 'gather', cue: 'gift', tx, ty, label: '나무 열매 줍기', act: () => gatherNodeKind('fruit', 'wild', o) };
     if (o.t === 'starterchest') return { kind: 'chest', cue: 'gift', tx, ty, label: '여행자의 상자 열기', act: openStarterChest };
@@ -10333,7 +10592,7 @@ function gateDialog(fromNotice) {
 /* ---------- 랜드마크 : 이야기를 마치면 세계에 실제로 생긴다 ---------- */
 const LANDMARKS = {
   greenhouse: {
-    name: '온실 약초원', desc: '이슬의 온실이 마을 동쪽에 문을 열었다',
+    name: '온실 약초원', desc: '한이슬의 온실이 마을 동쪽에 문을 열었다',
     apply(m) {
       const g = m.g;
       const bx = 97, by = 70;
@@ -10350,7 +10609,7 @@ const LANDMARKS = {
     }
   },
   statue: {
-    name: '영웅의 석상', desc: '광장에 도사 별하의 스승을 새긴 석상이 섰다',
+    name: '영웅의 석상', desc: '광장에 도사 백별하의 스승을 새긴 석상이 섰다',
     apply(m) {
       if (!m.objects.some(o => o.t === 'statue')) {
         m.objects.push({ t: 'statue', x: 77, y: 79, w: 2, h: 2 });
@@ -10393,7 +10652,7 @@ const LANDMARKS = {
     }
   },
   forgefurnace: {
-    name: '대장간 용광로', desc: '돌돌의 새 용광로가 불을 뿜는다 (강화 한도 +1 · ATK +1)',
+    name: '대장간 용광로', desc: '강돌쇠의 새 용광로가 불을 뿜는다 (강화 한도 +1 · ATK +1)',
     apply(m) {
       if (!m.objects.some(o => o.t === 'furnace')) {
         m.objects.push({ t: 'furnace', x: 72, y: 77, w: 1, h: 1 });
@@ -10402,7 +10661,7 @@ const LANDMARKS = {
     }
   },
   loom: {
-    name: '실비의 베틀방', desc: '실비의 큰 베틀이 문을 열었다 (천으로 만드는 물건이 늘었다)',
+    name: '서실비의 베틀방', desc: '서실비의 큰 베틀이 문을 열었다 (천으로 만드는 물건이 늘었다)',
     apply(m) {
       if (!m.objects.some(o => o.t === 'loom')) {
         m.objects.push({ t: 'loom', x: 92, y: 84, w: 2, h: 2 });
@@ -10448,7 +10707,7 @@ function applyLandmarks() {
 /* ---------- 핵심 NPC 이야기 (3장씩) : 세 장인 + 수련장 + 당산나무 ---------- */
 const STORY_QUESTS = {
   smith: {
-    npcName: '돌을 모으는 소년 돌돌', title: '돌이 말을 걸 때',
+    npcName: '돌을 모으는 소년 강돌쇠', title: '돌이 말을 걸 때',
     chapters: [
       {
         need: { wood: 6 }, pages: [
@@ -10474,7 +10733,7 @@ const STORY_QUESTS = {
     ]
   },
   herbalist: {
-    npcName: '약초를 따는 소녀 이슬', title: '이슬의 작은 정원',
+    npcName: '약초를 따는 한이슬', title: '한이슬의 작은 정원',
     chapters: [
       {
         need: { herb: 8 }, pages: [
@@ -10500,7 +10759,7 @@ const STORY_QUESTS = {
     ]
   },
   weaver: {
-    npcName: '베를 짜는 여인 실비', title: '한 올 한 올',
+    npcName: '베를 짜는 서실비', title: '한 올 한 올',
     chapters: [
       {
         need: { bark: 6, sap: 3 }, pages: [
@@ -10526,7 +10785,7 @@ const STORY_QUESTS = {
     ]
   },
   mage: {
-    npcName: '수련장 도사 별하', title: '별의 흔적',
+    npcName: '수련장 백별하', title: '별의 흔적',
     chapters: [
       {
         need: { gem: 2 }, pages: [
@@ -11959,7 +12218,7 @@ function campfireSleep() {
 /* ---------- v2.0 만물상 : 대화식 구매 · 판매 · 이야기 · 종료 ---------- */
 function marketDialog() { return merchantDialog(NPCS.find(n => n.id === 'merchant')); }
 function merchantDialog(npc) {
-  if (!npc) npc = NPCS.find(n => n.id === 'merchant') || { name: '만물상 상인 보리' };
+  if (!npc) npc = NPCS.find(n => n.id === 'merchant') || { name: '만물상 윤나래' };
   AudioSys.sfx('ui');
   openDialog({
     name: npc.name,
@@ -11969,7 +12228,7 @@ function merchantDialog(npc) {
       { label: '💰 판매한다', cost: '가진 물건 반값', fn: marketSell },
       { label: '📖 이야기를 한다', cost: '만물상 이야기', fn: () => npcChat(npc, [
         '“장사는 신용이지. 안 쓰는 물건은 반값에 사 주네.”',
-        '“정령석으로 만든 장비라면 대장간 돌돌이에게, 요리는 주막 누룩에게 가 보게.”'
+        '“정령석으로 만든 장비라면 대장장이 강돌쇠이에게, 요리는 주막 송가인에게 가 보게.”'
       ], () => merchantDialog(npc)) },
       { label: '👋 대화를 종료한다', fn: closeDialog }
     ]
@@ -12032,7 +12291,7 @@ function marketSell() {
 /* ---------- v2.0 대장간 : 대화식 제작 · 강화 · 이야기 · 종료 ---------- */
 function forgeDialog() { return smithDialog(NPCS.find(n => n.id === 'smith')); }
 function smithDialog(npc) {
-  if (!npc) npc = NPCS.find(n => n.id === 'smith') || { name: '대장간 소년 돌돌' };
+  if (!npc) npc = NPCS.find(n => n.id === 'smith') || { name: '대장장이 강돌쇠' };
   AudioSys.sfx('ui');
   openDialog({
     name: npc.name,
@@ -12080,7 +12339,7 @@ function sharpen(kind) {
 /* ---------- v2.0 수련장 : 대화식 가르침 · 치유 · 이야기 · 종료 ---------- */
 function hallDialog() { return mageDialog(NPCS.find(n => n.id === 'mage')); }
 function mageDialog(npc) {
-  if (!npc) npc = NPCS.find(n => n.id === 'mage') || { name: '수련장 도사 별하' };
+  if (!npc) npc = NPCS.find(n => n.id === 'mage') || { name: '수련장 백별하' };
   AudioSys.sfx('ui');
   openDialog({
     name: npc.name,
@@ -12267,7 +12526,7 @@ function talkToNpcId(id) {
 }
 
 function apothecaryDialog(npc) {
-  if (!npc) npc = NPCS.find(n => n.id === 'herbalist') || { name: '약방 소녀 이슬' };
+  if (!npc) npc = NPCS.find(n => n.id === 'herbalist') || { name: '약방 한이슬' };
   AudioSys.sfx('ui');
   const stock = [{ key: 'potion', price: 24 }, { key: 'light_potion', price: 48 }, { key: 'herb_tea', price: 20 }, { key: 'star_tea', price: 62 }, { key: 'dew', price: 24 }];
   openDialog({
@@ -12282,7 +12541,7 @@ function apothecaryDialog(npc) {
   });
 }
 function weaverDialog(npc) {
-  if (!npc) npc = NPCS.find(n => n.id === 'weaver') || { name: '옷방 여인 실비' };
+  if (!npc) npc = NPCS.find(n => n.id === 'weaver') || { name: '옷방 서실비' };
   AudioSys.sfx('ui');
   const stock = (ARTISANS.weaver ? ARTISANS.weaver.stock : []);
   openDialog({
@@ -12297,7 +12556,7 @@ function weaverDialog(npc) {
   });
 }
 function millerDialog(npc) {
-  if (!npc) npc = NPCS.find(n => n.id === 'miller') || { name: '방아꾼 메밀' };
+  if (!npc) npc = NPCS.find(n => n.id === 'miller') || { name: '방아꾼 조남이' };
   AudioSys.sfx('ui');
   openDialog({
     name: npc.name,
@@ -12306,14 +12565,14 @@ function millerDialog(npc) {
       { label: '🔨 제작한다', cost: '가루 · 반죽 · 녹말', fn: () => craftDialog(npc.name, '“무엇을 빻아 줄까? 재료를 가져오게.”', MILL_RECIPES, () => millerDialog(npc)) },
       { label: '📖 이야기를 한다', cost: '방앗간 이야기', fn: () => npcChat(npc, [
         '“보리알 세 개면 보리가루, 가루에 이슬을 섞으면 반죽이 되지.”',
-        '“반죽은 주막 누룩이 생선 완자를 빚을 때 쓴다네. 보리알은 만물상에서도 팔지.”'
+        '“반죽은 주막 송가인이 생선 완자를 빚을 때 쓴다네. 보리알은 만물상에서도 팔지.”'
       ], () => millerDialog(npc)) },
       { label: '👋 대화를 종료한다', fn: closeDialog }
     ]
   });
 }
 function tavernDialog(npc) {
-  if (!npc) npc = NPCS.find(n => n.id === 'tavernkeeper') || { name: '주막지기 누룩' };
+  if (!npc) npc = NPCS.find(n => n.id === 'tavernkeeper') || { name: '주막지기 송가인' };
   AudioSys.sfx('ui');
   openDialog({
     name: npc.name,
@@ -12361,10 +12620,10 @@ function tavernRestDialog() {
   });
 }
 const ARTISANS = {
-  herbalist: { name: '약초를 따는 소녀 이슬', intro: '약초와 물약을 나눠 준다.', stock: [
+  herbalist: { name: '약초를 따는 한이슬', intro: '약초와 물약을 나눠 준다.', stock: [
     { key: 'herb', price: 8 }, { key: 'herb_tea', price: 20 }, { key: 'dew', price: 24 }, { key: 'potion', price: 24 }, { key: 'light_potion', price: 48 }
   ] },
-  weaver: { name: '베를 짜는 여인 실비', intro: '옷과 천을 짠다.', stock: [
+  weaver: { name: '베를 짜는 서실비', intro: '옷과 천을 짠다.', stock: [
     { key: 'hat_gat', price: 46 }, { key: 'hat_sakkat', price: 24 }, { key: 'top_mu', price: 52 }, { key: 'top_nubi', price: 78 },
     { key: 'top_cheongsa', price: 84 }, { key: 'top_bidan', price: 120 }, { key: 'bottom_hanbok', price: 52 }, { key: 'shoes_kkot', price: 44 }
   ] }
@@ -12417,7 +12676,7 @@ const TUTORIAL_PAGES = {
 function startTutorial() {
   AudioSys.sfx('ui');
   openDialog({
-    name: '촌장 노을 · 튜토리얼',
+    name: '촌장 김정웅 · 튜토리얼',
     pages: [
       '“어서 오게, 새벽골에 온 길잡이여. 저 당산나무 앞에서 처음 온 이를 맞이하지.”',
       '“이 마을에서 살아남으려면 네 가지만 알면 된다네.\n① 채집 의뢰 ② 전투 ③ 새벽 게이트 ④ 제작.”\n듣고 싶은 것을 고르거나, 바쁘면 튜토리얼을 건너뛰어도 좋네.”'
@@ -12441,7 +12700,7 @@ function tutorialStep(n) {
   choices.push({ label: '튜토리얼 건너뛰기(스킵)', fn: skipTutorial });
   choices.push({ label: '← 튜토리얼 목록으로', fn: startTutorial });
   choices.push({ label: '대화를 종료한다', fn: closeDialog });
-  openDialog({ name: '촌장 노을 · 튜토리얼 (' + n + '/4) · ' + step.title, pages: step.pages, choices });
+  openDialog({ name: '촌장 김정웅 · 튜토리얼 (' + n + '/4) · ' + step.title, pages: step.pages, choices });
 }
 function grantStarterGear() {
   if (flags.starterChest) return;
@@ -12454,7 +12713,7 @@ function skipTutorial() {
   grantStarterGear();
   AudioSys.sfx('ui');
   closeDialog();
-  showToast('튜토리얼을 건너뛰었다. 촌장 노을이 기본 도구와 열매를 챙겨 주었다.', 2800);
+  showToast('튜토리얼을 건너뛰었다. 촌장 김정웅이 기본 도구와 열매를 챙겨 주었다.', 2800);
   scheduleSave();
   updateHud();
 }
@@ -12470,7 +12729,7 @@ function completeTutorial() {
   scheduleSave();
   updateHud();
   openDialog({
-    name: '촌장 노을 · 튜토리얼 완료',
+    name: '촌장 김정웅 · 튜토리얼 완료',
     pages: ['“이제 새벽골의 길은 네가 알겠군. 모르는 게 생기면 언제든 다시 묻게.”', '“채집 · 전투 · 게이트 · 제작 — 네 가지를 모두 익혔다!”\n보상: 30G · 나무 열매 3개'],
     choices: [{ label: '고맙습니다', fn: closeDialog }]
   });
@@ -12478,13 +12737,13 @@ function completeTutorial() {
 
 /* ---------- 대화 라우터 ---------- */
 function chiefDialog(npc) {
-  if (!npc) npc = NPCS.find(n => n.id === 'chief') || { name: '마을지기 노을' };
+  if (!npc) npc = NPCS.find(n => n.id === 'chief') || { name: '촌장 김정웅' };
   AudioSys.sfx('ui');
   openDialog({
     name: npc.name,
     pages: [
       '“어서 오게. 이 새벽골 한가운데 선 저 당산나무가 우리를 지켜 주지.”',
-      '“마을엔 만물상 보리, 대장간 돌돌, 방앗간 메밀, 약방 이슬, 주막 누룩, 옷방 실비, 수련장 별하가 저마다 살림을 맡고 있네. 말을 걸면 친절히 가르쳐 줄 걸세.”',
+      '“마을엔 만물상 윤나래, 대장장이 강돌쇠, 방앗간 조남이, 약방 한이슬, 주막 송가인, 옷방 서실비, 수련장 백별하가 저마다 살림을 맡고 있네. 말을 걸면 친절히 가르쳐 줄 걸세.”',
       '“북문 밖 숲길을 오르면 빛나는 돌길 끝에 새벽 게이트 사당이 있다. ' + gateLabel() + '.”'
     ],
     choices: [
@@ -12526,7 +12785,7 @@ function kidTalk(npc) {
   AudioSys.sfx('ui');
   openDialog({
     name: npc.name,
-    pages: ['“너 새로 온 모험가지? 내가 안내인 콩이야!”', '“광장을 빙 도는 고리 길을 따라가면 만물상은 북동, 대장간은 서쪽, 약방은 남서, 주막은 남쪽, 옷방과 수련장은 동쪽에 있어. 오두막 안에는 가구를 만드는 목공대가 있고!”', '“북문 밖 숲길 끝 사당에 새벽 게이트가 열려. 동료는 마을에서 모셔서 게이트나 던전에 들어갈 때만 데려가면 돼.”'],
+    pages: ['“너 새로 온 모험가지? 내가 안내인 박민이야!”', '“광장을 빙 도는 고리 길을 따라가면 만물상은 북동, 대장간은 서쪽, 약방은 남서, 주막은 남쪽, 옷방과 수련장은 동쪽에 있어. 오두막 안에는 가구를 만드는 목공대가 있고!”', '“북문 밖 숲길 끝 사당에 새벽 게이트가 열려. 동료는 마을에서 모셔서 게이트나 던전에 들어갈 때만 데려가면 돼.”'],
     choices: [
       { label: '📖 이야기를 한다', cost: '마을 길 안내', fn: () => npcChat(npc, ['“표지판 글씨를 읽으면 어느 골목으로 가야 할지 금방 알 수 있어.”', '“위험한 곳에는 경고 돌기둥이 서 있어. Lv 이 높으면 먼저 힘을 키우자!”'], () => kidTalk(npc)) },
       { label: '👋 대화를 종료한다', fn: closeDialog }
@@ -12539,7 +12798,7 @@ function crierDialog(npc) {
   openDialog({
     name: npc.name,
     pages: [
-      '“복역을 지키는 게이트지기 파수일세. 북문 밖 숲길을 곧장 오르면 빛나는 돌길 끝 사당에 새벽 게이트가 있지.”',
+      '“복역을 지키는 게이트지기 최범수일세. 북문 밖 숲길을 곧장 오르면 빛나는 돌길 끝 사당에 새벽 게이트가 있지.”',
       '“오늘 게이트는 ' + (open ? '열려 있다!' : done ? '이미 방어를 마쳤다.' : gateLabel() + ' — 아직 닫혀 있다.') + ' 혼령들이 모이는 날에만 균열이 열린다네.”'
     ],
     choices: [
@@ -12832,11 +13091,11 @@ function renderMenuBody() {
   row2.className = 'mnrow';
   const b3 = document.createElement('button');
   b3.textContent = '💾 저장하기';
-  b3.onclick = () => { saveGame(); showToast('저장했다'); };
+  b3.onclick = () => { saveGame(); showToast('저장했다 (슬롯 ' + activeSlot + ')'); };
   const b4 = document.createElement('button');
   b4.textContent = '🧹 처음부터';
   b4.onclick = () => {
-    showConfirm('정말 처음부터 시작할까요?\n저장된 진행이 모두 사라집니다.', () => {
+    showConfirm('모든 슬롯의 저장을 지우고 타이틀로 돌아갈까요?\n되돌릴 수 없습니다.', () => {
       saveReady = false;
       resetSave();
       location.reload();
@@ -12846,7 +13105,7 @@ function renderMenuBody() {
   body.appendChild(row2);
   const hint = document.createElement('div');
   hint.className = 'mnhint';
-  hint.textContent = '진행은 자동 저장됩니다. 들판을 걸으면 ' + PHASE_STEPS + '걸음마다 한 때가 지납니다. 게이트 안에서도 자동 저장됩니다.';
+  hint.textContent = '진행은 고른 저장 슬롯(1~3)에 자동 저장됩니다. 들판을 걸으면 ' + PHASE_STEPS + '걸음마다 한 때가 지납니다. 게이트 안에서도 자동 저장됩니다.';
   body.appendChild(hint);
 }
 
@@ -13642,7 +13901,7 @@ function doRootAct(act) {
   if (act === 'guard') { playerGuard(); return; }
   if (act === 'smash') {
     if (!learnedSkills.heavy) {
-      setBattleMsg('강타를 아직 익히지 않았다 — 수련장 도사 별하에게 기술을 배우자');
+      setBattleMsg('강타를 아직 익히지 않았다 — 수련장 백별하에게 기술을 배우자');
       AudioSys.sfx('ui');
       updateBattleUI();
       return;
@@ -14575,6 +14834,7 @@ function closeMapView() {
   updateCtxLine();
 }
 function toggleMapView() {
+  if (titleActive) return;
   if (mode === 'mapview') closeMapView();
   else openMapView();
 }
@@ -14759,6 +15019,209 @@ function drawMapView(t) {
 }
 
 
+/* ======================== title.js ======================== */
+/* =========================================================
+   v2.1 타이틀 화면 · 저장 슬롯 3개 · 설정 · 종료
+   =========================================================
+   - 타이틀 배경 : 버드 일러스트 (assets/v21/title/title_bg.webp)
+   - 메인 버튼 : 처음부터 · 불러오기 · 설정 / 우측 하단 : 종료
+   - 불러오기 : 저장 슬롯 3개 (pixelTale.save.v21.slot1~3)
+   - v2.0 이하의 저장(pixelTale.save.v11)은 1번 슬롯으로 그대로 이어받는다.
+*/
+const SLOT_KEYS = ['pixelTale.save.v21.slot1', 'pixelTale.save.v21.slot2', 'pixelTale.save.v21.slot3'];
+const TITLE_PREFS_KEY = 'pixelTale.v21.prefs';
+let activeSlot = 1;
+let titleActive = false;
+let slotSheetMode = 'load';
+
+/* ---------- 슬롯 읽기 / 지우기 ---------- */
+function readSlot(i) {
+  const d = readSave(SLOT_KEYS[i - 1]);
+  if (d) return d;
+  if (i === 1) return readSave(SAVE_KEY);   /* v2.0 이하 저장 → 1번 슬롯으로 이어받기 */
+  return null;
+}
+function clearSlot(i) {
+  try {
+    localStorage.removeItem(SLOT_KEYS[i - 1]);
+    if (i === 1) { localStorage.removeItem(SAVE_KEY); OLD_KEYS.forEach(k => localStorage.removeItem(k)); }
+  } catch (e) { /* 저장 불가 환경 */ }
+}
+function firstEmptySlot() {
+  for (let i = 1; i <= 3; i++) if (!readSlot(i)) return i;
+  return 0;
+}
+function slotSummary(d) {
+  if (!d) return '';
+  const day = Math.max(1, (typeof d.day === 'number' ? d.day : 1));
+  const idx = day - 1;
+  const cal = (1 + Math.floor(idx / 360)) + '년 ' + (1 + Math.floor((idx % 360) / 30)) + '월 ' + (1 + (idx % 30)) + '일';
+  const phases = ['아침', '낮', '저녁', '밤'];
+  const ph = phases[d.phase | 0] || '아침';
+  const where = d.map === 'town' ? '새벽골' : d.map === 'cabin' ? '오두막' : (d.map === 'dungeon' ? '던전' : '들판');
+  let tail = '';
+  if (d.savedAt) {
+    const dt = new Date(d.savedAt);
+    if (!isNaN(dt.getTime())) tail = ' · ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 ' + ('0' + dt.getHours()).slice(-2) + ':' + ('0' + dt.getMinutes()).slice(-2);
+  }
+  return 'Lv.' + (d.lv || 1) + ' · ' + (d.gold || 0) + 'G · ' + cal + ' ' + ph + ' · ' + where + tail;
+}
+
+/* ---------- 타이틀 표시 / 숨김 ---------- */
+function showTitle() {
+  titleActive = true;
+  mode = 'title';
+  if (document.body && document.body.classList) document.body.classList.add('title-on');
+  loadTitlePrefs();
+  const ov = $('ovTitle');
+  if (ov) ov.hidden = false;
+  slotSheetMode = 'load';
+  titleRefreshSlots();
+  renderTitleSettings();
+  titleShowSheet(null);
+}
+function hideTitle() {
+  titleActive = false;
+  if (document.body && document.body.classList) document.body.classList.remove('title-on');
+  const ov = $('ovTitle');
+  if (ov) ov.hidden = true;
+}
+function titleShowSheet(name) {
+  const map = { load: 'tLoadSheet', set: 'tSetSheet', exit: 'tExitOverlay' };
+  Object.keys(map).forEach(k => {
+    const el = $(map[k]);
+    if (el) el.hidden = (k !== name);
+  });
+}
+
+/* ---------- 불러오기 · 새 모험 슬롯 시트 ---------- */
+function titleRefreshSlots() {
+  const box = $('tSlots');
+  if (!box) return;
+  box.innerHTML = '';
+  const hd = $('tLoadTitle');
+  if (hd) hd.textContent = slotSheetMode === 'new' ? '새 모험을 저장할 슬롯' : '불러오기 · 저장 슬롯 3개';
+  for (let i = 1; i <= 3; i++) {
+    const d = readSlot(i);
+    const b = document.createElement('button');
+    b.className = 'tslot' + (d ? '' : ' empty');
+    const no = '<span class="no">' + i + '</span>';
+    if (d) {
+      b.innerHTML = no + '<span class="sm">슬롯 ' + i + ' · 모찌의 모험</span><span class="ss">' + slotSummary(d) + '</span>';
+    } else {
+      b.innerHTML = no + '<span class="sm">슬롯 ' + i + ' · 빈 슬롯</span><span class="ss">' +
+        (slotSheetMode === 'new' ? '눌러서 여기에 새 모험을 시작해요' : '저장된 모험이 없어요') + '</span>';
+    }
+    b.onclick = () => titleSlotTap(i);
+    box.appendChild(b);
+  }
+}
+function titleSlotTap(i) {
+  try { AudioSys.sfx('ui'); } catch (e) {}
+  const d = readSlot(i);
+  if (slotSheetMode === 'new') {
+    if (d) {
+      showConfirm('슬롯 ' + i + '의 모험 기록을 덮어쓰고\n처음부터 시작할까요?', () => startGame({ slot: i, fresh: true }));
+    } else {
+      startGame({ slot: i, fresh: true });
+    }
+    return;
+  }
+  if (!d) { showToast('빈 슬롯이에요', 1400); return; }
+  startGame({ slot: i });
+}
+function titleStartNew() {
+  const e = firstEmptySlot();
+  if (e) { startGame({ slot: e, fresh: true }); return; }
+  /* 슬롯 3개가 모두 찼을 때만 슬롯를 고르게 한다 */
+  slotSheetMode = 'new';
+  titleRefreshSlots();
+  titleShowSheet('load');
+}
+function titleOpenLoad() {
+  slotSheetMode = 'load';
+  titleRefreshSlots();
+  titleShowSheet('load');
+}
+function titleOpenSet() {
+  renderTitleSettings();
+  titleShowSheet('set');
+}
+function titleBack() {
+  titleShowSheet(null);
+}
+
+/* ---------- 설정 ---------- */
+function saveTitlePrefs() {
+  try {
+    localStorage.setItem(TITLE_PREFS_KEY, JSON.stringify({
+      musicOn: AudioSys.isMusicOn(), sfxOn: AudioSys.isSfxOn(), muted: AudioSys.isMuted()
+    }));
+  } catch (e) { /* 저장 불가 환경 */ }
+}
+function loadTitlePrefs() {
+  try {
+    const p = JSON.parse(localStorage.getItem(TITLE_PREFS_KEY) || 'null');
+    if (!p) return;
+    if (typeof p.musicOn === 'boolean') AudioSys.setMusicOn(p.musicOn);
+    if (typeof p.sfxOn === 'boolean') AudioSys.setSfxOn(p.sfxOn);
+    if (typeof p.muted === 'boolean') AudioSys.setMuted(p.muted);
+  } catch (e) { /* 무시 */ }
+}
+function renderTitleSettings() {
+  const body = $('tSetBody');
+  if (!body) return;
+  body.innerHTML = '';
+  const row = document.createElement('div');
+  row.className = 'mnrow';
+  const b1 = document.createElement('button');
+  b1.textContent = AudioSys.isMusicOn() ? '🎵 음악 켜짐' : '🎵 음악 꺼짐';
+  b1.className = AudioSys.isMusicOn() ? 'on' : '';
+  b1.onclick = () => { AudioSys.unlock(); AudioSys.setMusicOn(!AudioSys.isMusicOn()); saveTitlePrefs(); renderTitleSettings(); };
+  const b2 = document.createElement('button');
+  b2.textContent = AudioSys.isSfxOn() ? '🔔 효과음 켜짐' : '🔔 효과음 꺼짐';
+  b2.className = AudioSys.isSfxOn() ? 'on' : '';
+  b2.onclick = () => { AudioSys.unlock(); AudioSys.setSfxOn(!AudioSys.isSfxOn()); if (AudioSys.isSfxOn()) AudioSys.sfx('ui'); saveTitlePrefs(); renderTitleSettings(); };
+  row.appendChild(b1); row.appendChild(b2);
+  body.appendChild(row);
+  const hint = document.createElement('div');
+  hint.className = 'mnhint';
+  hint.textContent = '조작 · WASD/방향키 이동 · Space·A 결정 · Esc·B 취소 · M 세계 지도 · I 메뉴\n진행은 고른 저장 슬롯에 자동 저장됩니다.';
+  body.appendChild(hint);
+  const info = document.createElement('div');
+  info.className = 'mnhint';
+  info.textContent = '새벽골 v2.1 · 버드 도트 에셋 에디션';
+  body.appendChild(info);
+}
+
+/* ---------- 종료 ---------- */
+function titleExit() {
+  titleShowSheet('exit');
+  try { if (typeof window.close === 'function') window.close(); } catch (e) { /* 스크립트로 연 창이 아니면 닫히지 않는다 */ }
+}
+function titleExitClose() { titleShowSheet(null); }
+
+/* ---------- 테스트용 상태 ---------- */
+function titleInfo() {
+  return {
+    active: titleActive, mode, slot: activeSlot, sheetMode: slotSheetMode,
+    slots: [1, 2, 3].map(i => { const d = readSlot(i); return d ? { slot: i, filled: true, summary: slotSummary(d), lv: d.lv, gold: d.gold, day: d.day } : { slot: i, filled: false }; })
+  };
+}
+
+/* ---------- 버튼 연결 ---------- */
+function bindTitleUI() {
+  const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+  on('tBtnNew', () => { try { AudioSys.unlock(); AudioSys.sfx('ui'); } catch (e) {} titleStartNew(); });
+  on('tBtnLoad', () => { try { AudioSys.sfx('ui'); } catch (e) {} titleOpenLoad(); });
+  on('tBtnSet', () => { try { AudioSys.sfx('ui'); } catch (e) {} titleOpenSet(); });
+  on('tBtnExit', () => titleExit());
+  on('tLoadBack', () => titleBack());
+  on('tSetBack', () => titleBack());
+  on('tExitBack', () => titleExitClose());
+}
+
+
 /* ======================== boot.js ======================== */
 /* =========================================================
    v0.7 저장 · 입력 · 루프 · 시작
@@ -14782,8 +15245,9 @@ function saveGame() {
       : (MAPS[mapId] ? mapId : 'town');
     const spos = isDungeon ? surfacePos
       : { map: safeMap, tx: player.tx, ty: player.ty, dir: player.dir };
-    localStorage.setItem(SAVE_KEY, JSON.stringify({
-      v: 13, layout: 13, map: safeMap,
+    const slot = clamp(activeSlot || 1, 1, 3);
+    const json = JSON.stringify({
+      v: 13, layout: 13, map: safeMap, savedAt: Date.now(),
       tx: spos.tx, ty: spos.ty, dir: spos.dir,
       gold, bank: bank.gold, day: clock.day, phase: clock.phase, tick: clock.tick, hunger,
       lv: partner.lv, hp: partner.hp, maxHp: partner.maxHp,
@@ -14813,7 +15277,10 @@ function saveGame() {
       muted: AudioSys.isMuted(),
       musicOn: AudioSys.isMusicOn(),
       sfxOn: AudioSys.isSfxOn()
-    }));
+    });
+    /* v2.1 : 고른 저장 슬롯에 쓰고, 1번 슬롯은 예전 키(pixelTale.save.v11)에도 거울 저장한다 */
+    localStorage.setItem(SLOT_KEYS[slot - 1], json);
+    if (slot === 1) localStorage.setItem(SAVE_KEY, json);
   } catch (e) { /* 저장 불가 환경 */ }
 }
 function readSave(key) {
@@ -14942,13 +15409,18 @@ function applySave(d, legacy) {
   if (d.night) night.fatigued = !!d.night.fatigued;
   clampVitals();
 }
-function loadGame() {
-  let d = readSave(SAVE_KEY);
+function loadGame(slot) {
+  const sn = clamp(slot || activeSlot || 1, 1, 3);
+  let d = readSave(SLOT_KEYS[sn - 1]);
   let legacy = false;
-  if (!d) {
-    for (const k of OLD_KEYS) {
-      const old = readSave(k);
-      if (old) { d = old; legacy = true; break; }
+  /* v2.1 : 1번 슬롯은 v2.0 이하의 저장(pixelTale.save.v11)을 그대로 이어받는다 */
+  if (!d && sn === 1) {
+    d = readSave(SAVE_KEY);
+    if (!d) {
+      for (const k of OLD_KEYS) {
+        const old = readSave(k);
+        if (old) { d = old; legacy = true; break; }
+      }
     }
   }
   if (!d) return null;
@@ -14968,6 +15440,7 @@ function loadGame() {
 }
 function resetSave() {
   try {
+    SLOT_KEYS.forEach(k => localStorage.removeItem(k));
     localStorage.removeItem(SAVE_KEY);
     OLD_KEYS.forEach(k => localStorage.removeItem(k));
   } catch (e) { /* 무시 */ }
@@ -15188,6 +15661,10 @@ function bindUI() {
   if ($('mapClose')) $('mapClose').addEventListener('click', closeMapView);
 
   window.addEventListener('keydown', e => {
+    if (titleActive) {
+      if (e.key === 'Escape') { if (slotSheetMode && $('tLoadSheet') && !$('tLoadSheet').hidden) titleBack(); else if ($('tSetSheet') && !$('tSetSheet').hidden) titleBack(); else if ($('tExitOverlay') && !$('tExitOverlay').hidden) titleExitClose(); }
+      return;
+    }
     AudioSys.unlock();
     const k = e.key;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Enter', 'Tab'].includes(k)) e.preventDefault();
@@ -15328,11 +15805,15 @@ function fit() {
 }
 
 let started = false;
-function startGame() {
+function startGame(opts) {
   if (started) return;
   started = true;
+  hideTitle();
+  if (opts && opts.slot) activeSlot = clamp(opts.slot | 0, 1, 3);
+  if (opts && opts.fresh) clearSlot(activeSlot);
+  mode = 'field';
   buildMaps();
-  const start = loadGame();
+  const start = loadGame(activeSlot);
   if (start) {
     setMap(start.map, start.tx, start.ty, start.dir);
     if (start.migrated) setTimeout(() => showToast('이전 버전의 모험 기록을 이어받았습니다', 2600), 800);
@@ -15353,17 +15834,20 @@ function startGame() {
     }, 700);
   }
   saveReady = true;
+  saveGame();
   updateHud();
   validateWorld();
   requestAnimationFrame(loop);
 }
 function init() {
   bindUI();
+  bindTitleUI();
+  loadCharSprites();
   fit();
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', () => setTimeout(fit, 120));
   window.addEventListener('resize', () => { if (typeof fitDialog === 'function') fitDialog(); });
-  startGame();
+  showTitle();
 }
 
 function solidOn(id, x, y) {
@@ -15639,6 +16123,9 @@ window.__PT = {
   },
   save: () => saveGame(),
   reset: () => { saveReady = false; resetSave(); location.reload(); },
+  titleInfo: () => titleInfo(),
+  showTitle: () => showTitle(),
+  startSlot: (slot, fresh) => startGame({ slot: slot, fresh: !!fresh }),
   dump: (id) => { const m = MAPS[id || mapId]; return m ? m.g.map(r => r.join('')) : null; },
   warns: () => window.__warns || [],
   errs: () => window.__errs.slice()
