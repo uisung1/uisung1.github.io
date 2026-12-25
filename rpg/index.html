@@ -2095,17 +2095,20 @@ const V21_ASSET_LIST = {
   flora: ['grass_tuft', 'bush', 'berry_blue', 'berry_red', 'tree_round', 'tree_pine', 'tree_willow',
           'tree_snow_round', 'tree_snow_pine', 'flower_pink', 'flower_white', 'lily_pink', 'lily_white',
           'reed_a', 'reed_b'],
-  /* v2.2.2 : 모듈 돌담 7조각 + 나무다리 가로/세로 */
-  walls22: ['wall_h', 'wall_v', 'wall_pillar', 'wall_nw', 'wall_sw', 'wall_ne', 'wall_se', 'bridge_h', 'bridge_v'],
+  /* v2.2.2 : 모듈 돌담 7조각 + 나무다리 가로/세로 (v2.2.4: bridge_h_new 9-slice 아틀라스) */
+  walls22: ['wall_h', 'wall_v', 'wall_pillar', 'wall_nw', 'wall_sw', 'wall_ne', 'wall_se', 'bridge_h', 'bridge_v', 'bridge_h_new'],
   /* v2.2.2 : 표지물 — 표지판 · 새벽 비석(닫힘/열림) · 위험도 돌기둥 · 유적 비석/석상 · 모닥불 · 장승 · 나룻배 */
   landmarks: ['signpost', 'dawn_stele_closed', 'dawn_stele_open', 'danger_post', 'ruin_stele',
               'ruin_statue_lit', 'ruin_statue_off', 'campfire_on', 'campfire_off', 'jangseung', 'boat'],
   /* v2.2.2 : 바위 · 화산 바위 · 수정 · 광맥 4색 */
   rocks: ['crystal', 'rock', 'volcano_rock', 'ore_blue', 'ore_gold', 'ore_purple', 'ore_mint'],
-  /* v2.2.3 : 새 타일 7종 — 돌바닥(코블) · 잿빛 돌산 자갈 · 잔디 얹힌 절벽 · 남쪽 절벽면(파생) · 돌계단 · 설원 얼음 · 화산 용암 */
-  tiles23: ['cobble', 'rocky', 'cliff_grass', 'cliff_face', 'stairs_stone', 'ice', 'lava'],
-  /* v2.2.3 : 새 식생 · 나무 울타리 6종 — 가을 단풍나무 · 화산 나무 · 새 당산나무 · fence_h/v/post */
-  flora23: ['tree_autumn', 'tree_volcano', 'dangsan_new', 'fence_h', 'fence_v', 'fence_post'],
+  /* v2.2.3 : 새 타일 7종 — 돌바닥(코블) · 잿빛 돌산 자갈 · 잔디 얹힌 절벽 · 남쪽 절벽면(파생) · 돌계단 · 설원 얼음 · 화산 용암
+     v2.2.4 : + rocky_calm — 차분한 베이지 자갈 바닥 (비석 주변·돌산 바닥) */
+  tiles23: ['cobble', 'rocky', 'rocky_calm', 'cliff_grass', 'cliff_face', 'stairs_stone', 'ice', 'lava'],
+  /* v2.2.3 : 새 식생 · 나무 울타리 6종 — 가을 단풍나무 · 화산 나무 · 새 당산나무 · fence_h/v/post
+     v2.2.4 : + 풀포기 4종(tuft_1..4) · 가을 나무(tree_autumn) 새 그림 교체 */
+  flora23: ['tree_autumn', 'tree_volcano', 'dangsan_new', 'fence_h', 'fence_v', 'fence_post',
+            'tuft_1', 'tuft_2', 'tuft_3', 'tuft_4'],
   /* v2.2.3 : 4방향 4×4 걷기 정령 시트 15장 (5계열 × 동그라미·세모·네모) — 칸 96px */
   spirits4: ['sp4_forest_circle', 'sp4_forest_triangle', 'sp4_forest_square',
              'sp4_water_circle', 'sp4_water_triangle', 'sp4_water_square',
@@ -2321,10 +2324,11 @@ function v22TilePick(map, x, y, ch) {
   /* v2.2.3 : tiles23 새 타일 (돌바닥·잿빛 돌산·절벽면·돌계단·설원 얼음·화산 용암) — group = 이름 */
   const T23 = (name, extra) => Object.assign({ cat: 'tiles23', name, group: name, v: 0, sub: null, rock: false, zone, th, x, y }, extra || {});
   if (c === 'R') {
-    /* 절벽 : 불의 땅은 용암 바위 · 남쪽으로 땅이 떨어진 자리는 남쪽 절벽면 · 물로 떨어지면 물가 절벽 · 능선 안쪽은 잿빛 돌산 바위 */
+    /* 절벽 : 불의 땅은 용암 바위 · 남쪽으로 땅이 떨어진 자리는 남쪽 절벽면 · 물로 떨어지면 물가 절벽 · 능선 안쪽은 잿빛 돌산 바위
+       v2.2.4 : 돌산(rock) 안과 새벽 게이트·비석을 두른 능선은 차분한 자갈(rocky_calm) — 비석·장승·주인공이 한눈에 보인다 */
     if (fireLand || th === 'volcano') return T23('lava');
     const sCh = at(0, 1);
-    if (sCh === 'R') return T23('rocky');
+    if (sCh === 'R') return T23(v22CalmRock(x, y, zone) ? 'rocky_calm' : 'rocky');
     const st = v22TilePick(map, x, y + 1, sCh);
     if (st && st.group === 'water') return T23('cliff_grass');
     return T23('cliff_face');
@@ -2365,7 +2369,7 @@ function v22TilePick(map, x, y, ch) {
     if (fireLand) { group = 'ochre'; sub = 'warm'; }
     else if (zone === 'rock') {
       if (coastal) group = 'sand';                            /* 남쪽 해변 모래벌의 자갈 칸도 모래로 */
-      else return T23('rocky', { rock: c === 'o' });          /* 잿빛 돌산 자갈 (새 돌산 바닥) */
+      else return T23('rocky_calm', { rock: c === 'o' });     /* v2.2.4 : 돌산 바닥 — 차분한 자갈 */
     }
     else if (zone === 'frost' || th === 'snow') group = 'snow';
     else group = 'grass';
@@ -2373,11 +2377,33 @@ function v22TilePick(map, x, y, ch) {
     if (zone === 'frost' || th === 'snow') group = 'snow';
     else if (fireLand) { group = 'ochre'; sub = 'warm'; }
     else if (coastal) group = 'sand';
-    else if (zone === 'rock') return T23('rocky', { rock: c === 'o' });   /* 잿빛 돌산 자갈 */
+    else if (zone === 'rock') return T23('rocky_calm', { rock: c === 'o' });   /* v2.2.4 : 돌산 바닥 — 차분한 자갈 */
     else group = 'grass';
   }
   const v = v22TileVariant(x, y, group);
   return { cat: 'tiles22', name: group + '_' + v, group, v, sub, rock: c === 'o', zone, th, x, y };
+}
+/* v2.2.4 : 차분한 자갈(rocky_calm)을 쓰는 자리 — 돌산(rock) 권역 전체와 새벽 게이트·비석을 두른 절벽 능선
+   (비석 마당을 두른 절벽 74..88 · 동쪽 산줄기 벽 y46..66 · 게이트 좌우 수평 능선 x62..96) */
+const V22_CALM_GATE_RECT = { x0: 74, y0: 45, x1: 88, y1: 66 };
+function v22CalmRock(x, y, zone) {
+  if (zone === 'rock') return true;
+  const R = V22_CALM_GATE_RECT;
+  if (x >= R.x0 && x <= R.x1 && y >= R.y0 && y <= R.y1) return true;
+  return y >= 43 && y <= 47 && x >= 62 && x <= 96;
+}
+/* v2.2.4 : 풀포기 4종(tuft_1..4) — 좌표 해시로 고르게 고른다(프레임마다 안 바뀜). 없으면 옛 grass_tuft 로 폴백 */
+function v22TuftName(x, y) {
+  const n = 1 + (Math.floor(hash(x * 37 + 11, y * 53 + 7) * 4) % 4);
+  return 'tuft_' + n;
+}
+function v22TuftReady() { return v21Ready('flora23', 'tuft_1'); }
+function v22DrawTuft(g, cx, bot, hpx, x, y) {
+  if (v22TuftReady()) {
+    const nm = v22TuftName(x, y);
+    if (v21Ready('flora23', nm)) return v21DrawBottom(g, 'flora23', nm, cx, bot, hpx);
+  }
+  return v21DrawBottom(g, 'flora', 'grass_tuft', cx, bot, hpx);
 }
 const V22_TILE_TINT = { deep: 'rgba(28,80,134,0.12)', path: 'rgba(112,152,204,0.16)', warm: 'rgba(198,86,48,0.08)' };
 /* 타일 위에 얹는 것들 : 은은한 구역 색조 · 호숫가 수련잎 · 막힌 바위 · 초원 풀포기/들꽃 */
@@ -2398,14 +2424,14 @@ function v22PaintTileExtras(g, t, sx, sy) {
       v21DrawBottom(g, 'rocks', 'rock', sx + T / 2, sy + T + 0.6, 17);
     }
   }
-  if (t.group !== 'grass' || !v21Ready('flora', 'grass_tuft')) return;
+  if (t.group !== 'grass' || !(v22TuftReady() || v21Ready('flora', 'grass_tuft'))) return;
   /* 초원 타일 위 작은 풀 포기 · 들꽃 — 타일 안에 완전히 들어가게 (청크에 구워 둔다) */
   const h = hash(t.x * 31 + 7, t.y * 47 + 13);
   if (h < 0.15) {
     const cx = sx + 6 + Math.floor(hash(t.x * 7 + 3, t.y * 5 + 9) * 5);
-    const th2 = 10 + Math.floor(hash(t.x * 11 + 1, t.y * 13 + 4) * 3);
+    const th2 = 12 + Math.floor(hash(t.x * 11 + 1, t.y * 13 + 4) * 3);
     v21Shadow(g, cx, sy + 14.5, 4.4, 1.25, 0.24);
-    v21DrawBottom(g, 'flora', 'grass_tuft', cx, sy + 15.5, th2);
+    v22DrawTuft(g, cx, sy + 15.5, th2, t.x, t.y);
   } else if (h > 0.955 && v21Ready('flora', 'flower_pink') && v21Ready('flora', 'flower_white')) {
     const nm = hash(t.x * 5 + 2, t.y * 9 + 6) < 0.5 ? 'flower_pink' : 'flower_white';
     const cx = sx + 6 + Math.floor(hash(t.x * 3 + 8, t.y * 7 + 1) * 5);
@@ -2491,7 +2517,7 @@ function v21TreeDraw(g, x, y, theme, kind, size, variant, alpha) {
   } else if (k === 'willow' && v21Ready('flora', 'tree_willow')) {
     cat = 'flora'; name = 'tree_willow'; hpx = 45 * s * varK;
   } else if (k === 'ginkgo' && v21Ready('flora23', 'tree_autumn')) {
-    cat = 'flora23'; name = 'tree_autumn'; hpx = 47 * s * varK;    /* v2.2.3 : 가을 노란 단풍나무 — 숲에 따뜻한 금빛 포인트 */
+    cat = 'flora23'; name = 'tree_autumn'; hpx = 48 * s * varK;    /* v2.2.4 : 새 가을 단풍나무 — 둥근 나무(48px)와 같은 키 · 같은 접지 그림자 */
   } else if ((k === 'pine' || k === 'hae') && v21Ready('flora', 'tree_pine')) {
     cat = 'flora'; name = 'tree_pine'; hpx = 52 * s * varK;
   } else if (v21Ready('flora', 'tree_round')) {
@@ -2867,9 +2893,56 @@ function v21FenceDraw(g, o) {
   return true;
 }
 
-/* ---------- 다리 (bridge_wood_h 타일 반복) ---------- */
-function v21BridgeDraw(g, o) {  const x = o.x * T, y = o.y * T, w = (o.w || 1) * T, h = (o.h || 1) * T;
+/* ---------- 다리 (v2.2.4 : 9-slice 나무다리 + 물그림자) ----------
+   bridge_h_new 아틀라스 = [왼쪽 기둥+끝보 capL][널판 2장 단위 unit][오른쪽 끝보+기둥 capR] (높이 256 = 논리 64px 의 4배).
+   가로 다리는 왼쪽/오른쪽 끝 조각을 비율 그대로 양 끝에 붙이고(진짜 둥근 기둥이 양쪽 땅에 딱),
+   가운데는 널판 2장 단위를 폭에 맞춰 정수 번 반복해 늘이거나 줄인다 — 어느 폭(8·12·13칸)이든 널판이 중간에 잘리지 않는다. */
+const V22_BRIDGE_H_NEW = { capL: 54, unit: 144, capR: 55, h: 256 };
+/* 다리 바로 아래(남쪽) 물타일 위에 드리우는 부드러운 그림자 */
+function v22BridgeWaterShadow(g, o, x, y, w, h) {
+  const map = (typeof currentMap !== 'undefined' && currentMap) ? currentMap : null;
+  if (!map || !map.g) return;
+  const botRow = map.g[o.y + (o.h || 1)];
+  if (!botRow) return;
+  const top = y + h - 1.2, bot = y + h + 6.0;
+  for (let i = 0; i < (o.w || 1); i++) {
+    const ch = botRow[o.x + i];
+    if (ch !== '~' && ch !== 'w') continue;
+    const sx = x + i * T;
+    const grd = (typeof g.createLinearGradient === 'function') ? g.createLinearGradient(0, top, 0, bot) : null;
+    if (grd && grd.addColorStop) {
+      grd.addColorStop(0, 'rgba(22,48,84,0.46)');
+      grd.addColorStop(0.42, 'rgba(22,48,84,0.24)');
+      grd.addColorStop(1, 'rgba(22,48,84,0)');
+      g.fillStyle = grd;
+    } else {
+      g.fillStyle = 'rgba(22,48,84,0.26)';
+    }
+    g.fillRect(sx, top, T + 0.4, bot - top);
+  }
+}
+function v21BridgeDraw(g, o) {
+  const x = o.x * T, y = o.y * T, w = (o.w || 1) * T, h = (o.h || 1) * T;
   const horiz = (o.w || 1) >= (o.h || 1);
+  /* v2.2.4 : 새 나무다리 9-slice (가로) */
+  const atlas = horiz ? v21Img('walls22', 'bridge_h_new') : null;
+  if (atlas) {
+    const A = V22_BRIDGE_H_NEW;
+    v22BridgeWaterShadow(g, o, x, y, w, h);
+    const k = h / A.h;
+    const capLw = A.capL * k, capRw = A.capR * k, unitW = A.unit * k;
+    const midW = Math.max(0.5, w - capLw - capRw);
+    const n = Math.max(1, Math.round(midW / unitW));
+    const cw = midW / n;
+    /* 가운데 널판을 먼저, 양 끝 조각을 그 위에 덮어 이음매 틈을 막는다 */
+    for (let i = 0; i < n; i++) {
+      const dx = x + capLw + i * cw - (i ? 0.4 : 0);
+      g.drawImage(atlas, A.capL, 0, A.unit, A.h, dx, y, cw + (i ? 0.8 : 0.4), h);
+    }
+    g.drawImage(atlas, A.capL + A.unit, 0, A.capR, A.h, x + w - capRw, y, capRw, h);
+    g.drawImage(atlas, 0, 0, A.capL, A.h, x, y, capLw, h);
+    return true;
+  }
   /* v2.2.2 : 새 나무다리 — 가로는 bridge_h, 세로는 bridge_v 를 4칸(64px) 단위로 이어 깐다 */
   const img = v21Img('walls22', horiz ? 'bridge_h' : 'bridge_v');
   if (img) {
@@ -9308,7 +9381,9 @@ const V22_TRIM_BANK = {
   sand:  { lip: '#e3bd6a', mid: '#c89d4d', foot: '#9e7734', crack: 'rgba(122,92,42,0.5)', rim: 'rgba(170,134,64,0.42)' },
   snow:  { lip: '#c4b7a5', mid: '#a4937f', foot: '#7d6d5b', crack: 'rgba(98,84,68,0.45)', rim: 'rgba(138,160,178,0.42)' },
   rocky: { lip: '#c7bfae', mid: '#a59d8c', foot: '#7e7768', crack: 'rgba(80,74,64,0.5)', rim: 'rgba(130,124,112,0.42)' },
-  cobble: { lip: '#c9c0b0', mid: '#a8a08f', foot: '#80796a', crack: 'rgba(82,76,66,0.5)', rim: 'rgba(132,126,114,0.42)' }
+  cobble: { lip: '#c9c0b0', mid: '#a8a08f', foot: '#80796a', crack: 'rgba(82,76,66,0.5)', rim: 'rgba(132,126,114,0.42)' },
+  /* v2.2.4 : 차분한 베이지 자갈(rocky_calm) 물가·흙둑 팔레트 */
+  rocky_calm: { lip: '#d2c4ad', mid: '#b3a289', foot: '#8b7b63', crack: 'rgba(90,78,62,0.5)', rim: 'rgba(142,130,112,0.42)' }
 };
 const V22_TRIM_FOAM = { bright: 'rgba(240,251,255,0.84)', soft: 'rgba(206,238,252,0.52)', deep: 'rgba(64,132,184,0.18)' };
 /* 칸이 새 타일(tiles22)로 그려질 때만 그 타일 정보를 돌린다 (아니면 null) */
@@ -9327,8 +9402,9 @@ function v22TrimClass(t) {
   if (t.group === 'grass') return 'grass';
   if (t.group === 'snow') return t.sub === 'path' ? 'snowpath' : 'snowland';
   if (t.group === 'dirt' || t.group === 'ochre' || t.group === 'sand') return 'path';
-  /* v2.2.3 : 돌바닥(코블)·잿빛 돌산 자갈도 풀 프린지 대상 — 풀이 가장자리로 번져 유기적으로 */
-  if (t.group === 'cobble' || t.group === 'rocky') return 'path';
+  /* v2.2.3 : 돌바닥(코블)·잿빛 돌산 자갈도 풀 프린지 대상 — 풀이 가장자리로 번져 유기적으로
+     v2.2.4 : 차분한 자갈(rocky_calm)도 같다 */
+  if (t.group === 'cobble' || t.group === 'rocky' || t.group === 'rocky_calm') return 'path';
   return null;
 }
 /* 모서리 사분원 블롭 : (cx,cy) 모서리에서 안쪽 방향(qx,qy)으로 반지름 r */
@@ -9409,7 +9485,7 @@ function v22PaintTerrainTrims(g, map, x0, y0, x1, y1) {
       if (cSW) v22TrimCorner(g, sx, sy + T, cSW === 2 ? 4.4 : 3.0, 1, -1, pal.blob);
       if (cSE) v22TrimCorner(g, sx + T, sy + T, cSE === 2 ? 4.4 : 3.0, -1, -1, pal.blob);
       /* 풀 포기 — 풀에 닿은 흙길/황토/모래 가장자리로 드문드문 (설원 눈길엔 없음) */
-      if (!snowEdge && v21Ready('flora', 'grass_tuft')) {
+      if (!snowEdge && (v22TuftReady() || v21Ready('flora', 'grass_tuft'))) {
         if (hash(x * 29 + 7, y * 37 + 13) < 0.24) {
           const sides = [];
           if (nN) sides.push(0); if (nE) sides.push(1); if (nS) sides.push(2); if (nW) sides.push(3);
@@ -9419,9 +9495,9 @@ function v22PaintTerrainTrims(g, map, x0, y0, x1, y1) {
           else if (sd === 2) { tcx = sx + 3.5 + hash(x * 5 + 1, y * 9 + 2) * 9; tbot = sy + 15.4; }
           else if (sd === 3) { tcx = sx + 3.8; tbot = sy + 5.4 + hash(x * 7 + 4, y * 13 + 8) * 6; }
           else { tcx = sx + 12.2; tbot = sy + 5.4 + hash(x * 7 + 4, y * 13 + 8) * 6; }
-          const hpx = 8.2 + hash(x * 13 + 5, y * 19 + 1) * 2.0;
+          const hpx = 9.2 + hash(x * 13 + 5, y * 19 + 1) * 2.0;
           v21Shadow(g, tcx, tbot - 0.8, 4.2, 1.15, 0.20);
-          v21DrawBottom(g, 'flora', 'grass_tuft', tcx, tbot, hpx);
+          v22DrawTuft(g, tcx, tbot, hpx, x * 3 + sd + 1, y * 5 + sd + 2);
         }
       }
     }
@@ -11593,6 +11669,15 @@ function bridgeAt(x, y) {
   }
   return null;
 }
+/* v2.2.4 : 다리 난간 줄(가로 다리의 위·아래 가장자리 줄, 세로 다리의 좌·우 가장자리 줄) — 걷는 길이 아니다.
+   난간 줄로는 오르내리지 못하게 막아 다리 위에서 물가(또는 기둥)로 빠지지 않는다. 걸어 다니는 줄은 가운데 2줄. */
+function bridgeRailAt(x, y) {
+  const o = bridgeAt(x, y);
+  if (!o) return false;
+  const w = o.w || 1, h = o.h || 1;
+  if (w >= h) return y === o.y || y === o.y + h - 1;
+  return x === o.x || x === o.x + w - 1;
+}
 
 function tryMove(d) {
   if (player.moving || trans.active) return;
@@ -11606,6 +11691,8 @@ function tryMove(d) {
     const horiz = (b.w || 1) >= (b.h || 1);
     if ((horiz && dy !== 0) || (!horiz && dx !== 0)) return;
   }
+  /* v2.2.4 : 다리 위라도 난간 줄(위·아래 가장자리 줄)로는 한 칸도 못 간다 — 다리에서 물로 빠지지 않는다 */
+  if (bNext && bridgeRailAt(nx, ny)) return;
   if (solidAt(nx, ny)) {
     if (tileAt(nx, ny) === 'E') useGate(currentMap.gates ? currentMap.gates.s : null);
     return;
