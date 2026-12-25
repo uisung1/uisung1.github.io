@@ -2091,10 +2091,11 @@ const V21_ASSET_LIST = {
   tiles22: ['grass_0', 'grass_1', 'grass_2', 'grass_3', 'sand_0', 'sand_1', 'sand_2', 'sand_3',
             'snow_0', 'snow_1', 'snow_2', 'snow_3', 'ochre_0', 'ochre_1', 'ochre_2', 'ochre_3',
             'dirt_0', 'dirt_1', 'dirt_2', 'dirt_3', 'water_0', 'water_1', 'water_2', 'water_3'],
-  /* v2.2.2 : 새 식생 — 풀·덤불·둥근 나무·소나무·버드나무 + 눈 나무·열매 덤불·꽃·수련·갈대 */
+  /* v2.2.2 : 새 식생 — 풀·덤불·둥근 나무·소나무·버드나무 + 눈 나무·열매 덤불·꽃·수련·갈대
+     v2.2.5 : + 노란 들꽃(flower_yellow) · 벚꽃 파생(tree_sakura · tree_sakura_willow) 3종 */
   flora: ['grass_tuft', 'bush', 'berry_blue', 'berry_red', 'tree_round', 'tree_pine', 'tree_willow',
           'tree_snow_round', 'tree_snow_pine', 'flower_pink', 'flower_white', 'lily_pink', 'lily_white',
-          'reed_a', 'reed_b'],
+          'reed_a', 'reed_b', 'flower_yellow', 'tree_sakura', 'tree_sakura_willow'],
   /* v2.2.2 : 모듈 돌담 7조각 + 나무다리 가로/세로 (v2.2.4: bridge_h_new 9-slice 아틀라스) */
   walls22: ['wall_h', 'wall_v', 'wall_pillar', 'wall_nw', 'wall_sw', 'wall_ne', 'wall_se', 'bridge_h', 'bridge_v', 'bridge_h_new'],
   /* v2.2.2 : 표지물 — 표지판 · 새벽 비석(닫힘/열림) · 위험도 돌기둥 · 유적 비석/석상 · 모닥불 · 장승 · 나룻배 */
@@ -2306,6 +2307,32 @@ function v22TileVariant(x, y, group) {
   const rot = Math.floor(hash(bx * 5 + salt * 2 + 1, by * 7 + salt * 3 + 4) * 4) % 4;
   return (base + rot + ox + 2 * oy) % 4;
 }
+/* =========================================================
+   v2.2.5 — 시안(v3.0) 색감 강조 (승인됨 · 겉만 · 충돌/이동 변화 0)
+   ---------------------------------------------------------
+   ① 마을 화단 : 당산나무 둘레 1칸 링 + 수련장 한옥 발치 잔디(황토 칸을 잔디 타일로 바꿔 그림)
+   ② 들꽃 흩뿌림 : 초원 타일 30%에 노란·흰·분홍 들꽃 (청크 배경 장식)
+   ③ 수양벚꽃 2그루 : 은빛 강 나무다리 옆 버들 (102,84)·(104,84) — 그림만 분홍, 크기·그림자·충돌 동일
+   타일·나무 색 자체는 assets/v21 의 재색칠 WebP 가 담당한다.
+   ========================================================= */
+const V225_FLOWER_RATE = 0.30;
+const V225_FLOWER_H = [8.2, 10.6];              /* 들꽃 높이(px) 범위 — 견본과 같은 값 */
+function v225SakuraWillowAt(x, y) {
+  return (x === 102 && y === 84) || (x === 104 && y === 84);
+}
+/* 마을 화단 : 황토(ochre) 타일이면 잔디 타일(grass)로 바꿔 돌려준다 (아니면 null) */
+function v225GardenTile(map, x, y, t) {
+  if (!t || t.cat !== 'tiles22' || t.group !== 'ochre' || !map || map.id !== 'town') return null;
+  /* 당산나무(79..81, 79..81) 둘레 1칸 링 — 모서리 4칸은 해시로 들쭉날쭉 */
+  const inRing = (x >= 78 && x <= 82 && y >= 78 && y <= 82) && !(x >= 79 && x <= 81 && y >= 79 && y <= 81);
+  const corner = (x === 78 || x === 82) && (y === 78 || y === 82);
+  /* 수련장 한옥(89..92, 76..78) 발치 — 서(88열)·동(93열) 옆줄 + 남쪽 줄(79행, 문 앞 91열은 흙길로 남김) */
+  const hallSide = ((x === 88 || x === 93) && y >= 76 && y <= 78);
+  const hallFront = (y === 79 && ((x === 89 || x === 90) || x === 92 || x === 93));
+  if (!((inRing && !(corner && hash(x * 13 + 3, y * 17 + 5) < 0.62)) || hallSide || hallFront)) return null;
+  const v = v22TileVariant(x, y, 'grass');
+  return { cat: 'tiles22', name: 'grass_' + v, group: 'grass', v, sub: null, rock: false, zone: t.zone, th: t.th, x, y };
+}
 /* 바닥 문자 → 새 타일 { cat:'tiles22', name, group, v, sub, rock, zone, th } — null 이면 기존 타일(돌·절벽·얼음·마그마·다리 등) */
 function v22TilePick(map, x, y, ch) {
   if (!map || !map.g || !map.g[y]) return null;
@@ -2381,7 +2408,10 @@ function v22TilePick(map, x, y, ch) {
     else group = 'grass';
   }
   const v = v22TileVariant(x, y, group);
-  return { cat: 'tiles22', name: group + '_' + v, group, v, sub, rock: c === 'o', zone, th, x, y };
+  const res = { cat: 'tiles22', name: group + '_' + v, group, v, sub, rock: c === 'o', zone, th, x, y };
+  /* v2.2.5 : 마을 화단(당산나무 둘레 · 수련장 한옥 발치) — 황토 칸을 잔디 타일로 (겉만, 이동·충돌 동일) */
+  const gd = v225GardenTile(map, x, y, res);
+  return gd || res;
 }
 /* v2.2.4 : 차분한 자갈(rocky_calm)을 쓰는 자리 — 돌산(rock) 권역 전체와 새벽 게이트·비석을 두른 절벽 능선
    (비석 마당을 두른 절벽 74..88 · 동쪽 산줄기 벽 y46..66 · 게이트 좌우 수평 능선 x62..96) */
@@ -2424,19 +2454,34 @@ function v22PaintTileExtras(g, t, sx, sy) {
       v21DrawBottom(g, 'rocks', 'rock', sx + T / 2, sy + T + 0.6, 17);
     }
   }
-  if (t.group !== 'grass' || !(v22TuftReady() || v21Ready('flora', 'grass_tuft'))) return;
+  if (t.group !== 'grass' || t.x == null) return;
   /* 초원 타일 위 작은 풀 포기 · 들꽃 — 타일 안에 완전히 들어가게 (청크에 구워 둔다) */
   const h = hash(t.x * 31 + 7, t.y * 47 + 13);
-  if (h < 0.15) {
-    const cx = sx + 6 + Math.floor(hash(t.x * 7 + 3, t.y * 5 + 9) * 5);
-    const th2 = 12 + Math.floor(hash(t.x * 11 + 1, t.y * 13 + 4) * 3);
-    v21Shadow(g, cx, sy + 14.5, 4.4, 1.25, 0.24);
-    v22DrawTuft(g, cx, sy + 15.5, th2, t.x, t.y);
-  } else if (h > 0.955 && v21Ready('flora', 'flower_pink') && v21Ready('flora', 'flower_white')) {
-    const nm = hash(t.x * 5 + 2, t.y * 9 + 6) < 0.5 ? 'flower_pink' : 'flower_white';
-    const cx = sx + 6 + Math.floor(hash(t.x * 3 + 8, t.y * 7 + 1) * 5);
-    v21Shadow(g, cx, sy + 14.7, 4.6, 1.3, 0.24);
-    v21DrawBottom(g, 'flora', nm, cx, sy + 15.7, 11.5);
+  if (v22TuftReady() || v21Ready('flora', 'grass_tuft')) {
+    if (h < 0.15) {
+      const cx = sx + 6 + Math.floor(hash(t.x * 7 + 3, t.y * 5 + 9) * 5);
+      const th2 = 12 + Math.floor(hash(t.x * 11 + 1, t.y * 13 + 4) * 3);
+      v21Shadow(g, cx, sy + 14.5, 4.4, 1.25, 0.24);
+      v22DrawTuft(g, cx, sy + 15.5, th2, t.x, t.y);
+    } else if (h > 0.955 && v21Ready('flora', 'flower_pink') && v21Ready('flora', 'flower_white')) {
+      const nm = hash(t.x * 5 + 2, t.y * 9 + 6) < 0.5 ? 'flower_pink' : 'flower_white';
+      const cx = sx + 6 + Math.floor(hash(t.x * 3 + 8, t.y * 7 + 1) * 5);
+      v21Shadow(g, cx, sy + 14.7, 4.6, 1.3, 0.24);
+      v21DrawBottom(g, 'flora', nm, cx, sy + 15.7, 11.5);
+    }
+  }
+  /* v2.2.5 : 들꽃 흩뿌림 — 초원 타일 30%에 노란·흰·분홍 들꽃 (좌표 해시 · 배경 장식 · 이동 무관) */
+  if (!t.sub && v21Ready('flora', 'flower_yellow') && v21Ready('flora', 'flower_white') && v21Ready('flora', 'flower_pink')) {
+    const hs = hash(t.x * 53 + 17, t.y * 71 + 29);
+    if (hs > 1 - V225_FLOWER_RATE) {
+      const pick = hash(t.x * 11 + 5, t.y * 17 + 3);
+      const nm = pick < 0.42 ? 'flower_white' : pick < 0.78 ? 'flower_yellow' : 'flower_pink';
+      const hpx = V225_FLOWER_H[0] + hash(t.x * 7 + 13, t.y * 3 + 11) * (V225_FLOWER_H[1] - V225_FLOWER_H[0]);
+      const cx = sx + 5.5 + Math.floor(hash(t.x * 3 + 2, t.y * 5 + 7) * 6);
+      const cy = sy + 14.2 + hash(t.x * 13 + 1, t.y * 7 + 9) * 1.4;
+      v21Shadow(g, cx, cy, 4.2, 1.15, 0.20);
+      v21DrawBottom(g, 'flora', nm, cx, cy + 1.0, hpx);
+    }
   }
 }
 
@@ -2514,7 +2559,10 @@ function v21TreeDraw(g, x, y, theme, kind, size, variant, alpha) {
   } else if (theme === 'volcano') {
     if (v21Ready('flora23', 'tree_volcano')) { cat = 'flora23'; name = 'tree_volcano'; hpx = 46 * s * varK; }   /* v2.2.3 : 붉은 화산 나무 */
     else { name = 'tree_forest'; hpx = 46 * s * varK; }            /* 폴백 : 기존 화산·가을 나무 */
-  } else if (k === 'willow' && v21Ready('flora', 'tree_willow')) {
+  } else if (k === 'sakura_willow' && v21Ready('flora', 'tree_sakura_willow')) {
+    /* v2.2.5 : 은빛 강 수양벚꽃 — 버들과 같은 키(45px)·같은 접지 그림자, 그림만 분홍 */
+    cat = 'flora'; name = 'tree_sakura_willow'; hpx = 45 * s * varK;
+  } else if ((k === 'willow' || k === 'sakura_willow') && v21Ready('flora', 'tree_willow')) {
     cat = 'flora'; name = 'tree_willow'; hpx = 45 * s * varK;
   } else if (k === 'ginkgo' && v21Ready('flora23', 'tree_autumn')) {
     cat = 'flora23'; name = 'tree_autumn'; hpx = 48 * s * varK;    /* v2.2.4 : 새 가을 단풍나무 — 둥근 나무(48px)와 같은 키 · 같은 접지 그림자 */
@@ -2523,7 +2571,7 @@ function v21TreeDraw(g, x, y, theme, kind, size, variant, alpha) {
   } else if (v21Ready('flora', 'tree_round')) {
     cat = 'flora'; name = 'tree_round'; hpx = 48 * s * varK;
   } else {
-    name = k === 'willow' ? 'willow_pond' : 'tree_forest';
+    name = (k === 'willow' || k === 'sakura_willow') ? 'willow_pond' : 'tree_forest';
     hpx = (name === 'tree_forest' ? 46 : 42) * s * varK;
   }
   if (!v21Ready(cat, name)) return false;
@@ -9371,14 +9419,16 @@ function bgChunkKey(id, cx, cy) { return id + ':' + cx + ':' + cy; }
    모두 청크 캐시에 한 번 구워지므로 프레임 비용은 0 이다.
    ========================================================= */
 const V22_TRIM_EDGE = {
-  grass: { edge: 'rgba(192,228,140,0.90)', blob: 'rgba(192,228,140,0.94)', blade: 'rgba(150,198,104,0.80)' },
+  /* v2.2.5 : 초원 잔디 #c0e38c → #afd45e 에 맞춘 프린지 */
+  grass: { edge: 'rgba(175,212,94,0.90)', blob: 'rgba(175,212,94,0.94)', blade: 'rgba(126,170,62,0.80)' },
   snow:  { edge: 'rgba(241,240,229,0.92)', blob: 'rgba(241,240,229,0.95)', blade: 'rgba(196,222,238,0.72)' }
 };
 const V22_TRIM_BANK = {
-  grass: { lip: '#b98a5c', mid: '#9c6d44', foot: '#77512f', crack: 'rgba(86,56,32,0.55)', rim: 'rgba(112,142,82,0.42)' },
-  dirt:  { lip: '#c59b6d', mid: '#a67b4e', foot: '#7f5b36', crack: 'rgba(92,64,38,0.5)', rim: 'rgba(146,112,74,0.42)' },
-  ochre: { lip: '#cc9164', mid: '#ad7549', foot: '#855732', crack: 'rgba(96,60,36,0.5)', rim: 'rgba(156,104,66,0.42)' },
-  sand:  { lip: '#e3bd6a', mid: '#c89d4d', foot: '#9e7734', crack: 'rgba(122,92,42,0.5)', rim: 'rgba(170,134,64,0.42)' },
+  /* v2.2.5 : 새 잔디 · 황금 황토(#efd17c) · 흙길(#e6c580) 팔레트에 맞춘 물가 흙둑 */
+  grass: { lip: '#a98d55', mid: '#8b7042', foot: '#6c542e', crack: 'rgba(86,56,32,0.55)', rim: 'rgba(112,142,82,0.42)' },
+  dirt:  { lip: '#d6b369', mid: '#b4914d', foot: '#8b6c39', crack: 'rgba(92,64,38,0.5)', rim: 'rgba(146,112,74,0.42)' },
+  ochre: { lip: '#d8b25e', mid: '#b7904a', foot: '#8d6b36', crack: 'rgba(96,60,36,0.5)', rim: 'rgba(156,104,66,0.42)' },
+  sand:  { lip: '#e8c672', mid: '#cfa64f', foot: '#a37e37', crack: 'rgba(122,92,42,0.5)', rim: 'rgba(170,134,64,0.42)' },
   snow:  { lip: '#c4b7a5', mid: '#a4937f', foot: '#7d6d5b', crack: 'rgba(98,84,68,0.45)', rim: 'rgba(138,160,178,0.42)' },
   rocky: { lip: '#c7bfae', mid: '#a59d8c', foot: '#7e7768', crack: 'rgba(80,74,64,0.5)', rim: 'rgba(130,124,112,0.42)' },
   cobble: { lip: '#c9c0b0', mid: '#a8a08f', foot: '#80796a', crack: 'rgba(82,76,66,0.5)', rim: 'rgba(132,126,114,0.42)' },
@@ -11272,6 +11322,8 @@ function treeLookAt(x, y) {
   } else {
     kind = cr < 0.38 ? 'pine' : cr < 0.80 ? 'oak' : 'ginkgo';
   }
+  /* v2.2.5 : 은빛 강 나무다리 옆 버들 2그루 → 수양벚꽃나무 (같은 자리·같은 종류 크기·그림자·충돌) */
+  if (typeof v225SakuraWillowAt === 'function' && v225SakuraWillowAt(x, y) && theme !== 'snow' && theme !== 'volcano') kind = 'sakura_willow';
   const size = hash(x * 7 + 3, y * 11 + 5) < 0.42 ? 'sm' : 'lg';
   const h2 = hash(x * 13 + 9, y * 3 + 1);
   const variant = h2 < 0.62 ? 0 : h2 < 0.86 ? 1 : 2;
