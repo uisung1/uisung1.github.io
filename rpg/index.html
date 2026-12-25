@@ -1232,6 +1232,200 @@
   #ovMap { position: fixed; inset: 0; z-index: 30; padding: 8px; background: rgba(8, 10, 14, .88); }
   #ovMap .mapbox { width: 100%; max-width: 470px; height: 100%; max-height: 100%; }
   #ovMap .mapwrap canvas { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+
+  /* ================================================================
+     v2.2.6 : 한지 · 나무 메뉴 (메뉴 드로어 · 가방 · 장비 · 동료 · 기록 · 설정)
+     ================================================================ */
+  /* 나무 테두리(모서리 매듭·이중 구슬) + 한지 속지 */
+  .hwpanel {
+    position: relative;
+    padding: 9px 9px 8px;
+    border-radius: 16px;
+    border: 1.5px solid #3a2312;
+    background:
+      radial-gradient(circle at 9px 9px, #2e1a0b 0 2.4px, #c9935a 2.6px 3.9px, #6b4526 4.1px 5.2px, transparent 5.7px),
+      radial-gradient(circle at calc(100% - 9px) 9px, #2e1a0b 0 2.4px, #c9935a 2.6px 3.9px, #6b4526 4.1px 5.2px, transparent 5.7px),
+      radial-gradient(circle at 9px calc(100% - 9px), #2e1a0b 0 2.4px, #c9935a 2.6px 3.9px, #6b4526 4.1px 5.2px, transparent 5.7px),
+      radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #2e1a0b 0 2.4px, #c9935a 2.6px 3.9px, #6b4526 4.1px 5.2px, transparent 5.7px),
+      linear-gradient(180deg, #8a5a32 0%, #6b4526 46%, #4d301a 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 216, 164, .38),
+      inset 2px 0 0 rgba(255, 216, 164, .16),
+      inset 0 -3px 0 rgba(0, 0, 0, .45),
+      inset 0 0 0 2px rgba(0, 0, 0, .18),
+      0 10px 24px rgba(0, 0, 0, .55);
+  }
+  .hwpanel::before {
+    content: ''; position: absolute; inset: 9px; border-radius: 9px;
+    background: linear-gradient(180deg, #f6ebd2 0%, #f2e5c8 55%, #eeddb8 100%);
+    box-shadow:
+      inset 0 0 0 1.5px #b68c58,
+      inset 0 0 0 2.5px rgba(255, 248, 228, .55),
+      inset 0 0 14px rgba(140, 100, 52, .22),
+      0 2px 3px rgba(0, 0, 0, .35);
+    pointer-events: none;
+  }
+  .hwpanel > * { position: relative; z-index: 1; }
+  /* 메뉴 · 가방은 화면 틀 밖(휴대폰 화면 가득) 한가운데로 — 한지 패널이 넉넉하게 보인다 */
+  #ovMenu, #ovBag {
+    position: fixed; inset: 0; z-index: 25; padding: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(16, 10, 4, .56);
+  }
+  #ovConfirm { z-index: 40; }
+  #ovToast { z-index: 41; }
+  #ovMenu .mnbox.hwpanel { width: min(94vw, 404px); max-width: 404px; max-height: min(80vh, 620px); padding: 9px 9px 8px; }
+  #ovBag .bagbox.hwpanel { width: min(94vw, 412px); max-width: 412px; max-height: min(80vh, 640px); padding: 9px 9px 8px; }
+  #ovMenu .mnbox .ptitle, #ovBag .bagbox .ptitle {
+    background: transparent; border-bottom: 1px solid #d5bd94; border-radius: 0;
+    padding: 3px 4px 6px; margin-bottom: 6px; color: #3a2410;
+    font-size: 15px; letter-spacing: .01em; text-shadow: none;
+  }
+  #ovMenu .mnbox .ptitle .sub, #ovBag .bagbox .ptitle .sub { color: #8a6a3c; font-size: 10.5px; font-weight: 800; }
+  /* 상단 탭 : 둥근 사각 베벨 — 고른 탭만 금빛 황호 그라디에센 */
+  .mntabs { gap: 5px; padding: 0 1px 7px; flex-wrap: nowrap; }
+  .mntabs button {
+    flex: 1 1 0; padding: 7px 1px; font-size: 11px; font-weight: 900; letter-spacing: -.02em;
+    border-radius: 9px; border: 1.5px solid #b9a482; color: #7c6544;
+    background: linear-gradient(180deg, #efe5cf, #e4d7be);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1.5px 0 #b9a482;
+  }
+  .mntabs button.on {
+    background: linear-gradient(180deg, #fbe08e 0%, #f8d87a 42%, #e5ad43 100%);
+    border-color: #8a5a22; color: #3a2410;
+    box-shadow: inset 0 1px 0 rgba(255, 250, 222, .85), 0 2px 0 #8a5a22, 0 0 8px rgba(243, 195, 90, .55);
+  }
+  .mnbody { padding: 2px 3px 4px; scrollbar-color: #d9b672 #f2e5c8; }
+  .mnbody::-webkit-scrollbar-thumb { background: #d9b672; }
+  .mnrow2 { font-size: 11.5px; padding: 5px 3px; color: #6b543a; border-bottom: 1px dashed #cdb790; line-height: 1.45; }
+  .mnrow2 b { color: #3a2410; font-weight: 900; }
+  .mnsub {
+    margin: 10px 0 5px; padding: 0 1px 3px; font-size: 11.5px; font-weight: 900;
+    color: #a4691f; border-bottom: 1px solid #d2b88c; letter-spacing: .01em;
+  }
+  .mnhint { font-size: 11px; color: #6b543a; line-height: 1.55; font-weight: 600; }
+  .mnrow { display: flex; gap: 6px; margin-bottom: 6px; }
+  .mnrow:last-child { margin-bottom: 0; }
+  .mnrow button {
+    flex: 1; padding: 8px 4px; border-radius: 10px; font-size: 11.5px; font-weight: 900;
+    border: 1.5px solid #8a5a22; color: #3a2410;
+    background: linear-gradient(180deg, #fbe6a6 0%, #f6d57d 45%, #e9b652 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 250, 224, .8), 0 2px 0 #8a5a22, 0 3px 6px rgba(90, 55, 15, .18);
+  }
+  .mnrow button.light {
+    background: linear-gradient(180deg, #fbf4e2, #f0e3c6);
+    border-color: #b9a482; color: #4a3320;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 2px 0 #b9a482;
+  }
+  .mnrow button:active { transform: translateY(1px); }
+  .mnrow button.on {
+    background: linear-gradient(180deg, #fff3cf 0%, #f8d87a 45%, #e9b652 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 250, 224, .85), 0 2px 0 #8a5a22, 0 0 0 1.5px #f3c35a, 0 0 8px rgba(243, 195, 90, .5);
+  }
+  .mnfoot { padding: 6px 1px 1px; }
+  .mnclose {
+    display: block; width: 100%; padding: 10px; border-radius: 11px; font-size: 13px; font-weight: 900;
+    letter-spacing: .04em; cursor: pointer;
+    border: 1.5px solid #7a4e1e; color: #3a2410;
+    background: linear-gradient(180deg, #fbe08e 0%, #f6cf72 45%, #e5ad43 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 250, 222, .85), 0 3px 0 #7a4e1e, 0 4px 8px rgba(70, 40, 10, .25);
+  }
+  .mnclose:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255, 250, 222, .85), 0 1px 0 #7a4e1e; }
+  .mnclose.parch {
+    border-color: #b9a482; color: #4a3320;
+    background: linear-gradient(180deg, #fbf4e2, #f0e3c6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 3px 0 #b9a482;
+  }
+  .mnclose.mnprimary { box-shadow: inset 0 1px 0 rgba(255, 250, 222, .85), 0 3px 0 #7a4e1e, 0 4px 8px rgba(70, 40, 10, .25), 0 0 10px rgba(243, 195, 90, .45); }
+  /* 동료 탭 빈 화면 : 아늑한 그림 + 안내 + 넓은 금빛 주버튼 */
+  .mnempty { text-align: center; padding: 2px 2px 0; }
+  .mnempty-art { display: flex; justify-content: center; margin: 0 0 4px; }
+  .mnempty-art svg { width: 82%; max-width: 240px; height: auto; display: block; }
+  .mnempty-t { font-size: 13.5px; font-weight: 900; color: #3a2410; margin-bottom: 5px; }
+  .mnempty .mnhint { text-align: center; margin-bottom: 10px; }
+
+  /* 가방 · 장비 */
+  #ovBag .bagbox.hwpanel { max-width: 380px; padding: 9px 9px 8px; }
+  .bagtabs { gap: 6px; padding: 0 1px 4px; }
+  .bagtabs button {
+    flex: 1; padding: 8px 4px; border-radius: 10px; font-size: 12.5px; font-weight: 900;
+    border: 1.5px solid #b9a482; color: #7c6544;
+    background: linear-gradient(180deg, #efe5cf, #e4d7be);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1.5px 0 #b9a482;
+  }
+  .bagtabs button.on {
+    background: linear-gradient(180deg, #fbe08e 0%, #f8d87a 42%, #e5ad43 100%);
+    border-color: #8a5a22; color: #3a2410;
+    box-shadow: inset 0 1px 0 rgba(255, 250, 222, .85), 0 2px 0 #8a5a22, 0 0 8px rgba(243, 195, 90, .5);
+  }
+  .bagstats { font-size: 11px; color: #5a4429; padding: 6px 3px 2px; font-weight: 800; letter-spacing: .01em; }
+  .slotlist { gap: 5px; padding: 4px 1px; }
+  .slot {
+    min-height: 34px; border-radius: 9px; padding: 0 4px;
+    border: 1.5px solid #d2bf9c;
+    background: linear-gradient(180deg, #f9f2e0, #f0e4ca);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -1.5px 0 rgba(150, 120, 80, .22);
+  }
+  .slotlist .slot:not(.sel) { opacity: .86; }
+  .slot .nm { font-size: 10px; color: #5a4429; font-weight: 800; }
+  .slot .nm.empty { color: #bda882; }
+  .slot .qty { color: #6b543a; }
+  .slot.filled { background: linear-gradient(180deg, #fdf6e3, #f5e2b6); border-color: #cbb083; }
+  .slot.sel {
+    opacity: 1; outline: none; border-color: #b9812f;
+    background: linear-gradient(180deg, #fceaa8 0%, #f7d478 55%, #efc259 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 252, 230, .9), 0 0 0 1.5px #f3c35a, 0 0 9px rgba(243, 195, 90, .65), 0 2px 0 #b9812f;
+  }
+  .slot.sel .nm { color: #3a2410; }
+  .baginfo { color: #6b543a; font-size: 11px; padding: 2px 3px 6px; }
+  .storehead { color: #a4691f; }
+  .slotlist.store { background: #efe2c6; border-top: 1px dashed #cdb790; scrollbar-color: #d9b672 #efe2c6; }
+  .eqgrid { grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px 1px 6px; }
+  .eqslot {
+    min-height: 58px; border-radius: 10px; border: 1.5px dashed #b9a482;
+    background: linear-gradient(180deg, #faf4e4, #f2e7cf); color: #8a6a3c;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
+  }
+  .eqslot .t { font-size: 10px; font-weight: 900; color: #4a3320; }
+  .eqslot.filled {
+    border-style: solid; border-color: #b9812f; color: #3a2410;
+    background: linear-gradient(180deg, #fdf3d6, #f6dc9a);
+    box-shadow: inset 0 1px 0 rgba(255, 252, 230, .9), 0 0 0 1.5px #f3c35a, 0 0 8px rgba(243, 195, 90, .4);
+  }
+  .bagfoot { gap: 5px; padding: 2px 1px 1px; }
+  .bagfoot button {
+    padding: 9px 2px; border-radius: 10px; font-size: 11.5px; font-weight: 900; color: #3a2410;
+    border: 1.5px solid #b9a482;
+    background: linear-gradient(180deg, #fbf3de, #f1dfb4);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 2px 0 #b9a482;
+  }
+  .bagfoot button.danger {
+    color: #a8503a; border-color: #d8a796;
+    background: linear-gradient(180deg, #fbeee8, #f4d5ca);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 2px 0 #d8a796;
+  }
+  .bagfoot button.close {
+    color: #f8ecd4; border: 1.5px solid #2e1a0b;
+    background: linear-gradient(180deg, #7a4e2a 0%, #5c3a1e 55%, #442a14 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 214, 160, .35), 0 2px 0 #2e1a0b;
+  }
+  .bagfoot button:disabled { opacity: .42; box-shadow: none; }
+  /* 하단 조작부 : 나무 책상 결 (버튼 구성·기능 그대로) */
+  .pad {
+    margin-top: 2px; padding: 7px 8px 6px; border-radius: 14px;
+    border: 1.5px solid #4d301a;
+    background:
+      repeating-linear-gradient(180deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 9px),
+      linear-gradient(180deg, #7c5230 0%, #684323 55%, #56361c 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 216, 164, .28), inset 0 -2px 0 rgba(0, 0, 0, .3), 0 3px 6px rgba(0, 0, 0, .25);
+  }
+  .shellkeys .skey {
+    border: 1.5px solid #3a2312; color: #3a2410;
+    background: linear-gradient(180deg, #fbe6a6 0%, #f3cf7b 60%, #e2ab4c 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 250, 224, .8), 0 2px 0 #3a2312;
+  }
+  .shellkeys .skey i { color: #7a4e1e; }
+  .shellkeys .skey:active, .shellkeys .skey.on { background: linear-gradient(#f3cf7b, #e2ab4c); }
 </style>
 </head>
 <body>
@@ -1301,7 +1495,7 @@
 
       <!-- 가방 -->
       <div class="overlay" id="ovBag" hidden>
-        <div class="bagbox panel">
+        <div class="bagbox panel hwpanel">
           <div class="ptitle"><span id="bagTitle">🎒 가방</span><span class="sub" id="bagCount">0 / 24칸</span></div>
           <div class="bagtabs">
             <button id="tabInv" class="on">가방</button>
@@ -1375,7 +1569,7 @@
 
       <!-- 메뉴 드로어 -->
       <div class="overlay" id="ovMenu" hidden>
-        <div class="mnbox panel">
+        <div class="mnbox panel hwpanel">
           <div class="ptitle"><span>☰ 메뉴</span><span class="sub" id="mnTitle">모험 기록</span></div>
           <div class="mntabs" id="mnTabs">
             <button data-tab="status" class="on">상태</button>
@@ -2684,33 +2878,47 @@ function v21WallV(g, o, map) {
      (N+S+E = wall_v + wall_se, N+S+W = wall_v + wall_nw, S+W+E = wall_h + wall_se)
    · 한쪽 끝 : 곧은 담 + 기둥을 막힌 쪽 끝 어깨에 붙여 끝막이로 쓴다 */
 const V22_WALL_ZOOM = 1.7;             /* v2.2.3 : 담 두께 6px(24/64×16) → 10.2px — 마을 건물 옆에서 가늘어 보이지 않게 */
+/* v2.2.6 : 조각을 담는다 — clip 을 주면 그 사각형(논리 px) 안에서만 그린다.
+   끝막이(막힌 끝)는 담 몸통을 제 칸 안에서 끊고 기둥을 제 칸에 가지런히 앉히며,
+   T자형은 곧은 담 조각 위에 꺾이는 조각의 '담 띠 바깥으로 나가는 몫'만 겹치지 않게 덧그린다. */
+function v22WallPut(g, im, sx, sy, dx, dy, clip) {
+  if (!im) return false;
+  if (V22_WALL_ZOOM > 1) {
+    /* 조각을 자기 타일 가운데(64-space 32,32) 기준으로 V22_WALL_ZOOM 배 키워 그린다.
+       원본의 가운데 64/z 만 잘라 타일보다 z 배 큰 사각형에 넣으므로 이웃 타일 쪽으로
+       살짝 넘쳐 이어진다(그 넘침이 담 이음매를 메운다). offset(dx·dy)도 같은 배율로
+       함께 밀려 끝막이 기둥과 코너가 틈 없이 맞물린다. */
+    const z = V22_WALL_ZOOM, src = 64 / z, off = (64 - src) / 2;
+    const dw = T * z, dh = T * z;
+    const cx = sx + (dx || 0) * z + T / 2, cy = sy + (dy || 0) * z + T / 2;
+    if (clip && typeof g.save === 'function' && typeof g.clip === 'function' && typeof g.rect === 'function' && typeof g.beginPath === 'function') {
+      g.save();
+      g.beginPath();
+      g.rect(clip[0], clip[1], clip[2], clip[3]);
+      g.clip();
+      g.drawImage(im, off, off, src, src, cx - dw / 2, cy - dh / 2, dw, dh);
+      g.restore();
+    } else {
+      g.drawImage(im, off, off, src, src, cx - dw / 2, cy - dh / 2, dw, dh);
+    }
+  } else {
+    g.drawImage(im, Math.round(sx + (dx || 0)), Math.round(sy + (dy || 0)), T, T);
+  }
+  return true;
+}
 function v22WallPiece(g, sx, sy, mask) {
   const img = (n) => v21Img('walls22', n);
-  const put = (n, dx, dy) => {
-    const im = img(n);
-    if (!im) return false;
-    if (V22_WALL_ZOOM > 1) {
-      /* 조각을 자기 타일 가운데(64-space 32,32) 기준으로 V22_WALL_ZOOM 배 키워 그린다.
-         원본의 가운데 64/z 만 잘라 타일보다 z 배 큰 사각형에 넣으므로 이웃 타일 쪽으로
-         살짝 넘쳐 이어진다(그 넘침이 담 이음매를 메운다). offset(dx·dy)도 같은 배율로
-         함께 밀려 끝막이 기둥과 코너가 틈 없이 맞물린다. */
-      const z = V22_WALL_ZOOM, src = 64 / z, off = (64 - src) / 2;
-      const dw = T * z, dh = T * z;
-      const cx = sx + (dx || 0) * z + T / 2, cy = sy + (dy || 0) * z + T / 2;
-      g.drawImage(im, off, off, src, src, cx - dw / 2, cy - dh / 2, dw, dh);
-    } else {
-      g.drawImage(im, Math.round(sx + (dx || 0)), Math.round(sy + (dy || 0)), T, T);
-    }
-    return true;
-  };
+  const put = (n, dx, dy, clip) => v22WallPut(g, img(n), sx, sy, dx, dy, clip);
   const N = mask.indexOf('N') >= 0, S = mask.indexOf('S') >= 0, W = mask.indexOf('W') >= 0, E = mask.indexOf('E') >= 0;
   const cnt = (N ? 1 : 0) + (S ? 1 : 0) + (W ? 1 : 0) + (E ? 1 : 0);
   if (cnt === 0) return put('wall_pillar');
   if (cnt === 1) {
-    if (W) { put('wall_h'); return put('wall_pillar', 5, 0); }
-    if (E) { put('wall_h'); return put('wall_pillar', -5, 0); }
-    if (N) { put('wall_v'); return put('wall_pillar', 0, 4); }
-    put('wall_v'); return put('wall_pillar', 0, -5);
+    /* 막힌 끝 : 담 몸통은 담이 이어지는 쪽 넘침만 남기고 제 칸 끝에서 끊는다(문 틈으로 튀어나오지 않게).
+       끝막이 기둥은 밀지 않고 제 칸 가운데(dx=0)에 앉힌다 — 문 폭(2칸=32px)을 그대로 비워 둔다. */
+    if (W) { put('wall_h', 0, 0, [sx - 6, sy - 2, T + 6, T + 4]); return put('wall_pillar', 0, 0); }
+    if (E) { put('wall_h', 0, 0, [sx, sy - 2, T + 6, T + 4]); return put('wall_pillar', 0, 0); }
+    if (N) { put('wall_v', 0, 0, [sx - 2, sy - 6, T + 4, T + 6]); return put('wall_pillar', 0, 0); }
+    put('wall_v', 0, 0, [sx - 2, sy, T + 4, T + 6]); return put('wall_pillar', 0, 0);
   }
   if (cnt === 2) {
     if (N && S) return put('wall_v');
@@ -2721,8 +2929,17 @@ function v22WallPiece(g, sx, sy, mask) {
     return put('wall_nw');
   }
   if (cnt === 3) {
-    if (N && S) { put('wall_v'); return put(E ? 'wall_se' : 'wall_nw'); }
-    put('wall_h'); return put(E ? 'wall_se' : 'wall_ne');
+    /* T자형 : 곧은 담 조각(띠가 양쪽으로 넘쳐 이어짐) + 꺾이는 조각은 '곧은 담 띠 바깥으로 나가는 몫'만
+       덧그린다 → 두 담 띠가 같은 칸에서 겹쳐 그려지던 이중 선·얼룩을 없앤다. */
+    if (N && S) {
+      put('wall_v');
+      if (E) return put('wall_se', 0, 0, [sx + 15, sy - 8, 9, T + 16]);
+      return put('wall_nw', 0, 0, [sx - 8, sy - 8, 9, T + 16]);
+    }
+    put('wall_h');
+    if (E && S) return put('wall_se', 0, 0, [sx - 8, sy + 15, T + 18, 9]);
+    if (E) return put('wall_ne', 0, 0, [sx - 8, sy - 8, T + 18, 9]);
+    return put('wall_nw', 0, 0, [sx - 8, sy - 8, T + 18, 9]);
   }
   put('wall_h'); put('wall_v'); return put('wall_se');
 }
@@ -2786,7 +3003,8 @@ function v21TownObjectSprite(g, o, t) {
       return S('landmarks', lit ? 'ruin_statue_lit' : 'ruin_statue_off', 38, 0.34, 2);
     }
     case 'jangseung': return S('landmarks', 'jangseung', 36, 0.30, 1);
-    case 'dangerpost': return S('landmarks', 'danger_post', 26, 0.30, 1);
+    /* v2.2.6 : 회색 막대(옛 위험도 돌기둥 그림) 대신 나무 표지판으로 — 길가 경고 안내가 한눈에 읽힌다 */
+    case 'dangerpost': return S('landmarks', 'signpost', 22, 0.26) || S('symbols', 'sign_fishing', 22);
     case 'campfire': {
       const nm = (o.lit === false) ? 'campfire_off' : 'campfire_on';
       return S('landmarks', nm, 17, 0.26, 1);
@@ -3680,10 +3898,11 @@ const VILLAGERS = [
 
 /* ---------- 마을 사람 18명 (고정) ----------
    v2.0 : 30×26 으로 넓어진 새벽골 — 만물상 · 대장간 · 방앗간 · 약방 · 주막 · 수련장 · 옷방 · 오두막
-   촌장 김정웅은 당산나무 앞 plaza(80,78). 앞의 열 명(촌장·안내인·게이트지기·장인들)은 마을에 있고,
+   촌장 김정웅은 당산나무 앞 plaza(80,82) — v2.2.6 : 나무 수관에 반쯤 가려지던 (80,78)에서 앞쪽 빈터로 이동.
+   앞의 열 명(촌장·안내인·게이트지기·장인들)은 마을에 있고,
    뒤의 여덟(v1~v8)은 v2.0.5부터 각자 어울리는 들판(숲·물가·절벽·설원·해변)에 살며 동료로 모입니다. */
 const NPCS = [
-  { id: 'chief', map: 'town', name: '촌장 김정웅', look: LOOK.chief, role: 'chief', tx: 80, ty: 78 },
+  { id: 'chief', map: 'town', name: '촌장 김정웅', look: LOOK.chief, role: 'chief', tx: 80, ty: 82 },
   { id: 'merchant', map: 'town', name: '만물상 윤나래', look: LOOK.merchant, role: 'merchant', tx: 85, ty: 73 },
   { id: 'kid', map: 'town', name: '안내인 박민', look: LOOK.kid, role: 'kid', tx: 78, ty: 77 },
   { id: 'smith', map: 'town', name: '대장장이 강돌쇠', look: LOOK.dol, role: 'smith', tx: 70, ty: 83 },
@@ -4840,6 +5059,28 @@ function worldZone(x, y) {
   return '새벽 들판';
 }
 
+/* v2.2.6 : 지역 배너 설명 — 지역 이름(worldZone)마다 그 자리 설명을 따로 둔다.
+   (예전에는 어느 지역으로 나가도 m.desc = 새벽골 마을 설명이 그대로 붙어 있었다) */
+const ZONE_DESC = {
+  '새벽골': '고리 길과 골목, 광장의 당산나무를 중심으로 만물상·대장간·방앗간·약방·주막이 모인 마을',
+  '새벽 게이트': '절벽 능선 위, 새벽 비석과 사당이 자리한 비밀의 문',
+  '고대 유적': '은빛 강 건너 잊힌 제단과 석상이 잠든 고요한 돌터',
+  '은빛 바다': '남쪽 끝, 물결이 반짝이는 넓은 바다',
+  '남쪽 해변': '흰 모래와 잔잔한 파도가 이어지는 남쪽 바닷가',
+  '북부 서리바람 설원': '세계의 북쪽 끝, 서리바람이 몰아치는 눈벌',
+  '서리바람 설원': '눈과 얼음이 덮인 차가운 설원 — 바람과 서리 정령의 땅',
+  '서쪽 새벽숲': '깊은 나무 그늘과 연못이 있는 서쪽 숲 — 숲의 정령이 산다',
+  '새벽숲 길': '마을 북쪽 숲길, 이끼 낀 나무와 바람이 이어진다',
+  '남쪽 숲길': '숲 남쪽 가장자리, 돌산으로 향하는 조용한 길',
+  '잿빛 돌산 · 불의 땅': '잿빛 자갈과 붉은 재가 번지는 돌산 너머 화산 지대',
+  '남쪽 돌길': '마을 남문에서 돌산으로 이어지는 자갈길 — 바위와 불의 정령',
+  '물빛 호수': '은빛 강 동쪽, 수련잎이 떠 있는 잔잔한 호수',
+  '은빛 물가': '동쪽 끝 물가, 풀밭과 갈대가 이어지는 은빛 강 하구',
+  '은빛 강가': '은빛 강을 따라 이어진 풀밭 길 — 물의 정령이 노닌다',
+  '새벽 들판': '마을을 두른 잔디 들판과 꽃길'
+};
+function zoneDesc(zone) { return ZONE_DESC[zone] || ''; }
+
 /* ---------- 하나의 세계 ---------- */
 function buildWorld() {
   const w = WORLD_W, h = WORLD_H, g = makeGrid(w, h, '.');
@@ -5521,6 +5762,16 @@ function buildWorld() {
   /* v2.0.6 : 모든 물체·채집터 배치가 끝난 뒤 가장자리 '#' 울타리를 권역별 자연 테두리로 바꾼다 */
   applyNaturalBorder(g, objects, w, h);
 
+  /* ===== v2.2.6 : 남쪽 해변 물가에 동강난 절벽 조각 정리 =====
+     돌산 봉우리([48,141] · [55,149])가 해변까지 침범해 고립된 cliff_grass·cliff_face 블록이
+     모래·물 사이에 떠 보이던 것을 평탄한 해변으로 바꾼다 (x 44..58 · y>=138 의 R 칸만).
+     y>=147 은 모래('m'), 그 위는 돌산 자갈 바닥('.') — 해안선이 끊김 없이 이어진다. */
+  for (let y = 138; y <= 150; y++) {
+    for (let x = 44; x <= 58; x++) {
+      if (g[y] && g[y][x] === 'R') g[y][x] = (y >= 147) ? 'm' : '.';
+    }
+  }
+
   /* ===== v2.2.2 : 물가에 띄워 둔 나룻배 (장식 · 물빛 호수 · 은빛 강 · 남쪽 해변) ===== */
   [[124, 116], [110, 96], [102, 149]].forEach(([bx, by]) => {
     const ch = g[by] && g[by][bx];
@@ -5807,7 +6058,7 @@ function setMap(id, tx, ty, dir, opts) {
   refreshScene();
   const zone = worldZone(player.tx, player.ty);
   areaBanner.text = zone;
-  areaBanner.sub = m.desc || '';
+  areaBanner.sub = (m.id === 'cabin') ? (m.desc || '') : (zoneDesc(zone) || m.desc || '');
   areaBanner.t = 2.6;
   if (opts && opts.noSave !== true) scheduleSave();
   updateHud();
@@ -9436,6 +9687,14 @@ const V22_TRIM_BANK = {
   rocky_calm: { lip: '#d2c4ad', mid: '#b3a289', foot: '#8b7b63', crack: 'rgba(90,78,62,0.5)', rim: 'rgba(142,130,112,0.42)' }
 };
 const V22_TRIM_FOAM = { bright: 'rgba(240,251,255,0.84)', soft: 'rgba(206,238,252,0.52)', deep: 'rgba(64,132,184,0.18)' };
+/* v2.2.6 : 돌산 자갈(rocky_calm) ↔ 모래 · 흙길 유기적 경계 팔레트
+   · 모래/흙빛(edge·blob·speck·grain)은 자갈 칸 가장자리로 번지고
+   · 자갈빛(edge·blob·pebble·pebbleL)은 모래·흙길 칸 가장자리에 박힌다 */
+const V22_TRIM_SOFT = {
+  sand:  { edge: 'rgba(244,219,134,0.90)', blob: 'rgba(244,219,134,0.95)', speck: 'rgba(250,232,166,0.82)', grain: 'rgba(210,178,104,0.55)' },
+  dirt:  { edge: 'rgba(231,198,129,0.90)', blob: 'rgba(231,198,129,0.95)', speck: 'rgba(244,217,156,0.82)', grain: 'rgba(190,154,90,0.55)' },
+  rocky: { edge: 'rgba(203,188,165,0.82)', blob: 'rgba(205,190,167,0.92)', speck: 'rgba(228,216,197,0.72)', grain: 'rgba(146,133,114,0.60)' }
+};
 /* 칸이 새 타일(tiles22)로 그려질 때만 그 타일 정보를 돌린다 (아니면 null) */
 function v22TrimTile(map, x, y) {
   const row = map && map.g ? map.g[y] : null;
@@ -9602,6 +9861,74 @@ function v22PaintTerrainTrims(g, map, x0, y0, x1, y1) {
       if (wW) { fr(sx, sy, 1.0, T, pal.foot); fr(sx + 1.0, sy, 1.2, T, pal.mid); }
       if (wE) { fr(sx + T - 1.0, sy, 1.0, T, pal.foot); fr(sx + T - 2.2, sy, 1.2, T, pal.mid); }
       if (wN) fr(sx, sy, T, 1.4, pal.rim);           /* 북쪽이 물일 때 : 땅 윗변에 얇은 물머리 그늘 */
+    }
+  }
+  /* ---------- 3) v2.2.6 : 돌산 자갈(rocky_calm) ↔ 모래 · 흙길 · 모래 ↔ 흙길 유기적 경계 ----------
+     칼같은 직선·계단을 없앤다 — 두 칸 경계마다 이웃 칸의 빛을 1.6px 띠 + 들쭉날쭉한 둘째 줄 + 모서리 사분원 +
+     자잘한 알갱이(점)로 번지게 그린다. 청크에 구워지므로 프레임 비용 0. */
+  const SOFT_NB = { rocky_calm: ['sand', 'dirt'], sand: ['rocky_calm', 'dirt'], dirt: ['rocky_calm', 'sand'] };
+  const softPal = (ng) => ng === 'sand' ? V22_TRIM_SOFT.sand : ng === 'dirt' ? V22_TRIM_SOFT.dirt : V22_TRIM_SOFT.rocky;
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const a = info(x, y);
+      if (!a || !a.group || !SOFT_NB[a.group]) continue;
+      const nbr = (nx, ny) => { const b = info(nx, ny); return (b && SOFT_NB[a.group].indexOf(b.group) >= 0) ? b.group : null; };
+      const nN = nbr(x, y - 1), nS = nbr(x, y + 1), nW = nbr(x - 1, y), nE = nbr(x + 1, y);
+      if (!nN && !nS && !nW && !nE) continue;
+      const sx = x * T, sy = y * T;
+      painted++;
+      const sideBand = (side, ng) => {
+        const pal = softPal(ng);
+        /* 1) 가장자리 띠 — 4px 조각마다 폭이 1.0~2.5px 로 들쭉날쭉 + 드문드문 2.4px 혹(lump) · 모래알(점) */
+        for (let k = 0; k < 4; k++) {
+          const hw = hash(x * 4 + k + 41 + side * 3, y * 7 + 13 + side * 5);
+          const w = 1.0 + hw * 1.5;
+          const hl = hash(x * 7 + k + 53 + side * 7, y * 3 + 19 + side * 11);
+          if (side === 0) {
+            fr(sx + k * 4, sy, 4.05, w, pal.edge);
+            if (hl < 0.38) fr(sx + k * 4 + 0.4 + hl * 3.0, sy + w - 0.2, 2.4, 1.3 + hl * 2.2, pal.edge);
+            if (hl > 0.55 && hl < 0.78) fr(sx + k * 4 + 0.6 + hw * 2.2, sy + 2.4 + hw * 1.8, 1.5, 1.0, pal.speck);
+          } else if (side === 2) {
+            fr(sx + k * 4, sy + T - w, 4.05, w, pal.edge);
+            if (hl < 0.38) fr(sx + k * 4 + 0.4 + hl * 3.0, sy + T - w - 0.2 - (1.1 + hl * 2.2), 2.4, 1.3 + hl * 2.2, pal.edge);
+            if (hl > 0.55 && hl < 0.78) fr(sx + k * 4 + 0.6 + hw * 2.2, sy + T - 3.4 - hw * 1.8, 1.5, 1.0, pal.speck);
+          } else if (side === 3) {
+            fr(sx, sy + k * 4, w, 4.05, pal.edge);
+            if (hl < 0.38) fr(sx + w - 0.2, sy + k * 4 + 0.4 + hl * 3.0, 1.3 + hl * 2.2, 2.4, pal.edge);
+            if (hl > 0.55 && hl < 0.78) fr(sx + 2.4 + hw * 1.8, sy + k * 4 + 0.6 + hw * 2.2, 1.0, 1.5, pal.speck);
+          } else {
+            fr(sx + T - w, sy + k * 4, w, 4.05, pal.edge);
+            if (hl < 0.38) fr(sx + T - w - 0.2 - (1.1 + hl * 2.2), sy + k * 4 + 0.4 + hl * 3.0, 1.3 + hl * 2.2, 2.4, pal.edge);
+            if (hl > 0.55 && hl < 0.78) fr(sx + T - 3.4 - hw * 1.8, sy + k * 4 + 0.6 + hw * 2.2, 1.0, 1.5, pal.speck);
+          }
+        }
+        /* 2) 자잘한 알갱이 — 경계 안쪽 2.6~4.6px까지 드문드문 (자갈이면 조약돌, 모래·흙이면 모래 알) */
+        const gn = hash(x * 13 + side * 7 + 3, y * 11 + side * 5 + 9);
+        if (gn < 0.62) {
+          const off = 2.6 + hash(x * 7 + side + 5, y * 3 + side + 11) * 2.0;
+          const along = 2.2 + hash(x * 3 + side + 17, y * 5 + side + 13) * 10.4;
+          const isRock = ng === 'rocky_calm';
+          const gw = isRock ? 2.0 : 1.7, gh2 = isRock ? 1.2 : 1.0;
+          if (side === 0) fr(sx + along, sy + off, gw, gh2, pal.grain);
+          else if (side === 2) fr(sx + along, sy + T - off - gh2, gw, gh2, pal.grain);
+          else if (side === 3) fr(sx + off, sy + along, gh2, gw, pal.grain);
+          else fr(sx + T - off - gh2, sy + along, gh2, gw, pal.grain);
+        }
+      };
+      if (nN) sideBand(0, nN);
+      if (nS) sideBand(2, nS);
+      if (nW) sideBand(3, nW);
+      if (nE) sideBand(1, nE);
+      /* 모서리 둥글기 — 경계가 만나는 모서리를 부드럽게 (두 면이 맞닿으면 크게 4.4 · 한 면이면 3.0) */
+      const corner = (cx2, cy2, qx, qy, s1, s2) => {
+        const c = (s1 ? 1 : 0) + (s2 ? 1 : 0);
+        if (!c) return;
+        v22TrimCorner(g, cx2, cy2, c === 2 ? 4.4 : 3.0, qx, qy, softPal(s1 || s2).blob);
+      };
+      corner(sx, sy, 1, 1, nN, nW);
+      corner(sx + T, sy, -1, 1, nN, nE);
+      corner(sx, sy + T, 1, -1, nS, nW);
+      corner(sx + T, sy + T, -1, -1, nS, nE);
     }
   }
   return painted;
@@ -11307,8 +11634,11 @@ function treeLookAt(x, y) {
     }
   }
   const z = typeof wildZoneAt === 'function' ? wildZoneAt(x, y) : 'forest';
-  /* v2.0 권역마다 다른 숲 : 설원은 눈 덮인 소나무, 불의 땅은 붉은 잎, 물가는 버들·해송 */
-  const theme = z === 'frost' ? 'snow' : (z === 'rock' && (baseCh === 'v' || y > 136)) ? 'volcano' : 'hub';
+  /* v2.0 권역마다 다른 숲 : 설원은 눈 덮인 소나무, 불의 땅은 붉은 잎, 물가는 버들·해송
+     v2.2.6 : 붉은 화산 나무는 실제 '불의 땅'(재·화산 바닥, y>128 & x<42)에만 — 남쪽 해변·돌산 바다가까지
+     붉은 나무가 번지던 것을 바로잡아 해변은 푸른나무·가을나무 그대로 둔다 */
+  const fireLand = z === 'rock' && (baseCh === 'v' || (y > 128 && x < 42));
+  const theme = z === 'frost' ? 'snow' : fireLand ? 'volcano' : 'hub';
   let kind;
   if (z === 'frost') {
     kind = cr < 0.56 ? 'pine' : cr < 0.80 ? 'oak' : 'ginkgo';
@@ -11802,6 +12132,8 @@ function finishStep() {  player.moving = false;
       finishStep._zone = zone;
       refreshScene();
       areaBanner.text = zone;
+      /* v2.2.6 : 지역 배너에 그 지역의 설명(zoneDesc)을 붙인다 — 남쪽 해변에도 마을 설명이 붙던 버그 수정 */
+      areaBanner.sub = (typeof zoneDesc === 'function') ? zoneDesc(zone) : '';
       areaBanner.t = 2.4;
       if (zone === '새벽골') showToast('새벽골로 돌아왔다', 1200);
       else if (wasTown) showToast(zone + '으로 나왔다', 1500);
@@ -14996,6 +15328,8 @@ function setMenuTab(tab) {
 function renderMenuBody() {
   const body = $('mnBody');
   body.innerHTML = '';
+  /* v2.2.6 : 탭마다 아래 닫기 버튼 결을 고른다 (동료 탭은 한지빛 닫기, 나머지는 금빛 닫기) */
+  if ($('mnClose')) $('mnClose').classList.remove('parch');
   const t = totals();
   if (menuTab === 'status') {
     const rows = [
@@ -15033,12 +15367,42 @@ function renderMenuBody() {
   }
   if (menuTab === 'party') {
     if (!party.length) {
-      body.innerHTML = '<div class="mnhint">아직 모신 동료가 없습니다. 마을 사람에게 말을 걸어 [동료로 모신다]를 골라 보세요.\n동료는 마을 · 들판에서는 주인공 혼자 걷고, 던전과 새벽 게이트에 들어갈 때만 함께 싸웁니다.</div>';
+      /* v2.2.6 : 동료 탭 빈 화면 — 아늑한 한지 그림 + 안내 + 넓은 금빛 주버튼 */
+      const wrap = document.createElement('div');
+      wrap.className = 'mnempty';
+      wrap.innerHTML =
+        '<div class="mnempty-art">' +
+        '<svg viewBox="0 0 220 78" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#b08b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<ellipse cx="110" cy="70" rx="88" ry="5" fill="#e2cda4" stroke="none"/>' +
+        '<path d="M36 24c2-5 9-5 11 0 4-3 10 0 9 4-3 2-17 2-20 0" fill="#efe0c2" stroke="#c9ad84" stroke-width="1.2"/>' +
+        '<path d="M176 18c2-4 8-4 10 0 3-2 8 0 7 3-2 2-14 2-17 0" fill="#efe0c2" stroke="#c9ad84" stroke-width="1.2"/>' +
+        '<path d="M22 62h26M26 62v-9M36 62v-9M44 62v-9"/>' +
+        '<path d="M28 53l4-5 4 5M38 53l4-5 4 5"/>' +
+        '<path d="M58 62V46l12-9 12 9v16z" fill="#ead8b6"/>' +
+        '<path d="M56 47l14-11 14 11"/>' +
+        '<rect x="67" y="52" width="10" height="10" fill="#f6ecd6"/>' +
+        '<path d="M172 62h26M176 62v-9M186 62v-9M194 62v-9"/>' +
+        '<path d="M172 62V46l12-9 12 9v16z" fill="#ead8b6"/>' +
+        '<path d="M170 47l14-11 14 11"/>' +
+        '<rect x="179" y="52" width="10" height="10" fill="#f6ecd6"/>' +
+        '<path d="M96 62c0-5 6-6 8-2 2-4 8-3 8 2z" fill="#e2cea6" stroke="#b08b5e" stroke-width="1.2"/>' +
+        '<path d="M124 62c0-4 5-5 7-2 2-3 7-2 7 2z" fill="#e2cea6" stroke="#b08b5e" stroke-width="1.2"/>' +
+        '<circle cx="110" cy="43" r="8" fill="#f2e4c8"/>' +
+        '<path d="M102 52c0-4 4-6 8-6s8 2 8 6l2 10h-20z" fill="#e7d0a4"/>' +
+        '<rect x="104" y="52" width="12" height="10" rx="2.5" fill="#d9b97f"/>' +
+        '<path d="M103 39c1-6 13-6 14 0" fill="#e7d0a4"/>' +
+        '<path d="M128 30c0-5 5-8 11-8s11 3 11 8-5 8-11 8c-1.6 0-3-.3-4.3-.8L130 40l1.4-4.2C129.6 34.4 128 32.3 128 30z" fill="#f8f1de" stroke="#b08b5e"/>' +
+        '<circle cx="134" cy="30" r="1.1" fill="#b08b5e" stroke="none"/><circle cx="139" cy="30" r="1.1" fill="#b08b5e" stroke="none"/><circle cx="144" cy="30" r="1.1" fill="#b08b5e" stroke="none"/>' +
+        '</svg></div>' +
+        '<div class="mnempty-t">아직 모신 동료가 없습니다.</div>' +
+        '<div class="mnhint">마을 사람에게 말을 걸어 [동료로 모신다]를 골라 보세요.<br>동료는 마을 · 들판에서는 주인공 혼자 걷고,<br>던전과 새벽 게이트에 들어갈 때만 함께 싸웁니다.</div>';
+      body.appendChild(wrap);
       const btn = document.createElement('button');
-      btn.className = 'mnclose';
+      btn.className = 'mnclose mnprimary';
       btn.textContent = '마을로 돌아가기';
       btn.onclick = () => { closeMenu(); };
       body.appendChild(btn);
+      if ($('mnClose')) $('mnClose').classList.add('parch');
       return;
     }
     party.forEach(c => {
@@ -15087,38 +15451,38 @@ function renderMenuBody() {
       d.textContent = txt;
       body.appendChild(d);
     };
-    add('기술 · 도술');
+    add('✦ 기술 · 도술');
     const sk = Object.keys(learnedSkills).filter(k => SKILLS[k]);
     if (!sk.length) note('아직 기술이 없다. 수련장에서 배울 수 있다.');
     sk.forEach(k => row(SKILLS[k].name, 'ST ' + SKILLS[k].st + ' · ' + SKILLS[k].desc));
     const mk = Object.keys(learnedMagic).filter(k => MAGIC[k]);
     if (!mk.length) note('아직 도술이 없다. 수련장에서 배울 수 있다.');
     mk.forEach(k => row(MAGIC[k].name, 'MP ' + MAGIC[k].mp + ' · ' + MAGIC[k].desc));
-    add('정령 나무');
+    add('✦ 정령 나무');
     row('단계', TREE_STEPS[spiritTree.lv].name + ' (' + spiritTree.lv + '/' + TREE_MAX + ') · 기운 ' + spiritTree.energy + (treeNextNeed() == null ? '' : ' / 다음 ' + treeNextNeed()));
     row('축복', '최대 HP +' + treeBonus().hp + ' · 최대 MP +' + treeBonus().mp + ' · 마을에서 기운 회복');
     row('영험한 열매', treeFruitCount() + '개 (나무 아래)');
     row('창고', storageMax + '칸');
-    add('던전 기록');
+    add('✦ 던전 기록');
     DUNGEON_ORDER.forEach(id => {
       const dg = DUNGEONS[id];
       row((flags['clear_' + id] ? '✔ ' : '· ') + dg.name, flags['clear_' + id] ? '정화 완료' : '수호자 미정화');
     });
     row('🌌 새벽 게이트', gateClearedToday() ? '오늘 방어 완료' : (gateOpenToday() ? '열림 · 수호자 ' + gateBossName() : gateNextIn() + '일 뒤 개방'));
-    add('마을 사람들의 이야기');
+    add('✦ 마을 사람들의 이야기');
     STORY_ORDER.forEach(id => {
       const s = STORY_QUESTS[id];
       const p = storyProgress(id);
       row((p >= 3 ? '✔ ' : p > 0 ? '… ' : '· ') + s.npcName, s.title + ' · ' + p + '/3장' + (p < 3 && storyReady(id) ? ' · 준비됨' : ''));
     });
-    add('랜드마크');
+    add('✦ 랜드마크');
     const lmIds = Object.keys(LANDMARKS);
     if (!lmIds.some(id => lands[id])) note('아직 세운 랜드마크가 없다. NPC 이야기를 마치면 세계가 바뀐다.');
     lmIds.forEach(id => {
       if (!lands[id]) return;
       row('🏛 ' + LANDMARKS[id].name, LANDMARKS[id].desc);
     });
-    add('만난 사물 몬스터');
+    add('✦ 만난 사물 몬스터');
     const names = Object.keys(codex.monsters);
     if (!names.length) note('아직 기록이 없다.');
     names.forEach(nm => row(nm, codex.monsters[nm] + '회'));
@@ -15141,9 +15505,11 @@ function renderMenuBody() {
   row2.className = 'mnrow';
   const b3 = document.createElement('button');
   b3.textContent = '💾 저장하기';
+  b3.className = 'light';
   b3.onclick = () => { saveGame(); showToast('저장했다 (슬롯 ' + activeSlot + ')'); };
   const b4 = document.createElement('button');
   b4.textContent = '🧹 처음부터';
+  b4.className = 'light';
   b4.onclick = () => {
     showConfirm('모든 슬롯의 저장을 지우고 타이틀로 돌아갈까요?\n되돌릴 수 없습니다.', () => {
       saveReady = false;
