@@ -2031,7 +2031,8 @@ function drawCharSprite(g, x, y, id, dir, walk) {
   const moving = walk > 0;
   const cyc = moving ? (((walk % 1) + 1) % 1) : 0;
   const f = moving ? Math.min(3, Math.floor(cyc * 4)) : 0;
-  const bounce = moving ? -Math.round(Math.abs(Math.sin(cyc * Math.PI * 2)) * 1.2) : 0;
+  /* v2.2.1 : 버드 걷기 프레임에 이미 머리·몸 흔들림이 그려져 있어 인위적 바운스는 더하지 않는다(0) */
+  const bounce = 0;
   /* 그림자 : 발밑(y+22.6)에 부드러운 타원으로 붙어 있다 */
   v21Shadow(g, x + 8, y + 22.8, (dir === 'left' || dir === 'right') ? 6.2 : 7.4, 2.4, 0.42);
   const S = CHAR_DRAW;
@@ -10675,10 +10676,14 @@ function drawField(t) {
 }
 
 function drawPlayerFigure() {
-  /* v2.0 : 타일 보간에 맞춘 연속 4프레임 걷기 + 상하 바운스 (player.anim 은 한 타일 = 반 걸음) */
+  /* v2.2.1 : 버드 걷기 스프라이트는 프레임 자체에 상하 흔들림이 있어 인위적 바운스를 더하지 않는다.
+     걷기 위상은 걷는 동안은 물론, 멈춘 직후 0.14초까지 그대로 이어 그려
+     타일이 바뀌는 순간 프레임 0(정지 자세)으로 튀지 않게 한다. */
+  const birdHero = !!(HERO_LOOK.sprite && typeof charSpriteReady === 'function' && charSpriteReady(HERO_LOOK.sprite));
+  const stillWalking = player.moving || (player.idleT || 0) <= 0.14;
   const x = Math.round(player.px);
-  const cyc = player.moving ? player.anim : 0;
-  const bounce = player.moving ? Math.round(Math.abs(Math.sin(cyc * Math.PI * 2)) * 1.6) : 0;
+  const cyc = stillWalking ? (player.anim || 0) : 0;
+  const bounce = (!birdHero && player.moving) ? Math.round(Math.abs(Math.sin(cyc * Math.PI * 2)) * 1.6) : 0;
   const y = Math.round(player.py) - 6 - bounce;
   drawFigure(ctx, x, y, HERO_LOOK, player.dir, cyc, 0);
   /* 배고픔 표시 */
@@ -16930,6 +16935,30 @@ function resetSave() {
 /* =========================================================
    입력
    ========================================================= */
+/* v2.2.1 : 방향키 · D-pad 를 누르고 있는 동안의 입력 상태.
+   한 타일을 다 걸으면 finishStep() 뒤에 곧바로 다음 타일로 이어 걷는다(update 참고).
+   pressDir() 는 그대로 "한 번 누름" 이벤트로 두고, 누르고 있음은 여기서 따로 기억한다. */
+const heldDirStack = [];
+function holdDir(d) {
+  if (!d || !DIRS[d]) return;
+  const i = heldDirStack.indexOf(d);
+  if (i >= 0) heldDirStack.splice(i, 1);
+  heldDirStack.push(d);
+  if (heldDirStack.length > 4) heldDirStack.shift();
+}
+function releaseDir(d) {
+  const i = heldDirStack.indexOf(d);
+  if (i >= 0) heldDirStack.splice(i, 1);
+}
+function clearHeldDirs() { heldDirStack.length = 0; }
+function heldDirNow() { return heldDirStack.length ? heldDirStack[heldDirStack.length - 1] : ''; }
+function keyDirOf(k) {
+  if (k === 'ArrowUp' || k === 'w' || k === 'W') return 'up';
+  if (k === 'ArrowDown' || k === 's' || k === 'S') return 'down';
+  if (k === 'ArrowLeft' || k === 'a' || k === 'A') return 'left';
+  if (k === 'ArrowRight' || k === 'd' || k === 'D') return 'right';
+  return '';
+}
 function pressDir(d) {
   if (trans.active) return;
   if (gatherGame.active) return;          /* 채집 타이밍 중에는 이동하지 않는다 */
@@ -17068,6 +17097,7 @@ function bindUI() {
       e.preventDefault();
       AudioSys.unlock();
       btn.classList.add('on');
+      if (mode === 'field' || mode === 'dungeon') holdDir(dir);
       pressDir(dir);
       clearInterval(timer);
       timer = setInterval(() => pressDir(dir), 150);
@@ -17075,6 +17105,7 @@ function bindUI() {
     const end = e => {
       if (e) e.preventDefault();
       btn.classList.remove('on');
+      releaseDir(dir);
       clearInterval(timer);
       timer = null;
     };
@@ -17156,15 +17187,18 @@ function bindUI() {
     const k = e.key;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Enter', 'Tab'].includes(k)) e.preventDefault();
     if (k === 'Tab') { if (typeof tabNext === 'function') tabNext(); return; }
-    if (k === 'ArrowUp' || k === 'w' || k === 'W') return pressDir('up');
-    if (k === 'ArrowDown' || k === 's' || k === 'S') return pressDir('down');
-    if (k === 'ArrowLeft' || k === 'a' || k === 'A') return pressDir('left');
-    if (k === 'ArrowRight' || k === 'd' || k === 'D') return pressDir('right');
+    const kd = keyDirOf(k);
+    if (kd) { if (mode === 'field' || mode === 'dungeon') holdDir(kd); return pressDir(kd); }
     if (k === ' ' || k === 'Enter' || k === 'z' || k === 'Z') return pressA();
     if (k === 'Escape' || k === 'x' || k === 'X') return pressB();
     if (k === 'm' || k === 'M') { toggleMapView(); return; }
     if (k === 'i' || k === 'I') { if (mode === 'field' || mode === 'dungeon') openMenu(); return; }
   });
+  window.addEventListener('keyup', e => {
+    const ku = keyDirOf(e.key);
+    if (ku) releaseDir(ku);
+  });
+  window.addEventListener('blur', clearHeldDirs);
 
   window.addEventListener('beforeunload', () => { if (saveReady) saveGame(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && saveReady) saveGame(); });
@@ -17212,16 +17246,44 @@ function update(dt, t) {
   }
 
   if ((mode === 'field' || mode === 'dungeon') && player.moving) {
-    player.t += dt / player.dur;
-    player.walk += dt;
-    /* v2.0 : 한 타일 = 반 걸음 주기 → 타일 사이를 매끄럽게 이어 4프레임 걷기가 끊기지 않는다 */
-    player.anim += (dt / player.dur) * 0.5;
-    player.idleT = 0;
-    const k = Math.min(1, player.t);
-    const ease = k * k * (3 - 2 * k);          /* smoothstep : 덜 튀고 부드러운 타일 보간 */
-    player.px = (player.fromX + (player.toX - player.fromX) * ease) * T;
-    player.py = (player.fromY + (player.toY - player.fromY) * ease) * T;
-    if (k >= 1) finishStep();
+    /* v2.2.1 : 타일마다 멈추지 않는 연속 걷기
+       - 이동은 등속(linear) 보간 → 타일 경계에서 가속/감속하지 않는다
+       - 한 타일을 다 걸은 뒤에도 방향을 누르고 있으면 남는 시간(remain)을 그대로 안고
+         다음 타일로 바로 이어 걷는다 (걸음 시간이 정확히 player.dur 로 일정)
+       - 한 타일 = 반 걸음 주기(anim +0.5) 로 4프레임 걷기가 끊김 없이 흐른다 */
+    let remain = dt;
+    let guard = 0;
+    while (remain > 1e-9 && player.moving && guard++ < 16) {
+      const need = Math.max(0, 1 - player.t) * player.dur;
+      if (remain < need) {
+        player.t += remain / player.dur;
+        player.walk += remain;
+        player.anim += (remain / player.dur) * 0.5;
+        player.idleT = 0;
+        const k = player.t;                    /* linear : 등속 보간 */
+        player.px = (player.fromX + (player.toX - player.fromX) * k) * T;
+        player.py = (player.fromY + (player.toY - player.fromY) * k) * T;
+        remain = 0;
+        break;
+      }
+      /* 이 타일을 정확히 다 걸은 지점까지 채운다 */
+      const done = 1 - player.t;
+      player.anim += done * 0.5;
+      player.walk += need;
+      player.t = 1;
+      player.px = player.toX * T;
+      player.py = player.toY * T;
+      remain -= need;
+      finishStep();
+      if (player.moving || trans.active) break;                      /* 문 · 게이트 · 대화 전환 */
+      if (mode !== 'field' && mode !== 'dungeon') break;
+      if (dlg.open || gatherGame.active || placing) break;
+      const hd = heldDirNow();
+      if (!hd) break;                                                /* 손을 뗐다 → 그 자리에 선다 */
+      tryMove(hd);                                                   /* 다음 타일로 이어 걷기 */
+      if (!player.moving) break;                                     /* 막힌 곳 */
+      /* remain(남는 시간)은 while 다음 반복에서 새 타일에 그대로 쓰인다 */
+    }
   }
 
   if ((mode === 'field' || mode === 'dungeon') && !player.moving) {
