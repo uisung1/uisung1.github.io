@@ -27,3 +27,9 @@ v0.4에서 쓰던 외부 CC0 스프라이트(Kenney Tiny Town · Tiny Ski · Tin
 - `landmarks/` 11 — 나무 표지판 · 새벽 비석(닫힘/열림) · 위험도 돌기둥 · 유적 비석 · 유적 석상(켜짐/꺼짐) · 모닥불(켜짐/꺼짐) · 장승 · 나룻배.
 - `rocks/` 7 — 분홍 수정 · 일반 바위 · 화산 바위 · 광맥 4색(파랑·금색·보라·민트).
 - 투명 PNG 원본: `downloads/v22-flora-preview/`(5장) · `downloads/v22-flora-preview/batch2/`(37장) — 작업 공간. 변환 스크립트 `work_tmp/v22/build_v22_assets.py`.
+
+## v2.2.3 (2026-12-25) — 새 타일 7 · 식생/울타리 6 · 4방향 정령 시트 15장 (총 253장)
+- 제작: 백의성 님이 버드로 생성해 전달한 이미지(초록 화면 #00ff00 → 크로마키, 크림 배경 3×2 배치 → 테두리 정리)를 WebP로 변환해 `assets/v21/`에 추가 (기존 225 + 28 = 253장). 변환 스크립트 `work_tmp/v223/build_v223_assets.py`.
+- `tiles23/` 7 (64×64 무손실) — 돌바닥 `cobble` · 잿빛 돌산 자갈 `rocky` · 잔디 얹힌 물가 절벽 `cliff_grass` · 설원 얼어붙은 강 `ice` · 화산 균열 용암 `lava` · 돌계단 `stairs_stone` + 파생 `cliff_face`(cliff_grass 에서 물 부분을 떼어 남쪽 절벽면으로 만든 것). 용암 타일 아래 걸친 AI 생성 배지 흔적은 위쪽 줄을 거울 반사해 덮음.
+- `flora23/` 6 — 가을 노란 단풍나무 `tree_autumn` · 붉은 화산 나무 `tree_volcano` · 새 당산나무 `dangsan_new` · 나무 울타리 `fence_h`/`fence_v`/`fence_post`.
+- `spirits4/` 15 (384×384 · 96px 칸 4×4, 160색 팔레트 무손실) — 5계열(숲 `forest` · 물 `water` · 설원 `snow` · 돌산 `rock` · 화산 `volcano`) × 3모양(동그라미 `circle` · 세모 `triangle` · 네모 `square`). 4행 = 아래·왼쪽·오른쪽·위, 4열 = 걷기 프레임. 칸마다 발밑 가운데 정렬 · 배지 영역(y≥936, x≥820) 제외.

@@ -2101,7 +2101,17 @@ const V21_ASSET_LIST = {
   landmarks: ['signpost', 'dawn_stele_closed', 'dawn_stele_open', 'danger_post', 'ruin_stele',
               'ruin_statue_lit', 'ruin_statue_off', 'campfire_on', 'campfire_off', 'jangseung', 'boat'],
   /* v2.2.2 : 바위 · 화산 바위 · 수정 · 광맥 4색 */
-  rocks: ['crystal', 'rock', 'volcano_rock', 'ore_blue', 'ore_gold', 'ore_purple', 'ore_mint']
+  rocks: ['crystal', 'rock', 'volcano_rock', 'ore_blue', 'ore_gold', 'ore_purple', 'ore_mint'],
+  /* v2.2.3 : 새 타일 7종 — 돌바닥(코블) · 잿빛 돌산 자갈 · 잔디 얹힌 절벽 · 남쪽 절벽면(파생) · 돌계단 · 설원 얼음 · 화산 용암 */
+  tiles23: ['cobble', 'rocky', 'cliff_grass', 'cliff_face', 'stairs_stone', 'ice', 'lava'],
+  /* v2.2.3 : 새 식생 · 나무 울타리 6종 — 가을 단풍나무 · 화산 나무 · 새 당산나무 · fence_h/v/post */
+  flora23: ['tree_autumn', 'tree_volcano', 'dangsan_new', 'fence_h', 'fence_v', 'fence_post'],
+  /* v2.2.3 : 4방향 4×4 걷기 정령 시트 15장 (5계열 × 동그라미·세모·네모) — 칸 96px */
+  spirits4: ['sp4_forest_circle', 'sp4_forest_triangle', 'sp4_forest_square',
+             'sp4_water_circle', 'sp4_water_triangle', 'sp4_water_square',
+             'sp4_snow_circle', 'sp4_snow_triangle', 'sp4_snow_square',
+             'sp4_rock_circle', 'sp4_rock_triangle', 'sp4_rock_square',
+             'sp4_volcano_circle', 'sp4_volcano_triangle', 'sp4_volcano_square']
 };
 const V21_IMG = {};
 let v21WorldLoaded = false;
@@ -2307,12 +2317,26 @@ function v22TilePick(map, x, y, ch) {
   if (inTown && c !== '~' && c !== 'w') c = ',';
   else if (map.id === 'town' && zone === 'frost' && c !== ',' && c !== '~' && c !== 'w' && c !== 'm' &&
            c !== 'S' && c !== 'E' && c !== 'R' && c !== 'r' && c !== 'o' && c !== 'v' && c !== '#' && c !== 'C') c = 'i';
-  if (c === '#' || c === 'C' || c === 'R' || c === 'S' || c === 'E') return null;
+  if (c === '#' || c === 'C') return null;
+  /* v2.2.3 : tiles23 새 타일 (돌바닥·잿빛 돌산·절벽면·돌계단·설원 얼음·화산 용암) — group = 이름 */
+  const T23 = (name, extra) => Object.assign({ cat: 'tiles23', name, group: name, v: 0, sub: null, rock: false, zone, th, x, y }, extra || {});
+  if (c === 'R') {
+    /* 절벽 : 불의 땅은 용암 바위 · 남쪽으로 땅이 떨어진 자리는 남쪽 절벽면 · 물로 떨어지면 물가 절벽 · 능선 안쪽은 잿빛 돌산 바위 */
+    if (fireLand || th === 'volcano') return T23('lava');
+    const sCh = at(0, 1);
+    if (sCh === 'R') return T23('rocky');
+    const st = v22TilePick(map, x, y + 1, sCh);
+    if (st && st.group === 'water') return T23('cliff_grass');
+    return T23('cliff_face');
+  }
+  /* 절벽 사잇 1칸 통로(R 이 왼·오른쪽 양쪽) → 돌계단 : 비석 절벽 길 · 게이트 남쪽 출구 · 설원 동쪽 통로 */
+  if (x >= 10 && x <= 150 && y >= 10 && y <= 140 && at(-1, 0) === 'R' && at(1, 0) === 'R') return T23('stairs_stone');
+  if (c === 'S' || c === 'E') return T23('cobble');            /* 돌바닥 : 게이트 제단 마당 · 고대 유적 */
 
   let group = null, sub = null;
   if (c === '~') {
-    if (zone === 'frost' || th === 'snow') return null;        /* 설원 얼어붙은 물 : 얼음 타일 유지 */
-    if (th === 'volcano' || fireLand) return null;             /* 불의 땅 용암 : 마그마 타일 유지 */
+    if (zone === 'frost' || th === 'snow') return T23('ice');  /* 설원 얼어붙은 강·호수 */
+    if (th === 'volcano' || fireLand) return T23('lava');      /* 불의 땅 용암 */
     group = 'water';
     if (map.id === 'town' && typeof LAKE !== 'undefined') {
       const d = Math.hypot((x - LAKE.x) / LAKE.rx, (y - LAKE.y) / LAKE.ry);
@@ -2341,7 +2365,7 @@ function v22TilePick(map, x, y, ch) {
     if (fireLand) { group = 'ochre'; sub = 'warm'; }
     else if (zone === 'rock') {
       if (coastal) group = 'sand';                            /* 남쪽 해변 모래벌의 자갈 칸도 모래로 */
-      else return null;                                       /* 잿빛 돌산 : 기존 돌 타일 유지 */
+      else return T23('rocky', { rock: c === 'o' });          /* 잿빛 돌산 자갈 (새 돌산 바닥) */
     }
     else if (zone === 'frost' || th === 'snow') group = 'snow';
     else group = 'grass';
@@ -2349,7 +2373,7 @@ function v22TilePick(map, x, y, ch) {
     if (zone === 'frost' || th === 'snow') group = 'snow';
     else if (fireLand) { group = 'ochre'; sub = 'warm'; }
     else if (coastal) group = 'sand';
-    else if (zone === 'rock') return null;                     /* 잿빛 돌산 rocky_ground 유지 */
+    else if (zone === 'rock') return T23('rocky', { rock: c === 'o' });   /* 잿빛 돌산 자갈 */
     else group = 'grass';
   }
   const v = v22TileVariant(x, y, group);
@@ -2462,9 +2486,12 @@ function v21TreeDraw(g, x, y, theme, kind, size, variant, alpha) {
       else { name = 'tree_snow_round'; hpx = 48 * s * varK; }
     } else { name = 'tree_snow'; hpx = 44 * s * varK; }
   } else if (theme === 'volcano') {
-    name = 'tree_forest'; hpx = 46 * s * varK;            /* 화산·가을 나무 : 기존 그림 유지 */
+    if (v21Ready('flora23', 'tree_volcano')) { cat = 'flora23'; name = 'tree_volcano'; hpx = 46 * s * varK; }   /* v2.2.3 : 붉은 화산 나무 */
+    else { name = 'tree_forest'; hpx = 46 * s * varK; }            /* 폴백 : 기존 화산·가을 나무 */
   } else if (k === 'willow' && v21Ready('flora', 'tree_willow')) {
     cat = 'flora'; name = 'tree_willow'; hpx = 45 * s * varK;
+  } else if (k === 'ginkgo' && v21Ready('flora23', 'tree_autumn')) {
+    cat = 'flora23'; name = 'tree_autumn'; hpx = 47 * s * varK;    /* v2.2.3 : 가을 노란 단풍나무 — 숲에 따뜻한 금빛 포인트 */
   } else if ((k === 'pine' || k === 'hae') && v21Ready('flora', 'tree_pine')) {
     cat = 'flora'; name = 'tree_pine'; hpx = 52 * s * varK;
   } else if (v21Ready('flora', 'tree_round')) {
@@ -2582,12 +2609,24 @@ function v21WallV(g, o, map) {
    · T자형 : 이어지는 축의 곧은 담 + 꺾이는 축의 코너 조각을 겹쳐 그린다
      (N+S+E = wall_v + wall_se, N+S+W = wall_v + wall_nw, S+W+E = wall_h + wall_se)
    · 한쪽 끝 : 곧은 담 + 기둥을 막힌 쪽 끝 어깨에 붙여 끝막이로 쓴다 */
+const V22_WALL_ZOOM = 1.7;             /* v2.2.3 : 담 두께 6px(24/64×16) → 10.2px — 마을 건물 옆에서 가늘어 보이지 않게 */
 function v22WallPiece(g, sx, sy, mask) {
   const img = (n) => v21Img('walls22', n);
   const put = (n, dx, dy) => {
     const im = img(n);
     if (!im) return false;
-    g.drawImage(im, Math.round(sx + (dx || 0)), Math.round(sy + (dy || 0)), T, T);
+    if (V22_WALL_ZOOM > 1) {
+      /* 조각을 자기 타일 가운데(64-space 32,32) 기준으로 V22_WALL_ZOOM 배 키워 그린다.
+         원본의 가운데 64/z 만 잘라 타일보다 z 배 큰 사각형에 넣으므로 이웃 타일 쪽으로
+         살짝 넘쳐 이어진다(그 넘침이 담 이음매를 메운다). offset(dx·dy)도 같은 배율로
+         함께 밀려 끝막이 기둥과 코너가 틈 없이 맞물린다. */
+      const z = V22_WALL_ZOOM, src = 64 / z, off = (64 - src) / 2;
+      const dw = T * z, dh = T * z;
+      const cx = sx + (dx || 0) * z + T / 2, cy = sy + (dy || 0) * z + T / 2;
+      g.drawImage(im, off, off, src, src, cx - dw / 2, cy - dh / 2, dw, dh);
+    } else {
+      g.drawImage(im, Math.round(sx + (dx || 0)), Math.round(sy + (dy || 0)), T, T);
+    }
     return true;
   };
   const N = mask.indexOf('N') >= 0, S = mask.indexOf('S') >= 0, W = mask.indexOf('W') >= 0, E = mask.indexOf('E') >= 0;
@@ -2619,9 +2658,9 @@ function v21WallDraw(g, o, map) {
   if (v21Ready('walls22', 'wall_h') && v21Ready('walls22', 'wall_v') && v21Ready('walls22', 'wall_pillar') &&
       v21Ready('walls22', 'wall_nw') && v21Ready('walls22', 'wall_sw') && v21Ready('walls22', 'wall_ne') && v21Ready('walls22', 'wall_se')) {
     let yy, xx;
-    /* 1) 접지 그림자 — 담 줄 아래에 부드러운 타원을 먼저 깐다 */
+    /* 1) 접지 그림자 — 담 줄 아래에 부드러운 타원을 먼저 깐다 (v2.2.3 : 두꺼워진 담 밑변에 맞춰 조금 넓고 진하게) */
     for (yy = o.y; yy < o.y + h; yy++) for (xx = o.x; xx < o.x + w; xx++) {
-      v21Shadow(g, xx * T + T / 2, yy * T + 11.8, 7.0, 1.7, 0.20);
+      v21Shadow(g, xx * T + T / 2, yy * T + 13.3, 7.6, 1.75, 0.24);
     }
     /* 2) 이웃을 보고 조각을 고른다 */
     for (yy = o.y; yy < o.y + h; yy++) for (xx = o.x; xx < o.x + w; xx++) {
@@ -2654,7 +2693,9 @@ function v21TownObjectSprite(g, o, t) {
   };
   switch (o.t) {
     case 'bridge': return v21BridgeDraw(g, o);
-    case 'treeoflife': return S('symbols', 'dangsan_tree', 94, 0.36, 2);
+    case 'woodfence':
+    case 'fence': return v21FenceDraw(g, o);
+    case 'treeoflife': return S('flora23', 'dangsan_new', 98, 0.34, 2) || S('symbols', 'dangsan_tree', 94, 0.36, 2);
     case 'stonewall': return v21WallDraw(g, o, currentMap);
     case 'gatenotice': {
       /* 새벽 비석 : 게이트가 열린 날이면 금빛 다이아(열림), 아니면 회색 다이아(닫힘) */
@@ -2787,9 +2828,47 @@ function v21CabinObjectSprite(g, o, t) {
   return false;
 }
 
+/* ---------- v2.2.3 : 나무 울타리 (fence_h 왼쪽 · fence_v 가운데 · fence_post 오른쪽 기둥) ----------
+   가로 울타리 : w칸 폭에 맞춰 fence_h → fence_v… → fence_post 를 순서대로 이어 붙인다.
+   세로 울타리 : fence_v 를 쌓고 맨 아래에 fence_post 기둥. 밑변에 얇은 접지 그림자. */
+function v21FenceDraw(g, o) {
+  if (!o) return false;
+  const w = o.w || 1, h = o.h || 1;
+  const X = o.x * T, Y = o.y * T;
+  const ih = v21Img('flora23', 'fence_h'), iv = v21Img('flora23', 'fence_v'), ip = v21Img('flora23', 'fence_post');
+  if (!ih || !iv || !ip) return false;
+  if (h > w) {
+    const HGT = 15;                                  /* 기둥 높이(논리 px) */
+    for (let i = 0; i < h; i++) {
+      const img = i === h - 1 ? ip : iv;
+      const dw = HGT * img.width / img.height;
+      v21Shadow(g, X + T / 2, Y + i * T + 14.4, 6.2, 1.5, 0.20);
+      g.drawImage(img, Math.round(X + T / 2 - dw / 2), Math.round(Y + i * T + 15 - HGT), Math.round(dw), HGT);
+    }
+    return true;
+  }
+  /* 원본 세 조각의 가로 합(19×w px, 기둥 높이 15px 기준)이 타일 폭(w×16)에 딱 맞도록 같은 비률로 줄인다 */
+  const HGT = 15 * ((w * T) / (19 * w));
+  const seq = [];
+  if (w === 1) seq.push(ip);
+  else { seq.push(ih); for (let i = 2; i < w; i++) seq.push(iv); seq.push(ip); }
+  const widths = seq.map(im => HGT * im.width / im.height);
+  const total = widths.reduce((a, b) => a + b, 0);
+  const k = (w * T) / total;                          /* 남는 오차는 마지막에 한 번에 맞춤 */
+  let x = X;
+  for (let i = 0; i < seq.length; i++) {
+    const dw = widths[i] * k;
+    const img = seq[i];
+    const dh = HGT * k;
+    v21Shadow(g, x + dw / 2, Y + 14.5, Math.max(4.6, dw * 0.42), 1.4, 0.20);
+    g.drawImage(img, Math.round(x), Math.round(Y + 15 - dh), Math.round(dw), Math.round(dh));
+    x += dw;
+  }
+  return true;
+}
+
 /* ---------- 다리 (bridge_wood_h 타일 반복) ---------- */
-function v21BridgeDraw(g, o) {
-  const x = o.x * T, y = o.y * T, w = (o.w || 1) * T, h = (o.h || 1) * T;
+function v21BridgeDraw(g, o) {  const x = o.x * T, y = o.y * T, w = (o.w || 1) * T, h = (o.h || 1) * T;
   const horiz = (o.w || 1) >= (o.h || 1);
   /* v2.2.2 : 새 나무다리 — 가로는 bridge_h, 세로는 bridge_v 를 4칸(64px) 단위로 이어 깐다 */
   const img = v21Img('walls22', horiz ? 'bridge_h' : 'bridge_v');
@@ -2841,10 +2920,62 @@ const FIELD_SPIRIT_SCALE = 0.78;          /* 들판 정령 = FOLK_H × 0.78 ≈ 
 const BOSS_BASE_Y = 88, SPIRIT_BASE_Y = 88;     /* 전투 화면 발밑 기준선 (아래 전투 패널 위 · 화면에 꽉 차게) */
 const FOE_CX = 184;                             /* 적 가로 중심 (왼쪽 적 정보판을 피해 오른쪽에) */
 
-/* 들판 몹 : 정령 그림을 발밑 기준으로 그린다 (사람보다 작은 0.78x) */
+/* ---------- v2.2.3 : 4방향 4×4 정령 걷기 시트 ----------
+   의성 님 새 파스텔 정령 15장 = 5계열(forest·water·snow·rock·volcano) × 3모양(cir·tri·sq).
+   칸 96px · 4행(0 아래 · 1 왼쪽 · 2 오른쪽 · 3 위) × 4프레임 — 칸마다 발밑 가운데 정렬.
+   새 시트가 없는 모양(star·hex·trap — 나중에 받을 예정)은 기존 v2.1 정령 그림으로 폴백한다. */
+const SPIRIT4_CELL = 96;
+const SPIRIT4_FILES = {
+  forest:  { cir: 'sp4_forest_circle',  tri: 'sp4_forest_triangle',  sq: 'sp4_forest_square' },
+  water:   { cir: 'sp4_water_circle',   tri: 'sp4_water_triangle',   sq: 'sp4_water_square' },
+  snow:    { cir: 'sp4_snow_circle',    tri: 'sp4_snow_triangle',    sq: 'sp4_snow_square' },
+  rock:    { cir: 'sp4_rock_circle',    tri: 'sp4_rock_triangle',    sq: 'sp4_rock_square' },
+  volcano: { cir: 'sp4_volcano_circle', tri: 'sp4_volcano_triangle', sq: 'sp4_volcano_square' }
+};
+const SPIRIT4_ART_RATIO = 0.86;           /* 칸(96) 속 그림 최대 변(84) 비율 */
+/* 들판 권역(zone) + 정령 type → 시트 계열 (불의 땅 정령은 volcano 계열) */
+function v21Spirit4Family(zone, type) {
+  if (zone === 'water') return 'water';
+  if (zone === 'frost') return 'snow';
+  if (zone === 'rock') return /ember|magma/.test(type || '') ? 'volcano' : 'rock';
+  return 'forest';
+}
+/* 전투 지역(region) → 시트 계열 */
+function v21RegionFamily(region) {
+  return ({ forest: 'forest', coast: 'water', snow: 'snow', volcano: 'volcano' })[region] || 'forest';
+}
+/* (계열, 모양) → 시트 이름. 모양이 cir·tri·sq 가 아니거나 시트가 없으면 null */
+function v21Spirit4Name(family, shape) {
+  const fam = SPIRIT4_FILES[family];
+  if (!fam) return null;
+  const sh = shape === 'circle' ? 'cir' : shape === 'triangle' ? 'tri' : shape === 'square' ? 'sq' : shape;
+  return fam[sh] || null;
+}
+/* 시트 한 칸(프레임)을 그린다 — 가로 가운데 cx · 발밑 feetY 기준, 칸 크기 cellPx */
+function v21Spirit4Draw(g, name, cx, feetY, dir, t, moving, cellPx) {
+  const img = v21Img('spirits4', name);
+  if (!img) return false;
+  const row = (dir === 'up' || dir === 3) ? 3 : (dir === 'left' || dir === 1) ? 1 : (dir === 'right' || dir === 2) ? 2 : 0;
+  const col = moving ? ((Math.floor(t * 7) % 4) + 4) % 4 : 0;
+  const base = SPIRIT4_CELL - 6;                     /* 시트 안 발밑 기준선 (칸 아래 6px 위) */
+  const dx = Math.round(cx - cellPx / 2);
+  const dy = Math.round(feetY - cellPx * (base / SPIRIT4_CELL));
+  g.drawImage(img, col * SPIRIT4_CELL, row * SPIRIT4_CELL, SPIRIT4_CELL, SPIRIT4_CELL,
+    dx, dy, Math.max(1, Math.round(cellPx)), Math.max(1, Math.round(cellPx)));
+  return true;
+}
+/* 들판 몹 : 정령 그림을 발밑 기준으로 그린다 (사람보다 작은 0.78x)
+   v2.2.3 : 새 4방향 시트가 있으면 진행 방향(행)과 걷기 프레임(열)으로 — 없으면 기존 정적 그림 */
 function v21FieldMonsterSprite(g, m, cx, baseY, t) {
   const wt = (typeof WILD_TYPES !== 'undefined') ? WILD_TYPES[m.type] : null;
   const shape = (wt && wt.shape) || m.shape || 'tri';
+  const zone = (wt && wt.zone) || 'forest';
+  const s4 = v21Spirit4Name(v21Spirit4Family(zone, m.type), shape);
+  if (s4 && v21Ready('spirits4', s4)) {
+    const moving = (m.px != null && Math.abs(m.px - m.x * T) > 0.6) || (m.py != null && Math.abs(m.py - m.y * T) > 0.6);
+    const cellPx = Math.round(FOLK_H * FIELD_SPIRIT_SCALE / SPIRIT4_ART_RATIO);   /* ≈ 22px 칸 → 정령 키 ≈ 19px */
+    return v21Spirit4Draw(g, s4, cx, baseY + 1, m.dir || 'down', t || 0, moving, cellPx);
+  }
   const el = v21WildElement(m.type);
   const name = 'spirit_' + shape + '_' + el;
   if (!v21Ready('spirits', name)) return false;
@@ -2910,7 +3041,21 @@ function v21EnemyArt(e) {
     if (r === 'volcano') return mk('dragons', 'dragon_red');
   }
   if (e.wild && e.type) {
+    /* v2.2.3 : 일반 정령(보스 제외)은 새 4방향 4×4 시트 — 전투 화면에서는 왼쪽(플레이어 쪽)을 본다 */
+    const s4 = v21Spirit4Name(v21Spirit4Family(WILD_TYPES[e.type] && WILD_TYPES[e.type].zone, e.type), e.shape);
+    if (s4 && v21Ready('spirits4', s4)) {
+      const hpx = (BATTLE_HUMAN_H * v21EnemyHeight(e)) / SPIRIT4_ART_RATIO;
+      return { cat: 'spirits4', name: s4, sheet: true, row: 1, scale: 1, base, tier, hpx };
+    }
     return mk('spirits', 'spirit_' + e.shape + '_' + v21WildElement(e.type));
+  }
+  /* 던전 · 게이트 일반 몬스터도 같은 시트로 (region → 계열) */
+  if (!e.wild && e.type == null) {
+    const s4 = v21Spirit4Name(v21RegionFamily(e.region), e.shape);
+    if (s4 && v21Ready('spirits4', s4)) {
+      const hpx = (BATTLE_HUMAN_H * v21EnemyHeight(e)) / SPIRIT4_ART_RATIO;
+      return { cat: 'spirits4', name: s4, sheet: true, row: 1, scale: 1, base, tier, hpx };
+    }
   }
   const el = ({ forest: 'forest', coast: 'sea', snow: 'frost', volcano: 'fire' })[e.region] || 'forest';
   return mk('spirits', 'spirit_' + e.shape + '_' + el);
@@ -3982,21 +4127,21 @@ const WILD_TYPES = {
     drops: [['forest_spirit', 0.55], ['herb', 0.6], ['wood', 0.35]]
   },
   vinespirit: {
-    name: '덩굴 정령', shape: 'hex', zone: 'forest', minLv: 4,
+    name: '덩굴 정령', shape: 'sq', zone: 'forest', minLv: 4,
     tint: ['#58a65c', '#3a7a4f', '#bfe48b'],
-    trait: '⬡ 덩굴 갑옷 · 단단함', intro: '덩굴 정령이 줄기를 뻗어 길을 막는다!',
+    trait: '□ 덩굴 갑옷 · 단단함', intro: '덩굴 정령이 줄기를 뻗어 길을 막는다!',
     drops: [['forest_spirit', 0.65], ['sap', 0.45], ['wood', 0.5]]
   },
   bloomspirit: {
-    name: '꽃송이 정령', shape: 'star', zone: 'forest', minLv: 7,
+    name: '꽃송이 정령', shape: 'cir', zone: 'forest', minLv: 7,
     tint: ['#ea9ab5', '#c86588', '#fcebf0'],
-    trait: '☆ 꽃가루 · 마법', intro: '꽃송이 정령이 향긋한 꽃가루를 흩뿌린다!',
+    trait: '○ 꽃가루 · 마법', intro: '꽃송이 정령이 향긋한 꽃가루를 흩뿌린다!',
     drops: [['forest_spirit', 0.7], ['herb', 0.5], ['berry', 0.6], ['star_dust', 0.2]]
   },
   elderspirit: {
-    name: '고목 정령', shape: 'hex', zone: 'forest', minLv: 10,
+    name: '고목 정령', shape: 'sq', zone: 'forest', minLv: 10,
     tint: ['#b38758', '#855d39', '#ede2d2'],
-    trait: '⬡ 고목의 분노 · 강함', intro: '오래된 고목 정령이 묵직하게 일어선다!',
+    trait: '□ 고목의 분노 · 강함', intro: '오래된 고목 정령이 묵직하게 일어선다!',
     drops: [['forest_spirit', 0.85], ['hardwood', 0.55], ['gem', 0.25]]
   },
   /* 물의 정령 */
@@ -4013,40 +4158,40 @@ const WILD_TYPES = {
     drops: [['water_spirit', 0.65], ['fish', 0.5], ['shell', 0.45]]
   },
   coralspirit: {
-    name: '산호 정령', shape: 'star', zone: 'water', minLv: 7,
+    name: '산호 정령', shape: 'sq', zone: 'water', minLv: 7,
     tint: ['#ee9274', '#dc6d4a', '#fbe9e1'],
-    trait: '☆ 가시 산호 · 마법', intro: '산호 정령이 뾰족한 가지를 뻗어 온다!',
+    trait: '□ 가시 산호 · 마법', intro: '산호 정령이 뾰족한 가지를 뻗어 온다!',
     drops: [['water_spirit', 0.7], ['shell', 0.6], ['pearl', 0.3]]
   },
   tidespirit: {
-    name: '조수 정령', shape: 'hex', zone: 'water', minLv: 10,
+    name: '조수 정령', shape: 'cir', zone: 'water', minLv: 10,
     tint: ['#2f5f87', '#458ab8', '#aed8ec'],
-    trait: '⬡ 큰 물결 · 강함', intro: '조수 정령이 거대한 물회오리를 두르고 나타났다!',
+    trait: '○ 큰 물결 · 강함', intro: '조수 정령이 거대한 물회오리를 두르고 나타났다!',
     drops: [['water_spirit', 0.85], ['gem', 0.3], ['pearl', 0.35]]
   },
   /* 바위·불의 정령 */
   pebblespirit: {
-    name: '자갈 정령', shape: 'sq', zone: 'rock', minLv: 1,
+    name: '자갈 정령', shape: 'cir', zone: 'rock', minLv: 1,
     tint: ['#c5beaa', '#948d7a', '#f2efe4'],
     trait: '□ 단단한 몸', intro: '자갈 정령이 통통 튀어와 부딪힌다!',
     drops: [['ember_spirit', 0.45], ['ore', 0.7], ['flint', 0.4]]
   },
   crystalspirit: {
-    name: '수정 정령', shape: 'hex', zone: 'rock', minLv: 4,
+    name: '수정 정령', shape: 'tri', zone: 'rock', minLv: 4,
     tint: ['#f6c8d7', '#c86588', '#fcebf0'],
-    trait: '⬡ 수정 갑옷', intro: '수정 정령이 반짝이며 묵직하게 다가온다!',
+    trait: '△ 수정 갑옷', intro: '수정 정령이 반짝이며 묵직하게 다가온다!',
     drops: [['ember_spirit', 0.6], ['gem', 0.5], ['ore', 0.6]]
   },
   emberspirit: {
-    name: '불티 정령', shape: 'star', zone: 'rock', minLv: 7,
+    name: '불티 정령', shape: 'tri', zone: 'rock', minLv: 7,
     tint: ['#edc14e', '#cb9634', '#faf2d2'],
-    trait: '☆ 타오름 · 마법', intro: '불티 정령이 타닥타닥 튀며 달려든다!',
+    trait: '△ 타오름 · 마법', intro: '불티 정령이 타닥타닥 튀며 달려든다!',
     drops: [['ember_spirit', 0.7], ['lava_core', 0.45], ['flint', 0.5]]
   },
   magmaspirit: {
-    name: '용암 정령', shape: 'hex', zone: 'rock', minLv: 10,
+    name: '용암 정령', shape: 'cir', zone: 'rock', minLv: 10,
     tint: ['#dc6d4a', '#c45032', '#f5df8c'],
-    trait: '⬡ 용암 분출 · 강함', intro: '용암 정령이 검붉은 몸을 끓이며 솟아오른다!',
+    trait: '○ 용암 분출 · 강함', intro: '용암 정령이 검붉은 몸을 끓이며 솟아오른다!',
     drops: [['ember_spirit', 0.85], ['lava_core', 0.6], ['magma_tonic', 0.15]]
   },
   /* 바람·서리 정령 */
@@ -4057,9 +4202,9 @@ const WILD_TYPES = {
     drops: [['frost_spirit', 0.55], ['herb', 0.5], ['dew', 0.35]]
   },
   frostsprite: {
-    name: '서리 정령', shape: 'star', zone: 'frost', minLv: 4,
+    name: '서리 정령', shape: 'cir', zone: 'frost', minLv: 4,
     tint: ['#e3f2f8', '#aed8ec', '#ffffff'],
-    trait: '☆ 서리 꽃 · 마법', intro: '서리 정령이 유리 같은 꽃을 피워 온다!',
+    trait: '○ 서리 꽃 · 마법', intro: '서리 정령이 유리 같은 꽃을 피워 온다!',
     drops: [['frost_spirit', 0.65], ['ice_shard', 0.5], ['dew', 0.4]]
   },
   snowsprite: {
@@ -4069,9 +4214,9 @@ const WILD_TYPES = {
     drops: [['frost_spirit', 0.7], ['ice_shard', 0.55], ['wool', 0.4]]
   },
   stormsprite: {
-    name: '눈보라 정령', shape: 'hex', zone: 'frost', minLv: 10,
+    name: '눈보라 정령', shape: 'sq', zone: 'frost', minLv: 10,
     tint: ['#458ab8', '#2f5f87', '#aed8ec'],
-    trait: '⬡ 몰아치는 눈보라 · 강함', intro: '눈보라 정령이 거친 바람을 몰고 나타났다!',
+    trait: '□ 몰아치는 눈보라 · 강함', intro: '눈보라 정령이 거친 바람을 몰고 나타났다!',
     drops: [['frost_spirit', 0.85], ['ice_shard', 0.6], ['gem', 0.3]]
   }
 };
@@ -4861,6 +5006,13 @@ function buildWorld() {
   objects.push({ t: 'bridge', x: 103, y: 79, w: 12, h: 4 });                       /* 동쪽 길 · 은빛 강 */
   objects.push({ t: 'bridge', x: 103, y: 55, w: 12, h: 4 });                       /* 설원 북부 길 · 은빛 강 상류 */
   objects.push({ t: 'bridge', x: 103, y: 133, w: 13, h: 4 });                      /* 남동 물가 길 · 은빛 강 하류 */
+
+  /* ===== v2.2.3 : 마을 앞 길목 나무 울타리 (길을 따라 짧게) — 통행을 막지 않는 자리만 ===== */
+  [[75, 66, 4, 1], [83, 65, 3, 1], [83, 97, 3, 1]].forEach(([fx, fy, fw]) => {
+    let ok = true;
+    for (let xx = fx; xx < fx + fw; xx++) if (!g[fy] || g[fy][xx] !== '.') ok = false;
+    if (ok) addObj(objects, g, { t: 'woodfence', x: fx, y: fy, w: fw, h: 1 }, 'b');
+  });
 
   /* ===== 던전 입구 (네 권역에 하나씩) ===== */
   addObj(objects, g, { t: 'dungeonmouth', x: 16, y: 56, w: 2, h: 2, dungeon: 'forest' }, 'D');
@@ -7357,6 +7509,16 @@ const FIELD_AURA_COLORS = {
   yellow: { outer: '#e6b422', inner: '#fff29c' },   /* |mobLv - playerLv| <= 1 */
   red:    { outer: '#e6453d', inner: '#ffa39b' }    /* mobLv > playerLv + 1 */
 };
+/* v2.2.3 : 의성 님 "그대신 조금 투명하게" — 위험도 3색은 그대로 두고 알파만 v2.2.2 대비
+   약 45% 낮춘다 (네온 스티커처럼 보이지 않게). 후광은 더 넓고 완만하게 퍼진다. */
+const FIELD_AURA_ALPHA = {
+  ring: 0.24, ringPulse: 0.06,      /* 발밑 고리 바깥 : 0.18 ~ 0.30 (예전 0.34 ~ 0.54) */
+  ringInner: 0.20,                  /* 발밑 고리 안쪽 (예전 0.42) */
+  halo: 0.42, haloPulse: 0.08,      /* 후광 맥박 : 0.34 ~ 0.50 (예전 0.45 ~ 0.65) */
+  innerStop: 0.62, midStop: 0.52,   /* 그라디언트 정지점 알파 (예전 0.90 · 0.92) */
+  midPos: 0.46,                     /* 중간 정지점 위치 (예전 0.52 → 더 완만한 페이드) */
+  radius: 17.5                      /* 후광 반지름 (예전 16.5) */
+};
 function fieldAuraTier(mobLv, playerLv) {
   if (mobLv < playerLv - 1) return 'blue';
   if (mobLv > playerLv + 1) return 'red';
@@ -7402,13 +7564,14 @@ function drawFieldMonster(g, m, t) {
   const bob = Math.round(Math.sin(t * 3 + m.x * 0.7) * 1.5);
   /* v2.0.7 위험도 오라 : 몸을 그리기 전에 실루엣 둘레와 발밑에 오라를 두른다 */
   const aura = fieldMonsterAura(m);
-  const auraPulse = 0.55 + 0.10 * Math.sin(t * 3.2 + m.x * 0.9);   /* 0.45 ~ 0.65 */
+  const AL = FIELD_AURA_ALPHA;
+  const auraPulse = AL.halo + AL.haloPulse * Math.sin(t * 3.2 + m.x * 0.9);   /* v2.2.3 : 0.34 ~ 0.50 */
   const auraCy = baseY + bob;
   /* 발밑 고리 : 어떤 지형(풀·눈·모래·바위) 위에서도 색이 바로 읽힌다 */
-  g.globalAlpha = 0.44 + 0.10 * Math.sin(t * 3.2 + m.x * 0.9);
+  g.globalAlpha = AL.ring + AL.ringPulse * Math.sin(t * 3.2 + m.x * 0.9);
   g.fillStyle = aura.outer;
   g.beginPath(); g.ellipse(cx, baseY + 1, 8.6, 2.8, 0, 0, Math.PI * 2); g.fill();
-  g.globalAlpha = 0.42;
+  g.globalAlpha = AL.ringInner;
   g.fillStyle = aura.inner;
   g.beginPath(); g.ellipse(cx, baseY + 1, 5.6, 1.6, 0, 0, Math.PI * 2); g.fill();
   /* 바깥 후광 (은은하게 맥박) — v2.2 : 0.78x 로 작아진 정령에 맞춰 각진 실루엣 대신
@@ -7421,11 +7584,11 @@ function drawFieldMonster(g, m, t) {
     return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
   };
   if (canGrad) {
-    const gx = cx, gy = auraCy - 7, gr = 16.5;
+    const gx = cx, gy = auraCy - 7, gr = AL.radius;
     const ag = g.createRadialGradient(gx, gy, 2, gx, gy, gr);
     if (ag && typeof ag.addColorStop === 'function') {
-      ag.addColorStop(0, hexA(aura.inner, 0.9));
-      ag.addColorStop(0.52, hexA(aura.outer, 0.92));
+      ag.addColorStop(0, hexA(aura.inner, AL.innerStop));
+      ag.addColorStop(AL.midPos, hexA(aura.outer, AL.midStop));
       ag.addColorStop(1, hexA(aura.outer, 0));
       g.globalAlpha = auraPulse;
       g.fillStyle = ag;
@@ -7433,12 +7596,12 @@ function drawFieldMonster(g, m, t) {
       g.globalAlpha = 1;
     }
   } else {
-    /* 그라디언트 없는 테스트 스텁 : 기존 실루엣 3겹으로 폴백 */
+    /* 그라디언트 없는 테스트 스텁 : 기존 실루엣 3겹으로 폴백 (v2.2.3 : 함께 투명하게) */
     g.globalAlpha = auraPulse;
     drawFieldAuraSilhouette(g, m.shape, cx, auraCy, 3, aura.outer);
-    g.globalAlpha = 0.5;
+    g.globalAlpha = auraPulse * 0.66;
     drawFieldAuraSilhouette(g, m.shape, cx, auraCy, 2, aura.inner);
-    g.globalAlpha = 0.92;
+    g.globalAlpha = auraPulse * 1.0;
     drawFieldAuraSilhouette(g, m.shape, cx, auraCy, 1, aura.inner);
   }
   /* 발밑 그림자 */
@@ -7720,7 +7883,7 @@ function battleFoeCenter() {
   let eb = 0;
   if (e) {
     const vart = (typeof v21EnemyArt === 'function') ? v21EnemyArt(e) : null;
-    if (vart) { h = vart.hpx || (v21Img(vart.cat, vart.name).height * vart.scale); eb = vart.base; }
+    if (vart) { h = vart.hpx || (v21Img(vart.cat, vart.name).height * vart.scale); if (vart.sheet) h *= (typeof SPIRIT4_ART_RATIO === 'number' ? SPIRIT4_ART_RATIO : 0.86); eb = vart.base; }
     else if (e.dragon || e.art === 'dragon') h = 96 * DRAGON_SCALE;
     else {
       const spr = e.art ? specialSprite(e.art) : monsterSprite(e.region, e.shape, e.boss, e.tint);
@@ -8031,23 +8194,30 @@ function drawBattle(t) {
   /* 적 */
   const e = battle.enemy;
   if (e) {
-    /* v2.1 : 버드 정령 · 보스 · 용 그림 (없으면 기존 절차 그림 / 용) */
+    /* v2.1 : 버드 정령 · 보스 · 용 그림 (없으면 기존 절차 그림 / 용)
+       v2.2.3 : 새 4방향 4×4 정령 시트(vart.sheet)는 한 칸씩 잘라 왼쪽 행(row 1)을 걸어 다니게 */
     const vart = (typeof v21EnemyArt === 'function') ? v21EnemyArt(e) : null;
-    const vimg = vart ? v21Img(vart.cat, vart.name) : null;
-    const isDragon = !vimg && !!(e.dragon || e.art === 'dragon');
-    const spr = vimg ? null : (isDragon ? null : (e.art ? specialSprite(e.art) : monsterSprite(e.region, e.shape, e.boss, e.tint)));
+    const vsheet = (vart && vart.sheet) ? v21Img(vart.cat, vart.name) : null;
+    const vimg = (vart && !vart.sheet) ? v21Img(vart.cat, vart.name) : null;
+    const isDragon = !vimg && !vsheet && !!(e.dragon || e.art === 'dragon');
+    const spr = (vimg || vsheet) ? null : (isDragon ? null : (e.art ? specialSprite(e.art) : monsterSprite(e.region, e.shape, e.boss, e.tint)));
+    const s4cell = (typeof SPIRIT4_CELL === 'number') ? SPIRIT4_CELL : 96;
+    const s4row = vart && vart.row != null ? vart.row : 1;
+    const s4col = ((Math.floor(t * 5) % 4) + 4) % 4;
     let w, h;
-    if (vimg) { w = vimg.width * vart.scale; h = vimg.height * vart.scale; }
+    if (vsheet) { w = vart.hpx; h = vart.hpx; }
+    else if (vimg) { w = vimg.width * vart.scale; h = vimg.height * vart.scale; }
     else if (isDragon) { w = 96 * DRAGON_SCALE; h = 96 * DRAGON_SCALE; }
     else { const sc = e.art ? 1.2 : (e.boss ? 1.85 : 2.6); w = spr.width * sc; h = spr.height * sc; }
     const knock = e.knock > 0 ? Math.round(Math.sin(t * 62) * 4 * Math.min(1, e.knock)) : 0;
     const fcx = (typeof FOE_CX === 'number') ? FOE_CX : VIEW_W / 2 + 16;
     const ex = fcx - w / 2 + knock;
-    const ebot = vimg ? (vart.base || 92) : (isDragon ? 92 : 84);
-    const ey = (ebot - h) + Math.sin(t * 2.2) * 2;
+    const ebot = (vimg || vsheet) ? (vart.base || 92) : (isDragon ? 92 : 84);
+    const s4base = (s4cell - 6) / s4cell;                  /* 시트 칸 안 발밑 기준선 */
+    const ey = vsheet ? (ebot - h * s4base) + Math.sin(t * 2.2) * 1.5 : (ebot - h) + Math.sin(t * 2.2) * 2;
     /* v2.2 : 부드러운 타원 접지 그림자 (사람 · 정령 · 보스 모두 발밑에 땅과 닿아 보이게) */
-    if (vimg) v21Shadow(ctx, fcx + knock, ebot - 3, w * 0.34, Math.max(4, Math.min(11, w * 0.075)), 0.42);
-    if (!vimg) {
+    if (vimg || vsheet) v21Shadow(ctx, fcx + knock, ebot - 3, w * (vsheet ? 0.30 : 0.34), Math.max(4, Math.min(11, w * (vsheet ? 0.062 : 0.075))), 0.42);
+    if (!vimg && !vsheet) {
       ctx.globalAlpha = 0.34;
       ctx.fillStyle = '#2b2922';
       ctx.beginPath();
@@ -8058,7 +8228,9 @@ function drawBattle(t) {
     if (e.hurt > 0) {
       ctx.globalAlpha = 0.55 + Math.sin(t * 40) * 0.3;
     }
-    if (vimg) {
+    if (vsheet) {
+      ctx.drawImage(vsheet, s4col * s4cell, s4row * s4cell, s4cell, s4cell, Math.round(ex), Math.round(ey), Math.round(w), Math.round(h));
+    } else if (vimg) {
       /* v2.2 : 고품질 보간 — 일러스트가 깨지지 않는다 */
       ctx.drawImage(vimg, Math.round(ex), Math.round(ey), Math.round(w), Math.round(h));
     } else if (isDragon) {
@@ -8074,12 +8246,17 @@ function drawBattle(t) {
     ctx.globalAlpha = 1;
     /* 강타가 터질 때 : 몹이 좌우로 겹쳐 보이며 맞은 충격을 보여 준다 */
     const smashHit = battleFx.find(f => f.kind === 'smash' && f.age > f.dur * 0.30 && f.age < f.dur * 0.46);
-    if (smashHit && (vimg || spr)) {
+    if (smashHit && (vimg || vsheet || spr)) {
       const k = 3 - Math.round(Math.abs(Math.sin(t * 50)) * 2);
-      const hitImg = vimg || spr;
       ctx.globalAlpha = 0.38;
-      ctx.drawImage(hitImg, Math.round(ex - k), Math.round(ey), Math.round(w), Math.round(h));
-      ctx.drawImage(hitImg, Math.round(ex + k), Math.round(ey), Math.round(w), Math.round(h));
+      if (vsheet) {
+        ctx.drawImage(vsheet, s4col * s4cell, s4row * s4cell, s4cell, s4cell, Math.round(ex - k), Math.round(ey), Math.round(w), Math.round(h));
+        ctx.drawImage(vsheet, s4col * s4cell, s4row * s4cell, s4cell, s4cell, Math.round(ex + k), Math.round(ey), Math.round(w), Math.round(h));
+      } else {
+        const hitImg = vimg || spr;
+        ctx.drawImage(hitImg, Math.round(ex - k), Math.round(ey), Math.round(w), Math.round(h));
+        ctx.drawImage(hitImg, Math.round(ex + k), Math.round(ey), Math.round(w), Math.round(h));
+      }
       ctx.globalAlpha = 1;
     }
     /* v1.7 : 보스가 기운을 모으는 동안의 붉은 기운 고리 */
@@ -9111,6 +9288,199 @@ const bgChunks = new Map();
 const BG_CHUNK_MAX = 14;
 function bgChunkKey(id, cx, cy) { return id + ':' + cx + ':' + cy; }
 
+/* =========================================================
+   v2.2.3 — 경계 전환 트림 (청크에 구워 두는 유기적 경계)
+   ---------------------------------------------------------
+   새 파스텔 타일(tiles22)은 칸마다 네모가 또렷해 경계가 계단처럼 보인다.
+   청크를 구울 때 이웃 칸의 바닥 종류를 보고 경계에 살짝 덧그린다.
+   ① 풀 ↔ 흙길/황토/모래 : 풀 프린지 · 둥근 모서리 · 풀 포기
+   ② 땅 ↔ 물 : 북쪽 땅 끝 아래 흙둑(3px 단면) · 물 안쪽 가는 물거품 선
+   모두 청크 캐시에 한 번 구워지므로 프레임 비용은 0 이다.
+   ========================================================= */
+const V22_TRIM_EDGE = {
+  grass: { edge: 'rgba(192,228,140,0.90)', blob: 'rgba(192,228,140,0.94)', blade: 'rgba(150,198,104,0.80)' },
+  snow:  { edge: 'rgba(241,240,229,0.92)', blob: 'rgba(241,240,229,0.95)', blade: 'rgba(196,222,238,0.72)' }
+};
+const V22_TRIM_BANK = {
+  grass: { lip: '#b98a5c', mid: '#9c6d44', foot: '#77512f', crack: 'rgba(86,56,32,0.55)', rim: 'rgba(112,142,82,0.42)' },
+  dirt:  { lip: '#c59b6d', mid: '#a67b4e', foot: '#7f5b36', crack: 'rgba(92,64,38,0.5)', rim: 'rgba(146,112,74,0.42)' },
+  ochre: { lip: '#cc9164', mid: '#ad7549', foot: '#855732', crack: 'rgba(96,60,36,0.5)', rim: 'rgba(156,104,66,0.42)' },
+  sand:  { lip: '#e3bd6a', mid: '#c89d4d', foot: '#9e7734', crack: 'rgba(122,92,42,0.5)', rim: 'rgba(170,134,64,0.42)' },
+  snow:  { lip: '#c4b7a5', mid: '#a4937f', foot: '#7d6d5b', crack: 'rgba(98,84,68,0.45)', rim: 'rgba(138,160,178,0.42)' },
+  rocky: { lip: '#c7bfae', mid: '#a59d8c', foot: '#7e7768', crack: 'rgba(80,74,64,0.5)', rim: 'rgba(130,124,112,0.42)' },
+  cobble: { lip: '#c9c0b0', mid: '#a8a08f', foot: '#80796a', crack: 'rgba(82,76,66,0.5)', rim: 'rgba(132,126,114,0.42)' }
+};
+const V22_TRIM_FOAM = { bright: 'rgba(240,251,255,0.84)', soft: 'rgba(206,238,252,0.52)', deep: 'rgba(64,132,184,0.18)' };
+/* 칸이 새 타일(tiles22)로 그려질 때만 그 타일 정보를 돌린다 (아니면 null) */
+function v22TrimTile(map, x, y) {
+  const row = map && map.g ? map.g[y] : null;
+  if (!row || row[x] === undefined) return null;
+  if (typeof v22TilePick !== 'function' || typeof v21Ready !== 'function') return null;
+  const t = v22TilePick(map, x, y, row[x]);
+  if (!t || !v21Ready(t.cat, t.name)) return null;
+  return t;
+}
+/* 트림용 바닥 분류 : grass · path(흙길·황토·모래) · snowland · snowpath(밟아 다진 눈길) · water */
+function v22TrimClass(t) {
+  if (!t) return null;
+  if (t.group === 'water') return 'water';
+  if (t.group === 'grass') return 'grass';
+  if (t.group === 'snow') return t.sub === 'path' ? 'snowpath' : 'snowland';
+  if (t.group === 'dirt' || t.group === 'ochre' || t.group === 'sand') return 'path';
+  /* v2.2.3 : 돌바닥(코블)·잿빛 돌산 자갈도 풀 프린지 대상 — 풀이 가장자리로 번져 유기적으로 */
+  if (t.group === 'cobble' || t.group === 'rocky') return 'path';
+  return null;
+}
+/* 모서리 사분원 블롭 : (cx,cy) 모서리에서 안쪽 방향(qx,qy)으로 반지름 r */
+function v22TrimCorner(g, cx, cy, r, qx, qy, style) {
+  g.fillStyle = style;
+  if (typeof g.beginPath === 'function' && typeof g.moveTo === 'function' && typeof g.arc === 'function' && typeof g.closePath === 'function' && typeof g.fill === 'function') {
+    const a0 = qx > 0 ? (qy > 0 ? 0 : Math.PI * 1.5) : (qy > 0 ? Math.PI * 0.5 : Math.PI);
+    g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, r, a0, a0 + Math.PI * 0.5); g.closePath(); g.fill();
+    return;
+  }
+  g.fillRect(cx + (qx > 0 ? 0 : -r), cy + (qy > 0 ? 0 : -r), r, r);
+}
+function v22PaintTerrainTrims(g, map, x0, y0, x1, y1) {
+  if (!map || !map.g || map.theme === 'cabin') return 0;
+  if (typeof v22TilePick !== 'function' || typeof v21Ready !== 'function') return 0;
+  if (!v21Ready('tiles22', 'grass_0')) return 0;      /* 새 타일이 없으면 기존 경계 처리 그대로 */
+  let painted = 0;
+  const fr = (fx, fy, fw, fh, c) => { g.fillStyle = c; g.fillRect(fx, fy, fw, fh); };
+  const cache = {};
+  const info = (x, y) => {
+    const k = x + ':' + y;
+    if (k in cache) return cache[k];
+    const t = v22TrimTile(map, x, y);
+    const v = t ? { group: t.group, sub: t.sub || null, cls: v22TrimClass(t) } : null;
+    cache[k] = v;
+    return v;
+  };
+  const clsAt = (x, y) => { const a = info(x, y); return a ? a.cls : null; };
+  const isWaterAt = (x, y) => clsAt(x, y) === 'water';
+  /* 물가 상대(땅) : 새 타일이 아니어도(돌바닥·절벽·잿빛 돌산…) 물·얼음·용암·세계 밖이 아니면 땅 */
+  const isLandAt = (x, y) => {
+    const row = map.g[y];
+    if (!row || row[x] === undefined) return false;
+    const ch = row[x];
+    if (ch === '~' || ch === 'w' || ch === '#' || ch === 'C') return false;
+    const a = info(x, y);
+    return a ? a.cls !== 'water' : true;
+  };
+  /* ---------- 1) 흙바닥 가장자리로 번지는 풀/눈 프린지 + 둥근 모서리 + 풀 포기 ---------- */
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const a = info(x, y);
+      if (!a || (a.cls !== 'path' && a.cls !== 'snowpath')) continue;
+      const snowEdge = a.cls === 'snowpath';
+      const srcCls = snowEdge ? 'snowland' : 'grass';
+      const pal = V22_TRIM_EDGE[snowEdge ? 'snow' : 'grass'];
+      const nN = clsAt(x, y - 1) === srcCls, nS = clsAt(x, y + 1) === srcCls;
+      const nW = clsAt(x - 1, y) === srcCls, nE = clsAt(x + 1, y) === srcCls;
+      if (!nN && !nS && !nW && !nE) continue;
+      const sx = x * T, sy = y * T;
+      painted++;
+      /* 가장자리 쪽 1.6px 띠 + 좌표 해시로 들쭉날쭉한 두 번째 줄 · 잔잔한 풀잎 톱니 */
+      if (nN) {
+        fr(sx, sy, T, 1.6, pal.edge);
+        for (let k = 0; k < 4; k++) if (hash(x * 4 + k + 11, y * 7 + 3) < 0.68) fr(sx + k * 4 + 0.3, sy + 1.6, 2.9, 0.9, pal.edge);
+        for (let k = 0; k < 4; k++) { const h = hash(x * 7 + k + 5, y * 3 + 17); if (h < 0.42) fr(sx + k * 4 + 1.2, sy + 2.5, 1.1, 0.8 + h * 1.6, pal.blade); }
+      }
+      if (nS) {
+        fr(sx, sy + T - 1.6, T, 1.6, pal.edge);
+        for (let k = 0; k < 4; k++) if (hash(x * 4 + k + 23, y * 7 + 9) < 0.68) fr(sx + k * 4 + 0.3, sy + T - 2.5, 2.9, 0.9, pal.edge);
+        for (let k = 0; k < 4; k++) { const h = hash(x * 7 + k + 19, y * 3 + 29); if (h < 0.42) fr(sx + k * 4 + 1.2, sy + T - 2.5 - (0.8 + h * 1.6), 1.1, 0.8 + h * 1.6, pal.blade); }
+      }
+      if (nW) {
+        fr(sx, sy, 1.6, T, pal.edge);
+        for (let k = 0; k < 4; k++) if (hash(x * 9 + 3, y * 4 + k + 13) < 0.68) fr(sx + 1.6, sy + k * 4 + 0.3, 0.9, 2.9, pal.edge);
+        for (let k = 0; k < 4; k++) { const h = hash(x * 5 + 23, y * 7 + k + 7); if (h < 0.42) fr(sx + 2.5, sy + k * 4 + 1.2, 0.8 + h * 1.6, 1.1, pal.blade); }
+      }
+      if (nE) {
+        fr(sx + T - 1.6, sy, 1.6, T, pal.edge);
+        for (let k = 0; k < 4; k++) if (hash(x * 9 + 5, y * 4 + k + 31) < 0.68) fr(sx + T - 2.5, sy + k * 4 + 0.3, 0.9, 2.9, pal.edge);
+        for (let k = 0; k < 4; k++) { const h = hash(x * 5 + 37, y * 7 + k + 11); if (h < 0.42) fr(sx + T - 2.5 - (0.8 + h * 1.6), sy + k * 4 + 1.2, 0.8 + h * 1.6, 1.1, pal.blade); }
+      }
+      /* 모서리 둥글기 — 모서리에 닿은 풀 면이 1개면 작게, 2개면 크게 사분원을 채워 각진 계단을 둥글린다 */
+      const cNW = (nN ? 1 : 0) + (nW ? 1 : 0), cNE = (nN ? 1 : 0) + (nE ? 1 : 0);
+      const cSW = (nS ? 1 : 0) + (nW ? 1 : 0), cSE = (nS ? 1 : 0) + (nE ? 1 : 0);
+      if (cNW) v22TrimCorner(g, sx, sy, cNW === 2 ? 4.4 : 3.0, 1, 1, pal.blob);
+      if (cNE) v22TrimCorner(g, sx + T, sy, cNE === 2 ? 4.4 : 3.0, -1, 1, pal.blob);
+      if (cSW) v22TrimCorner(g, sx, sy + T, cSW === 2 ? 4.4 : 3.0, 1, -1, pal.blob);
+      if (cSE) v22TrimCorner(g, sx + T, sy + T, cSE === 2 ? 4.4 : 3.0, -1, -1, pal.blob);
+      /* 풀 포기 — 풀에 닿은 흙길/황토/모래 가장자리로 드문드문 (설원 눈길엔 없음) */
+      if (!snowEdge && v21Ready('flora', 'grass_tuft')) {
+        if (hash(x * 29 + 7, y * 37 + 13) < 0.24) {
+          const sides = [];
+          if (nN) sides.push(0); if (nE) sides.push(1); if (nS) sides.push(2); if (nW) sides.push(3);
+          const sd = sides[Math.floor(hash(x * 11 + 3, y * 17 + 5) * sides.length) % sides.length];
+          let tcx, tbot;
+          if (sd === 0) { tcx = sx + 3.5 + hash(x * 5 + 1, y * 9 + 2) * 9; tbot = sy + 4.2; }
+          else if (sd === 2) { tcx = sx + 3.5 + hash(x * 5 + 1, y * 9 + 2) * 9; tbot = sy + 15.4; }
+          else if (sd === 3) { tcx = sx + 3.8; tbot = sy + 5.4 + hash(x * 7 + 4, y * 13 + 8) * 6; }
+          else { tcx = sx + 12.2; tbot = sy + 5.4 + hash(x * 7 + 4, y * 13 + 8) * 6; }
+          const hpx = 8.2 + hash(x * 13 + 5, y * 19 + 1) * 2.0;
+          v21Shadow(g, tcx, tbot - 0.8, 4.2, 1.15, 0.20);
+          v21DrawBottom(g, 'flora', 'grass_tuft', tcx, tbot, hpx);
+        }
+      }
+    }
+  }
+  /* ---------- 2) 땅 ↔ 물 : 흙둑 단면(땅 쪽) + 물거품 선(물 쪽) ---------- */
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const a = info(x, y);
+      const sx = x * T, sy = y * T;
+      if (a && a.cls === 'water') {
+        const lN = isLandAt(x, y - 1), lS = isLandAt(x, y + 1), lW = isLandAt(x - 1, y), lE = isLandAt(x + 1, y);
+        if (!lN && !lS && !lW && !lE) continue;
+        painted++;
+        if (lN) {
+          fr(sx, sy, T, 1.3, V22_TRIM_FOAM.bright);
+          for (let k = 0; k < 4; k++) if (hash(x * 5 + k + 3, y * 11 + 7) < 0.66) fr(sx + k * 4 + 0.4, sy + 1.3, 2.6, 0.9, V22_TRIM_FOAM.soft);
+          fr(sx, sy + 2.2, T, 1.0, V22_TRIM_FOAM.deep);
+        }
+        if (lS) {
+          fr(sx, sy + T - 1.1, T, 1.1, V22_TRIM_FOAM.soft);
+          for (let k = 0; k < 4; k++) if (hash(x * 5 + k + 9, y * 11 + 2) < 0.5) fr(sx + k * 4 + 0.4, sy + T - 2.0, 2.4, 0.9, V22_TRIM_FOAM.soft);
+        }
+        if (lW) {
+          fr(sx, sy, 1.3, T, V22_TRIM_FOAM.bright);
+          for (let k = 0; k < 4; k++) if (hash(x * 7 + 4, y * 5 + k + 2) < 0.62) fr(sx + 1.3, sy + k * 4 + 0.4, 0.9, 2.6, V22_TRIM_FOAM.soft);
+          fr(sx + 2.2, sy, 1.0, T, V22_TRIM_FOAM.deep);
+        }
+        if (lE) {
+          fr(sx + T - 1.3, sy, 1.3, T, V22_TRIM_FOAM.bright);
+          for (let k = 0; k < 4; k++) if (hash(x * 7 + 6, y * 5 + k + 8) < 0.62) fr(sx + T - 2.2, sy + k * 4 + 0.4, 0.9, 2.6, V22_TRIM_FOAM.soft);
+          fr(sx + T - 3.2, sy, 1.0, T, V22_TRIM_FOAM.deep);
+        }
+        continue;
+      }
+      if (!a) continue;
+      const bankPal = V22_TRIM_BANK[a.group];
+      if (!bankPal) continue;            /* 절벽면·돌계단·얼음·용암 등 새 tiles23 그림은 자체 표현을 쓴다 */
+      const wS = isWaterAt(x, y + 1), wN = isWaterAt(x, y - 1), wW = isWaterAt(x - 1, y), wE = isWaterAt(x + 1, y);
+      if (!wS && !wN && !wW && !wE) continue;
+      const pal = bankPal;
+      painted++;
+      if (wS) {
+        /* 남쪽 물가 : 땅 끝 아래 3px 흙둑 단면 (윗면 밝은 흙빛 → 중간 → 어두운 발치) */
+        fr(sx, sy + T - 3.0, T, 1.1, pal.lip);
+        fr(sx, sy + T - 1.9, T, 1.0, pal.mid);
+        fr(sx, sy + T - 0.9, T, 0.9, pal.foot);
+        const h1 = Math.floor(hash(x * 5 + 2, y * 3 + 1) * 13) + 1;
+        fr(sx + h1, sy + T - 3.0, 1.1, 3.0, pal.crack);
+        if (hash(x * 9 + 5, y * 7 + 3) > 0.5) { const h2 = h1 + 3 + Math.floor(hash(x * 3 + 8, y * 5 + 4) * 4); if (h2 < T) fr(sx + h2, sy + T - 3.0, 0.9, 3.0, pal.crack); }
+        if (hash(x * 11 + 7, y * 13 + 5) > 0.45) fr(sx + (h1 + 7) % T, sy + T - 3.0, 1.4, 1.1, 'rgba(255,240,215,0.22)');
+      }
+      if (wW) { fr(sx, sy, 1.0, T, pal.foot); fr(sx + 1.0, sy, 1.2, T, pal.mid); }
+      if (wE) { fr(sx + T - 1.0, sy, 1.0, T, pal.foot); fr(sx + T - 2.2, sy, 1.2, T, pal.mid); }
+      if (wN) fr(sx, sy, T, 1.4, pal.rim);           /* 북쪽이 물일 때 : 땅 윗변에 얇은 물머리 그늘 */
+    }
+  }
+  return painted;
+}
+
 function buildBgChunk(map, cx, cy) {
   const BS = (typeof RS === 'number' && RS > 0) ? RS : 1;
   const CW = BG_CHUNK * T, CH = BG_CHUNK * T;
@@ -9145,6 +9515,8 @@ function buildBgChunk(map, cx, cy) {
   for (let y = ry0; y < ry1; y++) {
     for (let x = rx0; x < rx1; x++) {
       if (!isP(map.g[y][x])) continue;
+      /* v2.2.3 : 새 파스텔 타일이 깔린 칸은 예전의 각진 1px 테두리 선 대신 유기적 전환 트림으로 대신한다 */
+      if (v22TrimTile(map, x, y)) continue;
       const up = map.g[y - 1][x];
       /* 흙길 위쪽 단면 그늘 + 드문드문 풀 입 */
       if (!onPath(up) && up !== '#' && up !== 'C') {
@@ -9185,6 +9557,8 @@ function buildBgChunk(map, cx, cy) {
       }
     }
   }
+  /* v2.2.3 : 풀↔흙 경계 프린지 · 땅↔물 흙둑과 물거품 선을 청크에 구워 넣는다 (런타임 비용 0) */
+  v22PaintTerrainTrims(g, map, x0, y0, x1, y1);
   return c;
 }
 function ensureBgChunk(id, cx, cy) {
@@ -11621,9 +11995,8 @@ function resolveSpace(node) {
   }
   if (node.kind === 'fight' || node.kind === 'elite') {
     const elite = node.kind === 'elite';
-    const shapes = dungeon.region === 'snow' ? ['tri', 'sq', 'cir', 'star']
-      : dungeon.region === 'volcano' ? ['tri', 'sq', 'cir', 'hex']
-      : ['tri', 'sq', 'cir'];
+    /* v2.2.3 : 일반 몬스터는 동그라미·세모·네모만 (별·육각 은 새 그림이 올 때까지 숨김 — 보스는 그대로) */
+    const shapes = ['tri', 'sq', 'cir'];
     const shape = pick(shapes);
     const enemy = makeEnemy(dungeon.region, shape);
     if (dungeon.def && dungeon.def.gate) scaleGateEnemy(enemy, shape, elite);
