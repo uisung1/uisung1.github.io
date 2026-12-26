@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v2.3.4</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v2.3.4 — Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 들어간 새벽골. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기." />
+<title>도트 RPG · 새벽골 v2.3.5</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v2.3.5 — 지형별 전투 배경(설원·화산·물가·유적·초원)과 조사 자동 보정, 나무 뒤 반투명, 전투 HP·ST·MP 가독성, 눈 경계 번짐이 들어간 새벽골. v2.3.4 의 Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 들어간 새벽골. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v2.3.4" />
+<meta property="og:title" content="도트 RPG · 새벽골 v2.3.5" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b2922" />
@@ -1182,22 +1182,47 @@
   .mapbox.big .maplegend, .mapbox.big .mapinfo { display: none; }
   .mapbox.big .mapwrap { padding: 2px 4px 2px; }
 
-  /* ---------- 전투 : 적 정보판을 납작하게 (보스가 가리지 않게) ---------- */
+  /* ---------- 전투 : 적 정보판을 납작하게 (보스가 가리지 않게) — v2.3.5 HP·ST·MP 가독성 ----------
+     글자 크기 · 굵기 · 대비를 올리고 값에는 밝은 한지 알약 배경을 깔았다.
+     크기 값은 v235.js 의 V235_HUD 가 심는 --b235-* 변수를 쓰고, 없으면 폴백 px 로 그린다. */
   .ep {
-    left: 4px; top: 4px; width: 50%;
-    padding: 2px 6px 3px; border-radius: 7px; line-height: 1.15;
-    border: 2px solid #edc14e; background: rgba(26, 17, 10, .86);
+    left: 4px; top: 4px; width: 54%;
+    padding: 3px 7px 4px; border-radius: 7px; line-height: 1.18;
+    border: 2px solid #edc14e; background: rgba(26, 17, 10, .90);
   }
   .ep .row { gap: 4px; align-items: baseline; }
-  .ep b { font-size: 11.5px; }
-  .ep .trait { font-size: 9px; }
-  .ep .bar { margin-top: 2px; height: 5px; }
-  .bpanel { padding: 4px 7px 5px; border-top: 3px solid #855d39; }
-  .bstat { font-size: 10px; margin-bottom: 3px; gap: 4px; }
-  .bstat .nm { font-size: 10.5px; }
-  .bstat .lab { font-size: 8px; color: #855d39; }
-  .bstat .bar.hp { flex: 1 1 40px; }
-  .bstat .bar { height: 6px; }
+  .ep b { font-size: var(--b235-enemy-name-px, 13.5px); letter-spacing: .01em; }
+  .ep .row > span { font-size: 12px; font-weight: 800; color: #faf2d2; }
+  .ep .row i { font-style: normal; font-weight: 900; }
+  .ep .trait { font-size: var(--b235-enemy-trait-px, 10.5px); }
+  .ep .bar { margin-top: 2px; height: 6px; }
+  .bpanel { padding: 5px 8px 6px; border-top: 3px solid #855d39; }
+  .bstat { font-size: 12.5px; margin-bottom: 4px; gap: 4px; color: var(--b235-label-color, #593d26); font-weight: 800; }
+  .bstat .nm {
+    font-size: var(--b235-name-px, 13px); flex: 0 1 auto; min-width: 0; max-width: 4.4em;
+    overflow: hidden; text-overflow: ellipsis; letter-spacing: -.01em;
+  }
+  #bAllyLv {
+    flex: 0 0 auto; font-size: var(--b235-lv-px, 12px); font-weight: 900; color: #593d26;
+    background: linear-gradient(#faf2d2, #f5df8c); border: 1.5px solid #cb9634; border-radius: 5px;
+    padding: 0 4px; line-height: 1.3;
+  }
+  .bstat .lab {
+    flex: 0 0 auto; font-size: var(--b235-label-px, 11px); font-weight: 900;
+    color: var(--b235-label-color, #593d26); letter-spacing: 0;
+  }
+  .bstat .statv {
+    flex: 0 0 auto; min-width: 1.7em; text-align: right;
+    font-size: var(--b235-value-px, 13.5px); font-weight: var(--b235-value-weight, 900);
+    color: var(--b235-value-color, #2b2922);
+    background: var(--b235-value-bg, #fff7e6); border-radius: 5px; padding: 0 3px; line-height: 1.3;
+    box-shadow: inset 0 0 0 1px #d6b892;
+    font-variant-numeric: tabular-nums;
+  }
+  .bstat .bar { height: var(--b235-bar-px, 9px); box-shadow: inset 0 0 0 1px rgba(43, 41, 34, .85), inset 0 1px 2px rgba(0, 0, 0, .45); }
+  .bstat .bar.hp { flex: 1 1 36px; min-width: 16px; }
+  .bstat .bar.st { flex: 0 0 30px; }
+  .bstat .bar.mp { flex: 0 0 30px; }
   .bmsg { font-size: clamp(11px, 3.2vw, 13px); color: #4a3320; margin-bottom: 3px; line-height: 1.25; }
   .broot { gap: 4px; }
   .broot button {
@@ -1694,11 +1719,11 @@
             <span class="nm" id="bAllyName">모찌</span>
             <span id="bAllyLv">Lv.1</span>
             <div class="bar hp"><i id="bAllyBar"></i></div>
-            <span class="lab">HP</span><span id="bAllyHpTxt">34</span>
+            <span class="lab">HP</span><span class="statv" id="bAllyHpTxt">34</span>
             <div class="bar st"><i id="bAllyStBar"></i></div>
-            <span class="lab">ST</span><span id="bAllyStTxt">12</span>
+            <span class="lab">ST</span><span class="statv" id="bAllyStTxt">12</span>
             <div class="bar mp"><i id="bAllyMpBar"></i></div>
-            <span class="lab">MP</span><span id="bAllyMpTxt">8</span>
+            <span class="lab">MP</span><span class="statv" id="bAllyMpTxt">8</span>
           </div>
           <div class="bparty" id="bParty"></div>
           <div class="bmsg" id="bMsg">무엇을 할까?</div>
@@ -2052,10 +2077,41 @@ const irand = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* v2.3.5 : 조사 자동화 — 이름 · Lv.N · 숫자 끝 글자에 맞는 조사를 고른다.
+   josa(word, '을', '를') 또는 josa(word, '을/를') 둘 다 받는다.
+   · 끝의 공백 · 문장부호 · HTML 태그는 떼고 판단한다
+   · 한글은 종성((코드-0xAC00)%28)이 있으면 withTail, 없으면 withoutTail
+   · 끝이 숫자면 그 숫자의 한국어 읽기를 따른다
+     0 영 · 1 일 · 3 삼 · 6 육 · 7 칠 · 8 팔 = 받침 있음 / 2 이 · 4 사 · 5 오 · 9 구 = 받침 없음
+     (그래서 'Lv.4' → 와 · 'Lv.3' → 과)
+   · '으로/로' 는 ㄹ 받침(또는 숫자 1·7·8)이면 '로'
+   · 그 밖의 글자(G 같은 영문 기호 등)는 받침 없는 쪽(withoutTail) */
+const JOSA_DIGIT_FINAL = [1, 1, 0, 1, 0, 0, 1, 1, 1, 0];   /* 0..9 : 영 일 이 삼 사 오 육 칠 팔 구 */
+const JOSA_DIGIT_RIEUL = [0, 1, 0, 0, 0, 0, 0, 1, 1, 0];   /* 1 일 · 7 칠 · 8 팔 = ㄹ 받침 */
+function josaTail(word) {
+  let s = String(word == null ? '' : word);
+  s = s.replace(/<[^>]*>/g, '');                       /* HTML 태그 제거 */
+  s = s.replace(/[\s!?.,;:~'"’”」』）)\]】…·—\-]+$/g, ''); /* 끝 공백 · 문장부호 */
+  if (!s) return { final: false, rieul: false };
+  const c = s.charCodeAt(s.length - 1);
+  if (c >= 0xac00 && c <= 0xd7a3) {
+    const idx = (c - 0xac00) % 28;
+    return { final: idx !== 0, rieul: idx === 8 };
+  }
+  if (c >= 48 && c <= 57) {
+    const d = c - 48;
+    return { final: !!JOSA_DIGIT_FINAL[d], rieul: !!JOSA_DIGIT_RIEUL[d] };
+  }
+  return { final: false, rieul: false };
+}
 function josa(word, withTail, withoutTail) {
-  const c = word.charCodeAt(word.length - 1);
-  if (!(c >= 0xac00 && c <= 0xd7a3)) return withoutTail;
-  return (c - 0xac00) % 28 ? withTail : withoutTail;
+  if (withoutTail === undefined && typeof withTail === 'string' && withTail.indexOf('/') >= 0) {
+    const p = withTail.split('/');
+    withTail = p[0]; withoutTail = p[1];
+  }
+  const t = josaTail(word);
+  if (withTail === '으로' || withTail === '로') return (t.final && !t.rieul) ? '으로' : '로';
+  return t.final ? withTail : withoutTail;
 }
 function won(n) { return Math.round(n).toLocaleString('ko-KR') + 'G'; }
 /* ---------- 5단 팔레트 (v1.4) ----------
@@ -3177,7 +3233,9 @@ function v21PaintCabinBg(g, map) {
 /* ---------- 나무 (v2.2.2 : 새 식생 — 둥근 나무 · 소나무 · 버드나무 · 눈 둥근 나무 · 눈 소나무) ----------
    겨울·가을·화산 나무와 달리 일반 숲·들판 나무는 의성 님의 새 파스텔 그림을 쓴다.
    그림이 없으면 기존 버드 나무(tree_forest · tree_snow · willow_pond)로 폴백 */
-function v21TreeDraw(g, x, y, theme, kind, size, variant, alpha) {
+/* v2.3.5 : 나무 한 그루의 그림 선택(분류 · 이름 · 높이)을 따로 뽑는다 — 그리기(v21TreeDraw)와
+   '나무 뒤 가림' 판정(v235TreeRect)이 같은 값을 쓴다. */
+function v21TreeSpec(theme, kind, size, variant) {
   const s = size === 'sm' ? 0.72 : 1;
   const k = kind || 'oak';
   const varK = (variant === 2 ? 1.05 : 1);
@@ -3206,6 +3264,11 @@ function v21TreeDraw(g, x, y, theme, kind, size, variant, alpha) {
     name = (k === 'willow' || k === 'sakura_willow') ? 'willow_pond' : 'tree_forest';
     hpx = (name === 'tree_forest' ? 46 : 42) * s * varK;
   }
+  return { cat, name, hpx };
+}
+function v21TreeDraw(g, x, y, theme, kind, size, variant, alpha) {
+  const sp = v21TreeSpec(theme, kind, size, variant);
+  const cat = sp.cat, name = sp.name, hpx = sp.hpx;
   if (!v21Ready(cat, name)) return false;
   if (alpha != null) g.globalAlpha = alpha;
   v21Shadow(g, x + T / 2, y + T - 3, hpx * 0.40, Math.max(2.6, hpx * 0.105), 0.30);
@@ -4129,6 +4192,405 @@ function v233PortraitInfo() {
 }
 
 
+/* ======================== v235.js ======================== */
+/* =====================================================================
+   v2.3.5 — 전투 가독성(HUD) · 지형별 전투 배경 · 나무 뒤 가림(반투명) · 눈 경계 번짐
+   ---------------------------------------------------------------------
+   ① 전투 HUD 의 HP · ST · MP 글자를 크게·진하게 (CSS 변수 --b235-*)
+   ② 설원 · 화산/돌산 · 은빛 강/해변 · 고대 유적 · 숲/초원 마다 다른 전투 배경
+   ③ 주인공보다 앞(깊이 큼)에 그려지는 나무의 수관이 주인공 몸과 겹치면 그 나무만 0.52 반투명
+   ④ 눈(snow) 경계에 눈더미 로브 · 서리 낀 풀잎 · 부드러운 색 번짐 띠 (v230PaintTerrainTrims)
+   ===================================================================== */
+
+/* ---------- ① 전투 HUD 크기 · 대비 (shell_head.html 의 var(--b235-*, 폴백) 와 같은 값) ---------- */
+const V235_HUD = {
+  namePx: 13, lvPx: 12, labelPx: 11, valuePx: 13.5, barPx: 9,
+  valueWeight: 900, valueColor: '#2b2922', labelColor: '#593d26', valueBg: '#fff7e6',
+  enemyNamePx: 13.5, enemyTraitPx: 10.5, enemyLvPx: 12
+};
+function v235SetCssVar(el, k, v) {
+  if (!el || !el.style) return;
+  try { if (typeof el.style.setProperty === 'function') el.style.setProperty(k, v); } catch (e) {}
+  try { el.style[k] = v; } catch (e) {}
+}
+function v235ApplyBattleHud() {
+  const ov = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('ovBattle') : null;
+  if (!ov) return false;
+  v235SetCssVar(ov, '--b235-hud', '1');
+  v235SetCssVar(ov, '--b235-name-px', V235_HUD.namePx + 'px');
+  v235SetCssVar(ov, '--b235-lv-px', V235_HUD.lvPx + 'px');
+  v235SetCssVar(ov, '--b235-label-px', V235_HUD.labelPx + 'px');
+  v235SetCssVar(ov, '--b235-value-px', V235_HUD.valuePx + 'px');
+  v235SetCssVar(ov, '--b235-bar-px', V235_HUD.barPx + 'px');
+  v235SetCssVar(ov, '--b235-enemy-name-px', V235_HUD.enemyNamePx + 'px');
+  v235SetCssVar(ov, '--b235-enemy-trait-px', V235_HUD.enemyTraitPx + 'px');
+  v235SetCssVar(ov, '--b235-value-weight', String(V235_HUD.valueWeight));
+  v235SetCssVar(ov, '--b235-value-color', V235_HUD.valueColor);
+  v235SetCssVar(ov, '--b235-label-color', V235_HUD.labelColor);
+  v235SetCssVar(ov, '--b235-value-bg', V235_HUD.valueBg);
+  return true;
+}
+if (typeof document !== 'undefined' && document.getElementById) v235ApplyBattleHud();
+
+/* ---------- ② 지형별 전투 배경 ----------
+   battle.region : 들판은 wildZoneAt(주인공) — forest · frost · rock · water · ruin · plain
+                   던전·게이트는 forest · coast · snow · frost · volcano
+   모두 6가지 그림(숲 · 초원 · 설원 · 화산 · 물가 · 유적)으로 모은다. */
+const V235_BATTLE_BG = {
+  forest: {
+    key: 'forest',
+    sky: ['#6fb5dc', '#d9efb4'], sun: 'rgba(253, 238, 198, 0.55)', sunHi: 'rgba(255, 250, 232, 0.75)', cloud: 'rgba(255, 255, 255, 0.34)',
+    hillFar: '#8fc672', hillFar2: '#7bb862', tree: '#5f9e58', treeHi: '#86c26c', trunk: '#8a6a45',
+    ground: '#b3d97b', groundHi: '#d4ed9f', groundLo: '#93c15d', speck: '#88b653', blade: '#7cb043', horizonLine: '#dcf2b4'
+  },
+  plain: {
+    key: 'plain',
+    sky: ['#7fc0e4', '#e4f3c0'], sun: 'rgba(255, 244, 206, 0.58)', sunHi: 'rgba(255, 252, 238, 0.8)', cloud: 'rgba(255, 255, 255, 0.42)',
+    hillFar: '#a4d67f', hillFar2: '#8ec96c', tree: '#72b064', treeHi: '#9bd07f', trunk: '#9a7b52',
+    ground: '#c0e28a', groundHi: '#ddf2b0', groundLo: '#a0cd69', speck: '#95c15e', blade: '#84b74c', horizonLine: '#e6f6c6'
+  },
+  snow: {
+    key: 'snow',
+    sky: ['#7fb6de', '#eef5fb'], sun: 'rgba(255, 250, 238, 0.52)', sunHi: 'rgba(255, 255, 255, 0.8)', cloud: 'rgba(255, 255, 255, 0.55)',
+    peak: '#b4cfe6', peakHi: '#d6e6f3', peakShade: '#93b6d3', cap: '#f6fafd', capShade: '#dceaf6',
+    hillFar: '#c3d9ec', hillFar2: '#aecbe2', tree: '#5f8f7a', treeHi: '#e9f3fa', trunk: '#7a6a5c',
+    ground: '#eef1f5', groundHi: '#ffffff', groundLo: '#c9dcec', speck: '#d2e2f0', blade: '#cfe1ee', horizonLine: '#ffffff',
+    snowfall: true
+  },
+  volcano: {
+    key: 'volcano',
+    sky: ['#4a2e33', '#c96f52'], sun: 'rgba(255, 170, 92, 0.5)', sunHi: 'rgba(255, 208, 128, 0.8)', cloud: 'rgba(58, 36, 36, 0.5)',
+    peak: '#5f3835', peakHi: '#8a4b3d', peakShade: '#3a2424', glow: 'rgba(255, 176, 97, 0.85)', glowSoft: 'rgba(226, 104, 58, 0.38)',
+    hillFar: '#6f3f38', hillFar2: '#57302e',
+    ground: '#9c6849', groundHi: '#c48d60', groundLo: '#6f4632', speck: '#e2683a', blade: '#7a4d37', horizonLine: '#ffb061',
+    embers: true
+  },
+  water: {
+    key: 'water',
+    sky: ['#78bde2', '#e8f5fb'], sun: 'rgba(255, 248, 222, 0.48)', sunHi: 'rgba(255, 253, 240, 0.8)', cloud: 'rgba(255, 255, 255, 0.48)',
+    hillFar: '#93c6dd', hillFar2: '#78b3d1', bank: '#e9d79e', bankShade: '#cbb476',
+    river: '#63bde2', riverHi: '#d6f2fc', riverDeep: '#3f9dcc',
+    ground: '#f2dea5', groundHi: '#fff0c4', groundLo: '#d3b974', speck: '#c8ab62', blade: '#dcc383', horizonLine: '#fff3cf'
+  },
+  ruin: {
+    key: 'ruin',
+    sky: ['#7c9ab0', '#d9ded2'], sun: 'rgba(255, 246, 218, 0.36)', sunHi: 'rgba(255, 252, 238, 0.6)', cloud: 'rgba(255, 255, 255, 0.3)',
+    hillFar: '#93a58d', hillFar2: '#7d9078', pillar: '#a8a48e', pillarHi: '#cbc7b0', pillarShade: '#6f6b58', moss: '#8fae6a', mossHi: '#b3cf8b',
+    ground: '#b6b29c', groundHi: '#cfcab3', groundLo: '#8f8b76', speck: '#7d7863', crack: 'rgba(94, 90, 76, 0.55)', horizonLine: '#dcd8c2'
+  }
+};
+const V235_BG_ALIAS = {
+  snow: 'snow', frost: 'snow', volcano: 'volcano', rock: 'volcano',
+  coast: 'water', water: 'water', ruin: 'ruin', plain: 'plain', forest: 'forest'
+};
+function v235BattleBgKey(region) { return V235_BG_ALIAS[region] || 'forest'; }
+function v235BattleBackdrop(region) {
+  const key = v235BattleBgKey(region);
+  return Object.assign({ key }, V235_BATTLE_BG[key]);
+}
+
+function v235PaintBattleBackdrop(t, region, boss) {
+  const g = ctx;
+  const bg = v235BattleBackdrop(region);
+  const W = VIEW_W, H = VIEW_H, HZ = 78;
+  const poly = (pts, col) => {
+    g.fillStyle = col;
+    if (typeof g.beginPath === 'function' && typeof g.moveTo === 'function' && typeof g.lineTo === 'function') {
+      g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+      g.closePath(); g.fill();
+    } else g.fillRect(pts[0][0], pts[0][1], 8, 8);
+  };
+  const disc = (cx, cy, rx, ry, col) => {
+    g.fillStyle = col;
+    if (typeof g.beginPath === 'function' && typeof g.ellipse === 'function' && typeof g.fill === 'function') {
+      g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill();
+    } else g.fillRect(cx - rx, cy - ry, rx * 2, ry * 2);
+  };
+  const line = (x1, y1, x2, y2, col, lw) => {
+    if (typeof g.beginPath !== 'function' || typeof g.moveTo !== 'function' || typeof g.lineTo !== 'function' || typeof g.stroke !== 'function') return;
+    g.strokeStyle = col; g.lineWidth = lw || 1;
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+  };
+  const tri = (x1, y1, x2, y2, x3, y3, col) => poly([[x1, y1], [x2, y2], [x3, y3]], col);
+
+  /* --- 하늘 (보스전은 기존처럼 어두운 하늘) --- */
+  const sky = boss ? ['#2b2922', '#943e5d'] : bg.sky;
+  const grad = g.createLinearGradient(0, 0, 0, HZ + 18);
+  grad.addColorStop(0, sky[0]); grad.addColorStop(1, sky[1]);
+  g.fillStyle = grad;
+  g.fillRect(0, 0, W, H);
+
+  /* --- 해 · 구름 (보스전 아닐 때) --- */
+  if (!boss) {
+    disc(206, 25, 14, 14, bg.sun);
+    disc(206, 25, 7.5, 7.5, bg.sunHi);
+    g.fillStyle = bg.cloud;
+    disc(34, 21, 16, 4.6, bg.cloud); disc(46, 18, 10, 4.0, bg.cloud);
+    disc(124, 33, 14, 3.8, bg.cloud); disc(134, 30.5, 8.5, 3.2, bg.cloud);
+    disc(176, 16, 15, 4.0, bg.cloud); disc(188, 14, 9, 3.0, bg.cloud);
+  }
+
+  /* --- 먼 풍경 (지형마다 다른 실루엣) --- */
+  if (bg.key === 'snow') {
+    /* 멀리 눈 덮인 산줄기 — 봉우리 위에 흰 눈 모자 */
+    for (let i = 0; i < 6; i++) {
+      const px = 14 + i * 46 + (hash(i, 71) * 10 - 5);
+      const ph = 34 + hash(i, 73) * 20;
+      const half = 27 + hash(i, 79) * 11;
+      const ty = HZ + 2 - ph;
+      poly([[px - half, HZ + 2], [px, ty], [px + half, HZ + 2]], bg.peak);
+      poly([[px, ty], [px + half, HZ + 2], [px + half * 0.18, HZ + 2]], bg.peakShade);
+      /* 눈 모자 (봉우리 위 45%) + 햇빛 받는 면 */
+      const cy = ty + ph * 0.48;
+      poly([[px, ty], [px - half * 0.44, cy], [px - half * 0.2, cy + 1.8], [px - half * 0.04, cy - 1.2],
+        [px + half * 0.14, cy + 2.2], [px + half * 0.3, cy - 0.8], [px + half * 0.46, cy]], bg.cap);
+      poly([[px, ty], [px - half * 0.2, cy + 1.6], [px - half * 0.04, cy - 1.0]], bg.capShade);
+    }
+    /* 가까운 눈 언덕 두 겹 */
+    disc(40, HZ + 4, 58, 14, bg.hillFar); disc(150, HZ + 5, 70, 15, bg.hillFar); disc(240, HZ + 4, 44, 12, bg.hillFar);
+    disc(96, HZ + 7, 46, 9, bg.hillFar2); disc(214, HZ + 7, 50, 9, bg.hillFar2);
+    /* 먼 설송 실루엣 두 그루 */
+    for (const [tx, th] of [[58, 15], [188, 17], [104, 12]]) {
+      tri(tx - th * 0.46, HZ + 1, tx, HZ - th, tx + th * 0.46, HZ + 1, bg.tree);
+      tri(tx - th * 0.34, HZ - th * 0.38, tx, HZ - th, tx + th * 0.34, HZ - th * 0.38, bg.treeHi);
+    }
+  } else if (bg.key === 'volcano') {
+    /* 검붉은 화산 봉우리 — 봉우리 능선에 불빛 테 */
+    const glowGrad = g.createLinearGradient(0, HZ - 26, 0, HZ + 4);
+    glowGrad.addColorStop(0, 'rgba(255, 150, 80, 0)'); glowGrad.addColorStop(1, bg.glowSoft);
+    g.fillStyle = glowGrad; g.fillRect(0, HZ - 26, W, 30);
+    for (let i = 0; i < 5; i++) {
+      const px = 20 + i * 52 + (hash(i, 91) * 12 - 6);
+      const ph = 30 + hash(i, 93) * 24;
+      const half = 28 + hash(i, 97) * 12;
+      const ty = HZ + 1 - ph;
+      const cut = half * (0.2 + hash(i, 101) * 0.12);  /* 봉우리 평평한 화구 */
+      poly([[px - half, HZ + 1], [px - cut, ty], [px + cut, ty], [px + half, HZ + 1]], bg.peak);
+      poly([[px, ty], [px + cut, ty], [px + half, HZ + 1], [px + half * 0.1, HZ + 1]], bg.peakShade);
+      poly([[px - cut, ty], [px + cut, ty], [px + half * 0.3, ty + ph * 0.34], [px + half * 0.06, ty + ph * 0.4], [px - half * 0.24, ty + ph * 0.36]], bg.peakHi);
+      line(px - cut, ty, px + cut, ty, bg.glow, 1.4);
+      /* 화구에서 타오르는 불티 */
+      for (let n = 0; n < 2; n++) {
+        const ex = px + (hash(i * 7 + n, 19) - 0.5) * cut * 1.4;
+        const ey = ty - 2 - ((t * 9 + n * 9 + i * 5) % 14);
+        g.globalAlpha = clamp(1 - ((t * 9 + n * 9 + i * 5) % 14) / 14, 0, 1) * 0.7;
+        g.fillStyle = n ? bg.glow : bg.speck;
+        g.fillRect(Math.round(ex), Math.round(ey), 1.4, 1.4);
+      }
+      g.globalAlpha = 1;
+    }
+    /* 가까운 검은 바위 능선 */
+    disc(48, HZ + 4, 62, 12, bg.hillFar); disc(168, HZ + 5, 74, 13, bg.hillFar); disc(246, HZ + 4, 40, 10, bg.hillFar2);
+  } else if (bg.key === 'water') {
+    /* 먼 바다 빛 띠 + 모래 둑 + 잔물결 선 */
+    const seaGrad = g.createLinearGradient(0, HZ - 22, 0, HZ + 1);
+    seaGrad.addColorStop(0, bg.sky[1]); seaGrad.addColorStop(0.55, bg.riverHi); seaGrad.addColorStop(1, bg.river);
+    g.fillStyle = seaGrad; g.fillRect(0, HZ - 22, W, 23);
+    /* 먼 강 건너 물가 언덕 */
+    disc(26, HZ - 19, 40, 9, bg.hillFar); disc(122, HZ - 20, 46, 8, bg.hillFar2); disc(224, HZ - 19, 42, 9, bg.hillFar);
+    /* 물결 반짝임 */
+    for (let i = 0; i < 16; i++) {
+      const sx = (i * 17 + hash(i, 113) * 12) % W;
+      const sy = HZ - 18 + hash(i, 127) * 15;
+      const len = 4 + hash(i, 131) * 7 + Math.sin(t * 1.6 + i) * 1.2;
+      g.globalAlpha = 0.55 + 0.25 * Math.sin(t * 2 + i);
+      g.fillStyle = bg.riverHi;
+      g.fillRect(Math.round(sx), Math.round(sy), Math.max(2, Math.round(len)), 1.2);
+    }
+    g.globalAlpha = 1;
+    /* 앞쪽 모래 둑 (해변) */
+    disc(72, HZ + 2, 60, 7, bg.bank); disc(190, HZ + 2, 52, 6, bg.bankShade);
+    disc(130, HZ + 1, 30, 4.5, bg.bank);
+    /* 모래알 점 */
+    for (let i = 0; i < 18; i++) {
+      const px = hash(i, 137) * W, py = HZ - 4 + hash(i, 139) * 6;
+      g.fillStyle = bg.bankShade; g.fillRect(Math.round(px), Math.round(py), 1.4, 1.0);
+    }
+  } else if (bg.key === 'ruin') {
+    /* 이끼 낀 옛 돌기둥 실루엣 + 무너진 들보 */
+    const pillars = [[18, 34, 0], [52, 24, 1], [96, 42, 0], [134, 30, 1], [176, 46, 0], [218, 28, 1], [242, 20, 0]];
+    for (const [px, ph, broken] of pillars) {
+      const top = HZ + 1 - ph, w = 8;
+      g.fillStyle = bg.pillar;
+      g.fillRect(px - w / 2, top, w, ph);
+      g.fillStyle = bg.pillarHi;
+      g.fillRect(px - w / 2, top, 2.4, ph);
+      g.fillStyle = bg.pillarShade;
+      g.fillRect(px + w / 2 - 2.2, top, 2.2, ph);
+      /* 돌 블록 이음매 — 몇 칸마다 옅은 가로 줄눈 */
+      for (let j = top + 7; j < HZ + 1; j += 8) { g.fillStyle = 'rgba(90, 86, 70, 0.35)'; g.fillRect(px - w / 2, j, w, 1); }
+      if (!broken) {
+        g.fillStyle = bg.pillarHi; g.fillRect(px - w / 2 - 2, top - 3, w + 4, 3);
+        g.fillStyle = bg.pillarShade; g.fillRect(px - w / 2 - 2, top - 0.8, w + 4, 0.8);
+      } else {
+        /* 부러진 윗면 + 이끼 */
+        tri(px - w / 2, top, px - 1, top - 4, px + w / 2, top, bg.pillar);
+        disc(px + 1, top - 1, 3.2, 1.6, bg.moss);
+      }
+      /* 기둥 발치 이끼 */
+      disc(px, HZ, 6.5, 2.6, bg.moss);
+      disc(px - 1.4, HZ - 0.6, 3.4, 1.3, bg.mossHi);
+    }
+    /* 두 기둥을 잇는 남은 들보 */
+    g.fillStyle = bg.pillarShade; g.fillRect(96 + 4, HZ - 42 + 1, 134 - 96 - 8, 4);
+    g.fillStyle = bg.moss; g.fillRect(96 + 4, HZ - 42 + 5, 38 - 8, 1.6);
+    /* 먼 잿빛 언덕 */
+    disc(60, HZ + 3, 64, 9, bg.hillFar); disc(198, HZ + 3, 62, 8, bg.hillFar2);
+  } else {
+    /* 숲 · 초원 — 부드러운 초록 언덕 + 둥근 나무 실루엣 */
+    disc(44, HZ + 2, 66, 13, bg.hillFar); disc(158, HZ + 3, 72, 14, bg.hillFar); disc(244, HZ + 2, 40, 11, bg.hillFar);
+    disc(98, HZ + 5, 48, 8, bg.hillFar2); disc(210, HZ + 5, 52, 8, bg.hillFar2);
+    const trees = bg.key === 'plain' ? [[40, 20], [206, 22], [250, 16]] : [[34, 26], [58, 18], [92, 24], [196, 22], [224, 28], [248, 18]];
+    for (const [tx, th] of trees) {
+      g.fillStyle = bg.trunk; g.fillRect(tx - 1.6, HZ - th * 0.5, 3.2, th * 0.5);
+      disc(tx, HZ - th * 0.62, th * 0.46, th * 0.42, bg.tree);
+      disc(tx - th * 0.2, HZ - th * 0.74, th * 0.26, th * 0.22, bg.treeHi);
+      disc(tx + th * 0.24, HZ - th * 0.55, th * 0.24, th * 0.2, bg.tree);
+    }
+    if (bg.key === 'plain') {
+      /* 먼 들꽃 점 */
+      for (let i = 0; i < 14; i++) {
+        const fx = hash(i, 149) * W, fy = HZ - 3 - hash(i, 151) * 5;
+        g.fillStyle = i % 3 === 0 ? '#ea9ab5' : (i % 3 === 1 ? '#edc14e' : '#fcf3ea');
+        g.fillRect(Math.round(fx), Math.round(fy), 1.6, 1.6);
+      }
+    }
+  }
+
+  /* --- 땅 --- */
+  const gg = g.createLinearGradient(0, HZ, 0, H);
+  gg.addColorStop(0, bg.groundHi); gg.addColorStop(0.14, bg.ground); gg.addColorStop(1, bg.groundLo);
+  g.fillStyle = gg;
+  g.fillRect(0, HZ, W, H - HZ);
+  g.fillStyle = bg.horizonLine;
+  g.fillRect(0, HZ, W, 2.2);
+
+  /* --- 땅 결 --- */
+  if (bg.key === 'snow') {
+    for (let i = 0; i < 20; i++) {
+      const sx = hash(i, 157) * W, sy = HZ + 5 + hash(i, 163) * 34;
+      disc(sx, sy, 4 + hash(i, 167) * 6, 1.2 + hash(i, 173) * 0.9, bg.groundHi);
+      disc(sx + 2, sy + 1.1, 3 + hash(i, 179) * 4, 0.9, bg.groundLo);
+    }
+    for (let i = 0; i < 14; i++) {
+      g.fillStyle = bg.speck;
+      g.fillRect(Math.round(hash(i, 181) * W), Math.round(HZ + 4 + hash(i, 191) * 30), 1.6, 1.6);
+    }
+  } else if (bg.key === 'volcano') {
+    for (let i = 0; i < 16; i++) {
+      const sx = hash(i, 193) * W, sy = HZ + 6 + hash(i, 197) * 30;
+      disc(sx, sy, 5 + hash(i, 199) * 6, 1.3 + hash(i, 211) * 0.7, bg.groundLo);
+      if (i % 3 === 0) line(sx - 3, sy + 2.4, sx + 4 + hash(i, 223) * 4, sy + 3.0 + hash(i, 227) * 2, 'rgba(226, 104, 58, 0.7)', 1.1);
+    }
+    for (let i = 0; i < 12; i++) {
+      g.fillStyle = i % 2 ? bg.speck : bg.groundHi;
+      g.fillRect(Math.round(hash(i, 229) * W), Math.round(HZ + 4 + hash(i, 233) * 26), 1.5, 1.5);
+    }
+  } else if (bg.key === 'water') {
+    for (let i = 0; i < 18; i++) {
+      const sx = hash(i, 239) * W, sy = HZ + 5 + hash(i, 241) * 28;
+      disc(sx, sy, 1.1 + hash(i, 251) * 0.9, 0.7, i % 3 ? bg.speck : '#f7e9c4');
+    }
+    for (let i = 0; i < 8; i++) {
+      const sx = hash(i, 257) * W, sy = HZ + 8 + hash(i, 263) * 24;
+      g.fillStyle = bg.groundHi; g.fillRect(Math.round(sx), Math.round(sy), 4 + hash(i, 269) * 5, 1.2);
+    }
+  } else if (bg.key === 'ruin') {
+    for (let i = 0; i < 10; i++) {
+      const sx = hash(i, 271) * W, sy = HZ + 4 + hash(i, 277) * 28;
+      g.fillStyle = bg.groundLo; g.fillRect(Math.round(sx), Math.round(sy), 9 + hash(i, 281) * 10, 1.2);
+      line(sx - 1, sy - 4, sx + 6, sy + 4, bg.crack, 0.9);
+    }
+    for (let i = 0; i < 10; i++) {
+      const sx = hash(i, 283) * W, sy = HZ + 5 + hash(i, 293) * 26;
+      disc(sx, sy, 4 + hash(i, 307) * 5, 1.4 + hash(i, 311) * 0.6, bg.moss);
+      if (i % 2 === 0) disc(sx - 1, sy - 0.4, 2.2, 0.8, bg.mossHi);
+    }
+  } else {
+    for (let i = 0; i < 22; i++) {
+      const sx = hash(i, 313) * W, sy = HZ + 5 + hash(i, 317) * 34;
+      disc(sx, sy, 5 + hash(i, 331) * 6, 1.2, i % 2 ? bg.groundHi : bg.groundLo);
+    }
+    for (let i = 0; i < 16; i++) {
+      const sx = hash(i, 337) * W, sy = HZ + 6 + hash(i, 347) * 30;
+      tri(sx - 1.3, sy + 1, sx + (hash(i, 349) - 0.5) * 2, sy - 2.6 - hash(i, 353) * 1.6, sx + 1.3, sy + 1, bg.blade);
+    }
+  }
+
+  /* --- 날씨 느낌 — 설원엔 눈발 · 화산엔 날아오르는 불티 --- */
+  if (bg.snowfall && !boss) {
+    for (let i = 0; i < 44; i++) {
+      const sp = 4 + hash(i, 359) * 6;
+      const fx = (hash(i, 367) * W + t * sp + Math.sin(t * 0.9 + i) * 6) % W;
+      const fy = (hash(i, 373) * (HZ + 30) + t * sp * 1.4) % (HZ + 34);
+      const sz = 1 + Math.floor(hash(i, 379) * 1.8);
+      g.globalAlpha = 0.45 + hash(i, 383) * 0.4;
+      g.fillStyle = '#ffffff';
+      g.fillRect(Math.round(fx), Math.round(fy), sz, sz);
+    }
+    g.globalAlpha = 1;
+  }
+  if (bg.embers && !boss) {
+    for (let i = 0; i < 26; i++) {
+      const ex = (hash(i, 389) * W + Math.sin(t * 1.3 + i) * 5) % W;
+      const ey = HZ + 6 - ((t * (7 + hash(i, 397) * 8) + hash(i, 401) * 60) % (HZ + 6));
+      g.globalAlpha = 0.35 + 0.4 * Math.abs(Math.sin(t * 2 + i));
+      g.fillStyle = i % 2 ? '#ffb061' : '#e2683a';
+      g.fillRect(Math.round(ex), Math.round(ey), 1.5, 1.5);
+    }
+    g.globalAlpha = 1;
+  }
+  g.globalAlpha = 1;
+}
+
+/* ---------- ③ 나무 뒤 가림 — 주인공보다 앞(깊이 큼)에 그려지는 나무가 몸과 겹치면 그 나무만 반투명 ---------- */
+const V235_OCCLUDE_ALPHA = 0.52;
+function v235PlayerBox() {
+  /* 버드 걷기 시트(CHAR_DRAW 30px)가 그려지는 자리 : x-7 .. x+23 · y-13 .. y+19 (px·py = 타일 왼쪽 위) */
+  const px = Math.round(player.px), py = Math.round(player.py);
+  return { x: px - 7, y: py - 13, w: 30, h: 33 };
+}
+function v235RectsOverlap(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+function v235TreeRect(e) {
+  if (!e || e.k !== 'tree' || typeof v21TreeSpec !== 'function') return null;
+  const sp = v21TreeSpec(e.theme, e.kind, e.size, e.variant);
+  if (!sp) return null;
+  const img = (typeof v21Img === 'function') ? v21Img(sp.cat, sp.name) : null;
+  const aspect = (img && img.height) ? (img.width / img.height) : 0.89;   /* 그림이 아직 없으면 평균 비율 */
+  const cx = e.x * T + T / 2, bot = e.y * T + T - 2;
+  const w = sp.hpx * aspect;
+  return { x: cx - w / 2, y: bot - sp.hpx, w, h: sp.hpx };
+}
+function v235TreeDepth(e) {
+  return (e.depth != null) ? e.depth : (e.y * T + T - 2);
+}
+/* 지금 이 나무가 '주인공 앞(깊이 큼) + 몸과 겹침' 인가 */
+function v235TreeOverlapsPlayer(e) {
+  if (!e || e.k !== 'tree') return false;
+  if (v235TreeDepth(e) <= player.py + T) return false;     /* 같은 깊이거나 뒤 → 주인공이 나중에(위에) 그려진다 */
+  const r = v235TreeRect(e);
+  return !!r && v235RectsOverlap(r, v235PlayerBox());
+}
+/* 나무마다 알파를 부드럽게 오가게 한다 (1 ↔ 0.52 · 한 프레임에 40%씩) */
+function v235TreeOccludeAlpha(e) {
+  const target = v235TreeOverlapsPlayer(e) ? V235_OCCLUDE_ALPHA : 1;
+  if (e._v235a == null) e._v235a = 1;
+  e._v235a += (target - e._v235a) * 0.4;
+  if (Math.abs(e._v235a - target) < 0.012) e._v235a = target;
+  return e._v235a < 0.999 ? e._v235a : null;
+}
+
+/* ---------- ④ 눈 경계 번짐 색 (v230PaintTerrainTrims 의 snow ↔ grass / 그 밖의 땅) ---------- */
+const V235_SNOW_EDGE = {
+  blendGrass: ['rgba(216, 233, 178, 0.55)', 'rgba(199, 221, 152, 0.36)', 'rgba(186, 212, 140, 0.20)'],
+  frostBlade: ['#e8f2df', '#d2e6d2', '#bfdcc8'],
+  lobe: '#f2f1e7', lobeHi: '#ffffff', lobeShade: 'rgba(150, 176, 118, 0.30)'
+};
+
+
 /* ======================== reuse_items.js ======================== */
 /* =========================================================
    3. 아이템 · 도형
@@ -4657,7 +5119,7 @@ function addSpiritEnergy(n, quiet) {
   spiritTree.lv = treeStageFromEnergy(spiritTree.energy);
   if (spiritTree.lv > before) {
     AudioSys.sfx('bless');
-    showToast('🌳 정령 나무가 ' + TREE_STEPS[spiritTree.lv].name + '로 자랐다! (마을의 축복이 커진다)', 3200);
+    showToast('🌳 정령 나무가 ' + TREE_STEPS[spiritTree.lv].name + josa(TREE_STEPS[spiritTree.lv].name, '으로', '로') + ' 자랐다! (마을의 축복이 커진다)', 3200);
     if (typeof invalidateStaticSafe === 'function') invalidateStaticSafe('town');
     spawnSpiritFruit(true);
   } else if (!quiet) {
@@ -4804,7 +5266,7 @@ function giveItem(key, n) {
   if (addItem(key, n || 1)) { updateHud(); return true; }
   const v = Math.max(4, Math.round((ITEMS[key].value || 10) / 2)) * (n || 1);
   gold += v;
-  showToast('가방이 가득 차 ' + ITEMS[key].name + ' 대신 ' + won(v) + '를 받았다');
+  showToast('가방이 가득 차 ' + ITEMS[key].name + ' 대신 ' + won(v) + josa(won(v), '을', '를') + ' 받았다');
   updateHud();
   return false;
 }
@@ -5295,14 +5757,18 @@ function startWildBattle(m) {
   const lv = wildLevelAt(m.x, m.y);
   const enemy = makeWildEnemy(m.type, lv);
   AudioSys.sfx('trap');
-  startBattle('forest', enemy.shape, {
+  /* v2.3.5 : 지형 맞춤 전투 배경 — 서 있는 권역(설원 frost · 돌산 rock · 물가 water · 유적 ruin)을 그대로 넘긴다.
+     예전에는 늘 'forest' 로 넘겨 설원에서 싸워도 초록 들판이 보였다. */
+  const zone = (typeof wildZoneAt === 'function') ? wildZoneAt(player.tx, player.ty) : 'forest';
+  const bgRegion = (zone === 'frost' || zone === 'rock' || zone === 'water' || zone === 'ruin' || zone === 'plain') ? zone : 'forest';
+  startBattle(bgRegion, enemy.shape, {
     enemy,
     intro: type.intro + ' (Lv.' + lv + ')',
     ambush: true,
     onWin: () => { m.gone = 13; },
     onFlee: () => { m.gone = 7; }
   });
-  showToast(type.name + ' Lv.' + lv + '과 마주쳤다!', 1500);
+  showToast(type.name + ' Lv.' + lv + josa('Lv.' + lv, '과', '와') + ' 마주쳤다!', 1500);
 }
 
 function monsterCanStand(m, x, y) {
@@ -9174,52 +9640,15 @@ const BATTLE_SKY = {
 function drawBattle(t) {
   /* v2.2 : HiDPI — 화면 좌표(0..256 × 0..192)에 RS배 해상도로 그린다 */
   screenTransform();
-  const region = battle.region || 'forest';
-  const P = THEMES[region === 'ruin' ? 'canyon' : region] || THEMES.forest;
-  /* 하늘 */
-  const grad = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-  const sky = battle.boss ? ['#2b2922', '#943e5d'] : (BATTLE_SKY[region] || BATTLE_SKY.forest);
-  grad.addColorStop(0, sky[0]);
-  grad.addColorStop(1, sky[1]);
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-
-  /* 해 · 구름 */
-  if (!battle.boss) {
-    ctx.globalAlpha = 0.35;
-    ctx.fillStyle = '#fae3ce';
-    ctx.beginPath();
-    ctx.arc(206, 26, 12, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 0.25;
-    R(ctx, 24, 20, 26, 4, '#ffffff');
-    R(ctx, 32, 17, 16, 4, '#ffffff');
-    R(ctx, 130, 34, 22, 3, '#ffffff');
-    ctx.globalAlpha = 1;
-  }
-
-  /* 먼 풍경 */
-  ctx.globalAlpha = 0.4;
-  for (let i = 0; i < 9; i++) {
-    const x = (i * 34 - 8 + Math.sin(i) * 5);
-    const hh = 24 + (i % 4) * 9;
-    R(ctx, x, 96 - hh, 30, hh, shade(P.ground[3], -0.12));
-  }
-  ctx.globalAlpha = 0.22;
-  for (let i = 0; i < 6; i++) {
-    const x = (i * 50 + 10);
-    R(ctx, x, 52, 22, 16, shade(P.ground[3], -0.2));
-    R(ctx, x + 8, 44, 8, 10, shade(P.ground[3], -0.2));
-  }
-  ctx.globalAlpha = 1;
-  R(ctx, 0, 78, VIEW_W, 114, P.ground[1]);
-  R(ctx, 0, 78, VIEW_W, 3, shade(P.ground[1], 0.2));
-  for (let i = 0; i < 26; i++) {
-    const x = hash(i, 3) * VIEW_W;
-    R(ctx, x, 82 + hash(i, 5) * 40, 4, 1, P.ground[3]);
-  }
-  if (battle.region === 'ruin') {
-    for (let i = 0; i < 5; i++) R(ctx, 8 + i * 52, 28 + (i % 2) * 12, 6, 52, 'rgba(15,10,20,0.45)');
+  /* v2.3.5 : 지형(권역)마다 다른 전투 배경 — 설원은 눈밭·설산, 화산은 검붉은 봉우리, 물가는 모래둑·강빛,
+     유적은 이끼 낀 돌기둥, 숲·초원은 파스텔 초원 (v235.js 의 v235PaintBattleBackdrop) */
+  if (typeof v235PaintBattleBackdrop === 'function') v235PaintBattleBackdrop(t, battle.region || 'forest', !!battle.boss);
+  else {
+    const grad = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+    grad.addColorStop(0, BATTLE_SKY[battle.region] ? BATTLE_SKY[battle.region][0] : BATTLE_SKY.forest[0]);
+    grad.addColorStop(1, BATTLE_SKY[battle.region] ? BATTLE_SKY[battle.region][1] : BATTLE_SKY.forest[1]);
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    R(ctx, 0, 78, VIEW_W, 114, '#bfe48b');
   }
 
   const sx = Math.sin(t * 30) * battleShake;
@@ -10871,6 +11300,54 @@ function v230PaintTerrainTrims(g, map, x0, y0, x1, y1) {
       }
     }
   };
+  /* v2.3.5 : 눈 ↔ 초원(그 밖의 땅) 경계 — 녹는 눈처럼 부드럽게.
+     ① 색 번짐 띠 : 눈 끝(잔물결) 바로 밖에서 땅색으로 흐르는 반투명 중간빛 세 겹
+     ② 눈더미 로브 : 잔물결 밖으로 흩뿌려진 둥근 눈 뭉치 + 아랫그늘
+     ③ 서리 낀 풀잎 : 초원 쪽 경계에 옅은 서리빛 풀잎 몇 포기
+     월드 좌표 해시만 써서 청크를 어떻게 잘라 그려도 똑같다. */
+  const snowEdge = (x, y, sx, sy, side, bottomKey) => {
+    if (typeof V235_SNOW_EDGE !== 'object' || !V235_SNOW_EDGE) return;
+    const SE = V235_SNOW_EDGE;
+    const isGrass = bottomKey === 'grass';
+    const Bsurf = V230_SURF[bottomKey];
+    if (!Bsurf) return;
+    const blendCols = isGrass ? SE.blendGrass : [Bsurf.hiRgba(0.50), Bsurf.hiRgba(0.32), Bsurf.hiRgba(0.18)];
+    for (let i = 0; i < 32; i++) {
+      const u = i * 0.5 + 0.25;
+      const wv = wAt(sx, sy, side, u, 'snow', 1);
+      for (let L = 0; L < 3; L++) {
+        const d0 = wv + 0.15 + L * 0.85, d1 = d0 + 0.95;
+        if (side === 0) fr(sx + i * 0.5, sy + d0, 0.58, d1 - d0, blendCols[L]);
+        else if (side === 2) fr(sx + i * 0.5, sy + T - d1, 0.58, d1 - d0, blendCols[L]);
+        else if (side === 3) fr(sx + d0, sy + i * 0.5, d1 - d0, 0.58, blendCols[L]);
+        else fr(sx + T - d1, sy + i * 0.5, d1 - d0, 0.58, blendCols[L]);
+      }
+    }
+    for (let n = 0; n < 3; n++) {
+      const h1 = hash(x * 17 + n * 7 + side * 11 + 3, y * 19 + n * 5 + side * 13 + 1);
+      if (h1 > 0.70) continue;
+      const u = 1.5 + hash(x * 19 + n * 3 + side * 5 + 1, y * 23 + n * 7 + side + 4) * 13;
+      const wv = wAt(sx, sy, side, u, 'snow', 1);
+      const out = 0.4 + hash(x * 29 + n * 5 + side, y * 31 + n * 3 + side * 2 + 2) * 2.7;
+      const rx = 1.5 + hash(x * 37 + n + side * 3, y * 41 + n + 2) * 1.7;
+      const ry = 0.85 + hash(x * 43 + n + side, y * 47 + n + 1) * 0.8;
+      const p = pos(sx, sy, side, u, wv + out);
+      disc(p[0] + 0.3, p[1] + 0.85, rx, ry * 0.75, SE.lobeShade);
+      disc(p[0], p[1], rx, ry, SE.lobe);
+      disc(p[0] - rx * 0.25, p[1] - ry * 0.3, rx * 0.52, ry * 0.48, SE.lobeHi);
+    }
+    for (let n = 0; n < 4; n++) {
+      const h1 = hash(x * 23 + n * 11 + side * 7 + 2, y * 29 + n * 13 + side * 5 + 3);
+      if (h1 > (isGrass ? 0.58 : 0.34)) continue;
+      const u = 1.6 + hash(x * 31 + n * 3 + side * 17, y * 37 + n * 5 + 2) * 12.8;
+      const wv = wAt(sx, sy, side, u, 'snow', 1);
+      const d = wv + 0.6 + hash(x * 41 + n + side, y * 43 + n + 6) * 1.9;
+      const p = pos(sx, sy, side, u, d);
+      const hp = 1.7 + hash(x * 47 + n + side * 3, y * 53 + n + 1) * 1.7;
+      const lean = (hash(x * 59 + n + 2, y * 61 + n + side) - 0.5) * 1.5;
+      tri(p[0] - 0.6, p[1] + 0.35, p[0] + lean, p[1] - hp, p[0] + 0.6, p[1] + 0.35, SE.frostBlade[n % 3]);
+    }
+  };
   for (let y = y0; y < y1; y++) {
     for (let x = x0; x < x1; x++) {
       const A = sAt(x, y);
@@ -10925,6 +11402,8 @@ function v230PaintTerrainTrims(g, map, x0, y0, x1, y1) {
             band(sx, sy, side, B, 1);
             if (B === 'grass' || B === 'snow' || B === 'ice' || B === 'snowPath') shadeBand(sx, sy, side, B, A, 0.22, 0.05, 0.9, (B === 'snow' || B === 'ice' || B === 'snowPath') ? 0.30 : 0.24);
             decorate(x, y, sx, sy, side, B, A, 1);
+            /* v2.3.5 : 눈이 초원·땅으로 번지는 자리엔 번짐 띠 · 눈더미 로브 · 서리 낀 풀잎을 더한다 */
+            if (B === 'snow' && A !== 'water' && A !== 'ice' && A !== 'lava' && A !== 'snowPath') snowEdge(x, y, sx, sy, side, A);
           }
         } else if (r === 'neutral') {
           band(sx, sy, side, B, 0.85);
@@ -13362,7 +13841,13 @@ function staticStart(list, depth) {
   return lo;
 }
 function drawStaticEnt(map, e, t) {
-  if (e.k === 'tree') { drawTreeAt(e.x * T, e.y * T, e.theme || map.theme, e.kind, e.size, e.variant); return; }
+  if (e.k === 'tree') {
+    /* v2.3.5 : 주인공보다 앞(깊이 큼)에 그려지는 나무의 수관이 주인공 몸과 겹치면
+       그 나무만 부드럽게 반투명(0.52) — 멀리 있는 관계없는 나무는 그대로 */
+    const al = (typeof v235TreeOccludeAlpha === 'function' && typeof player !== 'undefined') ? v235TreeOccludeAlpha(e) : null;
+    drawTreeAt(e.x * T, e.y * T, e.theme || map.theme, e.kind, e.size, e.variant, al == null ? undefined : al);
+    return;
+  }
   drawTownObject(e.o, t);
 }
 
@@ -13525,7 +14010,7 @@ function fieldTarget() {
   if (foe) {
     const wt = WILD_TYPES[foe.type] || { name: '들판 정령' };
     return { kind: 'foe', cue: 'sword', tx, ty,
-      label: wt.name + '과 싸우기 (Lv.' + wildLevelAt(foe.x, foe.y) + ')',
+      label: wt.name + josa(wt.name, '과', '와') + ' 싸우기 (Lv.' + wildLevelAt(foe.x, foe.y) + ')',
       act: () => startWildBattle(foe) };
   }
 
@@ -13855,7 +14340,7 @@ function finishStep() {  player.moving = false;
       areaBanner.sub = (typeof zoneDesc === 'function') ? zoneDesc(zone) : '';
       areaBanner.t = 2.4;
       if (zone === '새벽골') showToast('새벽골로 돌아왔다', 1200);
-      else if (wasTown) showToast(zone + '으로 나왔다', 1500);
+      else if (wasTown) showToast(zone + josa(zone, '으로', '로') + ' 나왔다', 1500);
     }
   }
   scheduleSave();
@@ -15900,7 +16385,7 @@ function craftDialog(npcName, intro, recipes, back) {
         consumeNeed(r.need);
         if (r.give === 'gold') {
           gold += r.amount;
-          showToast(won(r.amount) + '를 받았다');
+          showToast(won(r.amount) + josa(won(r.amount), '을', '를') + ' 받았다');
         } else {
           giveItem(r.give);
           showToast(give + josa(give, '을', '를') + ' 받았다');
@@ -16452,7 +16937,7 @@ function marketSell() {
         gold += price;
         AudioSys.sfx('buy');
         updateHud(); scheduleSave();
-        showToast(def.name + ' 팔아서 ' + won(price) + '을 받았다');
+        showToast(def.name + ' 팔아서 ' + won(price) + josa(won(price), '을', '를') + ' 받았다');
         marketSell();
       }
     });
@@ -16497,7 +16982,7 @@ function enhanceMenu() {
         fn: () => {
           if (!enhanceItem(slot)) { showToast('강화할 수 없다'); return; }
           AudioSys.sfx('forge');
-          showToast(nm + josa(nm, '을', '를') + ' +' + (p + 1) + ' 로 강화했다!');
+          showToast(nm + josa(nm, '을', '를') + ' +' + (p + 1) + josa('' + (p + 1), '으로', '로') + ' 강화했다!');
           enhanceMenu();
         }
       };
@@ -16583,7 +17068,7 @@ function questBoard() {
         if (!dailyReport(q)) { showToast('아직 준비가 안 됐다'); return; }
         openDialog({
           name: '게시판',
-          pages: ['의뢰를 완료했습니다!\n' + won(q.gold) + ' · EXP +' + q.exp + '을 받았습니다.'],
+          pages: ['의뢰를 완료했습니다!\n' + won(q.gold) + ' · EXP +' + q.exp + josa('' + q.exp, '을', '를') + ' 받았습니다.'],
           choices: [{ label: '다른 의뢰 보기', fn: questBoard }, { label: '닫기', fn: closeDialog }]
         });
       }
@@ -16606,7 +17091,7 @@ function questBoard() {
           AudioSys.sfx('bless');
           openDialog({
             name: '게시판',
-            pages: ['의뢰를 완료했습니다!\n' + (parts || '보상') + '을 받았습니다.'],
+            pages: ['의뢰를 완료했습니다!\n' + (parts || '보상') + josa(parts || '보상', '을', '를') + ' 받았습니다.'],
             choices: [{ label: '다른 의뢰 보기', fn: questBoard }, { label: '닫기', fn: closeDialog }]
           });
         }
@@ -17224,7 +17709,7 @@ function renderMenuBody() {
       const b = document.createElement('button');
       b.textContent = c.name + ' 내보내기';
       b.onclick = () => {
-        showConfirm(c.name + '과(와) 헤어질까요?', () => {
+        showConfirm(c.name + josa(c.name, '과', '와') + ' 헤어질까요?', () => {
           dismissCompanion(c.uid);
           renderMenuBody();
         });
@@ -17378,7 +17863,7 @@ function bankDepositMenu() {
       gold -= v; bank.gold += v;
       AudioSys.sfx('buy');
       updateHud(); scheduleSave();
-      showToast('놋단지 속으로 ' + won(v) + '이 스며들었다 (속 ' + won(bank.gold) + ')', 1800);
+      showToast('놋단지 속으로 ' + won(v) + josa(won(v), '이', '가') + ' 스며들었다 (속 ' + won(bank.gold) + ')', 1800);
       bankJarDialog();
     }
   }));
@@ -17389,7 +17874,7 @@ function bankDepositMenu() {
         const v = gold; gold = 0; bank.gold += v;
         AudioSys.sfx('buy');
         updateHud(); scheduleSave();
-        showToast(won(v) + '을 모두 맡겼다 (속 ' + won(bank.gold) + ')', 1800);
+        showToast(won(v) + josa(won(v), '을', '를') + ' 모두 맡겼다 (속 ' + won(bank.gold) + ')', 1800);
         bankJarDialog();
       }
     });
@@ -17407,7 +17892,7 @@ function bankWithdrawMenu() {
       bank.gold -= v; gold += v;
       AudioSys.sfx('buy');
       updateHud(); scheduleSave();
-      showToast(won(v) + '을 찾았다 (가진 골드 ' + won(gold) + ')', 1800);
+      showToast(won(v) + josa(won(v), '을', '를') + ' 찾았다 (가진 골드 ' + won(gold) + ')', 1800);
       bankJarDialog();
     }
   }));
@@ -17417,7 +17902,7 @@ function bankWithdrawMenu() {
       const v = bank.gold; bank.gold = 0; gold += v;
       AudioSys.sfx('buy');
       updateHud(); scheduleSave();
-      showToast(won(v) + '을 모두 찾았다 (가진 골드 ' + won(gold) + ')', 1800);
+      showToast(won(v) + josa(won(v), '을', '를') + ' 모두 찾았다 (가진 골드 ' + won(gold) + ')', 1800);
       bankJarDialog();
     }
   });
@@ -17848,7 +18333,7 @@ function bagEquip() {
   const key = slotKeyAt('bag', bagUI.i);
   if (!key) { bagMsg = '장착할 물건을 골라 주세요.'; renderBag(); return; }
   const it = ITEMS[key];
-  if (!it.equip) { bagMsg = it.name + '은(는) 장착할 수 없어요.'; renderBag(); return; }
+  if (!it.equip) { bagMsg = it.name + josa(it.name, '은', '는') + ' 장착할 수 없어요.'; renderBag(); return; }
   const slot = it.equip;
   const prev = equip[slot];
   equip[slot] = key;
@@ -18395,7 +18880,7 @@ async function playerGuard() {
   battle.guard = true;
   battle.guardSkill = false;
   partner.st = Math.min(totals().maxSt, partner.st + 4);
-  setBattleMsg(partner.name + '은(는) 방어 자세를 취했다. (ST +4) — 보스의 큰 기술도 막아 낸다!');
+  setBattleMsg(partner.name + josa(partner.name, '은', '는') + ' 방어 자세를 취했다. (ST +4) — 보스의 큰 기술도 막아 낸다!');
   AudioSys.sfx('guard');
   startBattleFx('shield', { small: true });
   updateBattleUI();
@@ -18615,7 +19100,7 @@ function applyDeathPenalty() {
 async function playerDefeated() {
   battle.busy = true;
   AudioSys.sfx('lose');
-  setBattleMsg(partner.name + '은(는) 쓰러졌다...');
+  setBattleMsg(partner.name + josa(partner.name, '은', '는') + ' 쓰러졌다...');
   updateBattleUI();
   await sleep(900);
   const lost = applyDeathPenalty();
@@ -18676,7 +19161,7 @@ function openFieldChest() {
   const key = pick(pool);
   giveItem(key);
   AudioSys.sfx('chest');
-  showToast('보물상자! ' + won(g) + '와 ' + ITEMS[key].name + josa(ITEMS[key].name, '을', '를') + ' 얻었다');
+  showToast('보물상자! ' + won(g) + josa(won(g), '과', '와') + ' ' + ITEMS[key].name + josa(ITEMS[key].name, '을', '를') + ' 얻었다');
   updateHud();
   scheduleSave();
 }
@@ -19688,9 +20173,9 @@ function renderCharSel() {
   if (b) b.className = 'cspick' + (charSelPick === 'boy' ? ' on' : '');
   if (g) g.className = 'cspick' + (charSelPick === 'girl' ? ' on' : '');
   const go = $('csStart');
-  if (go) go.textContent = (charSelPick === 'girl' ? '👧 여자 주인공' : '👦 남자 주인공') + '(으)로 모험 시작하기';
+  if (go) { const who = charSelPick === 'girl' ? '여자 주인공' : '남자 주인공'; go.textContent = (charSelPick === 'girl' ? '👧 ' : '👦 ') + who + josa(who, '으로', '로') + ' 모험 시작하기'; }
   const tip = $('csTip');
-  if (tip) tip.textContent = (charSelPick === 'girl' ? '여자 주인공' : '남자 주인공') + '으로 새벽골 출발 · 빈 슬롯 ' + (pendingNewSlot || firstEmptySlot() || 1) + '번에 저장';
+  if (tip) { const who2 = charSelPick === 'girl' ? '여자 주인공' : '남자 주인공'; tip.textContent = who2 + josa(who2, '으로', '로') + ' 새벽골 출발 · 빈 슬롯 ' + (pendingNewSlot || firstEmptySlot() || 1) + '번에 저장'; }
 }
 function titleCharPick(g) {
   if (g !== 'boy' && g !== 'girl') return false;
@@ -19792,7 +20277,7 @@ function renderTitleSettings() {
   body.appendChild(hint);
   const info = document.createElement('div');
   info.className = 'mnhint';
-  info.textContent = '새벽골 v2.3.4 · 사운드 · HD 한옥 에디션';
+  info.textContent = '새벽골 v2.3.5 · 사운드 · HD 한옥 에디션';
   body.appendChild(info);
 }
 
