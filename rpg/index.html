@@ -2506,6 +2506,26 @@ const V231_TREE_OVERRIDE = {
 const V231_TILE_ASSETS = ['cliff_face', 'cliff_face_snow', 'cliff_grass'];
 let v231AltLoaded = 0;            /* 사본(flora_v231)으로 실제 들어온 나무 수 (진단용) */
 
+/* =========================================================
+   v2.3.2 — Bird 새 소품 13종 · 새 지형 4종 · 새 얼음 타일 · 새싹 말풍선
+   ---------------------------------------------------------
+   · props_v232/   : dungeonmouth_{snow,rock,ruin,volcano} · villagate · cairn · glowstone ·
+                     stump · pebble · rubble · fruitdrop · ruin_arch_prop · minecart_prop
+   · terrain_v232/ : cliff_moss · cliff_snow(wall) · stairs_stone · ice_waterfall
+   · tiles232/ice  : 흰 눈덩이 반점 없는 조용한 파스텔 얼음 타일 (tiles23/ice 레코드 주소만 바꿔 건다)
+   · bubbles_v232/sprout : 흰 말풍선 바탕을 걷어 낸 새싹 아이콘 (bubbles/sprout 레코드 주소만 바꿔 건다)
+   사본이 없으면 원본 · 절차 그림으로 그대로 폴백한다.
+   ========================================================= */
+const V232_PROP_ASSETS = ['dungeonmouth_snow', 'dungeonmouth_rock', 'dungeonmouth_ruin', 'dungeonmouth_volcano',
+  'villagate', 'cairn', 'glowstone', 'stump', 'pebble', 'rubble', 'fruitdrop', 'ruin_arch_prop', 'minecart_prop'];
+const V232_TERRAIN_ASSETS = ['cliff_moss', 'cliff_snow', 'stairs_stone', 'ice_waterfall'];
+const V232_TILE_ASSETS = ['ice'];
+const V232_ASSET_OVERRIDE = {
+  'tiles23/ice': 'assets/v21/tiles232/ice.webp',
+  'bubbles/sprout': 'assets/v21/bubbles_v232/sprout.webp'
+};
+let v232AltLoaded = 0;            /* v2.3.2 사본(tiles232·bubbles_v232)으로 실제 들어온 수 (진단용) */
+
 function v21Url(cat, name) { return 'assets/v21/' + cat + '/' + name + '.webp'; }
 function loadV21World() {
   if (v21WorldLoaded) return;
@@ -2519,11 +2539,14 @@ function loadV21World() {
       let settled = false;
       const settle = () => { if (!settled) { settled = true; v21AssetSettled(); } };
       rec.img.onload = () => { rec.ready = true; settle(); };
-      /* v2.3.1 : 사본(flora_v231) 주소가 있으면 먼저 시도 → 실패하면 원본 주소로 폴백 */
-      const alt = (typeof V231_TREE_OVERRIDE !== 'undefined') ? V231_TREE_OVERRIDE[key] : null;
+      /* v2.3.1 : 사본(flora_v231) 주소가 있으면 먼저 시도 → 실패하면 원본 주소로 폴백
+         v2.3.2 : V232_ASSET_OVERRIDE(tiles23/ice · bubbles/sprout)도 같은 방식 */
+      const is231 = (typeof V231_TREE_OVERRIDE !== 'undefined') && !!V231_TREE_OVERRIDE[key];
+      const alt = is231 ? V231_TREE_OVERRIDE[key]
+        : ((typeof V232_ASSET_OVERRIDE !== 'undefined' && V232_ASSET_OVERRIDE[key]) ? V232_ASSET_OVERRIDE[key] : null);
       if (alt) {
         let triedOrig = false;
-        rec.img.onload = () => { rec.ready = true; v231AltLoaded++; settle(); };
+        rec.img.onload = () => { rec.ready = true; if (is231) v231AltLoaded++; else v232AltLoaded++; settle(); };
         rec.img.onerror = () => {
           if (!triedOrig) { triedOrig = true; rec.img.src = v21Url(cat, name); }
           else settle();
@@ -2547,6 +2570,29 @@ function loadV21World() {
       rec.img.onerror = settle;
       rec.img.src = 'assets/v21/tiles231/' + name + '.webp';
       V21_IMG['tiles231/' + name] = rec;
+    }
+  }
+  /* v2.3.2 : Bird 새 소품 13종 (props_v232) · 새 지형 4종 (terrain_v232) */
+  if (typeof V232_PROP_ASSETS !== 'undefined') {
+    for (const name of V232_PROP_ASSETS) {
+      const rec = { img: new Image(), ready: false };
+      v21WorldPending++;
+      let settled = false;
+      const settle = () => { if (!settled) { settled = true; v21AssetSettled(); } };
+      rec.img.onload = () => { rec.ready = true; settle(); };
+      rec.img.onerror = settle;
+      rec.img.src = 'assets/v21/props_v232/' + name + '.webp';
+      V21_IMG['props_v232/' + name] = rec;
+    }
+    for (const name of V232_TERRAIN_ASSETS) {
+      const rec = { img: new Image(), ready: false };
+      v21WorldPending++;
+      let settled = false;
+      const settle = () => { if (!settled) { settled = true; v21AssetSettled(); } };
+      rec.img.onload = () => { rec.ready = true; settle(); };
+      rec.img.onerror = settle;
+      rec.img.src = 'assets/v21/terrain_v232/' + name + '.webp';
+      V21_IMG['terrain_v232/' + name] = rec;
     }
   }
 }
@@ -3232,6 +3278,24 @@ function v21TownObjectSprite(g, o, t) {
       return S('landmarks', nm, 17, 0.26, 1);
     }
     case 'boat': return S('landmarks', 'boat', 11, 0.20, 0);
+    /* ---------- v2.3.2 : Bird 새 소품 (props_v232) — 없으면 false → 절차 그림 폴백 ---------- */
+    case 'dungeonmouth': {
+      /* 권역별 동굴 입구 : 설원 = 눈 덮인 돌 동굴 · 화산 = 용암 틈 동굴 · 숲 = 이끼 낀 유적 사원 · 물가 = 이끼 낀 바위 동굴 */
+      const dg = o.dungeon || 'forest';
+      const nm = dg === 'frost' ? 'dungeonmouth_snow' : dg === 'volcano' ? 'dungeonmouth_volcano'
+        : dg === 'forest' ? 'dungeonmouth_ruin' : 'dungeonmouth_rock';
+      const hpx = (dg === 'frost' || dg === 'coast') ? 50 : 54;
+      return S('props_v232', nm, hpx, 0.34, -1);
+    }
+    case 'villagate': return S('props_v232', 'villagate', 74, 0.30, 1);        /* 기와 문루 — 아치 문이 2칸 통로(32px)에 맞춰져 있다 */
+    case 'cairn': return S('props_v232', 'cairn', 22, 0.30, 0);
+    case 'glowstone': return S('props_v232', 'glowstone', 19, 0.24, 0);
+    case 'stump': return S('props_v232', 'stump', 13, 0.24, 0);
+    case 'pebble': return S('props_v232', 'pebble', 8, 0.20, 0);
+    case 'rubble': return S('props_v232', 'rubble', 17, 0.28, 0);
+    case 'fruitdrop': return o.gone ? false : S('props_v232', 'fruitdrop', 12, 0.24, 0);
+    case 'ruinarch': return S('props_v232', 'ruin_arch_prop', 32, 0.30, 0);   /* 유적 던전 입구 옆 장식 (충돌 없음) */
+    case 'minecart': return S('props_v232', 'minecart_prop', 26, 0.30, 0);    /* 화산 던전 입구 옆 장식 (충돌 없음) */
     case 'dock': return S('symbols', 'dock_boat', 34, 0.30, 2);
     case 'jar': return S('interior', 'water_barrel_jars', 23, 0.32, 1);
     case 'sign': return S('landmarks', 'signpost', 22, 0.26) || S('symbols', 'sign_fishing', 22);
@@ -5589,15 +5653,19 @@ function buildWorld() {
   carveWindingRoad(g, 84, 134, 102, 134, 2, { amp: 2.0, bends: 1.4, seed: 73 });
   rectSet(g, 103, 134, 13, 2, ',');           /* 은빛 강 하류 다리 위 길 */
   carveWindingRoad(g, 116, 134, 143, 135, 2, { amp: 2.0, bends: 1.5, seed: 79 });
-  /* 설원 북부 다리 : 비석 절벽 동쪽 설원 → 은빛 강 상류 다리 → 동쪽 설원 → 북쪽 길 */
+  /* 설원 북부 길 : 비석 절벽 동쪽 설원 → 은빛 강 상류(얼어붙은 강) → 동쪽 설원 → 북쪽 길
+     v2.3.2 : 다리를 걷어 냈다 — 설원의 강은 얼어붙어 걸어서 건너므로 길은 강물 위에서 얼음('~')으로 이어진다 */
   carveWindingRoad(g, 102, 56, 98, 30, 2, { amp: 2.0, bends: 1.8, seed: 17 });
-  rectSet(g, 103, 56, 12, 2, ',');            /* 은빛 강 상류 다리 위 길 */
+  rectSet(g, 103, 56, 12, 2, ',');            /* 설원 북부 길 (양쪽 기슭 길) */
+  for (let y = 56; y <= 57; y++) {            /* 강 위 칸은 얼어붙은 강물('~')로 되돌린다 — 길이 얼음 위로 이어진다 */
+    const cx = riverCx(y), wd = riverWidth(y);
+    for (let x = cx - Math.floor(wd / 2); x < cx - Math.floor(wd / 2) + wd; x++) if (g[y] && g[y][x] !== undefined) g[y][x] = '~';
+  }
   carveWindingRoad(g, 115, 56, 128, 60, 2, { amp: 1.4, bends: 1.0, seed: 23 });
 
-  /* ===== 다리 : 강과 시내 위를 건넌다 (4곳 + 시내 다리) ===== */
+  /* ===== 다리 : 강과 시내 위를 건넌다 (3곳 + 시내 다리) — v2.3.2 : 설원 상류 다리는 제거(얼음 위를 걸어서 건넘) ===== */
   objects.push({ t: 'bridge', x: 29, y: 79, w: 8, h: 4 });                         /* 서쪽 길 · 숲속 시내 */
   objects.push({ t: 'bridge', x: 103, y: 79, w: 12, h: 4 });                       /* 동쪽 길 · 은빛 강 */
-  objects.push({ t: 'bridge', x: 103, y: 55, w: 12, h: 4 });                       /* 설원 북부 길 · 은빛 강 상류 */
   objects.push({ t: 'bridge', x: 103, y: 133, w: 13, h: 4 });                      /* 남동 물가 길 · 은빛 강 하류 */
 
   /* ===== v2.2.3 : 마을 앞 길목 나무 울타리 (길을 따라 짧게) — 통행을 막지 않는 자리만 ===== */
@@ -5630,6 +5698,10 @@ function buildWorld() {
       objects.push({ t: 'sign', x: sx, y: sy, w: 1, h: 1, label, b: true, dir: i });
     }
   });
+  /* ===== v2.3.2 장식 : 유적 사원(새벽숲 던전) 왼쪽의 무너진 기둥 · 화산 광산 입구 오른쪽의 광차 =====
+     충돌·통행 변화 0 — 바닥 문자는 그대로 두고 그림만 얹는 소품 (지나다닐 수 있음) */
+  objects.push({ t: 'ruinarch', x: 13, y: 57, w: 2, h: 1 });
+  objects.push({ t: 'minecart', x: 25, y: 133, w: 2, h: 1 });   /* 던전 왼쪽 — 오른쪽엔 광부 주민(34,133)이 서 있다 */
 
   /* ===== 불의 땅 결 : 화산 던전 둘레의 붉은 재 ===== */
   for (let y = 124; y <= 142; y++) for (let x = 20; x <= 40; x++) {
@@ -10453,10 +10525,47 @@ function v230PaintTerrainTrims(g, map, x0, y0, x1, y1) {
       for (const sd of sides) {
         const side = sd[0], r = sd[1], B = sd[2];
         if (r === 'in') {
-          /* 위 지형 B 가 이 칸 A 안으로 번진다 */
-          band(sx, sy, side, B, 1);
-          if (B === 'grass' || B === 'snow' || B === 'ice' || B === 'snowPath') shadeBand(sx, sy, side, B, A, 0.22, 0.05, 0.9, (B === 'snow' || B === 'ice' || B === 'snowPath') ? 0.30 : 0.24);
-          decorate(x, y, sx, sy, side, B, A, 1);
+          if (B === 'ice' && A === 'water') {
+            /* v2.3.2 : 살얼음 선반 입술 — 얼어붙은 강이 얼지 않은 물로 흘러드는 자리.
+               얼음 바탕이 3~7px 잔물결로 부챗살처럼 흘러내리고, 물 쪽 끝에 흰 살얼음 테 · 옅은 물빛 번짐 · 떠 있는 얼음 조각을 얹는다 */
+            for (let i = 0; i < 32; i++) {
+              const u = i * 0.5 + 0.25;
+              const q = pos(sx, sy, side, u, 0);
+              const wv = 3.0 + 2.6 * wave(q[2] + 5.1, q[3] + 2.3, 17) + 1.3 * wave(q[2] * 1.9 + 1.3, q[3] * 1.9 + 3.1, 23);
+              const d0 = wv * 0.58, d1 = wv;
+              /* ① 얼음 속(단단한 부분) */
+              if (side === 0) { fr(sx + i * 0.5, sy, 0.56, d0, '#d2edfa'); fr(sx + i * 0.5, sy + d0, 0.56, d1 - d0, 'rgba(233,248,254,0.86)'); }
+              else if (side === 2) { fr(sx + i * 0.5, sy + T - d0, 0.56, d0, '#d2edfa'); fr(sx + i * 0.5, sy + T - d1, 0.56, d1 - d0, 'rgba(233,248,254,0.86)'); }
+              else if (side === 3) { fr(sx, sy + i * 0.5, d0, 0.56, '#d2edfa'); fr(sx + d0, sy + i * 0.5, d1 - d0, 0.56, 'rgba(233,248,254,0.86)'); }
+              else { fr(sx + T - d0, sy + i * 0.5, d0, 0.56, '#d2edfa'); fr(sx + T - d1, sy + i * 0.5, d1 - d0, 0.56, 'rgba(233,248,254,0.86)'); }
+              /* ② 물 쪽 끝의 흰 살얼음 테 (잔물결이 높은 곳만 끊어져) */
+              if (wave(q[2] + 9.2, q[3] + 4.4, 29) > 0.28) {
+                const th = 0.55 + 0.5 * wave(q[2] + 2.1, q[3] + 7.7, 31);
+                if (side === 0) fr(sx + i * 0.5, sy + d1 - th, 0.56, th, 'rgba(247,253,255,0.86)');
+                else if (side === 2) fr(sx + i * 0.5, sy + T - d1, 0.56, th, 'rgba(247,253,255,0.86)');
+                else if (side === 3) fr(sx + d1 - th, sy + i * 0.5, th, 0.56, 'rgba(247,253,255,0.86)');
+                else fr(sx + T - d1, sy + i * 0.5, th, 0.56, 'rgba(247,253,255,0.86)');
+              }
+              /* ③ 그 아래 옅은 물빛 번짐 (살얼음 밑 그림자) */
+              if (side === 0) fr(sx + i * 0.5, sy + d1, 0.56, 1.5, 'rgba(150,220,248,0.34)');
+              else if (side === 2) fr(sx + i * 0.5, sy + T - d1 - 1.5, 0.56, 1.5, 'rgba(150,220,248,0.34)');
+              else if (side === 3) fr(sx + d1, sy + i * 0.5, 1.5, 0.56, 'rgba(150,220,248,0.34)');
+              else fr(sx + T - d1 - 1.5, sy + i * 0.5, 1.5, 0.56, 'rgba(150,220,248,0.34)');
+            }
+            /* ④ 떠내려가는 살얼음 조각 · 물보라 점 */
+            for (let n = 0; n < 6; n++) {
+              if (hash(x * 11 + n * 5 + side * 3, y * 13 + n * 7 + 2) > 0.62) continue;
+              const u = 1.5 + hash(x * 7 + n * 3 + 5, y * 3 + n * 5 + side) * 13;
+              const p = pos(sx, sy, side, u, wAt(sx, sy, side, u, 'ice', 1) + 2.0 + hash(x * 5 + n + 1, y * 7 + n + 3) * 1.6);
+              disc(p[0], p[1], 1.1 + hash(x * 13 + n, y * 17 + n + 4) * 0.9, 0.62, 'rgba(228,247,255,0.78)');
+              disc(p[0] - 0.2, p[1] - 0.2, 0.5, 0.3, 'rgba(255,255,255,0.8)');
+            }
+          } else {
+            /* 위 지형 B 가 이 칸 A 안으로 번진다 */
+            band(sx, sy, side, B, 1);
+            if (B === 'grass' || B === 'snow' || B === 'ice' || B === 'snowPath') shadeBand(sx, sy, side, B, A, 0.22, 0.05, 0.9, (B === 'snow' || B === 'ice' || B === 'snowPath') ? 0.30 : 0.24);
+            decorate(x, y, sx, sy, side, B, A, 1);
+          }
         } else if (r === 'neutral') {
           band(sx, sy, side, B, 0.85);
           decorate(x, y, sx, sy, side, B, A, 0.85);
@@ -10540,7 +10649,12 @@ function v230PaintTerrainTrims(g, map, x0, y0, x1, y1) {
           arcSpan(rr + (j2 - 0.5) * 0.8, 0.7, V231_FOAM.arcSoft, a0 + Math.PI * 0.5 * (0.64 + j1 * 0.08), a0 + Math.PI * 0.5 - 0.16 - j2 * 0.12);
           arcSpan(r0 + dir * 1.25, 1.1, V231_FOAM.arcTeal, a0 + Math.PI * 0.16, a0 + Math.PI * 0.5 * 0.84);
         } else if (topKey === 'ice' && botKey === 'water') {
-          arcLine(kind === 'in' ? rad - 0.8 : rad + 0.9, 1.1, 'rgba(244,252,255,0.9)');
+          /* v2.3.2 : 얼음이 여는 모서리 — 흰 실선 대신 살얼음 번짐 + 토막 호 2조각 */
+          const dir2 = kind === 'in' ? -1 : 1;
+          const rI = rad + dir2 * (kind === 'in' ? 0.9 : 1.0);
+          arcLine(rI + dir2 * 0.3, 2.4, 'rgba(212,242,254,0.30)');
+          arcSpan(rI - 0.1, 0.85, 'rgba(246,253,255,0.72)', a0 + 0.16, a0 + Math.PI * 0.5 * 0.70);
+          arcSpan(rI + 0.75, 0.7, 'rgba(220,244,254,0.42)', a0 + Math.PI * 0.5 * 0.48, a0 + Math.PI * 0.5 - 0.18);
         } else if (topKey === 'grass') {
           if (kind === 'in') { arcLine(rad - 0.9, 0.9, 'rgba(198,232,130,0.75)'); arcBlade(0.3, '#7cb043'); arcBlade(0.72, '#6a9e39'); }
           else { arcBlade(0.5, '#7cb043'); }
@@ -10794,6 +10908,158 @@ function v231PaintCliffs(g, map, x0, y0, x1, y1) {
   return painted;
 }
 
+/* =========================================================
+   v2.3.2 — Bird 새 지형(terrain_v232) 굽기
+   ---------------------------------------------------------
+   ① 절벽 벽 : cliff_moss(초원·숲·돌산) · cliff_snow(설원) — 절벽 단면 Typo 한 줄을
+      가로로 이어 타일링한다. 절벽 줄(run)을 이음매 없이 채우고, 줄 끝·외톨이 모서리는
+      v231 과 같은 반지름으로 둥글게 자른다 (그림 너비는 줄 길이에 맞춰 n등분).
+   ② 돌계단 : stairs_stone_v232 — 1칸 통로에 놓인 세로 2칸 계단을 한 번에 그린다.
+   ③ 얼음 폭포 : ice_waterfall_v232 — 얼어붙은 강('~'·frost)이 얼지 않은 강물('~')로
+      떨어지는 줄기 (설원 절벽 사이 계곡) 에 폭포 그림을 얹는다.
+   충돌·이동은 건드리지 않는다 (배경 청크 그림만).
+   ========================================================= */
+function v232CliffAssetAt(map, x, y) {
+  if (typeof v231CliffPick !== 'function' || typeof v21Ready !== 'function') return null;
+  const t = v231CliffPick(map, x, y);
+  if (!t) return null;
+  const frost = t.zone === 'frost' || t.th === 'snow';
+  const nm = frost ? 'cliff_snow' : 'cliff_moss';
+  return v21Ready('terrain_v232', nm) ? nm : null;
+}
+function v232PaintTerrain(g, map, x0, y0, x1, y1) {
+  if (!map || !map.g || map.theme === 'cabin') return 0;
+  if (typeof v22TilePick !== 'function' || typeof v231CliffPick !== 'function' || typeof v21Ready !== 'function') return 0;
+  const hasCliff = v21Ready('terrain_v232', 'cliff_moss') || v21Ready('terrain_v232', 'cliff_snow');
+  const hasStairs = v21Ready('terrain_v232', 'stairs_stone');
+  const hasFall = v21Ready('terrain_v232', 'ice_waterfall');
+  if (!hasCliff && !hasStairs && !hasFall) return 0;
+  const hasSave = typeof g.save === 'function' && typeof g.restore === 'function';
+  const hasClip = hasSave && typeof g.beginPath === 'function' && typeof g.rect === 'function' && typeof g.clip === 'function';
+  const hasArc = hasClip && typeof g.arc === 'function' && typeof g.moveTo === 'function' && typeof g.lineTo === 'function' && typeof g.closePath === 'function';
+  const at = (x, y) => { const r = map.g[y]; return r ? r[x] : undefined; };
+  let painted = 0;
+
+  /* ---------- ① 절벽 벽 ---------- */
+  if (hasCliff) {
+    const aCache = {};
+    const aAt = (x, y) => {
+      const k = x + ':' + y;
+      if (k in aCache) return aCache[k];
+      const v = v232CliffAssetAt(map, x, y);
+      aCache[k] = v;
+      return v;
+    };
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        const nm = aAt(x, y);
+        if (!nm) continue;
+        const img = v21Img('terrain_v232', nm);
+        if (!img || !img.width || !img.height) continue;
+        const wL = !!v231CliffPick(map, x - 1, y), wR = !!v231CliffPick(map, x + 1, y);
+        const solo = !wL && !wR;
+        const rL = wL ? 0 : (solo ? V231_CLIFF.soloR : V231_CLIFF.endR);
+        const rR = wR ? 0 : (solo ? V231_CLIFF.soloR : V231_CLIFF.endR);
+        const sx = x * T, sy = y * T;
+        /* 같은 그림이 이어지는 절벽 줄의 양 끝 찾기 (창 밖까지 보고 결정 ⇒ 청크 경계에서도 같은 이음새) */
+        let rx0 = x, rx1 = x;
+        while (rx0 > 1 && aAt(rx0 - 1, y) === nm) rx0--;
+        while (rx1 < map.w - 2 && aAt(rx1 + 1, y) === nm) rx1++;
+        const runW = (rx1 - rx0 + 1) * T;
+        const w0 = T * img.width / img.height;            /* 높이 1칸(16px)에 맞춘 그림 너비 */
+        let n, dw, dx0;
+        if (solo) { n = 1; dw = w0; dx0 = sx + (T - w0) / 2; }   /* 외톨이 : 원래 비율 그대로 가운데 · 옆은 둥글게 잘려 나간다 */
+        else { n = Math.max(1, Math.round(runW / w0)); dw = runW / n; dx0 = rx0 * T; }
+        /* 둥근 모서리 사각형 안에만 그린다 (v231 과 같은 반지름) */
+        const doClip = () => {
+          if (hasArc && (rL > 0 || rR > 0)) {
+            g.beginPath();
+            g.moveTo(sx + rL, sy);
+            g.lineTo(sx + T - rR, sy);
+            if (rR > 0) g.arc(sx + T - rR, sy + rR, rR, -Math.PI / 2, 0);
+            g.lineTo(sx + T, sy + T - rR);
+            if (rR > 0) g.arc(sx + T - rR, sy + T - rR, rR, 0, Math.PI / 2);
+            g.lineTo(sx + rL, sy + T);
+            if (rL > 0) g.arc(sx + rL, sy + T - rL, rL, Math.PI / 2, Math.PI);
+            g.lineTo(sx, sy + rL);
+            if (rL > 0) g.arc(sx + rL, sy + rL, rL, Math.PI, Math.PI * 1.5);
+            g.closePath();
+            g.clip();
+          } else if (hasClip) { g.beginPath(); g.rect(sx, sy, T, T); g.clip(); }
+        };
+        for (let i = 0; i < n; i++) {
+          const dx = dx0 + i * dw;
+          if (dx + dw <= sx + 0.01 || dx >= sx + T - 0.01) continue;
+          if (hasClip) { g.save(); doClip(); }
+          const flip = (((rx0 + i) % 2) === 1) && typeof g.scale === 'function' && typeof g.translate === 'function' && hasSave;
+          if (flip) {
+            if (!hasClip) g.save();
+            g.translate(dx + dw, 0); g.scale(-1, 1);
+            g.drawImage(img, 0, sy, dw, T);
+            g.restore();
+          } else {
+            g.drawImage(img, dx, sy, dw, T);
+            if (hasClip) g.restore();
+          }
+        }
+        painted++;
+      }
+    }
+  }
+
+  /* ---------- ② 돌계단 (1칸 통로 · 세로 이어지는 계단을 한 그림으로) ---------- */
+  if (hasStairs) {
+    const img = v21Img('terrain_v232', 'stairs_stone');
+    const isSt = (x, y) => {
+      const t = v22TilePick(map, x, y, at(x, y));
+      return !!(t && t.group === 'stairs_stone');
+    };
+    if (img && img.width && img.height) {
+      for (let y = y0; y < y1; y++) {
+        for (let x = x0; x < x1; x++) {
+          if (!isSt(x, y)) continue;
+          /* 세로 계단 줄(위아래로 이어진 stairs_stone) */
+          let ry0 = y, ry1 = y;
+          while (ry0 > 1 && isSt(x, ry0 - 1)) ry0--;
+          while (ry1 < map.h - 2 && isSt(x, ry1 + 1)) ry1++;
+          if (y !== Math.max(ry0, y0)) continue;          /* 이 창에서 처음 만나는 칸에서 한 번만 */
+          const runH = (ry1 - ry0 + 1) * T;
+          const aspect = img.width / img.height;
+          const dw = Math.max(T, runH * aspect), dh = runH;
+          const cx = (x + 0.5) * T;
+          g.drawImage(img, cx - dw / 2, ry0 * T, dw, dh);
+          painted++;
+        }
+      }
+    }
+  }
+
+  /* ---------- ③ 얼음 폭포 (얼어붙은 강 → 얼지 않은 강물) ---------- */
+  if (hasFall) {
+    const img = v21Img('terrain_v232', 'ice_waterfall');
+    if (img && img.width && img.height) {
+      const frost = (x, y) => (typeof wildZoneAt === 'function') && map.id === 'town' 
+        ? wildZoneAt(x, y) === 'frost' : (map.theme === 'snow');
+      const isCross = (x, y) => at(x, y) === '~' && at(x, y + 1) === '~' && frost(x, y) && !frost(x, y + 1);
+      for (let y = y0 - 1; y < y1; y++) {
+        for (let x = x0; x < x1; x++) {
+          if (!isCross(x, y)) continue;
+          let xa = x, xb = x;
+          while (xa > 1 && isCross(xa - 1, y)) xa--;
+          while (xb < map.w - 2 && isCross(xb + 1, y)) xb++;
+          if (x !== xa) continue;
+          const dw = (xb - xa + 1) * T;
+          const dh = dw * img.height / img.width;
+          const bottom = (y + 1) * T + 8;              /* 물이 시작되는 줄에 살짝 걸쳐 물보라가 물과 이어진다 */
+          g.drawImage(img, xa * T, bottom - dh, dw, dh);
+          painted++;
+        }
+      }
+    }
+  }
+  return painted;
+}
+
 function buildBgChunk(map, cx, cy) {
   const BS = (typeof RS === 'number' && RS > 0) ? RS : 1;
   const CW = BG_CHUNK * T, CH = BG_CHUNK * T;
@@ -10882,6 +11148,8 @@ function buildBgChunk(map, cx, cy) {
   if (typeof v230PaintTerrainTrims === 'function') v230PaintTerrainTrims(g, map, x0, y0, x1, y1);
   /* v2.3.1 : 절벽 타일(cliff_face · cliff_grass) 모서리 둥글기 · 발치 그림자 · 입술 톤 */
   if (typeof v231PaintCliffs === 'function') v231PaintCliffs(g, map, x0, y0, x1, y1);
+  /* v2.3.2 : Bird 새 지형 — 절벽 벽(cliff_moss·cliff_snow) · 돌계단 · 얼음 폭포 */
+  if (typeof v232PaintTerrain === 'function') v232PaintTerrain(g, map, x0, y0, x1, y1);
   return c;
 }
 function ensureBgChunk(id, cx, cy) {
@@ -12217,7 +12485,7 @@ function drawWildOre(g, o, t) {
 }
 
 function drawFishSpot(g, o, t) {
-  if (o.gone) return;
+  if (o.gone || !fishSpotUsable(o)) return;
   const x = o.x * T, y = o.y * T;
   const tt = t || 0;
   R(g, x + 3, y + 12, 6, 1, 'rgba(230,248,255,0.7)');
@@ -12473,7 +12741,9 @@ function drawTransitionMarks(t) {
     }
     (m.objects || []).forEach(o => {
       if (o.t === 'dungeonmouth') {
-        mark(o.x + Math.floor(o.w / 2), o.y + o.h, 'rgba(150,220,255,0.8)', '🕳 동굴 입구', o.y * T - 16);
+        /* v2.3.2 : 새 동굴 그림(props_v232)은 키가 커서 문패를 그림 위로 올린다 (절차 그림이면 예전 그대로 -16) */
+        const dBtnY = (typeof v21Ready === 'function' && v21Ready('props_v232', 'dungeonmouth_snow')) ? 36 : 16;
+        mark(o.x + Math.floor(o.w / 2), o.y + o.h, 'rgba(150,220,255,0.8)', '🕳 동굴 입구', o.y * T - dBtnY);
       }
       if (o.t === 'gatearch') {
         mark(o.x + Math.floor(o.w / 2), o.y + o.h, 'rgba(150,210,255,0.9)', null);
@@ -12775,7 +13045,7 @@ function fieldTarget() {
     if (o.t === 'orerock') return o.gone
       ? null
       : { kind: 'gather', cue: 'pick', tx, ty, label: '광맥 캐기 (곡괭이)', act: () => gatherTimingBegin('ore', 'wild', o) };
-    if (o.t === 'fishspot') return o.gone
+    if (o.t === 'fishspot') return (o.gone || !fishSpotUsable(o))
       ? null
       : { kind: 'gather', cue: 'rod', tx, ty, label: '낚시하기 (낚싯대)', act: () => gatherTimingBegin('fish', 'wild', o) };
     if (o.t === 'woodtree') return o.gone
@@ -12829,8 +13099,27 @@ const GATHER_BUBBLES = {
 const GATHER_BUBBLE_RANGE = 4;        /* 플레이어와 가로·세로 4칸 이내면 말풍선을 띄운다 */
 const GATHER_BUBBLE_H = 19;           /* 말풍선 그림 높이 (논리 px · 한 칸 16px 보다 살짝 큼) */
 
+/* v2.3.2 : 낚시터 쓸 수 있나 — 곁에 '얼지 않은 물'(설원 밖 '~' 또는 바다 'w')이 있어야 한다.
+   설원의 얼어붙은 강('~' + frost) 곁에 놓인 낚시터는 얼음이라 고기를 잡을 수 없으므로
+   물고기 말풍선 · 낚시하기 안내 · 낚시터 그림을 모두 숨긴다. */
+function fishSpotUsable(o) {
+  if (!o || o.t !== 'fishspot') return false;
+  if (mapId !== 'town' || typeof wildZoneAt !== 'function') return true;
+  const g = currentMap && currentMap.g;
+  if (!g) return true;
+  let sawWater = false;
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    const row = g[o.y + dy]; if (!row) continue;
+    const c = row[o.x + dx];
+    if (c !== '~' && c !== 'w') continue;
+    sawWater = true;
+    if (c === 'w' || wildZoneAt(o.x + dx, o.y + dy) !== 'frost') return true;
+  }
+  return !sawWater;            /* 물이 아예 곁에 없는 자리는 이 규칙 밖 */
+}
 function gatherBubbleFor(o) {
   if (!o || o.gone) return null;
+  if (o.t === 'fishspot' && !fishSpotUsable(o)) return null;
   return GATHER_BUBBLES[o.t] || null;
 }
 function gatherBubbleNear(o) {
@@ -12892,7 +13181,8 @@ function drawFieldCues(t) {
       drawCueIcon('gift', (o.x + 0.5) * T, o.y * T - 8, t);
     }
     if (o.t === 'fruitdrop' && !o.gone) {
-      drawCueIcon('gift', (o.x + 0.5) * T, o.y * T - 2, t);
+      /* v2.3.2 : 열매가 새 그림(버찌 두 알)으로 바뀌어, 선물 상자 표시는 가까이(4칸) 있을 때만 띄운다 */
+      if (gatherBubbleNear(o)) drawCueIcon('gift', (o.x + 0.5) * T, o.y * T - 2, t);
     }
     if (o.t === 'workbench') {
       /* v2.0 가구 제작처 : 오두막 안 목공대를 한눈에 — 늘 이름표를 띄운다 */
@@ -15263,7 +15553,7 @@ function gatherNodeKind(kind, source, node) {
 const GATHER_KINDS = {
   ore:  { label: '채광',      bubble: 'pickaxe', banner: 'mine', period: 1.45 },
   fish: { label: '낚시',      bubble: 'fish',    banner: 'fish', period: 1.75 },
-  herb: { label: '약초 채집', bubble: 'sprout',  banner: 'herb', period: 1.55 },
+  herb: { label: '약초 채집', bubble: 'sprout',  banner: 'herb', period: 1.55, tagIcon: ['items', 'sprout'] },   /* v2.3.2 : 패널 태그 아이콘은 흰 바탕 없는 화분 새싹(items/sprout) */
   wood: { label: '벌목',      bubble: 'axe',     banner: 'wood', period: 1.55 }
 };
 /* 비율은 시안(notes/v23-concept-refs.md · 1000032017) 그대로 —
@@ -15307,7 +15597,12 @@ function gatherPanelBegin() {
   const cfg = GATHER_KINDS[gatherGame.kind] || GATHER_KINDS.herb;
   const D = GATHER_DIFF[gatherGame.diff] || GATHER_DIFF.normal;
   const Z = gatherGame.zones;
-  if ($('gtIcon')) $('gtIcon').src = (typeof v21Url === 'function') ? v21Url('bubbles', cfg.bubble) : '';
+  if ($('gtIcon')) {
+    /* v2.3.2 : 약초는 흰 바탕 없는 새싹 아이콘(items/sprout) · 나머지는 로드된 말풍선 그림(사본이 있으면 그 주소) */
+    const ti = cfg.tagIcon;
+    const gi = (typeof v21Img === 'function') ? (ti ? v21Img(ti[0], ti[1]) : v21Img('bubbles', cfg.bubble)) : null;
+    $('gtIcon').src = (gi && gi.src) ? gi.src : ((typeof v21Url === 'function') ? (ti ? v21Url(ti[0], ti[1]) : v21Url('bubbles', cfg.bubble)) : '');
+  }
   if ($('gtLabel')) $('gtLabel').textContent = cfg.label;
   if ($('gtDiff')) { $('gtDiff').textContent = D.label; if ($('gtDiff').dataset) $('gtDiff').dataset.d = gatherGame.diff; }
   if ($('gtBanner')) $('gtBanner').src = (typeof v21Url === 'function') ? v21Url('banners', cfg.banner) : '';
