@@ -2482,6 +2482,30 @@ const V21_IMG = {};
 let v21WorldLoaded = false;
 let v21WorldPending = 0;
 
+/* =========================================================
+   v2.3.1 — 나무 외곽선·톤 통일 사본 + 절벽 타일 사본
+   ---------------------------------------------------------
+   원본(assets/v21/flora/ · flora23/ · tiles23/)은 그대로 두고(rollback 용이),
+   게임이 읽는 레코드의 주소만 새 사본으로 바꿔 건다. 사본이 없으면 원본으로 폴백.
+     flora_v231/ : tree_round · tree_pine · tree_willow · tree_snow_round · tree_snow_pine ·
+                   tree_sakura · tree_sakura_willow · tree_autumn · tree_volcano · dangsan_new
+     tiles231/   : cliff_face · cliff_face_snow(설원 눈 입술) · cliff_grass
+   ========================================================= */
+const V231_TREE_OVERRIDE = {
+  'flora/tree_round': 'assets/v21/flora_v231/tree_round.webp',
+  'flora/tree_pine': 'assets/v21/flora_v231/tree_pine.webp',
+  'flora/tree_willow': 'assets/v21/flora_v231/tree_willow.webp',
+  'flora/tree_snow_round': 'assets/v21/flora_v231/tree_snow_round.webp',
+  'flora/tree_snow_pine': 'assets/v21/flora_v231/tree_snow_pine.webp',
+  'flora/tree_sakura': 'assets/v21/flora_v231/tree_sakura.webp',
+  'flora/tree_sakura_willow': 'assets/v21/flora_v231/tree_sakura_willow.webp',
+  'flora23/tree_autumn': 'assets/v21/flora_v231/tree_autumn.webp',
+  'flora23/tree_volcano': 'assets/v21/flora_v231/tree_volcano.webp',
+  'flora23/dangsan_new': 'assets/v21/flora_v231/dangsan_new.webp'
+};
+const V231_TILE_ASSETS = ['cliff_face', 'cliff_face_snow', 'cliff_grass'];
+let v231AltLoaded = 0;            /* 사본(flora_v231)으로 실제 들어온 나무 수 (진단용) */
+
 function v21Url(cat, name) { return 'assets/v21/' + cat + '/' + name + '.webp'; }
 function loadV21World() {
   if (v21WorldLoaded) return;
@@ -2491,10 +2515,38 @@ function loadV21World() {
     for (const name of V21_ASSET_LIST[cat]) {
       const rec = { img: new Image(), ready: false };
       v21WorldPending++;
-      rec.img.onload = () => { rec.ready = true; v21AssetSettled(); };
-      rec.img.onerror = () => { v21AssetSettled(); };
-      rec.img.src = v21Url(cat, name);
-      V21_IMG[cat + '/' + name] = rec;
+      const key = cat + '/' + name;
+      let settled = false;
+      const settle = () => { if (!settled) { settled = true; v21AssetSettled(); } };
+      rec.img.onload = () => { rec.ready = true; settle(); };
+      /* v2.3.1 : 사본(flora_v231) 주소가 있으면 먼저 시도 → 실패하면 원본 주소로 폴백 */
+      const alt = (typeof V231_TREE_OVERRIDE !== 'undefined') ? V231_TREE_OVERRIDE[key] : null;
+      if (alt) {
+        let triedOrig = false;
+        rec.img.onload = () => { rec.ready = true; v231AltLoaded++; settle(); };
+        rec.img.onerror = () => {
+          if (!triedOrig) { triedOrig = true; rec.img.src = v21Url(cat, name); }
+          else settle();
+        };
+        rec.img.src = alt;
+      } else {
+        rec.img.onerror = settle;
+        rec.img.src = v21Url(cat, name);
+      }
+      V21_IMG[key] = rec;
+    }
+  }
+  /* v2.3.1 : 절벽 다듬기 사본 3종 (tiles231) */
+  if (typeof V231_TILE_ASSETS !== 'undefined') {
+    for (const name of V231_TILE_ASSETS) {
+      const rec = { img: new Image(), ready: false };
+      v21WorldPending++;
+      let settled = false;
+      const settle = () => { if (!settled) { settled = true; v21AssetSettled(); } };
+      rec.img.onload = () => { rec.ready = true; settle(); };
+      rec.img.onerror = settle;
+      rec.img.src = 'assets/v21/tiles231/' + name + '.webp';
+      V21_IMG['tiles231/' + name] = rec;
     }
   }
 }
@@ -10174,6 +10226,17 @@ const V230_NEUTRAL = {};
 for (const p of V230_NEUTRAL_LIST) { V230_NEUTRAL[p[0] + '|' + p[1]] = 1; V230_NEUTRAL[p[1] + '|' + p[0]] = 1; }
 /* 경계 처리에서 빼는 구조 타일 (자체 음영·단면 그림이 이미 있다) */
 const V230_SKIP = { cliff_face: 1, cliff_grass: 1, stairs_stone: 1 };
+/* v2.3.1 : 물가 거품·모서리 호 완화 팔레트 — 흰 거품 띠(0.90)를 옅은 푸른 흰빛으로 낮추고,
+   모서리 사분원 호는 반투명하게 토막 친 잔물결 호로 바꿔 '자로 그린 원'처럼 보이지 않게 한다 */
+const V231_FOAM = {
+  band: 'rgba(228,246,254,0.66)',      /* 직선 거품 띠 (v2.3.0: rgba(238,251,255,0.90) → 0.66 · 살짝 푸른 흰빛) */
+  bandIn: 'rgba(150,222,250,0.50)',    /* 띠 안쪽 옅은 청록 (0.62 → 0.50) */
+  dot: 'rgba(255,255,255,0.62)',       /* 튀는 거품 점 (0.85 → 0.62) */
+  halo: 'rgba(212,242,254,0.26)',      /* 호 바깥으로 퍼지는 옅은 물빛 번짐 */
+  arc: 'rgba(234,249,255,0.56)',       /* 거품 호 본조각 */
+  arcSoft: 'rgba(220,244,254,0.34)',   /* 거품 호 보조조각 (더 흐리게) */
+  arcTeal: 'rgba(150,222,250,0.34)'    /* 얕은 청록 호 */
+};
 /* v22TilePick 타일 → V230_SURF 키 (구조 타일·새 타일 밖은 null) */
 function v230SurfOf(t) {
   if (!t) return null;
@@ -10316,22 +10379,26 @@ function v230PaintTerrainTrims(g, map, x0, y0, x1, y1) {
         const q = pos(sx, sy, side, u, 0);
         if (wave(q[2], q[3], P.salt) < 0.34) continue;
         const wv = wAt(sx, sy, side, u, key, ws);
-        const d0 = Math.max(0.3, wv - 1.15), d1 = wv + 0.15, dd = d1 - d0;
-        if (side === 0) fr(sx + i * 0.5, sy + d0, 0.6, dd, 'rgba(238,251,255,0.90)');
-        else if (side === 2) fr(sx + i * 0.5, sy + T - d1, 0.6, dd, 'rgba(238,251,255,0.90)');
-        else if (side === 3) fr(sx + d0, sy + i * 0.5, dd, 0.6, 'rgba(238,251,255,0.90)');
-        else fr(sx + T - d1, sy + i * 0.5, dd, 0.6, 'rgba(238,251,255,0.90)');
+        /* v2.3.1 : 띠 두께를 1.0px 안팎으로 얇게 · 잔물결 따라 들쭉날쭉 */
+        const th = 0.68 + 0.55 * wave(q[2] + 3.7, q[3] + 1.3, P.salt + 2);
+        const d0 = Math.max(0.3, wv - th), d1 = wv + 0.05, dd = d1 - d0;
+        if (side === 0) fr(sx + i * 0.5, sy + d0, 0.6, dd, V231_FOAM.band);
+        else if (side === 2) fr(sx + i * 0.5, sy + T - d1, 0.6, dd, V231_FOAM.band);
+        else if (side === 3) fr(sx + d0, sy + i * 0.5, dd, 0.6, V231_FOAM.band);
+        else fr(sx + T - d1, sy + i * 0.5, dd, 0.6, V231_FOAM.band);
       }
       /* 거품 안쪽 옅은 청록 — 얕은 물결 */
       for (let i = 0; i < 32; i++) {
         const u = i * 0.5 + 0.25;
+        const q0 = pos(sx, sy, side, u, 0);
         const wv = wAt(sx, sy, side, u, key, ws);
-        const d0 = Math.max(0.2, wv - 2.1), d1 = Math.max(0.3, wv - 1.15), dd = d1 - d0;
+        const th = 0.68 + 0.55 * wave(q0[2] + 3.7, q0[3] + 1.3, P.salt + 2);
+        const d0 = Math.max(0.2, wv - th - 0.95), d1 = Math.max(0.3, wv - th), dd = d1 - d0;
         if (dd < 0.25) continue;
-        if (side === 0) fr(sx + i * 0.5, sy + d0, 0.6, dd, 'rgba(150,222,250,0.62)');
-        else if (side === 2) fr(sx + i * 0.5, sy + T - d1, 0.6, dd, 'rgba(150,222,250,0.62)');
-        else if (side === 3) fr(sx + d0, sy + i * 0.5, dd, 0.6, 'rgba(150,222,250,0.62)');
-        else fr(sx + T - d1, sy + i * 0.5, dd, 0.6, 'rgba(150,222,250,0.62)');
+        if (side === 0) fr(sx + i * 0.5, sy + d0, 0.6, dd, V231_FOAM.bandIn);
+        else if (side === 2) fr(sx + i * 0.5, sy + T - d1, 0.6, dd, V231_FOAM.bandIn);
+        else if (side === 3) fr(sx + d0, sy + i * 0.5, dd, 0.6, V231_FOAM.bandIn);
+        else fr(sx + T - d1, sy + i * 0.5, dd, 0.6, V231_FOAM.bandIn);
       }
       /* 모래·따뜻한 흙 물가의 젖은 띠 */
       if (bottomKey === 'sand' || bottomKey === 'ochreWarm') shadeBand(sx, sy, side, key, bottomKey, 0.25, 0.1, 2.0, 0.13);
@@ -10340,7 +10407,7 @@ function v230PaintTerrainTrims(g, map, x0, y0, x1, y1) {
         if (hash(x * 9 + n * 3 + side, y * 5 + n * 7 + 1) > 0.6) continue;
         const u = 2 + hash(x * 3 + n + 2, y * 7 + n + 5) * 12;
         const p = pos(sx, sy, side, u, wAt(sx, sy, side, u, key, ws) - 0.4);
-        disc(p[0], p[1], 0.9, 0.7, 'rgba(255,255,255,0.85)');
+        disc(p[0], p[1], 0.9, 0.7, V231_FOAM.dot);
       }
     } else if (m === 'ember') {
       for (let n = 0; n < 4; n++) {
@@ -10435,6 +10502,14 @@ function v230PaintTerrainTrims(g, map, x0, y0, x1, y1) {
             if (typeof g.stroke === 'function') g.stroke();
           }
         };
+        /* v2.3.1 : 호의 일부 구간만 (토막 친 잔물결 호) */
+        const arcSpan = (rr, ww, cc, sa, sb) => {
+          if (typeof g.beginPath === 'function' && typeof g.arc === 'function' && typeof g.stroke === 'function' && typeof g.lineTo === 'function') {
+            g.strokeStyle = cc; g.lineWidth = ww;
+            g.beginPath(); g.arc(cx, cy, Math.max(0.6, rr), sa, sb);
+            g.stroke();
+          }
+        };
         const arcBlade = (ff, colB) => {
           /* 호 위에 작은 풀잎 (바깥쪽을 향해 선다) */
           const ang = a0 + Math.PI * 0.5 * ff;
@@ -10453,9 +10528,17 @@ function v230PaintTerrainTrims(g, map, x0, y0, x1, y1) {
             disc(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr, 0.9, 0.7, V230_SURF[b1].hiRgba(0.8));
           }
         } else if (topKey === 'water') {
-          /* 물이 둥글게 여는 모서리 — 거품 호 + 얕은 청록 호 */
-          if (kind === 'in') { arcLine(rad - 0.7, 1.25, 'rgba(238,251,255,0.92)'); arcLine(rad - 1.8, 1.0, 'rgba(150,222,250,0.62)'); }
-          else { arcLine(rad + 0.9, 1.25, 'rgba(238,251,255,0.92)'); arcLine(rad + 1.9, 1.0, 'rgba(150,222,250,0.62)'); }
+          /* v2.3.1 : 물이 여는 모서리의 거품 호 — 진한 흰 사분원(1.25px · 0.92) 대신
+             부드러운 물빛 번짐 + 토막 친 반투명 거품 호 두 조각 + 옅은 청록 호로 잔물결처럼 */
+          const dir = kind === 'in' ? -1 : 1;
+          const r0 = rad + dir * (kind === 'in' ? 0.9 : 1.0);
+          const j1 = hash(x * 7 + ci * 5 + 11, y * 11 + ci * 3 + 2);
+          const j2 = hash(x * 13 + ci * 7 + 5, y * 5 + ci * 9 + 7);
+          arcLine(r0 + dir * 0.3, 2.6, V231_FOAM.halo);
+          const rr = r0 + (j1 - 0.5) * 0.9;
+          arcSpan(rr, 0.85, V231_FOAM.arc, a0 + 0.14 + j2 * 0.14, a0 + Math.PI * 0.5 * (0.52 + j1 * 0.12));
+          arcSpan(rr + (j2 - 0.5) * 0.8, 0.7, V231_FOAM.arcSoft, a0 + Math.PI * 0.5 * (0.64 + j1 * 0.08), a0 + Math.PI * 0.5 - 0.16 - j2 * 0.12);
+          arcSpan(r0 + dir * 1.25, 1.1, V231_FOAM.arcTeal, a0 + Math.PI * 0.16, a0 + Math.PI * 0.5 * 0.84);
         } else if (topKey === 'ice' && botKey === 'water') {
           arcLine(kind === 'in' ? rad - 0.8 : rad + 0.9, 1.1, 'rgba(244,252,255,0.9)');
         } else if (topKey === 'grass') {
@@ -10475,6 +10558,239 @@ function v230PaintTerrainTrims(g, map, x0, y0, x1, y1) {
       if (hasClip) g.restore();
     }
   }
+  return painted;
+}
+
+/* =========================================================
+   v2.3.1 — 절벽 타일(cliff_face · cliff_grass) 다듬기
+   ---------------------------------------------------------
+   v2.2.3 절벽 그림은 64×64 한 장을 16px 칸에 그대로 깔아
+     - 칸마다 어두운 세로 이음매 · 회색 받침띠 · 노란 돌멩이가 반복되고
+     - 절벽 줄이 끝나는 곳이 칼로 자른 네모(boxy),
+     - 발치가 낮은 땅 위에 둥둥 떠 보였다.
+   청크를 구울 때 tiles231/{cliff_face, cliff_face_snow, cliff_grass} 사본으로 다시 칠하며
+     ① 절벽 줄 끝 · 외톨이 1칸은 모서리를 둥글리고(이웃 땅색을 먼저 깔아 비치는 부분을 채움)
+     ② 옆면 끝은 이웃 땅색으로 1~2px 페더, 윗입술은 위 땅 위로 1~2px 잔물결로 넘침
+     ③ 발치(남쪽 칸 첫 4px)에 부드러운 그림자 + 접지 헴 + 풀잎·조약돌·눈더미 테
+     ④ 설원(frost) 절벽은 눈 덮인 입술(cliff_face_snow)
+   충돌·이동·오브젝트는 건드리지 않는다 (배경 청크 그림만).
+   ========================================================= */
+const V231_CLIFF = {
+  soloR: 5.2,                         /* 외톨이 1칸 절벽의 네 모서리 반지름 (px) */
+  endR: 3.8,                          /* 절벽 줄이 끝나는 쪽 두 모서리 반지름 */
+  shadowH: 4.6,                       /* 발치 그림자 세로 길이 (px) */
+  shadowA: 0.36,                      /* 발치 그림자 진하기 (맨 위) */
+  shadowEnd: 1.8,                     /* 좌우 끝으로 흐려지는 폭 (px) */
+  topH: 1.5                           /* 윗입술이 위 땅으로 넘치는 최대 높이 (px) */
+};
+/* 이 칸이 절벽 단면 타일(cliff_face · cliff_grass)이면 그 타일 정보, 아니면 null */
+function v231CliffPick(map, x, y) {
+  const row = map && map.g ? map.g[y] : null;
+  if (!row || row[x] === undefined) return null;
+  if (typeof v22TilePick !== 'function' || typeof v21Ready !== 'function') return null;
+  const t = v22TilePick(map, x, y, row[x]);
+  if (!t || (t.group !== 'cliff_face' && t.group !== 'cliff_grass')) return null;
+  return t;
+}
+function v231HexA(hex, a) {
+  const n = parseInt(String(hex).slice(1), 16);
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function v231PaintCliffs(g, map, x0, y0, x1, y1) {
+  if (!map || !map.g || map.theme === 'cabin') return 0;
+  if (typeof v22TilePick !== 'function' || typeof v21Ready !== 'function') return 0;
+  if (!v21Ready('tiles231', 'cliff_face')) return 0;          /* 사본이 없으면 기존 그림 그대로 */
+  const hasSave = typeof g.save === 'function' && typeof g.restore === 'function';
+  const hasClip = typeof g.beginPath === 'function' && typeof g.rect === 'function' && typeof g.clip === 'function' && hasSave;
+  const hasPath = typeof g.beginPath === 'function' && typeof g.moveTo === 'function' && typeof g.lineTo === 'function' && typeof g.closePath === 'function' && typeof g.fill === 'function';
+  const hasArc = typeof g.arc === 'function' && hasPath;
+  const hasEll = typeof g.ellipse === 'function';
+  const fr = (fx, fy, fw, fh, c) => { g.fillStyle = c; g.fillRect(fx, fy, fw, fh); };
+  const disc = (cx, cy, rx, ry, c) => {
+    g.fillStyle = c;
+    if (hasEll) { g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill(); }
+    else g.fillRect(cx - rx, cy - ry, rx * 2, ry * 2);
+  };
+  const tri = (ax, ay, bx, by, cx2, cy2, c) => {
+    g.fillStyle = c;
+    if (hasPath) { g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.lineTo(cx2, cy2); g.closePath(); g.fill(); }
+    else g.fillRect(Math.min(ax, cx2) - 0.2, Math.min(ay, by), Math.max(1, Math.abs(cx2 - ax) + 0.6), Math.max(1, Math.abs(ay - by) + 0.6), c);
+  };
+  const clCache = {};
+  const clAt = (x, y) => {
+    const k = x + ':' + y;
+    if (k in clCache) return clCache[k];
+    const t = v231CliffPick(map, x, y);
+    clCache[k] = t;
+    return t;
+  };
+  const bCache = {};
+  const baseAt = (x, y) => {
+    const k = x + ':' + y;
+    if (k in bCache) return bCache[k];
+    let v = null;
+    const t = (typeof v22TrimTile === 'function') ? v22TrimTile(map, x, y) : null;
+    if (t) { const s = v230SurfOf(t); if (s && V230_SURF[s]) v = V230_SURF[s].base; }
+    bCache[k] = v;
+    return v;
+  };
+  const waveTop = (a, e, salt) => {
+    const n = 0.55 * smoothNoise(a * 0.8 + salt * 5.3, e * 0.8 + salt * 2.1, 7.4, 71)
+            + 0.45 * smoothNoise(a * 1.4 - salt * 1.9, e * 1.4 + salt * 4.3, 2.6, 83);
+    return clamp((n - 0.25) * 1.7, 0, 1);
+  };
+  /* 둥근 모서리(반지름 rr) 끝에서 안쪽으로 d 만큼 떨어진 자리의 가장자리 안쪽 침범량(px)
+     — 입술 띠·그림자가 둥근 실루엣을 그대로 따라가게 한다 */
+  const cornerCut = (rr, d) => {
+    if (!(rr > 0) || d >= rr) return 0;
+    const dd = rr - d;
+    return rr - Math.sqrt(Math.max(0, rr * rr - dd * dd));
+  };
+  const S2 = V230_SURF;
+  let painted = 0;
+  if (hasClip) { g.save(); g.beginPath(); g.rect(x0 * T, y0 * T, (x1 - x0) * T, (y1 - y0) * T); g.clip(); }
+  /* 위 칸(y0-1)의 발치 그림자·테두리는 이 창(window) 맨 윗줄에 걸치므로 한 줄 위부터,
+     아래 칸(y1)의 윗입술 띠는 창 맨 아랫줄에 걸치므로 한 줄 아래까지 본다 (창 밖은 clip) */
+  for (let y = y0 - 1; y < y1 + 1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const t = clAt(x, y);
+      if (!t) continue;
+      const isWater = t.group === 'cliff_grass';
+      const frost = t.zone === 'frost' || t.th === 'snow';
+      let asset = isWater ? 'cliff_grass' : ((frost && v21Ready('tiles231', 'cliff_face_snow')) ? 'cliff_face_snow' : 'cliff_face');
+      if (!v21Ready('tiles231', asset)) asset = isWater ? 'cliff_grass' : 'cliff_face';
+      const img = v21Img('tiles231', asset);
+      if (!img) continue;
+      const wL = !!clAt(x - 1, y), wR = !!clAt(x + 1, y);
+      const solo = !wL && !wR;
+      const rL = wL ? 0 : (solo ? V231_CLIFF.soloR : V231_CLIFF.endR);
+      const rR = wR ? 0 : (solo ? V231_CLIFF.soloR : V231_CLIFF.endR);
+      const sx = x * T, sy = y * T;
+      const flip = hash(x * 3 + 1, y * 5 + 2) < 0.5;
+      const lipBase = frost ? S2.snow.base : S2.grass.base;
+      let sb = baseAt(x, y + 1);
+      if (!sb) sb = isWater ? S2.water.base : lipBase;
+      const westBase = wL ? lipBase : (baseAt(x - 1, y) || sb);
+      const eastBase = wR ? lipBase : (baseAt(x + 1, y) || sb);
+      /* ① 바탕 — 둥글린 모서리 밖으로 이웃 땅색이 비치도록 먼저 칠한다 */
+      fr(sx, sy, T, T, sb);
+      if (rL > 0) { fr(sx, sy, rL, rL, westBase); fr(sx, sy + T - rL, rL, rL, sb); }
+      if (rR > 0) { fr(sx + T - rR, sy, rR, rR, eastBase); fr(sx + T - rR, sy + T - rR, rR, rR, sb); }
+      /* ② 둥근 사각형 안에 새 절벽 타일을 그린다 */
+      if (hasArc && (rL > 0 || rR > 0)) {
+        g.save();
+        g.beginPath();
+        g.moveTo(sx + rL, sy);
+        g.lineTo(sx + T - rR, sy);
+        if (rR > 0) g.arc(sx + T - rR, sy + rR, rR, -Math.PI / 2, 0);
+        g.lineTo(sx + T, sy + T - rR);
+        if (rR > 0) g.arc(sx + T - rR, sy + T - rR, rR, 0, Math.PI / 2);
+        g.lineTo(sx + rL, sy + T);
+        if (rL > 0) g.arc(sx + rL, sy + T - rL, rL, Math.PI / 2, Math.PI);
+        g.lineTo(sx, sy + rL);
+        if (rL > 0) g.arc(sx + rL, sy + rL, rL, Math.PI, Math.PI * 1.5);
+        g.closePath();
+        g.clip();
+        /* v2.3.1 : 이음매가 사라진 타일이라 좌우 반전해도 이어진다 → 같은 바위 결 반복을 덜어 낸다 */
+        if (flip && typeof g.scale === 'function' && typeof g.translate === 'function') { g.translate(2 * sx + T, 0); g.scale(-1, 1); }
+        g.drawImage(img, sx, sy, T, T);
+        g.restore();
+      } else {
+        if (flip && typeof g.scale === 'function' && typeof g.translate === 'function' && hasSave) {
+          g.save(); g.translate(2 * sx + T, 0); g.scale(-1, 1); g.drawImage(img, sx, sy, T, T); g.restore();
+        } else g.drawImage(img, sx, sy, T, T);
+      }
+      /* ③ 절벽 줄이 끝나는 옆면 — 이웃 땅색으로 1~2px 페더 (칼로 자른 세로면 완화) */
+      if (!wL) {
+        const yf = sy + rL, hf = T - rL * 2;
+        fr(sx, yf, 1.0, hf, v231HexA(westBase, 0.42));
+        fr(sx + 1.0, yf, 1.4, hf, v231HexA(westBase, 0.20));
+      }
+      if (!wR) {
+        const yf = sy + rR, hf = T - rR * 2;
+        fr(sx + T - 1.0, yf, 1.0, hf, v231HexA(eastBase, 0.42));
+        fr(sx + T - 2.4, yf, 1.4, hf, v231HexA(eastBase, 0.20));
+      }
+      /* ④ 윗입술 — 북쪽이 절벽이 아니면 위 땅 위로 잔디/눈 입술이 1~2px 잔물결로 넘친다 */
+      if (!clAt(x, y - 1)) {
+        /* v2.3.1 : 둥근 윗모서리 실루엣을 따라가며 — 모서리 안쪽에서만 띠가 시작된다 (사각 모자 방지) */
+        for (let i = 0; i < 32; i++) {
+          const u = i * 0.5 + 0.25;
+          const prof = Math.max(cornerCut(rL, u), cornerCut(rR, T - u));
+          const wv = 0.35 + V231_CLIFF.topH * waveTop(sx + u, sy, frost ? 3 : 1);
+          const ye = sy + prof;
+          fr(sx + i * 0.5, ye - wv, 0.56, wv + 0.12, lipBase);
+          fr(sx + i * 0.5, ye - 0.1, 0.56, 0.85, v231HexA(frost ? '#8fa9c2' : '#6a8f3a', 0.18));
+        }
+        for (let n = 0; n < 3; n++) {
+          if (hash(x * 11 + n * 5 + 4, y * 13 + n * 7 + 2) > 0.55) continue;
+          const u = 2 + hash(x * 7 + n * 3 + 1, y * 5 + n + 5) * 12;
+          const prof = Math.max(cornerCut(rL, u), cornerCut(rR, T - u));
+          const wv = 0.35 + V231_CLIFF.topH * waveTop(sx + u, sy, frost ? 3 : 1);
+          const ye = sy + prof;
+          if (frost) fr(sx + u - 0.5, ye - wv - 0.45, 1.0, 1.0, '#ffffff');
+          else {
+            const hp = 1.5 + hash(x * 17 + n, y * 19 + n + 3) * 1.1;
+            const ln = (hash(x * 23 + n, y * 29 + n) - 0.5) * 1.2;
+            tri(sx + u - 0.6, ye - wv + 0.4, sx + u + ln, ye - wv - hp, sx + u + 0.6, ye - wv + 0.4, n % 2 ? '#7cb043' : '#6a9e39');
+          }
+        }
+      }
+      /* ⑤ 발치 — 남쪽 칸 위에 부드러운 그림자 · 접지 헴 · 테두리 결 */
+      if (isWater) {
+        for (let n = 0; n < 3; n++) {
+          if (hash(x * 9 + n * 3 + 2, y * 7 + n * 5 + 1) > 0.6) continue;
+          const u = 2.2 + hash(x * 5 + n + 2, y * 3 + n + 7) * 11.6;
+          disc(sx + u, sy + T + 1.1 + n * 0.3, 1.1 + hash(x * 13 + n, y * 17 + n) * 0.8, 0.55, 'rgba(236,250,255,0.52)');
+        }
+      } else {
+        const southT = (typeof v22TrimTile === 'function') ? v22TrimTile(map, x, y + 1) : null;
+        const southS = southT ? v230SurfOf(southT) : null;
+        const cold = (southS === 'snow' || southS === 'ice' || southS === 'snowPath');
+        const shCol = cold ? '58,78,104' : '43,41,34';
+        /* v2.3.1 : 0.5px 열 × 8줄의 부드러운 그림자 — 둥근 밑모서리 실루엣을 따라 내려가며 사라진다 */
+        const Hh = V231_CLIFF.shadowH, rows = 8, dRow = Hh / rows;
+        for (let i = 0; i < 32; i++) {
+          const u = i * 0.5 + 0.25;
+          const prof = Math.max(cornerCut(rL, u), cornerCut(rR, T - u));
+          const endK = clamp(Math.min(u, T - u) / V231_CLIFF.shadowEnd, 0.3, 1);
+          for (let k = 0; k < rows; k++) {
+            const d = (k + 0.5) * dRow;
+            const al = V231_CLIFF.shadowA * Math.pow(1 - d / Hh, 1.45) * endK * (0.88 + 0.24 * hash(x * 7 + k * 3 + 1, y * 11 + k * 5 + 2));
+            if (al < 0.004) continue;
+            fr(sx + i * 0.5, sy + T - prof * 0.85 + d - dRow * 0.5, 0.54, dRow + 0.02, 'rgba(' + shCol + ',' + al.toFixed(3) + ')');
+          }
+        }
+        /* 접지 헴 — 절벽 맨 아래 1px 더 진한 흙빛 (바닥 평평한 구간만) */
+        if (T - rL - rR > 1) fr(sx + rL, sy + T - 1.0, T - rL - rR, 1.0, 'rgba(92,64,44,0.42)');
+        /* 테두리 결 — 풀잎 뭉치 · 조약돌 · 눈더미 */
+        for (let n = 0; n < 3; n++) {
+          if (hash(x * 13 + n * 7 + 3, y * 17 + n * 11 + 5) > 0.70) continue;
+          const u = 2.4 + hash(x * 5 + n * 3 + 1, y * 7 + n * 5 + 2) * 11.2;
+          const hh = hash(x * 19 + n * 5 + 2, y * 23 + n * 7 + 1);
+          if (cold) {
+            disc(sx + u, sy + T + 1.5, 1.9 + hh * 1.3, 0.9, '#f0efe4');
+            disc(sx + u - 0.3, sy + T + 1.15, 0.9, 0.42, '#fdfcf8');
+          } else if (southS === 'grass' || southS === 'dirt' || southS === 'ochre' || southS === 'sand' || southS === 'dirtWarm' || southS === 'ochreWarm') {
+            if (hh < 0.40) {
+              const hp = 2.0 + hash(x * 11 + n * 5, y * 13 + n * 3 + 1) * 1.7;
+              const lean = (hash(x * 17 + n, y * 19 + n + 2) - 0.5) * 1.7;
+              tri(sx + u - 1.0, sy + T + 1.9, sx + u + lean, sy + T + 1.9 - hp, sx + u + 1.0, sy + T + 1.9, hh < 0.20 ? '#7cb043' : '#6a9e39');
+              tri(sx + u + 0.3, sy + T + 2.0, sx + u + 0.5 + lean * 0.6, sy + T + 2.0 - hp * 0.78, sx + u + 1.4, sy + T + 2.0, '#96c853');
+            } else {
+              disc(sx + u, sy + T + 1.7, 0.9 + hh * 0.5, 0.6, 'rgba(146,116,80,0.48)');
+              disc(sx + u - 0.25, sy + T + 1.5, 0.45, 0.3, 'rgba(255,244,220,0.5)');
+            }
+          } else {
+            disc(sx + u, sy + T + 1.6, 0.9 + hh * 0.5, 0.62, sb);
+            disc(sx + u - 0.2, sy + T + 1.4, 0.42, 0.3, 'rgba(255,255,255,0.45)');
+          }
+        }
+      }
+      if (y >= y0 && y < y1) painted++;
+    }
+  }
+  if (hasClip) g.restore();
   return painted;
 }
 
@@ -10527,9 +10843,15 @@ function buildBgChunk(map, cx, cy) {
       if (!pathNbr(x, y + 1)) R(g, x * T, y * T + T - 1, T, 1, 'rgba(255,246,220,0.16)');
     }
   }
-  /* 돌산 발치 그늘 : 산 바로 아래 칸 윗부분을 살짝 어둡게 */
+  /* 돌산 발치 그늘 : 산 바로 아래 칸 윗부분을 살짝 어둡게
+     v2.3.1 : 절벽 타일(cliff_face·cliff_grass)은 v231PaintCliffs 가 둥근 실루엣을 따라
+     부드러운 그림자로 다시 그리므로, 이 낡은 네모 3px 그늘은 건너뛴다 */
+  const v231CliffOn = (typeof v231PaintCliffs === 'function' && typeof v231CliffPick === 'function' && typeof v21Ready === 'function' && v21Ready('tiles231', 'cliff_face'));
   for (let y = ry0; y < ry1; y++) for (let x = rx0; x < rx1; x++) {
-    if (map.g[y][x] !== 'R' && map.g[y - 1][x] === 'R') R(g, x * T, y * T, T, 3, 'rgba(43,41,34,0.24)');
+    if (map.g[y][x] !== 'R' && map.g[y - 1][x] === 'R') {
+      if (v231CliffOn && v231CliffPick(map, x, y - 1)) continue;
+      R(g, x * T, y * T, T, 3, 'rgba(43,41,34,0.24)');
+    }
   }
   /* 시내가 길 밑을 지나는 곳 : 나무다리 판자 */
   {
@@ -10558,6 +10880,8 @@ function buildBgChunk(map, cx, cy) {
   v22PaintTerrainTrims(g, map, x0, y0, x1, y1);
   /* v2.3.0 : 모든 바닥 전환 쌍의 유기적 경계 (잔물결 번짐 · 모서리 둥글기 · 지형별 결) */
   if (typeof v230PaintTerrainTrims === 'function') v230PaintTerrainTrims(g, map, x0, y0, x1, y1);
+  /* v2.3.1 : 절벽 타일(cliff_face · cliff_grass) 모서리 둥글기 · 발치 그림자 · 입술 톤 */
+  if (typeof v231PaintCliffs === 'function') v231PaintCliffs(g, map, x0, y0, x1, y1);
   return c;
 }
 function ensureBgChunk(id, cx, cy) {
