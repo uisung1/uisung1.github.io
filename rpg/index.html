@@ -743,13 +743,13 @@
   /* ---------- 조작부 ---------- */
   .pad {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 8px; padding: 1px 4px 0; touch-action: none;
+    gap: 6px; padding: 1px 4px 0; touch-action: none;
   }
   .dpad {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, 44px);
-    grid-template-rows: repeat(3, 44px);
+    grid-template-columns: repeat(3, 42px);
+    grid-template-rows: repeat(3, 42px);
     gap: 2px;
   }
   .dpad button {
@@ -770,14 +770,14 @@
     background: #2f5f87; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6);
   }
 
-  /* SELECT · START — 게임보이식 하단 셸 버튼 */
+  /* SELECT(기록) · START(메뉴) — 게임보이식 하단 셸 버튼 */
   .shellkeys {
     display: flex; flex-direction: column; align-items: center; gap: 6px;
-    padding: 0 2px; transform: translateY(2px);
+    padding: 0 1px; transform: translateY(2px);
   }
   .shellkeys .skey {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    width: 62px; height: 20px; padding: 0;
+    width: 56px; height: 20px; padding: 0;
     border-radius: 10px;
     border: 1px solid #948d7a;
     background: linear-gradient(#fcf3ea, #f5df8c 70%, #f5df8c);
@@ -791,25 +791,35 @@
     box-shadow: inset 0 2px 3px rgba(0,0,0,.25); transform: translateY(1px);
   }
 
-  .ab { display: flex; align-items: center; gap: 10px; padding-right: 2px; }
-  .ab button {
-    width: 52px; height: 52px; border-radius: 50%;
-    border: 1px solid rgba(0, 0, 0, .3);
-    color: #ffffff; font-size: 17px; font-weight: 900; letter-spacing: .02em;
-    cursor: pointer; touch-action: none;
+  /* v2.2.8 : A·B·X·Y 다이아몬드 — 위 Y(지도) · 왼쪽 X(가방) · 아래 B(취소) · 오른쪽 A(실행) */
+  .ab {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 42px);
+    grid-template-rows: repeat(3, 42px);
+    gap: 1px;
+    padding-right: 2px;
+  }
+  .ab .abtn {
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, .32);
+    color: #ffffff; font-weight: 900; letter-spacing: .01em;
+    cursor: pointer; touch-action: none; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .26), 0 2px 0 rgba(0, 0, 0, .28);
   }
-  #btnB {
-    transform: translateY(-9px);
-    background: radial-gradient(circle at 36% 28%, #faf2d2, #edc14e 70%, #cb9634);
-    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .28), 0 3px 0 rgba(0, 0, 0, .25);
-  }
-  #btnA {
-    background: radial-gradient(circle at 36% 28%, #f6c4b1, #ee9274 70%, #ee9274);
-    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .28), 0 3px 0 rgba(0, 0, 0, .25);
-  }
-  .ab button.on { filter: brightness(1.18); transform: translateY(1px) scale(.97); }
-  #btnB.on { transform: translateY(-8px) scale(.97); }
+  .ab .abtn b { font-size: 14px; line-height: 1; }
+  .ab .abtn i { font-style: normal; font-size: 7.5px; font-weight: 800; line-height: 1; margin-top: 1.5px; letter-spacing: -.02em; }
+  .ab .abtn.y { grid-area: 1 / 2; }
+  .ab .abtn.x { grid-area: 2 / 1; }
+  .ab .abtn.a { grid-area: 2 / 3; }
+  .ab .abtn.b { grid-area: 3 / 2; }
+  #btnA { background: radial-gradient(circle at 36% 28%, #f6c4b1, #ee9274 70%, #e07d5e); }
+  #btnB { background: radial-gradient(circle at 36% 28%, #faf2d2, #edc14e 70%, #cb9634); }
+  #btnX { background: radial-gradient(circle at 36% 28%, #c6e6f7, #6eb8de 66%, #458ab8); }
+  #btnY { background: radial-gradient(circle at 36% 28%, #cdf2a6, #8cd063 64%, #58a65c); }
+  .ab .abtn.on { filter: brightness(1.16); transform: translateY(1px) scale(.95); }
 
   .hint {
     text-align: center;
@@ -821,15 +831,21 @@
     .hint { display: none; }
     .device { gap: 4px; padding: 6px 8px 7px; }
     .dpad { grid-template-columns: repeat(3, 36px); grid-template-rows: repeat(3, 36px); }
-    .ab button { width: 46px; height: 46px; font-size: 15px; }
+    .ab { grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(3, 38px); }
+    .ab .abtn { width: 38px; height: 38px; }
+    .ab .abtn b { font-size: 13px; }
+    .ab .abtn i { font-size: 7px; }
     .hud { font-size: 9.2px; padding: 4px 6px; gap: 3px; }
-    .shellkeys .skey { width: 54px; height: 18px; }
+    .shellkeys .skey { width: 52px; height: 18px; }
     .ctxline { height: 13px; font-size: 8.5px; }
   }
   @media (max-height: 580px) {
     .dpad { grid-template-columns: repeat(3, 31px); grid-template-rows: repeat(3, 31px); }
-    .ab button { width: 40px; height: 40px; font-size: 14px; }
-    .shellkeys .skey { width: 48px; height: 16px; }
+    .ab { grid-template-columns: repeat(3, 33px); grid-template-rows: repeat(3, 33px); }
+    .ab .abtn { width: 33px; height: 33px; }
+    .ab .abtn b { font-size: 11px; }
+    .ab .abtn i { font-size: 6.5px; margin-top: 1px; }
+    .shellkeys .skey { width: 46px; height: 16px; }
     .shellkeys .skey span { font-size: 7px; }
     .ctxline { display: none; }
   }
@@ -1410,9 +1426,9 @@
     box-shadow: inset 0 1px 0 rgba(255, 214, 160, .35), 0 2px 0 #2e1a0b;
   }
   .bagfoot button:disabled { opacity: .42; box-shadow: none; }
-  /* 하단 조작부 : 나무 책상 결 (버튼 구성·기능 그대로) */
+  /* 하단 조작부 : 나무 책상 결 (v2.2.8 : A·B·X·Y 다이아몬드) */
   .pad {
-    margin-top: 2px; padding: 7px 8px 6px; border-radius: 14px;
+    margin-top: 2px; padding: 7px 6px 6px; gap: 6px; border-radius: 14px;
     border: 1.5px solid #4d301a;
     background:
       repeating-linear-gradient(180deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 9px),
@@ -1531,6 +1547,19 @@
     box-shadow: inset 0 1px 0 rgba(255, 250, 222, .8), 0 2px 0 #7a4e1e;
   }
   .gtstop.done b { color: #7a4e1e; }
+
+  /* ================================================================
+     v2.2.8 : 조작부 버튼 A(실행)·B(취소)·X(가방)·Y(지도)
+     - 조작부는 메뉴·가방·지도·확인·채집 패널 위에 떠 있는 ‘기기의 물리 버튼’처럼 늘 누를 수 있다.
+     - 대신 패널들은 fit() 이 넣어 주는 --padTop(조작부 윗변) · --padReserve(그 아래 여백)로
+       조작부를 가리지 않는 영역에만 놓인다.
+     ================================================================ */
+  .pad { position: relative; z-index: 45; }
+  #ovMenu, #ovBag { padding: 6px 10px var(--padReserve, 10px); }
+  #ovMenu .mnbox.hwpanel { max-height: min(calc(var(--padTop, 100vh) - 12px), 620px); }
+  #ovBag .bagbox.hwpanel { max-height: min(calc(var(--padTop, 100vh) - 12px), 640px); }
+  #ovMap { padding: 8px 8px var(--padReserve, 8px); }
+  #ovGather { padding: 12px 12px var(--padReserve, 12px); }
 </style>
 </head>
 <body>
@@ -1808,7 +1837,7 @@
   <!-- A 버튼 안내 -->
   <div class="ctxline off" id="ctxLine"><span class="akey">A</span><span id="ctxLabel">둘러보기</span></div>
 
-  <!-- 조작부 (하단 셸): 십자키 · SELECT/START · A/B -->
+  <!-- 조작부 (하단 셸): 십자키 · SELECT(기록)/START(메뉴) · Y(지도)·X(가방)·B(취소)·A(실행) 다이아몬드 -->
   <div class="pad">
     <div class="dpad" id="dpad">
       <button class="up" data-dir="up" aria-label="위">▲</button>
@@ -1818,16 +1847,18 @@
       <button class="down" data-dir="down" aria-label="아래">▼</button>
     </div>
     <div class="shellkeys">
-      <button id="btnSelect" class="skey" aria-label="SELECT 지도"><span>SELECT</span><i>지도</i></button>
+      <button id="btnSelect" class="skey" aria-label="SELECT 기록"><span>SELECT</span><i>기록</i></button>
       <button id="btnStart" class="skey" aria-label="START 메뉴"><span>START</span><i>메뉴</i></button>
     </div>
-    <div class="ab">
-      <button id="btnB" aria-label="B 취소">B</button>
-      <button id="btnA" aria-label="A 결정">A</button>
+    <div class="ab" id="abKeys">
+      <button id="btnY" class="abtn y" aria-label="Y 지도"><b>Y</b><i>지도</i></button>
+      <button id="btnX" class="abtn x" aria-label="X 가방"><b>X</b><i>가방</i></button>
+      <button id="btnA" class="abtn a" aria-label="A 실행"><b>A</b><i>실행</i></button>
+      <button id="btnB" class="abtn b" aria-label="B 취소"><b>B</b><i>취소</i></button>
     </div>
   </div>
 
-  <div class="hint">WASD·방향키 이동 · Space=A · Esc=메뉴 · M=세계 지도</div>
+  <div class="hint">WASD 이동 · Space=A · Esc=B · X=가방 · Y=지도 · I=메뉴</div>
 </div>
 
 <script>
@@ -15528,13 +15559,13 @@ function updateCtxLine() {
     if (tgt) { text = tgt.label; enabled = tgt.enabled !== false; }
     else text = 'A · 주사위 · B · 게이트 밖으로';
   } else if (mode === 'mapview') {
-    text = 'SELECT · 지도 닫기';
+    text = 'Y · 지도 닫기 (B)';
     enabled = true;
   } else if (mode === 'storage') {
     text = bagUI.pane === 'box' ? 'A · 가방으로 꺼내기 · 방향키 고르기 · B 닫기' : 'A · 창고에 맡기기 · 방향키 고르기 · B 닫기';
     enabled = true;
   } else if (mode === 'bag') {
-    text = 'A 사용/옮기기 · ↑↓ 고르기 · B 닫기';
+    text = 'A 사용/옮기기 · ↑↓ 고르기 · B·X 닫기';
     enabled = true;
   } else if (mode === 'battle') text = '전투';
   else text = '';
@@ -15604,7 +15635,13 @@ function renderMenuBody() {
     row.appendChild(b1);
     const b2 = document.createElement('button');
     b2.textContent = '🛌 오두막에서 잠자기';
-    b2.onclick = () => { closeMenu(); setTimeout(() => { enterCabin(); }, 50); };
+    /* v2.2.8 : 실수로 눌러도 바로 오두막으로 워프하지 않게 확인 창을 거친다 */
+    b2.onclick = () => {
+      showConfirm('오두막으로 돌아가서 쉴까요?\n지금 있던 곳을 떠나 오두막으로 돌아갑니다.', () => {
+        closeMenu();
+        setTimeout(() => { enterCabin(); }, 50);
+      });
+    };
     row.appendChild(b2);
     body.appendChild(row);
     return;
@@ -18428,9 +18465,12 @@ function pressB() {
   if (trans.active) return;
   switch (mode) {
     case 'field':
+      /* v2.2.8 : B 는 오직 취소 — 필드에서는 아무 것도 열지 않는다.
+         (예전에는 여기서 openMenu() 를 불러, 메뉴의 '오두막에서 잠자기' 가 손가락 아래 눌려
+          오두막으로 워프되는 사고가 났다. 메뉴는 START / X 는 가방 / Y 는 지도.) */
       if (gatherGame.active) { gatherTimingCancel(); break; }
       if (placing) { cancelFurniturePlace(); break; }
-      openMenu(); break;
+      break;
     case 'onboard': break;
     case 'dungeon': dungeonEscapeDialog(); break;
     case 'mapview': closeMapView(); break;
@@ -18440,6 +18480,73 @@ function pressB() {
     case 'confirm': closeConfirm(); break;
     case 'menu': closeMenu(); break;
   }
+}
+/* v2.2.8 : X = 가방 · Y = 지도 · SELECT = 기록(도감) · START = 메뉴
+   - X : 필드/던전에서 가방을 열고, 가방이 이미 열려 있으면 닫는다. 메뉴 위에서 누르면 가방 탭으로.
+   - Y : 필드/던전에서 세계 지도를 열고, 지도가 열려 있으면 닫는다.
+   - 채집 타이밍 · 가구 배치 · 전투 · 대화 · 페이드 중에는 안전하게 무시한다. */
+function pressX() {
+  if (trans.active) return;
+  if (titleActive) return;
+  AudioSys.unlock();
+  if (gatherGame.active) return;
+  if (mode === 'bag') { closeBag(); return; }
+  if (mode === 'menu') { setMenuTab('bag'); return; }
+  if (mode === 'field' || mode === 'dungeon') {
+    if (placing) return;
+    openBag();
+  }
+}
+function pressY() {
+  if (trans.active) return;
+  if (titleActive) return;
+  AudioSys.unlock();
+  if (gatherGame.active) return;
+  if (mode === 'mapview') { closeMapView(); return; }
+  if (mode === 'field' || mode === 'dungeon') {
+    if (placing) return;
+    openMapView();
+  }
+}
+function pressSelect() {
+  if (trans.active) return;
+  if (titleActive) return;
+  AudioSys.unlock();
+  if (gatherGame.active) return;
+  if (mode === 'menu') { AudioSys.sfx('ui'); setMenuTab('log'); return; }
+  if (mode === 'field' || mode === 'dungeon') {
+    if (placing) return;
+    openMenu();
+    if (mode === 'menu') { AudioSys.sfx('ui'); setMenuTab('log'); }
+  }
+}
+function pressStart() {
+  if (trans.active) return;
+  if (titleActive) return;
+  AudioSys.unlock();
+  if (mode === 'menu') { closeMenu(); return; }
+  if (mode === 'field' || mode === 'dungeon') {
+    if (gatherGame.active || placing) return;
+    openMenu();
+  } else if (mode === 'dialog') advanceDialog();
+}
+/* v2.2.8 : 조작부 버튼(pointerdown)으로 패널을 연 직후 같은 탭의 합성 click 이
+   새로 열린 패널 버튼(예: '🛌 오두막에서 잠자기')에 눌리는 유령 클릭을 잠깐 막는다. */
+let padGhostUntil = 0;
+function padNow() {
+  return (typeof performance !== 'undefined' && performance && performance.now) ? performance.now() : Date.now();
+}
+function padGhostGuard(ms) { padGhostUntil = padNow() + (ms == null ? 320 : ms); }
+function padGhostBlocked() { return padNow() < padGhostUntil; }
+function padGhostClear() { padGhostUntil = 0; }
+function padGhostClick(e) {
+  if (!padGhostBlocked()) return;
+  if (e) {
+    if (e.preventDefault) e.preventDefault();
+    if (e.stopPropagation) e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+  }
+  padGhostClear();
 }
 
 function battleNav(d) {
@@ -18563,28 +18670,37 @@ function bindUI() {
   if ($('zoomBtn')) $('zoomBtn').addEventListener('click', e => { e.preventDefault(); AudioSys.unlock(); toggleViewZoom(); syncZoomBtn(); updateCtxLine(); });
   if ($('mapZoomBtn')) $('mapZoomBtn').addEventListener('click', e => { e.preventDefault(); AudioSys.sfx('ui'); if (typeof toggleMapBig === 'function') toggleMapBig(); });
 
-  if ($('btnA').addEventListener) $('btnA').addEventListener('pointerdown', e => { e.preventDefault(); AudioSys.unlock(); pressA(); $('btnA').classList.add('on'); });
+  /* v2.2.8 : 조작부 버튼 — pointerdown 으로 즉시 반응하고, 같은 탭의 합성 click 은
+     padGhostGuard 가 잠깐 막아 새로 열린 패널 버튼에 눌리지 않게 한다. */
+  const padBind = (id, fn) => {
+    const el = $(id);
+    if (!el || !el.addEventListener) return;
+    el.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      AudioSys.unlock();
+      padGhostGuard();
+      fn();
+      if (el.classList) el.classList.add('on');
+    });
+    const off = () => { if (el.classList) el.classList.remove('on'); };
+    el.addEventListener('pointerup', off);
+    el.addEventListener('pointercancel', off);
+    el.addEventListener('pointerleave', off);
+  };
+  padBind('btnA', pressA);
+  padBind('btnB', pressB);
+  padBind('btnX', pressX);
+  padBind('btnY', pressY);
+  padBind('btnSelect', pressSelect);
+  padBind('btnStart', pressStart);
   /* v2.2.7 : 채집 타이밍 패널의 A 멈추기 버튼 (탭) — 패널 아무 곳이나 눌러도 멈추기/닫기 */
   if ($('gtStop')) $('gtStop').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); AudioSys.unlock(); gatherTimingPress(); });
   if ($('gtPanel')) $('gtPanel').addEventListener('pointerdown', e => {
     if (e.target && e.target.closest && e.target.closest('#gtStop')) return;
     e.preventDefault(); AudioSys.unlock(); gatherTimingPress();
   });
-  $('btnA').addEventListener('pointerup', () => $('btnA').classList.remove('on'));
-  $('btnB').addEventListener('pointerdown', e => { e.preventDefault(); AudioSys.unlock(); pressB(); $('btnB').classList.add('on'); });
-  $('btnB').addEventListener('pointerup', () => $('btnB').classList.remove('on'));
-
-  const selBtn = $('btnSelect'), startBtn = $('btnStart');
-  if (selBtn) selBtn.addEventListener('click', () => {
-    AudioSys.unlock();
-    toggleMapView();
-  });
-  if (startBtn) startBtn.addEventListener('click', () => {
-    AudioSys.unlock();
-    if (mode === 'menu') closeMenu();
-    else if (mode === 'field' || mode === 'dungeon') openMenu();
-    else if (mode === 'dialog') advanceDialog();
-  });
+  /* 유령 클릭 차단 — 조작부 pointerdown 직후의 click 을 캡처 단계에서 삼킨다 */
+  if (document.addEventListener) document.addEventListener('click', padGhostClick, true);
   if ($('mnClose')) $('mnClose').addEventListener('click', closeMenu);
   document.querySelectorAll('#mnTabs button').forEach(b => {
     b.addEventListener('click', () => setMenuTab(b.dataset.tab));
@@ -18615,9 +18731,12 @@ function bindUI() {
     const kd = keyDirOf(k);
     if (kd) { if (mode === 'field' || mode === 'dungeon') holdDir(kd); return pressDir(kd); }
     if (k === ' ' || k === 'Enter' || k === 'z' || k === 'Z') return pressA();
-    if (k === 'Escape' || k === 'x' || k === 'X') return pressB();
+    if (k === 'Escape') return pressB();
+    /* v2.2.8 : X=가방 · Y=지도 (예전에는 x 가 B 였다) */
+    if (k === 'x' || k === 'X') return pressX();
+    if (k === 'y' || k === 'Y') return pressY();
     if (k === 'm' || k === 'M') { toggleMapView(); return; }
-    if (k === 'i' || k === 'I') { if (mode === 'field' || mode === 'dungeon') openMenu(); return; }
+    if (k === 'i' || k === 'I') { pressStart(); return; }
   });
   window.addEventListener('keyup', e => {
     const ku = keyDirOf(e.key);
@@ -18791,6 +18910,20 @@ function fit() {
   /* v2.2 : 화면 크기에 맞춰 캔버스 내부 해상도(HiDPI)를 다시 잡는다 */
   if (typeof applyRenderScale === 'function') applyRenderScale();
   if (typeof fitMapBox === 'function') fitMapBox();
+  syncPadVars();
+}
+/* v2.2.8 : 조작부가 모달 위에 뜨므로, 모달 패널이 조작부를 가리지 않도록
+   조작부 윗변(--padTop)과 그 아래 여백(--padReserve)을 CSS 에 알려 준다. */
+function syncPadVars() {
+  const de = document.documentElement;
+  if (!de || !de.style) return;
+  const el = document.querySelector ? document.querySelector('.pad') : null;
+  if (!el || !el.getBoundingClientRect) return;
+  const r = el.getBoundingClientRect();
+  if (!r || !r.height) return;
+  const vh = window.innerHeight || 800;
+  de.style.setProperty('--padTop', Math.round(r.top) + 'px');
+  de.style.setProperty('--padReserve', Math.max(0, Math.round(vh - r.top + 6)) + 'px');
 }
 
 let started = false;
@@ -19062,7 +19195,8 @@ window.__PT = {
   partyTurn: (uid) => { const c = party.find(x => x.uid === uid); return c ? companionTurn(c) : null; },
   talkTo: (id) => { const n = npcsOnMap().find(x => x.id === id); if (n) talkTo(n); },
   npcPos: (id) => { const n = NPCS.find(x => x.id === id); return n ? { map: n.map, tx: n.tx, ty: n.ty } : null; },
-  pressDir, pressA, pressB, interact,
+  pressDir, pressA, pressB, pressX, pressY, pressSelect, pressStart, interact,
+  padGhostGuard, padGhostBlocked, padGhostClear, padGhostClick,
   teleport(x, y) {
     player.tx = x; player.ty = y; player.px = x * T; player.py = y * T;
     camX = clamp(player.px + 8 - VIEW_W / 2, 0, Math.max(0, MW * T - VIEW_W));
