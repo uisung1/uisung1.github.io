@@ -2941,7 +2941,10 @@ function v21TreeDraw(g, x, y, theme, kind, size, variant, alpha) {
   const bot = y + T - 2;
   let ok;
   if (variant === 1 && typeof g.scale === 'function') {   /* 변주 1 : 좌우 뒤집어 같은 종끼리도 다르게 */
-    g.save(); g.translate(x + T, 0); g.scale(-1, 1);
+    /* v2.2.9 : 제 칸 가운데(x + T/2)를 축으로 정확히 뒤집는다. 예전 translate(x + T) 는
+       전역 좌표를 한 번 더 더해 그림이 지도 왼쪽 끝(월드 x≈8~40px)으로 날아갔고,
+       제자리에는 그림자만 남았다(그림자만 있는 장애물). 뒤집기 변환은 그림자 뒤에만 건다. */
+    g.save(); g.translate(2 * (x + T / 2), 0); g.scale(-1, 1);
     ok = v21DrawBottom(g, cat, name, x + T / 2, bot, hpx);
     g.restore();
   } else {
