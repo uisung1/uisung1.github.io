@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v2.2</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v2.2 — HiDPI 고해상도로 선명해진 버드 일러스트, 캐릭터 선택, 단계별 안내, 확대 보기, 새 단장한 메뉴가 들어간 새벽골. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기." />
+<title>도트 RPG · 새벽골 v2.3.3</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v2.3.3 — Suno BGM 5곡(타이틀·마을·오두막·숲과 유적·은빛 강)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구, 핵심 주민 10명+주인공 2명의 대화창 초상이 들어간 새벽골. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v2.2" />
+<meta property="og:title" content="도트 RPG · 새벽골 v2.3.3" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b2922" />
@@ -292,9 +292,21 @@
   /* ---------- 대화 ---------- */
   #ovDialog { align-items: flex-end; padding: 6px; pointer-events: none; z-index: 5; }
   #ovDialog .dwrap {
+    position: relative;
     width: 100%; max-height: 100%; min-height: 0;
     pointer-events: auto; display: flex; flex-direction: column; justify-content: flex-end;
   }
+  /* v2.3.3 : 대화창 초상 (핵심 주민 10명 · 비주얼 노벨) — 한지 상자 위 왼쪽/오른쪽 모서리에 선다.
+     아래쪽은 상자 뒤로 살짝 들어가므로 글자·선택지 버튼을 절대 가리지 않는다 */
+  #ovDialog .dname, #ovDialog .dbox { position: relative; z-index: 1; }
+  .dportrait {
+    position: absolute; z-index: 0; bottom: 0; right: 2px;
+    display: flex; align-items: flex-end; justify-content: flex-end;
+    pointer-events: none; height: 140px;
+    filter: drop-shadow(0 3px 5px rgba(24, 12, 4, .42));
+  }
+  .dportrait.left { right: auto; left: 2px; justify-content: flex-start; }
+  .dportrait img { display: block; height: 100%; width: auto; }
   .dname {
     display: inline-block; flex: 0 0 auto;
     margin: 0 0 3px 3px;
@@ -752,14 +764,24 @@
     grid-template-rows: repeat(3, 42px);
     gap: 2px;
   }
+  /* v2.3.3 : 한지·목재 패드 — 십자키는 따뜻한 나무 버튼 (크기 · 그리드 · 히트박스 그대로) */
   .dpad button {
-    border: 1px solid #2b2922; border-radius: 8px;
-    background: linear-gradient(#458ab8, #2f5f87);
-    color: #fcf3ea; font-size: 14px; line-height: 1; padding: 0; cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 0 rgba(0, 0, 0, .25);
+    border: 2px solid #4e3019; border-radius: 11px;
+    background:
+      radial-gradient(circle at 34% 24%, rgba(255, 236, 200, .55), rgba(255, 236, 200, 0) 55%),
+      linear-gradient(180deg, #b98756 0%, #99693c 52%, #7c522d 100%);
+    color: #fff3dc; font-size: 14px; line-height: 1; padding: 0; cursor: pointer;
+    text-shadow: 0 1px 0 rgba(46, 24, 8, .65);
+    box-shadow: inset 0 1px 0 rgba(255, 236, 200, .5), inset 0 -3px 0 rgba(60, 34, 12, .45), 0 2px 0 #3a2312;
     touch-action: none;
   }
-  .dpad button.on { background: linear-gradient(#6eb8de, #458ab8); color: #ffffff; }
+  .dpad button.on {
+    background:
+      radial-gradient(circle at 34% 24%, rgba(255, 244, 214, .7), rgba(255, 244, 214, 0) 55%),
+      linear-gradient(180deg, #d9a86e 0%, #c0894f 52%, #a06e3b 100%);
+    color: #fffaf0; transform: translateY(1px);
+    box-shadow: inset 0 2px 3px rgba(60, 34, 12, .45), 0 1px 0 #3a2312;
+  }
   .dpad .up { grid-area: 1 / 2; }
   .dpad .left { grid-area: 2 / 1; }
   .dpad .right { grid-area: 2 / 3; }
@@ -767,10 +789,11 @@
   .dpad .hub {
     grid-area: 2 / 2; align-self: center; justify-self: center;
     width: 12px; height: 12px; border-radius: 50%;
-    background: #2f5f87; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6);
+    background: radial-gradient(circle at 35% 30%, #8a5f38, #4e3019);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6), 0 1px 0 rgba(255, 240, 210, .55);
   }
 
-  /* SELECT(기록) · START(메뉴) — 게임보이식 하단 셸 버튼 */
+  /* SELECT(기록) · START(메뉴) — 한지 타원 버튼 + 목재 테두리 */
   .shellkeys {
     display: flex; flex-direction: column; align-items: center; gap: 6px;
     padding: 0 1px; transform: translateY(2px);
@@ -779,19 +802,20 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     width: 56px; height: 20px; padding: 0;
     border-radius: 10px;
-    border: 1px solid #948d7a;
-    background: linear-gradient(#fcf3ea, #f5df8c 70%, #f5df8c);
-    color: #855d39; cursor: pointer; touch-action: manipulation;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 2px 0 rgba(0,0,0,.22);
+    border: 1.5px solid #5a3a1f;
+    background: linear-gradient(180deg, #fffaf0 0%, #f5e6c8 60%, #ead4ab 100%);
+    color: #593d26; cursor: pointer; touch-action: manipulation;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 0 #4a2f18;
   }
   .shellkeys .skey span { font-size: 8px; font-weight: 900; letter-spacing: .14em; line-height: 1; }
-  .shellkeys .skey i { font-style: normal; font-size: 7px; font-weight: 700; color: #cb9634; line-height: 1.1; margin-top: 1px; }
+  .shellkeys .skey i { font-style: normal; font-size: 7px; font-weight: 700; color: #936824; line-height: 1.1; margin-top: 1px; }
   .shellkeys .skey:active, .shellkeys .skey.on {
-    background: linear-gradient(#f5df8c, #f5df8c);
-    box-shadow: inset 0 2px 3px rgba(0,0,0,.25); transform: translateY(1px);
+    background: linear-gradient(#f3dfb6, #e6cc9e);
+    box-shadow: inset 0 2px 3px rgba(74, 47, 24, .35); transform: translateY(1px);
   }
 
-  /* v2.2.8 : A·B·X·Y 다이아몬드 — 위 Y(지도) · 왼쪽 X(가방) · 아래 B(취소) · 오른쪽 A(실행) */
+  /* v2.2.8 : A·B·X·Y 다이아몬드 — 위 Y(지도) · 왼쪽 X(가방) · 아래 B(취소) · 오른쪽 A(실행)
+     v2.3.3 : 나무 테두리 링만 두르고 크기 · 히트박스 · 버튼 색(빨강 A · 노랑 B · 파랑 X · 초록 Y)은 그대로 */
   .ab {
     position: relative;
     display: grid;
@@ -802,12 +826,12 @@
   }
   .ab .abtn {
     width: 42px; height: 42px; border-radius: 50%;
-    border: 1px solid rgba(0, 0, 0, .32);
+    border: 2px solid #5a3a1f;
     color: #ffffff; font-weight: 900; letter-spacing: .01em;
     cursor: pointer; touch-action: none; padding: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
-    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .26), 0 2px 0 rgba(0, 0, 0, .28);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4), inset 0 -3px 0 rgba(0, 0, 0, .26), 0 2px 0 #3a2312, 0 3px 6px rgba(0, 0, 0, .22);
   }
   .ab .abtn b { font-size: 14px; line-height: 1; }
   .ab .abtn i { font-style: normal; font-size: 7.5px; font-weight: 800; line-height: 1; margin-top: 1.5px; letter-spacing: -.02em; }
@@ -859,53 +883,96 @@
     overflow: hidden;
     touch-action: manipulation;
   }
+  /* v2.3.3 : 새 일출 타이틀 배경 (1536×1024 가로 일러스트 · 우하단 AI 생성 마크는 종료 버튼이 가린다) */
   #ovTitle .titlebg {
     position: absolute; inset: 0;
-    background: url("assets/v21/title/title_bg.webp") center 60% / cover no-repeat;
+    background: url("assets/v21/title/title_bg_v233.webp") center 56% / cover no-repeat;
   }
   #ovTitle .titlebg::after {
     content: "";
     position: absolute; inset: 0;
-    background: linear-gradient(rgba(24,14,6,.34) 0%, rgba(24,14,6,0) 24%, rgba(24,14,6,0) 58%, rgba(24,14,6,.42) 100%);
+    background:
+      radial-gradient(62% 30% at 50% 0%, rgba(255, 220, 150, .22), rgba(255, 220, 150, 0) 72%),
+      linear-gradient(rgba(24,14,6,.38) 0%, rgba(24,14,6,0) 26%, rgba(24,14,6,0) 58%, rgba(24,14,6,.5) 100%);
     pointer-events: none;
   }
   body.title-on .hud, body.title-on .ctxline { visibility: hidden; }
+  /* v2.3.3 : 나무를 깎아 새긴 듯한 '새벽골' 목재 로고 (따뜻한 금빛 목재 그라디언트 + 진한 목재 외곽선 + 작은 매화)
+     ::before 가 글자 뒤 진한 목재 외곽선, b 가 그 위에 얹히는 금빛 그라디언트 글자 (같은 크기·자간으로 정확히 포개진다) */
   .titlelogo {
-    position: absolute; left: 50%; top: 3%; transform: translateX(-50%);
+    position: absolute; left: 50%; top: 2.2%; transform: translateX(-50%);
     text-align: center; pointer-events: none; width: 100%;
   }
+  .titlelogo::before {
+    content: attr(data-t); position: absolute; left: 0; right: 0; top: 0; z-index: 0;
+    line-height: 1.04; font-size: clamp(30px, 10.4vw, 50px); font-weight: 900; letter-spacing: .16em;
+    color: #3a2111; -webkit-text-stroke: 7px #3a2111;
+    text-shadow: 0 5px 0 #2a1608, 0 8px 12px rgba(0, 0, 0, .5);
+  }
   .titlelogo b {
-    display: block; line-height: 1;
-    font-size: clamp(24px, 7.6vw, 38px); font-weight: 900; letter-spacing: .1em;
-    color: #fff7e6;
-    text-shadow: 2px 0 0 #2b2922, -2px 0 0 #2b2922, 0 2px 0 #2b2922, 0 -2px 0 #2b2922,
-                 2px 2px 0 #2b2922, -2px 2px 0 #2b2922, 2px -2px 0 #2b2922, -2px -2px 0 #2b2922,
-                 0 4px 0 #855d39, 0 7px 12px rgba(0, 0, 0, .5);
+    position: relative; z-index: 1; display: block; width: max-content; margin: 0 auto; line-height: 1.04;
+    font-size: clamp(30px, 10.4vw, 50px); font-weight: 900; letter-spacing: .16em;
+    background: linear-gradient(180deg, #fff8e2 0%, #ffd993 26%, #d98d3f 52%, #8d5427 76%, #5a3316 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(255, 244, 214, .6)) drop-shadow(0 2px 0 rgba(90, 54, 26, .9));
+  }
+  .titlelogo b::after {                      /* 이름 오른쪽 위 작은 매화 */
+    content: "\2740"; position: absolute; right: -.52em; top: -.16em;
+    font-size: .40em; color: #ffe3d1; -webkit-text-fill-color: #ffe3d1;
+    text-shadow: 0 1px 0 #7a4520, 0 0 4px rgba(0, 0, 0, .45);
+    transform: rotate(14deg);
   }
   .titlelogo span {
-    display: inline-block; margin-top: 7px; padding: 2px 11px; border-radius: 999px;
-    background: rgba(43, 41, 34, .74); border: 1px solid #edc14e;
-    color: #fae3ce; font-size: clamp(8px, 2.6vw, 11px); font-weight: 800; letter-spacing: .16em;
+    display: inline-block; margin-top: 6px; padding: 2px 12px; border-radius: 999px;
+    background: linear-gradient(#fdf6e4, #f1ddb6); border: 2px solid #6e4b2c;
+    box-shadow: inset 0 0 0 1px #fffaf0, 0 2px 0 #4a2f18, 0 4px 8px rgba(0, 0, 0, .35);
+    color: #593d26; font-size: clamp(8.5px, 2.7vw, 11px); font-weight: 900; letter-spacing: .16em;
   }
   .titlemenu {
-    position: absolute; left: 50%; top: 43%; transform: translateX(-50%);
-    width: min(54%, 184px); display: flex; flex-direction: column; gap: 6px;
+    position: absolute; left: 50%; top: 37%; transform: translateX(-50%);
+    width: min(54%, 186px); display: flex; flex-direction: column; gap: 7px;
   }
+  /* v2.3.3 : 한지 + 목재 액자 버튼 (모서리 작은 매화) */
   .tbtn {
+    position: relative;
     font: inherit; font-weight: 900; cursor: pointer; color: #593d26;
-    border-radius: 10px; border: 2px solid #855d39;
-    background: linear-gradient(#fcf3ea, #f5df8c);
-    box-shadow: 0 3px 0 #855d39, inset 0 -2px 0 #edc14e, 0 5px 12px rgba(0, 0, 0, .32);
-    padding: 7px 8px; font-size: clamp(11px, 3.5vw, 14px); letter-spacing: .05em;
+    border-radius: 12px; border: 3px solid #6e4b2c;
+    background:
+      linear-gradient(90deg, rgba(197, 154, 96, .30) 0 2px, transparent 2px calc(100% - 2px), rgba(197, 154, 96, .30) calc(100% - 2px)),
+      linear-gradient(180deg, #fffaf0 0%, #f8e8c8 46%, #efd9b2 100%);
+    box-shadow: inset 0 0 0 2px #fdf6e4, inset 0 0 0 3px #cfa46a, inset 0 -3px 0 #d8b47e,
+                0 4px 0 #5a3a1f, 0 7px 14px rgba(0, 0, 0, .45);
+    padding: 8px 8px; font-size: clamp(12.5px, 3.9vw, 15px); letter-spacing: .1em;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .85);
   }
-  .tbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 #855d39, inset 0 -2px 0 #edc14e; }
+  .tbtn::before, .tbtn::after {
+    content: "\273f"; position: absolute; font-size: 12px; line-height: 1; color: #e2785f;
+    text-shadow: 0 0 2px #fff, 0 1px 0 #fff; pointer-events: none;
+  }
+  .tbtn::before { left: -8px; top: -10px; transform: rotate(-18deg); }
+  .tbtn::after { right: -8px; bottom: -10px; transform: rotate(18deg); }
+  .tbtn:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 0 0 2px #fdf6e4, inset 0 0 0 3px #cfa46a, inset 0 -1px 0 #d8b47e, 0 1px 0 #5a3a1f;
+  }
   .tbtn.exit {
-    position: absolute; right: 4px; bottom: 4px;
-    padding: 5px 12px; font-size: clamp(10px, 3vw, 12px); letter-spacing: .08em;
-    border-radius: 8px; border-color: #593d26;
-    background: linear-gradient(#fae3ce, #e5ad7d);
-    box-shadow: 0 2px 0 #593d26, inset 0 -2px 0 #cb9634;
+    position: absolute; right: 0; bottom: 0;
+    padding: 10px 21px 11px; font-size: clamp(11.5px, 3.2vw, 13px); letter-spacing: .12em;
+    border-radius: 3px 0 0 0; border-width: 3px 0 0 3px; border-color: #3a2111;
+    color: #fbe9c8; text-shadow: 0 1px 0 rgba(0, 0, 0, .55);
+    background: linear-gradient(180deg, #8a5a34 0%, #6a4322 55%, #4e2f17 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 214, 160, .35), inset 0 -2px 0 rgba(0, 0, 0, .3), 0 2px 8px rgba(0, 0, 0, .45);
   }
+  /* 종료 버튼 뒤 나무판 — 우하단 배경 그림의 'AI 생성' 마크를 넉넉히 덮는 액자 모서리 */
+  .tbtn.exit::before {
+    content: ""; position: absolute; right: -1px; bottom: -1px; left: -12px; top: -10px; z-index: -1;
+    background: linear-gradient(180deg, #6a4322 0%, #4e2f17 100%);
+    border-radius: 6px 0 0 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+  }
+  .tbtn.exit::after { content: none; }
+  .tbtn.exit:active { transform: translateY(1px); }
   .tsheet {
     position: absolute; left: 5%; right: 5%; top: 6%; bottom: 6%;
     display: flex; flex-direction: column;
@@ -1174,8 +1241,8 @@
     border-radius: 50%; background-color: #fff7e6;
     box-shadow: inset 0 0 0 2px #e5ad7d, 0 2px 4px rgba(0, 0, 0, .16);
   }
-  .cspick .csboy { background-image: url("assets/v21/chars/boy.webp"); }
-  .cspick .csgirl { background-image: url("assets/v21/chars/girl.webp"); }
+  .cspick .csboy { background-image: url("assets/v21/portraits_v233/hero_m.webp"); background-size: auto 185%; background-position: center top; background-repeat: no-repeat; background-color: #f7e6c8; }
+  .cspick .csgirl { background-image: url("assets/v21/portraits_v233/hero_f.webp"); background-size: auto 185%; background-position: center top; background-repeat: no-repeat; background-color: #f7e6c8; }
   .cspick .csname { font-size: 12px; font-weight: 900; letter-spacing: .02em; line-height: 1.2; }
   .cspick.on .csname::after { content: ' ✓'; color: #b38758; }
   .cstip { font-size: 10px; color: #936824; font-weight: 800; text-align: center; padding: 0 2px; line-height: 1.3; flex: 0 0 auto; }
@@ -1426,22 +1493,30 @@
     box-shadow: inset 0 1px 0 rgba(255, 214, 160, .35), 0 2px 0 #2e1a0b;
   }
   .bagfoot button:disabled { opacity: .42; box-shadow: none; }
-  /* 하단 조작부 : 나무 책상 결 (v2.2.8 : A·B·X·Y 다이아몬드) */
+  /* 하단 조작부 : 한지 + 목재 액자 (v2.3.3 — 시안의 십자키·ABXY 패드 결 · 크기와 히트박스는 그대로) */
   .pad {
-    margin-top: 2px; padding: 7px 6px 6px; gap: 6px; border-radius: 14px;
-    border: 1.5px solid #4d301a;
+    margin-top: 2px; padding: 8px 8px 7px; gap: 6px; border-radius: 16px;
+    border: 3px solid #6e4b2c;
     background:
-      repeating-linear-gradient(180deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 9px),
-      linear-gradient(180deg, #7c5230 0%, #684323 55%, #56361c 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 216, 164, .28), inset 0 -2px 0 rgba(0, 0, 0, .3), 0 3px 6px rgba(0, 0, 0, .25);
+      repeating-linear-gradient(90deg, rgba(150, 112, 66, .05) 0 1px, transparent 1px 8px),
+      radial-gradient(120% 90% at 50% 0%, rgba(255, 252, 240, .9), rgba(255, 252, 240, 0) 62%),
+      linear-gradient(180deg, #fbf2de 0%, #f3e3c3 55%, #e8d3ac 100%);
+    box-shadow: inset 0 0 0 2px #fdf7e8, inset 0 0 0 3px #cfa46a, inset 0 -3px 0 #c8a877,
+                0 3px 0 #3f2814, 0 6px 12px rgba(0, 0, 0, .3);
   }
+  .pad::before, .pad::after {
+    content: "\2740"; position: absolute; font-size: 13px; line-height: 1; color: #e2785f;
+    text-shadow: 0 0 2px #fff, 0 1px 0 #fff; pointer-events: none;
+  }
+  .pad::before { left: 5px; top: 3px; transform: rotate(-16deg); }
+  .pad::after { right: 5px; bottom: 3px; transform: rotate(16deg); }
   .shellkeys .skey {
-    border: 1.5px solid #3a2312; color: #3a2410;
-    background: linear-gradient(180deg, #fbe6a6 0%, #f3cf7b 60%, #e2ab4c 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 250, 224, .8), 0 2px 0 #3a2312;
+    border: 1.5px solid #5a3a1f; color: #593d26;
+    background: linear-gradient(180deg, #fffaf0 0%, #f5e6c8 60%, #ead4ab 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 2px 0 #4a2f18;
   }
-  .shellkeys .skey i { color: #7a4e1e; }
-  .shellkeys .skey:active, .shellkeys .skey.on { background: linear-gradient(#f3cf7b, #e2ab4c); }
+  .shellkeys .skey i { color: #936824; }
+  .shellkeys .skey:active, .shellkeys .skey.on { background: linear-gradient(#f3dfb6, #e6cc9e); }
 
   /* ================================================================
      v2.2.7 : 채집 타이밍 미니게임 패널(한지·나무) · 가방 이름 타일
@@ -1566,7 +1641,7 @@
 
 <div class="device">
   <div class="brand">
-    <span class="logo">PIXEL TALE · v2.2</span>
+    <span class="logo">PIXEL TALE · v2.3</span>
     <span class="brandr">
       <a class="home" href="../">← 홈</a>
     </span>
@@ -1692,6 +1767,7 @@
       <!-- 대화 -->
       <div class="overlay" id="ovDialog" hidden>
         <div class="dwrap">
+          <div class="dportrait" id="dPortrait" hidden><img id="dPortraitImg" alt="" /></div>
           <div class="dname" id="dName">마을 안내인</div>
           <div class="dbox">
             <div class="dtext" id="dText"></div>
@@ -1785,7 +1861,7 @@
       <!-- v2.1 타이틀 화면 -->
       <div class="overlay" id="ovTitle" hidden>
         <div class="titlebg"></div>
-        <div class="titlelogo"><b>새벽골</b><span>도트 RPG · v2.2</span></div>
+        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span>도트 RPG · v2.3</span></div>
         <div class="titlemenu">
           <button id="tBtnNew" class="tbtn">처음부터</button>
           <button id="tBtnLoad" class="tbtn">불러오기</button>
@@ -2306,14 +2382,25 @@ const CHAR_SHEET_URL = {
 const CHAR_IMG = {};
 let charSpritesLoaded = false;
 
-/* 마을 건물 9동 (투명 PNG → WebP · 283~368px 원본) */
+/* 마을 건물 9동 (투명 PNG → WebP · 283~368px 원본)
+   v2.3.3 : 아랫줄은 롤백용 원본 주소 그대로 — 실제 로드는 BLD_URL_OVERRIDE(HD 한옥 건물 9동 + 보조 초가 창고 shed)를 먼저 시도하고
+            실패하면 이 원본 주소로 폴백한다. 오브젝트 칸(w·h·door)·충돌·그리기 공식(가로 중앙 · 밑변 맞춤)은 한 치도 안 바꾼다. */
 const BLD_SHEET_URL = {
   cabin: 'assets/v21/buildings/cabin.webp', chiefhouse: 'assets/v21/buildings/chiefhouse.webp',
   market: 'assets/v21/buildings/market.webp', mill: 'assets/v21/buildings/mill.webp',
   forge: 'assets/v21/buildings/forge.webp', hall: 'assets/v21/buildings/hall.webp',
   herbhut: 'assets/v21/buildings/herbhut.webp', tavern: 'assets/v21/buildings/tavern.webp',
-  weaver: 'assets/v21/buildings/weaver.webp'
+  weaver: 'assets/v21/buildings/weaver.webp',
+  shed: 'assets/v21/buildings_v233/shed.webp'    /* v2.3.3 : 보조 초가 창고 (장식 · 충돌 없음) */
 };
+const BLD_URL_OVERRIDE = {
+  cabin: 'assets/v21/buildings_v233/cabin.webp', chiefhouse: 'assets/v21/buildings_v233/chiefhouse.webp',
+  market: 'assets/v21/buildings_v233/market.webp', mill: 'assets/v21/buildings_v233/mill.webp',
+  forge: 'assets/v21/buildings_v233/forge.webp', hall: 'assets/v21/buildings_v233/hall.webp',
+  herbhut: 'assets/v21/buildings_v233/herbhut.webp', tavern: 'assets/v21/buildings_v233/tavern.webp',
+  weaver: 'assets/v21/buildings_v233/weaver.webp', shed: 'assets/v21/buildings_v233/shed.webp'
+};
+let v233BldLoaded = 0;            /* HD 건물 사본으로 실제 들어온 수 (진단용) */
 const BLD_IMG = {};
 
 function loadCharSprites() {
@@ -2328,8 +2415,17 @@ function loadCharSprites() {
   }
   for (const id in BLD_SHEET_URL) {
     const rec = { img: new Image(), ready: false };
-    rec.img.onload = () => { rec.ready = true; };
-    rec.img.src = BLD_SHEET_URL[id];
+    const base = BLD_SHEET_URL[id];
+    const alt = (typeof BLD_URL_OVERRIDE !== 'undefined' && BLD_URL_OVERRIDE[id]) ? BLD_URL_OVERRIDE[id] : null;
+    if (alt && alt !== base) {           /* v2.3.3 : HD 건물 사본 먼저 → 실패하면 기존 건물로 폴백 */
+      let tried = false;
+      rec.img.onload = () => { rec.ready = true; v233BldLoaded++; };
+      rec.img.onerror = () => { if (!tried) { tried = true; rec.img.src = base; } };
+      rec.img.src = alt;
+    } else {
+      rec.img.onload = () => { rec.ready = true; if (base.indexOf('buildings_v233') >= 0) v233BldLoaded++; };
+      rec.img.src = base;
+    }
     BLD_IMG[id] = rec;
   }
 }
@@ -2526,6 +2622,27 @@ const V232_ASSET_OVERRIDE = {
 };
 let v232AltLoaded = 0;            /* v2.3.2 사본(tiles232·bubbles_v232)으로 실제 들어온 수 (진단용) */
 
+/* =========================================================
+   v2.3.3 — 붉은 단풍 금줄 당산나무 · 나루터 부두/나룻배 · 화산 분화구 · 보조 초가 창고
+   ---------------------------------------------------------
+   원본 레코드(flora23/dangsan_new · symbols/dock_boat · landmarks/boat)는 그대로 두고
+   레코드의 주소만 사본으로 바꿔 건다 — 그리기 코드·높이·그림자·이름은 그대로, 사본이 없으면 원본 폴백.
+     flora_v233/dangsan_red      : 마을 한가운데 당산나무 (붉은 단풍 + 금줄, 새 타이틀 화면과 같은 나무)
+     harbor_v233/dock · boat     : 나루터 부두 · 나룻배 (기존 dock_boat · boat 레코드 교체)
+     harbor_v233/stairs · oars   : 밧줄 기둥 돌계단 · 노와 바구니 소품 (장식)
+     landmarks_v233/volcano_crater : 불의 땅 화산 분화구 랜드마크 (장식)
+   ========================================================= */
+const V233_ASSET_OVERRIDE = {
+  'flora23/dangsan_new': 'assets/v21/flora_v233/dangsan_red.webp',
+  'symbols/dock_boat': 'assets/v21/harbor_v233/dock.webp',
+  'landmarks/boat': 'assets/v21/harbor_v233/boat.webp'
+};
+const V233_EXTRA_ASSETS = {
+  harbor_v233: ['stairs', 'oars'],
+  landmarks_v233: ['volcano_crater']
+};
+let v233AltLoaded = 0;            /* v2.3.3 사본으로 실제 들어온 수 (진단용) */
+
 function v21Url(cat, name) { return 'assets/v21/' + cat + '/' + name + '.webp'; }
 function loadV21World() {
   if (v21WorldLoaded) return;
@@ -2541,12 +2658,14 @@ function loadV21World() {
       rec.img.onload = () => { rec.ready = true; settle(); };
       /* v2.3.1 : 사본(flora_v231) 주소가 있으면 먼저 시도 → 실패하면 원본 주소로 폴백
          v2.3.2 : V232_ASSET_OVERRIDE(tiles23/ice · bubbles/sprout)도 같은 방식 */
-      const is231 = (typeof V231_TREE_OVERRIDE !== 'undefined') && !!V231_TREE_OVERRIDE[key];
-      const alt = is231 ? V231_TREE_OVERRIDE[key]
+      const is233 = (typeof V233_ASSET_OVERRIDE !== 'undefined') && !!V233_ASSET_OVERRIDE[key];
+      const is231 = !is233 && (typeof V231_TREE_OVERRIDE !== 'undefined') && !!V231_TREE_OVERRIDE[key];
+      const alt = is233 ? V233_ASSET_OVERRIDE[key]
+        : is231 ? V231_TREE_OVERRIDE[key]
         : ((typeof V232_ASSET_OVERRIDE !== 'undefined' && V232_ASSET_OVERRIDE[key]) ? V232_ASSET_OVERRIDE[key] : null);
       if (alt) {
         let triedOrig = false;
-        rec.img.onload = () => { rec.ready = true; if (is231) v231AltLoaded++; else v232AltLoaded++; settle(); };
+        rec.img.onload = () => { rec.ready = true; if (is233) v233AltLoaded++; else if (is231) v231AltLoaded++; else v232AltLoaded++; settle(); };
         rec.img.onerror = () => {
           if (!triedOrig) { triedOrig = true; rec.img.src = v21Url(cat, name); }
           else settle();
@@ -2593,6 +2712,21 @@ function loadV21World() {
       rec.img.onerror = settle;
       rec.img.src = 'assets/v21/terrain_v232/' + name + '.webp';
       V21_IMG['terrain_v232/' + name] = rec;
+    }
+  }
+  /* v2.3.3 : 나루터 소품 2종(harbor_v233/stairs · oars) · 화산 분화구(landmarks_v233/volcano_crater) */
+  if (typeof V233_EXTRA_ASSETS !== 'undefined') {
+    for (const cat in V233_EXTRA_ASSETS) {
+      for (const name of V233_EXTRA_ASSETS[cat]) {
+        const rec = { img: new Image(), ready: false };
+        v21WorldPending++;
+        let settled = false;
+        const settle = () => { if (!settled) { settled = true; v21AssetSettled(); } };
+        rec.img.onload = () => { rec.ready = true; v233AltLoaded++; settle(); };
+        rec.img.onerror = settle;
+        rec.img.src = 'assets/v21/' + cat + '/' + name + '.webp';
+        V21_IMG[cat + '/' + name] = rec;
+      }
     }
   }
 }
@@ -3277,7 +3411,7 @@ function v21TownObjectSprite(g, o, t) {
       const nm = (o.lit === false) ? 'campfire_off' : 'campfire_on';
       return S('landmarks', nm, 17, 0.26, 1);
     }
-    case 'boat': return S('landmarks', 'boat', 11, 0.20, 0);
+    case 'boat': return S('landmarks', 'boat', 12, 0.22, 0);        /* v2.3.3 : 주소만 harbor_v233/boat 으로 교체 */
     /* ---------- v2.3.2 : Bird 새 소품 (props_v232) — 없으면 false → 절차 그림 폴백 ---------- */
     case 'dungeonmouth': {
       /* 권역별 동굴 입구 : 설원 = 눈 덮인 돌 동굴 · 화산 = 용암 틈 동굴 · 숲 = 이끼 낀 유적 사원 · 물가 = 이끼 낀 바위 동굴 */
@@ -3296,7 +3430,11 @@ function v21TownObjectSprite(g, o, t) {
     case 'fruitdrop': return o.gone ? false : S('props_v232', 'fruitdrop', 12, 0.24, 0);
     case 'ruinarch': return S('props_v232', 'ruin_arch_prop', 32, 0.30, 0);   /* 유적 던전 입구 옆 장식 (충돌 없음) */
     case 'minecart': return S('props_v232', 'minecart_prop', 26, 0.30, 0);    /* 화산 던전 입구 옆 장식 (충돌 없음) */
-    case 'dock': return S('symbols', 'dock_boat', 34, 0.30, 2);
+    case 'dock': return S('symbols', 'dock_boat', 34, 0.30, 2);      /* v2.3.3 : 주소만 harbor_v233/dock 으로 교체 */
+    /* ---------- v2.3.3 : 나루터 소품 (밧줄 기둥 돌계단 · 노와 바구니) · 화산 분화구 랜드마크 — 장식 (충돌 없음) ---------- */
+    case 'harborstairs': return S('harbor_v233', 'stairs', 30, 0.30, 1);
+    case 'harboroars': return S('harbor_v233', 'oars', 22, 0.26, 0);
+    case 'volcanocrater': return S('landmarks_v233', 'volcano_crater', 82, 0.36, 0);
     case 'jar': return S('interior', 'water_barrel_jars', 23, 0.32, 1);
     case 'sign': return S('landmarks', 'signpost', 22, 0.26) || S('symbols', 'sign_fishing', 22);
     case 'pyeongsang': return S('props', 'bench_platform', 20, 0.30);
@@ -3811,6 +3949,143 @@ function v21ItemIconTag(key, color) {
 function v21ChoiceIcon(key) {
   const url = (typeof v21ItemIcon === 'function') ? v21ItemIcon(key) : null;
   return url || '';
+}
+
+
+/* ======================== v233.js ======================== */
+/* =========================================================
+   v2.3.3 — 대화창 상반신 초상 (핵심 주민 10명 + 주인공 2명 · 비주얼 노벨 스타일)
+   ---------------------------------------------------------
+   · assets/v21/portraits_v233/<id>.webp (전부 같은 화풍 · 정규화 높이 640px · 아랫단 부드러운 페이드)
+   · 대화를 여는 이름(dlg.name)에 주민 이름이나 역할 이름(만물상 · 대장간 · 주막 · 촌장 …)이 있으면
+     한지 대화 상자 위 왼쪽/오른쪽 모서리에 초상을 세운다 (대화 상자 뒤로 살짝 들어가 글자·버튼은 절대 가리지 않는다).
+   · 그림은 그 주민과 처음 이야기할 때 한 장만 지연 로딩한다. 없거나 로드 전이면 초상 없이 평소처럼 대화.
+   ========================================================= */
+const PORTRAIT_URL = {
+  kim_jeongung: 'assets/v21/portraits_v233/kim_jeongung.webp',
+  yun_narae: 'assets/v21/portraits_v233/yun_narae.webp',
+  park_min: 'assets/v21/portraits_v233/park_min.webp',
+  gang_dolsoe: 'assets/v21/portraits_v233/gang_dolsoe.webp',
+  jo_nami: 'assets/v21/portraits_v233/jo_nami.webp',
+  han_iseul: 'assets/v21/portraits_v233/han_iseul.webp',
+  song_gain: 'assets/v21/portraits_v233/song_gain.webp',
+  seo_silbi: 'assets/v21/portraits_v233/seo_silbi.webp',
+  baek_byulha: 'assets/v21/portraits_v233/baek_byulha.webp',
+  choi_bumsu: 'assets/v21/portraits_v233/choi_bumsu.webp',
+  hero_m: 'assets/v21/portraits_v233/hero_m.webp',
+  hero_f: 'assets/v21/portraits_v233/hero_f.webp'
+};
+/* 이름에 주민 이름이 그대로 들어 있으면 그 주민 (예 : '촌장 김정웅', '약초를 따는 한이슬') */
+const PORTRAIT_KEYS = [
+  ['김정웅', 'kim_jeongung'], ['윤나래', 'yun_narae'], ['박민', 'park_min'], ['강돌쇠', 'gang_dolsoe'],
+  ['조남이', 'jo_nami'], ['한이슬', 'han_iseul'], ['송가인', 'song_gain'], ['서실비', 'seo_silbi'],
+  ['백별하', 'baek_byulha'], ['최범수', 'choi_bumsu']
+];
+/* 역할 이름만 있는 대화 (예 : '만물상 · 구매', '대장간 · 강화', '주막 · 휴식') */
+const PORTRAIT_ROLE_KEYS = [
+  ['촌장', 'kim_jeongung'], ['만물상', 'yun_narae'], ['대장간', 'gang_dolsoe'], ['주막', 'song_gain'],
+  ['수련장', 'baek_byulha'], ['약방', 'han_iseul'], ['옷방', 'seo_silbi'], ['방앗간', 'jo_nami']
+];
+/* 왼쪽/오른쪽 배치 — 한지 대화 상자의 왼쪽 · 오른쪽 위 모서리에 번갈아 선다 */
+const PORTRAIT_SIDE = {
+  kim_jeongung: 'left', yun_narae: 'right', park_min: 'right', gang_dolsoe: 'left',
+  jo_nami: 'right', han_iseul: 'left', song_gain: 'right', seo_silbi: 'left',
+  baek_byulha: 'right', choi_bumsu: 'left', hero_m: 'left', hero_f: 'right'
+};
+const PORTRAIT_IMG = {};
+let portraitCur = null;           /* 지금 대화 중인 초상 id (없으면 null) */
+
+function portraitIdForName(name) {
+  if (!name) return null;
+  const s = String(name);
+  for (let i = 0; i < PORTRAIT_KEYS.length; i++) if (s.indexOf(PORTRAIT_KEYS[i][0]) >= 0) return PORTRAIT_KEYS[i][1];
+  for (let i = 0; i < PORTRAIT_ROLE_KEYS.length; i++) if (s.indexOf(PORTRAIT_ROLE_KEYS[i][0]) >= 0) return PORTRAIT_ROLE_KEYS[i][1];
+  return null;
+}
+function portraitEnsure(id) {
+  if (!id || !PORTRAIT_URL[id] || typeof Image === 'undefined') return;   /* quickjs 테스트 환경 */
+  if (PORTRAIT_IMG[id]) return;
+  const rec = { img: new Image(), ready: false };
+  rec.img.onload = () => {
+    rec.ready = true;
+    if (portraitCur === id) {
+      v233SyncPortraitDom();
+      if (typeof fitDialog === 'function' && typeof dlg !== 'undefined' && dlg.open) fitDialog();
+    }
+  };
+  rec.img.onerror = () => { /* 그림이 없으면 초상 없이 대화 */ };
+  rec.img.src = PORTRAIT_URL[id];
+  PORTRAIT_IMG[id] = rec;
+}
+function portraitReady(id) {
+  const r = id && PORTRAIT_IMG[id];
+  return !!(r && r.ready && r.img && r.img.width);
+}
+function v233PortraitActive() { return !!(portraitCur && portraitReady(portraitCur)); }
+
+/* 대화를 열 때 renderDialog 가 부른다 */
+function v233DialogPortrait(name) {
+  const id = portraitIdForName(name);
+  portraitCur = id;
+  if (id) portraitEnsure(id);
+  v233SyncPortraitDom();
+}
+function v233HidePortrait() {
+  portraitCur = null;
+  const p = $('dPortrait');
+  if (p) p.hidden = true;
+}
+function v233SyncPortraitDom() {
+  const p = $('dPortrait'), img = $('dPortraitImg');
+  if (!p || !img) return;
+  if (!v233PortraitActive()) {
+    p.hidden = true;
+    if (p.classList) p.classList.remove('on');
+    return;
+  }
+  const url = PORTRAIT_URL[portraitCur];
+  if (img._v233Src !== url) { img.src = url; img._v233Src = url; }
+  const side = PORTRAIT_SIDE[portraitCur] || 'right';
+  p.className = 'dportrait ' + side;
+  p.hidden = false;
+  v233LayoutPortrait();
+}
+
+/* 대화 상자(한지 상자) 윗변을 기준으로 초상 키를 잡는다.
+   상자 위로 보이는 높이(avail)보다 초상이 크면, 아래쪽은 상자 뒤로 들어가게(bottom + tuck) 내려서
+   머리·어깨는 위에 또렷이 보이고 글자·선택지 버튼은 상자가 덮는다 (겹침 0). */
+function v233LayoutPortrait() {
+  if (typeof document === 'undefined' || !document.querySelector) return;
+  const p = $('dPortrait');
+  if (!p || p.hidden) return;
+  const box = document.querySelector('#ovDialog .dbox');
+  const ov = $('ovDialog');
+  const wrap = p.parentNode;
+  if (!box || !ov || !wrap || ov.hidden) return;
+  const br = box.getBoundingClientRect();
+  const orr = ov.getBoundingClientRect();
+  const scr = $('screen');
+  const sr = scr ? scr.getBoundingClientRect() : orr;
+  const topLimit = Math.max(orr.top, sr.top);
+  const avail = Math.max(28, br.top - topLimit - 2);         /* 상자 위로 보이는 높이 */
+  const H = orr.height || 278;
+  const want = Math.round(Math.max(96, Math.min(210, H * 0.52)));   /* 초상 키 — 화면 높이의 절반 남짓 */
+  const h = want;
+  const tuck = avail < h ? (h - avail) : 0;                  /* 상자 뒤로 들어가는 아래쪽 길이 */
+  const wr = wrap.getBoundingClientRect();
+  p.style.height = h + 'px';
+  /* bottom = 상자 높이 − tuck : 초상 아래끝이 상자 윗변보다 tuck 만큼 아래(상자 뒤)로 내려간다 → 위로 avail 만큼만 보인다 */
+  p.style.bottom = Math.round(wr.bottom - br.top - tuck) + 'px';
+}
+
+/* 테스트용 점검 */
+function v233PortraitInfo() {
+  const p = $('dPortrait'), img = $('dPortraitImg');
+  return {
+    cur: portraitCur, active: v233PortraitActive(), hidden: p ? !!p.hidden : null,
+    src: img && img._v233Src ? img._v233Src : '', side: p ? (p.className || '') : '',
+    loaded: Object.keys(PORTRAIT_IMG).filter(k => portraitReady(k))
+  };
 }
 
 
@@ -5525,6 +5800,8 @@ function buildWorld() {
   bld({ t: 'herbhut', x: 69, y: 87, w: 4, h: 3, door: { x: 71, y: 89 } });
   bld({ t: 'tavern', x: 83, y: 87, w: 4, h: 3, door: { x: 85, y: 89 } });
   bld({ t: 'weaver', x: 89, y: 87, w: 4, h: 3, door: { x: 91, y: 89 } });
+  /* v2.3.3 : 보조 초가 창고 — 장식 (충돌 없음 · 맵 문자 그대로). 촌장 집 남쪽 · 북문 길 서쪽 빈터 */
+  objects.push({ t: 'shed', x: 77, y: 74, w: 2, h: 2 });
 
   /* 마을 돌담 (남북 문만 열고 좌우 벽은 막음) */
   const wall = (x, y, ww, hh) => addObj(objects, g, { t: 'stonewall', x, y, w: ww, h: hh }, 'b');
@@ -6081,6 +6358,15 @@ function buildWorld() {
     if ((ch === '~' || ch === 'w') && !busy(bx, by)) objects.push({ t: 'boat', x: bx, y: by, w: 1, h: 1 });
   });
 
+  /* ===== v2.3.3 : 나루터 소품 (밧줄 기둥 돌계단 · 노와 바구니) — 장식 (충돌 없음 · 맵 문자 그대로) =====
+     비밀 부두(118,111)가 놓일 호수 서쪽 기슭 곁 + 남쪽 해변 나룻배 곁 */
+  objects.push({ t: 'harborstairs', x: 117, y: 112, w: 1, h: 1 });
+  objects.push({ t: 'harboroars', x: 116, y: 110, w: 1, h: 1 });
+  objects.push({ t: 'harboroars', x: 101, y: 148, w: 1, h: 1 });
+
+  /* ===== v2.3.3 : 불의 땅 화산 분화구 랜드마크 — 화산 광산 입구(28,132) 서쪽 용암 벌 (장식 · 충돌 없음) ===== */
+  objects.push({ t: 'volcanocrater', x: 17, y: 130, w: 4, h: 4 });
+
   MAPS.town = {
     id: 'town', name: '새벽골', w, h, g, objects,
     theme: 'hub', pal: 'hub', bgm: 'town_forest', outdoor: true,
@@ -6393,7 +6679,29 @@ function sceneForMap() {
   }
   return 'field';
 }
-function refreshScene() { AudioSys.setScene(sceneForMap()); }
+function refreshScene() {
+  AudioSys.setScene(sceneForMap());
+  if (typeof Bgm !== 'undefined') Bgm.setScene(bgmSceneFor());
+}
+
+/* v2.3.3 : Suno BGM 5곡 장면 매핑 — 타이틀 · 오두막 · 마을 · 서쪽 숲과 유적 · 은빛 강과 남쪽 나루터
+   설원 · 돌산/불의 땅 · 전투 · 던전 · 게이트는 아직 전용 곡이 없어 기존 오르골(AudioSys)을 그대로 쓴다 */
+function bgmSceneFor() {
+  if (typeof titleActive !== 'undefined' && titleActive) return 'title';
+  if (dungeon.active || mode === 'dungeon') return null;
+  if (battle.active || mode === 'battle') return null;
+  if (mapId === 'cabin') return 'cabin';
+  if (mapId === 'town') {
+    if (inTownArea(player.tx, player.ty)) return 'village';
+    if (inGateArea(player.tx, player.ty)) return null;
+    const z = wildZoneAt(player.tx, player.ty);
+    if (z === 'forest' || z === 'ruin') return 'forest_ruins';
+    if (z === 'water') return 'river_pier';
+    if (z === 'frost' || z === 'rock') return null;
+    return 'village';                 /* 새벽 들판 — 마을 트랙을 잔잔하게 이어 쓴다 */
+  }
+  return null;
+}
 
 
 /* ======================== reuse_draw.js ======================== */
@@ -13485,6 +13793,7 @@ function enterDungeon(id, opts) {
   mode = 'dungeon';
   areaBanner.t = 0;
   AudioSys.setScene('dungeon');
+  if (typeof Bgm !== 'undefined') Bgm.setScene(bgmSceneFor());   /* v2.3.3 : 던전·게이트는 기존 오르골(페이드 아웃) */
   stats.dungeons = (stats.dungeons || 0) + 1;
   const open = id === 'gate' ? gateOpenToday() : true;
   dgLog((def.gate ? '🌌 ' : '') + def.name, 'hi');
@@ -15231,7 +15540,10 @@ function fitDialog() {
   const text = $('dText');
   const ch = $('dChoices');
   if (!box || !text || !ch) return;
-  const maxH = Math.max(120, (ov.clientHeight || window.innerHeight || 240) - 42);
+  const ovH = (ov.clientHeight || window.innerHeight || 240);
+  /* v2.3.3 : 이 대화에 초상이 있으면 위쪽에 초상 자리를 남기고 대화 상자를 낮춘다 */
+  const portReserve = (typeof v233PortraitActive === 'function' && v233PortraitActive()) ? Math.round(Math.max(64, Math.min(150, ovH * 0.30))) : 0;
+  const maxH = Math.max(110, ovH - 42 - portReserve);
   box.style.maxHeight = maxH + 'px';
   text.style.maxHeight = '';
   ch.style.maxHeight = '';
@@ -15240,12 +15552,14 @@ function fitDialog() {
   const chNat = ch.hidden ? 0 : (ch.scrollHeight || 0);
   if (ch.hidden) {
     if (txNat > room) text.style.maxHeight = room + 'px';
+    if (typeof v233LayoutPortrait === 'function') v233LayoutPortrait();
     return;
   }
-  if (txNat + chNat <= room) return;
+  if (txNat + chNat <= room) { if (typeof v233LayoutPortrait === 'function') v233LayoutPortrait(); return; }
   const textMax = Math.max(34, Math.min(txNat, Math.floor(room * 0.38)));
   text.style.maxHeight = textMax + 'px';
   ch.style.maxHeight = Math.max(46, room - textMax - 6) + 'px';
+  if (typeof v233LayoutPortrait === 'function') v233LayoutPortrait();
 }
 
 function highlightChoice() {
@@ -15288,6 +15602,8 @@ function dialogConfirm() {
 function renderDialog() {
   $('dName').textContent = dlg.name;
   $('dText').textContent = dlg.pages[dlg.page] || '';
+  /* v2.3.3 : 핵심 주민 10명이면 한지 상자 위에 상반신 초상을 세운다 (fitDialog 전에 먼저) */
+  if (typeof v233DialogPortrait === 'function') v233DialogPortrait(dlg.name);
   const ch = $('dChoices');
   const last = dlg.page >= dlg.pages.length - 1;
   ch.innerHTML = '';
@@ -15335,6 +15651,7 @@ function advanceDialog() {
 function closeDialog() {
   dlg.open = false;
   $('ovDialog').hidden = true;
+  if (typeof v233HidePortrait === 'function') v233HidePortrait();
   mode = (prevMode && prevMode !== 'dialog' && prevMode !== 'confirm') ? prevMode : 'field';
   if ($('qbtns')) $('qbtns').hidden = false;
   if (dlg.onEnd) { const f = dlg.onEnd; dlg.onEnd = null; f(); }
@@ -17457,6 +17774,7 @@ function startBattle(regionKey, shapeKey, opts) {
   $('bEnemyTrait').textContent = enemy.trait;
   $('bAllyName').textContent = partner.name;
   AudioSys.setScene(enemy.boss ? 'boss' : 'battle');
+  if (typeof Bgm !== 'undefined') Bgm.setScene(bgmSceneFor());   /* v2.3.3 : 전투에는 Suno 트랙 없음 → 페이드 아웃 */
   setBattleMsg(opts.intro || (enemy.boss
     ? enemy.name + josa(enemy.name, '이', '가') + ' 길을 막아섰다!'
     : enemy.name + josa(enemy.name, '이', '가') + ' 나타났다!'));
@@ -18125,6 +18443,7 @@ function endBattle(result) {
   mode = battle.returnMode || 'field';
   prevMode = mode;
   AudioSys.setScene(sceneForMap());
+  if (typeof Bgm !== 'undefined') Bgm.setScene(bgmSceneFor());   /* v2.3.3 : 전투가 끝나면 장소 트랙으로 돌아온다 */
   $('bRoot').hidden = false;
   $('bList').hidden = true;
   updateHud();
@@ -18156,6 +18475,7 @@ const AudioSys = (function () {
   let ac = null, master = null, musicGain = null, sfxGain = null;
   let filter = null, delay = null, delayGain = null, wetGain = null;
   let muted = false, musicOn = true, sfxOn = true;
+  let extMusic = false;            /* v2.3.3 : Suno BGM(HTML5 Audio)가 이 장면을 맡으면 오르골 배경음은 쉰다 */
   let scene = 'town_forest';
   let timer = null, nextTime = 0, step = 0;
   let noiseBuf = null;
@@ -18364,7 +18684,7 @@ const AudioSys = (function () {
   }
 
   function tick() {
-    if (!ac || muted || !musicOn) return;
+    if (!ac || muted || !musicOn || extMusic) return;
     const S = SCENES[scene] || SCENES.town_forest;
     const stepDur = 60 / S.bpm / 2;   /* 8분음표 */
     const len = S.melody.length;
@@ -18472,16 +18792,223 @@ const AudioSys = (function () {
     },
     isSfxOn: () => sfxOn,
     setSfxOn(v) { sfxOn = !!v; return sfxOn; },
+    /* v2.3.3 : 장면을 Suno BGM 이 맡았을 때 오르골 배경 음악을 잠시 쉬게 한다 */
+    isExternalMusic: () => extMusic,
+    setExternalMusic(on) {
+      on = !!on;
+      if (on === extMusic) return;
+      extMusic = on;
+      if (musicGain && ac) {
+        try {
+          const t0 = ac.currentTime;
+          musicGain.gain.cancelScheduledValues(t0);
+          musicGain.gain.setValueAtTime(Math.max(0.0001, musicGain.gain.value || 0.0001), t0);
+          musicGain.gain.exponentialRampToValueAtTime(on ? 0.0001 : (musicOn ? 1 : 0.0001), t0 + 0.35);
+        } catch (e) { try { musicGain.gain.value = on ? 0 : (musicOn ? 1 : 0); } catch (e2) {} }
+      }
+      if (!on && ac) { nextTime = ac.currentTime + 0.1; step = 0; }
+    },
     /* 테스트용 : 현재 장면 · 음계 · 악기 */
     debug: () => {
       const S = SCENES[scene] || SCENES.town_forest;
       return {
         scene, name: S.name, bpm: S.bpm, root: S.root, instrument: 'musicbox',
         scale: S.scale === PENTA_MAJOR ? '평조(궁상각치우)' : '계면조',
-        musicOn, sfxOn, muted, hasCtx: !!ac, step, scenes: Object.keys(SCENES)
+        musicOn, sfxOn, muted, extMusic, hasCtx: !!ac, step, scenes: Object.keys(SCENES)
       };
     }
   };
+})();
+
+
+/* ======================== bgm.js ======================== */
+/* =========================================================
+   v2.3.3 — Suno BGM 5곡 (HTML5 Audio · 지연 로딩 · 0.6초 크로스페이드)
+   ---------------------------------------------------------
+   · title        : 타이틀 화면              (First Light of Aethelgard)
+   · village      : 새벽골 마을 · 새벽 들판   (Sunny Village Morning)
+   · cabin        : 내 오두막 안             (settling into the dark)
+   · forest_ruins : 서쪽 새벽숲 · 고대 유적   (Whispers of the Ruins)
+   · river_pier   : 은빛 강 · 물빛 호수 · 남쪽 나루터 (Breezy Afternoon)
+   · 설원 · 돌산/불의 땅 · 전투 · 던전 · 게이트는 아직 전용 곡이 없어 기존 오르골(AudioSys)을 그대로 쓴다.
+   · 첫 사용자 조작(unlock) 뒤에만 재생한다 — 모바일 브라우저 자동재생 정책.
+   · 설정의 🎵 음악 켜짐/꺼짐(AudioSys.setMusicOn) · setMuted 를 그대로 따른다.
+   · quickjs/헤드리스(Audio 없음)에서는 아무 것도 하지 않는다 — 오류 0.
+   ========================================================= */
+const BGM_TRACKS = {
+  title: 'assets/v21/bgm/title.mp3',
+  village: 'assets/v21/bgm/village.mp3',
+  cabin: 'assets/v21/bgm/cabin.mp3',
+  forest_ruins: 'assets/v21/bgm/forest_ruins.mp3',
+  river_pier: 'assets/v21/bgm/river_pier.mp3'
+};
+const BGM_FADE = 0.6;          /* 초 — 장면 전환 크로스페이드 */
+const BGM_VOLUME = 0.55;       /* 배경 음악 기본 음량 (효과음과 겹쳐도 부담 없게) */
+
+const Bgm = (function () {
+  const EL = {};               /* 트랙 key → HTMLAudioElement (그 트랙이 처음 필요할 때 만든다 = 지연 로딩) */
+  const vol = {};              /* key → 지금 볼륨 (0..1) */
+  let scene = null;            /* 지금 장면이 원하는 트랙 key (null = Suno 트랙 없음 → 기존 소리) */
+  let cur = null;              /* 지금 소리를 내는(또는 페이드 아웃 중인) 트랙 key */
+  let unlocked = false;        /* 첫 사용자 조작을 받았는가 */
+  let timer = null;
+  let lastT = 0;
+
+  function hasAudio() { return typeof Audio !== 'undefined'; }
+  function nowMs() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
+
+  /* 지금 소리를 내야 하는 트랙 key (잠김 · 음악 꺼짐 · 음소거면 null) */
+  function desired() {
+    if (!hasAudio() || !unlocked || !scene || !BGM_TRACKS[scene]) return null;
+    try {
+      if (typeof AudioSys !== 'undefined' && (!AudioSys.isMusicOn() || AudioSys.isMuted())) return null;
+    } catch (e) { /* 무시 */ }
+    return scene;
+  }
+
+  function elFor(key) {
+    if (!hasAudio() || !BGM_TRACKS[key]) return null;
+    if (EL[key]) return EL[key];
+    try {
+      const a = new Audio(BGM_TRACKS[key]);
+      a.loop = true;
+      a.preload = 'auto';
+      a.volume = 0;
+      if (a.addEventListener) a.addEventListener('error', function () { /* 스트림 오류는 게임을 막지 않는다 */ });
+      EL[key] = a;
+      vol[key] = 0;
+      return a;
+    } catch (e) { return null; }
+  }
+
+  function playSafe(a) {
+    if (!a) return;
+    try {
+      const p = a.play();
+      if (p && typeof p.catch === 'function') p.catch(function () { /* 자동재생 차단 등 — 조용히 넘어간다 */ });
+    } catch (e) { /* 무시 */ }
+  }
+
+  function applyVolumes() {
+    for (const k in EL) {
+      const a = EL[k];
+      if (a) { try { a.volume = Math.max(0, Math.min(1, vol[k] || 0)); } catch (e) {} }
+    }
+  }
+  function stopTimer() { if (timer != null) { clearInterval(timer); timer = null; } }
+
+  function step() {
+    const t = nowMs();
+    const dt = Math.min(0.12, Math.max(0, (t - lastT) / 1000));
+    lastT = t;
+    const target = cur;
+    let busy = false;
+    const perSec = BGM_VOLUME / BGM_FADE;
+    for (const k in EL) {
+      const tv = (k === target) ? BGM_VOLUME : 0;
+      const cv = vol[k] || 0;
+      const d = tv - cv;
+      if (Math.abs(d) > 0.0005) {
+        const nv = cv + Math.sign(d) * Math.min(Math.abs(d), perSec * dt);
+        vol[k] = nv; busy = true;
+      } else if (cv !== tv) { vol[k] = tv; }
+      if (k !== target && vol[k] <= 0.0005) {
+        vol[k] = 0;
+        const a = EL[k];
+        if (a) { try { if (!a.paused) a.pause(); } catch (e) {} }
+      }
+    }
+    applyVolumes();
+    if (!busy) stopTimer();
+  }
+  function startTimer() {
+    if (timer != null) { return; }
+    lastT = nowMs();
+    timer = setInterval(step, 40);
+  }
+
+  /* 장면 · 음악 설정 · 잠금 상태가 바뀔 때마다 — 원하는 트랙과 지금 트랙을 맞춘다 */
+  function refresh() {
+    if (!hasAudio()) return;
+    const target = desired();
+    if (target !== cur) {
+      if (target) {
+        const a = elFor(target);
+        if (a) {
+          try { a.currentTime = 0; } catch (e) {}
+          playSafe(a);
+        }
+      }
+      cur = target;
+      /* Suno 트랙이 이 장면을 맡으면 오르골(AudioSys)의 배경 음악은 쉰다 */
+      try { if (typeof AudioSys !== 'undefined' && AudioSys.setExternalMusic) AudioSys.setExternalMusic(!!cur); } catch (e) {}
+      startTimer();
+    } else if (target) {
+      const a = EL[target];
+      if (a && a.paused) playSafe(a);
+      if (Math.abs((vol[target] || 0) - BGM_VOLUME) > 0.001) startTimer();
+    }
+  }
+
+  function unlock() {
+    if (unlocked) { refresh(); return; }
+    unlocked = true;
+    refresh();
+  }
+  function setScene(s) {
+    const k = (s && BGM_TRACKS[s]) ? s : null;
+    if (k === scene) return;
+    scene = k;
+    refresh();
+  }
+  function stopAll() {
+    stopTimer();
+    for (const k in EL) { try { EL[k].pause(); EL[k].currentTime = 0; } catch (e) {} vol[k] = 0; }
+    cur = null;
+  }
+  function state() {
+    const els = {};
+    for (const k in EL) {
+      const a = EL[k];
+      els[k] = { paused: !!a.paused, t: Math.round((a.currentTime || 0) * 100) / 100, vol: Math.round((vol[k] || 0) * 1000) / 1000, loop: !!a.loop };
+    }
+    return {
+      scene: scene, cur: cur, unlocked: unlocked, hasAudio: hasAudio(), timing: timer != null,
+      vol: Object.assign({}, vol), loaded: Object.keys(EL), els: els, tracks: Object.keys(BGM_TRACKS),
+      fade: BGM_FADE, mainVol: BGM_VOLUME, extMusic: (typeof AudioSys !== 'undefined' && AudioSys.isExternalMusic) ? AudioSys.isExternalMusic() : false
+    };
+  }
+
+  /* 첫 사용자 조작에서 잠금 해제 (boot.js 의 unlockOnce 와 별개로 스스로도 듣는다) */
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    try {
+      window.addEventListener('pointerdown', function () { unlock(); }, { passive: true });
+      window.addEventListener('keydown', function () { unlock(); });
+      window.addEventListener('touchstart', function () { unlock(); }, { passive: true });
+    } catch (e) { /* 무시 */ }
+  }
+
+  return { unlock: unlock, setScene: setScene, sync: refresh, state: state, stopAll: stopAll,
+           tracks: BGM_TRACKS, fadeSec: BGM_FADE, volume: BGM_VOLUME };
+})();
+
+/* 설정의 🎵 음악 켜짐/꺼짐 · 음소거를 BGM 엔진에도 그대로 반영한다 */
+(function hookAudioSysForBgm() {
+  if (typeof AudioSys === 'undefined') return;
+  if (AudioSys.__bgmHooked) return;
+  const _setMusicOn = AudioSys.setMusicOn;
+  const _setMuted = AudioSys.setMuted;
+  AudioSys.setMusicOn = function (v) {
+    const r = _setMusicOn(v);
+    try { Bgm.sync(); } catch (e) {}
+    return r;
+  };
+  AudioSys.setMuted = function (v) {
+    const r = _setMuted(v);
+    try { Bgm.sync(); } catch (e) {}
+    return r;
+  };
+  AudioSys.__bgmHooked = true;
 })();
 
 
@@ -18788,6 +19315,7 @@ function showTitle() {
   titleRefreshSlots();
   renderTitleSettings();
   titleShowSheet(null);
+  if (typeof Bgm !== 'undefined') Bgm.setScene('title');      /* v2.3.3 : 타이틀 BGM */
 }
 function hideTitle() {
   titleActive = false;
@@ -18969,7 +19497,7 @@ function renderTitleSettings() {
   body.appendChild(hint);
   const info = document.createElement('div');
   info.className = 'mnhint';
-  info.textContent = '새벽골 v2.1 · 버드 도트 에셋 에디션';
+  info.textContent = '새벽골 v2.3.3 · 사운드 · HD 한옥 에디션';
   body.appendChild(info);
 }
 
@@ -20278,6 +20806,12 @@ window.__PT = {
   enemyHeight: (e) => v21EnemyHeight(e),
   mapZoom: () => (typeof mapBig !== 'undefined' ? !!mapBig : false),
   toggleMapZoom: () => (typeof toggleMapBig === 'function' ? toggleMapBig() : false),
+  /* v2.3.3 : BGM 엔진 · 대화창 초상 훅 */
+  bgm: () => (typeof Bgm !== 'undefined' ? Bgm.state() : null),
+  bgmScene: () => (typeof bgmSceneFor === 'function' ? bgmSceneFor() : null),
+  bgmSetScene: (s) => { if (typeof Bgm !== 'undefined') Bgm.setScene(s); return typeof bgmSceneFor === 'function' ? bgmSceneFor() : null; },
+  bgmUnlock: () => { if (typeof Bgm !== 'undefined') Bgm.unlock(); if (typeof AudioSys !== 'undefined') AudioSys.unlock(); },
+  portrait: () => (typeof v233PortraitInfo === 'function' ? v233PortraitInfo() : null),
   dump: (id) => { const m = MAPS[id || mapId]; return m ? m.g.map(r => r.join('')) : null; },
   warns: () => window.__warns || [],
   errs: () => window.__errs.slice()
