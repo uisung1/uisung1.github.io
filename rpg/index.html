@@ -1426,6 +1426,111 @@
   }
   .shellkeys .skey i { color: #7a4e1e; }
   .shellkeys .skey:active, .shellkeys .skey.on { background: linear-gradient(#f3cf7b, #e2ab4c); }
+
+  /* ================================================================
+     v2.2.7 : 채집 타이밍 미니게임 패널(한지·나무) · 가방 이름 타일
+     ================================================================ */
+  /* 그림이 없는 아이템 : 빈 색 사각형 대신 이름 첫 글자를 넣은 색 타일 */
+  .slot i.ictx {
+    width: 22px; height: 22px; flex: 0 0 22px; border-radius: 7px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(90, 58, 24, .38);
+    font-style: normal; font-size: 11px; font-weight: 900; line-height: 1;
+    color: #3a2410; text-shadow: 0 1px 0 rgba(255, 255, 255, .5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -2px 0 rgba(0, 0, 0, .14);
+  }
+  #ovGather {
+    position: fixed; inset: 0; z-index: 24; padding: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(16, 10, 4, .48);
+    /* 배경은 터치를 통과시켜 아래 조작부의 A 버튼·화면 탭도 그대로 A 로 먹게 한다 */
+    pointer-events: none;
+  }
+  #ovGather .gtpanel { width: min(92vw, 372px); max-width: 372px; padding: 9px 10px 11px; pointer-events: auto; }
+  .gthead { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+  .gttag {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px 3px 4px;
+    border-radius: 999px; border: 1.5px solid #2e1a0b; color: #f8ecd4;
+    background: linear-gradient(180deg, #7a4e2a 0%, #5c3a1e 60%, #442a14 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 214, 160, .4), 0 2px 0 #2e1a0b;
+    font-size: 12.5px; letter-spacing: .02em;
+  }
+  .gttag img { width: 20px; height: 20px; object-fit: contain; display: block; }
+  .gttag b { font-weight: 900; }
+  .gtdiff {
+    padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 900;
+    color: #4a3320; border: 1.5px solid #b9a482; background: linear-gradient(180deg, #fbf4e2, #eedfbe);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+  }
+  .gtdiff[data-d="easy"] { color: #3d6b28; border-color: #9dc27f; background: linear-gradient(180deg, #f1f8e2, #dbeec0); }
+  .gtdiff[data-d="normal"] { color: #8a5a1c; border-color: #d3b070; background: linear-gradient(180deg, #fdf2d6, #f5dc9c); }
+  .gtdiff[data-d="hard"] { color: #a03d2a; border-color: #dba28f; background: linear-gradient(180deg, #fbe8e1, #f3c7b8); }
+  .gtbanner {
+    position: relative; border-radius: 9px; overflow: hidden;
+    border: 2px solid #6b4526; background: #2b2922;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 236, 200, .35), 0 2px 4px rgba(60, 35, 10, .3);
+  }
+  .gtbanner img { display: block; width: 100%; height: auto; }
+  .gtresult {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2px; padding: 6px;
+    background: rgba(24, 14, 8, .64); color: #faf2d2; text-align: center;
+  }
+  .gtresult b { font-size: clamp(17px, 5vw, 21px); font-weight: 900; letter-spacing: .02em; text-shadow: 0 2px 0 rgba(0, 0, 0, .5); }
+  .gtresult span { font-size: 11.5px; font-weight: 800; color: #fbe9bd; }
+  .gtpanel.res-great .gtresult b { color: #ffd964; }
+  .gtpanel.res-fail .gtresult b { color: #f6a48e; }
+  .gtbar {
+    position: relative; height: 22px; margin-top: 11px; border-radius: 7px;
+    border: 2.5px solid #3a2312;
+    background: linear-gradient(180deg, #fdf5e0 0%, #f6e8c8 100%);
+    box-shadow: 0 0 0 2px #8a5a32, 0 0 0 3.5px #4d301a, 0 3px 6px rgba(40, 22, 8, .3), inset 0 2px 4px rgba(90, 55, 15, .3);
+  }
+  .gtzone { position: absolute; top: 0; bottom: 0; display: block; }
+  .gtzone.fail { background: linear-gradient(180deg, #f39a80 0%, #e26a50 100%); box-shadow: inset 0 1px 0 rgba(255, 220, 205, .5); }
+  .gtzone.fail.l { left: 0; border-radius: 4px 0 0 4px; }
+  .gtzone.fail.r { right: 0; border-radius: 0 4px 4px 0; }
+  .gtzone.gold {
+    background: linear-gradient(180deg, #ffe797 0%, #f0b83f 100%);
+    box-shadow: inset 0 0 0 1px rgba(122, 78, 30, .45), inset 0 1px 0 rgba(255, 250, 220, .75);
+  }
+  .gtmark {
+    position: absolute; top: -5px; bottom: -5px; left: 0; width: 9px; margin-left: -4.5px;
+    border-radius: 3px; background: #2e1a0b; display: block; pointer-events: none;
+    box-shadow: 0 0 0 1px rgba(255, 245, 220, .65), 0 1px 3px rgba(0, 0, 0, .5);
+  }
+  .gtmark::after {
+    content: ''; position: absolute; left: 2.5px; top: 2px; right: 2.5px; bottom: 2px;
+    border-radius: 1.5px; background: linear-gradient(180deg, #ffffff 0%, #f4ecd9 100%);
+  }
+  .gtlegend { display: flex; justify-content: center; gap: 10px; margin: 8px 0 9px; font-size: 10.5px; font-weight: 800; color: #6b543a; }
+  .gtlegend span { display: inline-flex; align-items: center; gap: 4px; }
+  .gtlegend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; border: 1px solid rgba(46, 26, 11, .45); }
+  .gtlegend i.fg { background: #e26a50; }
+  .gtlegend i.ok { background: #f6e8c8; }
+  .gtlegend i.gd { background: #f0b83f; }
+  .gtstop {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    width: 100%; padding: 11px 8px; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid #7a3323; color: #fff8ee;
+    background: linear-gradient(180deg, #f59a80 0%, #e27057 55%, #cf5a43 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 230, 210, .7), inset 0 -2px 0 rgba(120, 40, 25, .35), 0 3px 0 #7a3323, 0 4px 8px rgba(70, 30, 15, .25);
+    font-size: clamp(14px, 4vw, 15.5px); font-weight: 900; letter-spacing: .03em;
+    text-shadow: 0 1px 0 rgba(110, 40, 25, .5);
+  }
+  .gtstop b {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 900;
+    color: #c0503a; background: #fff7ee; text-shadow: none;
+    box-shadow: inset 0 -2px 0 rgba(180, 120, 100, .35), 0 1px 0 rgba(110, 40, 25, .4);
+  }
+  .gtstop:active, .gtstop.done { transform: translateY(1px); }
+  .gtstop.done {
+    background: linear-gradient(180deg, #f6d986 0%, #e9b24d 55%, #d59a36 100%);
+    color: #3a2410; border-color: #7a4e1e; text-shadow: none;
+    box-shadow: inset 0 1px 0 rgba(255, 250, 222, .8), 0 2px 0 #7a4e1e;
+  }
+  .gtstop.done b { color: #7a4e1e; }
 </style>
 </head>
 <body>
@@ -1582,6 +1687,31 @@
           <div class="mnfoot">
             <button class="mnclose" id="mnClose">닫기</button>
           </div>
+        </div>
+      </div>
+
+      <!-- v2.2.7 채집 타이밍 미니게임 (한지 · 나무 패널) -->
+      <div class="overlay" id="ovGather" hidden>
+        <div class="gtpanel hwpanel" id="gtPanel">
+          <div class="gthead">
+            <span class="gttag"><img id="gtIcon" alt="" /><b id="gtLabel">채광</b></span>
+            <span class="gtdiff" id="gtDiff">보통</span>
+          </div>
+          <div class="gtbanner">
+            <img id="gtBanner" alt="" />
+            <div class="gtresult" id="gtResult" hidden>
+              <b id="gtResTitle">성공!</b>
+              <span id="gtResItems"></span>
+            </div>
+          </div>
+          <div class="gtbar" id="gtBar">
+            <i class="gtzone fail l" id="gtFailL"></i>
+            <i class="gtzone gold" id="gtGold"></i>
+            <i class="gtzone fail r" id="gtFailR"></i>
+            <i class="gtmark" id="gtMark"></i>
+          </div>
+          <div class="gtlegend"><span><i class="fg"></i>실패</span><span><i class="ok"></i>성공</span><span><i class="gd"></i>대성공</span></div>
+          <button id="gtStop" class="gtstop"><b>A</b> 멈추기</button>
         </div>
       </div>
 
@@ -2278,7 +2408,13 @@ const V21_ASSET_LIST = {
            'fx_star_light', 'fx_bubble_shield', 'fx_lightning', 'fx_curse_dark', 'fx_flame_burst'],
   items: ['potion_red', 'potion_blue', 'herb_bundle', 'rice_ball_plate', 'coin_pouch', 'chest_wood',
           'chest_open_gold', 'scroll', 'sword_wood', 'sword_iron', 'bow', 'talisman',
-          'shield_round', 'armor_leather', 'robe_hanbok', 'berries_ore'],
+          'shield_round', 'armor_leather', 'robe_hanbok', 'berries_ore',
+          /* v2.2.7 : 도구·물고기·새싹·반지·팔찌 아이콘 11종 (말풍선 그림에서 뽑은 픽셀 도형 + 손그림 픽셀) */
+          'pickaxe', 'pickaxe_ice', 'axe', 'axe_steel', 'hammer', 'club', 'rod', 'fish', 'sprout', 'ring', 'bracelet'],
+  /* v2.2.7 : 필드 채집 말풍선 아이콘 4종 (1000032020 2×2 초록 배경 → 크로마키, 무손실 WebP) */
+  bubbles: ['pickaxe', 'axe', 'sprout', 'fish'],
+  /* v2.2.7 : 채집 타이밍 미니게임 배너 4종 (흰 여백을 잘라 장면 띠만 · 1024폭) */
+  banners: ['mine', 'fish', 'herb', 'wood'],
   interior: ['floor_plank', 'wall_plaster', 'mat_reed', 'door_screen', 'bed_futon', 'table_tea',
              'desk_scroll', 'dresser_chest', 'table_dining', 'stove_pot', 'water_barrel_jars', 'lamp_stand'],
   /* v2.2.2 : 의성 님 새 파스텔 타일 24종 (6종 × 4변형) — 64×64 무손실 WebP */
@@ -3461,8 +3597,9 @@ const V21_ITEM_ICON = {
   /* 음식 */
   fish_stew: ['items', 'rice_ball_plate'], grilled_mushroom: ['items', 'rice_ball_plate'],
   herb_salad: ['items', 'rice_ball_plate'], roast_root: ['items', 'rice_ball_plate'],
-  fish_ball: ['items', 'rice_ball_plate'], fish: ['items', 'rice_ball_plate'], smoked_fish: ['items', 'rice_ball_plate'],
-  mushroom: ['items', 'rice_ball_plate'], root: ['items', 'rice_ball_plate'],
+  fish_ball: ['items', 'rice_ball_plate'],
+  /* v2.2.7 : 생선·훈제 생선은 접시가 아니라 물고기 그림. 날것인 숲버섯·들뿌리는 접시 그림 대신 이름 타일 */
+  fish: ['items', 'fish'], smoked_fish: ['items', 'fish'],
   /* 재료 · 광석 · 열매 */
   berry: ['items', 'berries_ore'], tree_fruit: ['items', 'berries_ore'], ore: ['items', 'berries_ore'],
   gem: ['symbols', 'ore_purple'], ice_shard: ['symbols', 'ore_teal'], pearl: ['symbols', 'ore_teal'],
@@ -3471,17 +3608,23 @@ const V21_ITEM_ICON = {
   /* 두루마리 · 책 */
   recipe_book: ['items', 'scroll'],
   /* 무기 */
-  club: ['items', 'sword_wood'], sword_wood: ['items', 'sword_wood'],
+  sword_wood: ['items', 'sword_wood'],
   sword_iron: ['items', 'sword_iron'], sword_silver: ['items', 'sword_iron'], sword_flame: ['items', 'sword_iron'],
   sword_dragon: ['items', 'sword_iron'], sword_spirit: ['items', 'sword_iron'],
-  /* 도구 */
-  tool_rod: ['items', 'bow'], tool_axe: ['items', 'sword_wood'], tool_axe_steel: ['items', 'sword_iron'],
+  /* 도구 — v2.2.7 : 곡괭이=곡괭이 · 낚싯대=낚싯대 · 도끼=도끼 (예전의 빈 칸·활·검 매핑 제거) */
+  tool_pick: ['items', 'pickaxe'], tool_icepick: ['items', 'pickaxe_ice'],
+  tool_axe: ['items', 'axe'], tool_axe_steel: ['items', 'axe_steel'], tool_hammer: ['items', 'hammer'],
+  tool_rod: ['items', 'rod'],
+  club: ['items', 'club'],
   /* 부적 */
   charm_forest: ['items', 'talisman'], charm_water: ['items', 'talisman'], charm_ember: ['items', 'talisman'],
   charm_frost: ['items', 'talisman'], rune_stone: ['items', 'talisman'],
   /* 방패 · 방어구 */
-  ring_guard: ['items', 'shield_round'], brace_iron: ['items', 'shield_round'], brace_rune: ['items', 'shield_round'],
-  brace_stone: ['items', 'shield_round'], brace_tide: ['items', 'shield_round'],
+  /* v2.2.7 : 팔찌·반지가 방패 그림을 쓰던 것을 각자의 그림으로 */
+  brace_stone: ['items', 'bracelet'], brace_rune: ['items', 'bracelet'], brace_iron: ['items', 'bracelet'],
+  brace_tide: ['items', 'bracelet'], brace_wood: ['items', 'bracelet'],
+  ring_guard: ['items', 'ring'], ring_reed: ['items', 'ring'], ring_silver: ['items', 'ring'],
+  ring_dragon: ['items', 'ring'], ring_ember: ['items', 'ring'],
   top_bark: ['items', 'armor_leather'], top_iron: ['items', 'armor_leather'], top_scale: ['items', 'armor_leather'],
   coat_dragon: ['items', 'armor_leather'], moss: ['items', 'armor_leather'], vest: ['items', 'armor_leather'],
   top_spirit: ['items', 'armor_leather'],
@@ -3506,11 +3649,13 @@ function v21SmallIcon(name) {
   return v21Img(m[0], m[1]);
 }
 
-/* 가방 칸 아이콘 : 버드 그림이 있으면 그림, 없으면 기존 색 사각형 */
+/* 가방 칸 아이콘 : 버드 그림이 있으면 그림, 없으면 이름 첫 글자를 넣은 색 타일 */
 function v21ItemIconTag(key, color) {
   const url = (typeof v21ItemIcon === 'function') ? v21ItemIcon(key) : null;
   if (url) return '<i class="ic" style="background-image:url(\'' + url + '\')"></i>';
-  return '<i style="background:' + color + '"></i>';
+  const it = (typeof ITEMS !== 'undefined' && ITEMS[key]) ? ITEMS[key] : null;
+  const ch = it && it.short ? String(it.short).slice(0, 1) : '';
+  return '<i class="ictx" style="background:' + color + '">' + ch + '</i>';
 }
 /* 선택지(상점 · 제작) 아이콘 URL — 그림이 없으면 빈 문자열 */
 function v21ChoiceIcon(key) {
@@ -10384,9 +10529,10 @@ function drawTreeSpirits(t) {
   if (!tree) return;
   const st = (typeof spiritTree !== 'undefined') ? spiritTree.lv : 0;
   const n = 4 + st;
-  const cx = (tree.x + (tree.w || 3) / 2) * T - Math.round(camX);
-  const cy = (tree.y + (tree.h || 3)) * T - 64 - st * 6 - Math.round(camY);
-  if (cx < -60 || cx > VIEW_W + 60 || cy < -60 || cy > VIEW_H + 60) return;
+  /* v2.2.7 : 캔버스 기본 변환이 이미 카메라를 포함한다 — 월드 좌표 그대로 */
+  const cx = (tree.x + (tree.w || 3) / 2) * T;
+  const cy = (tree.y + (tree.h || 3)) * T - 64 - st * 6;
+  if (cx < camX - 60 || cx > camX + VIEW_W + 60 || cy < camY - 60 || cy > camY + VIEW_H + 60) return;
   for (let i = 0; i < n; i++) {
     const a = t * (0.5 + i * 0.04) + i * (Math.PI * 2 / n);
     const r = 44 + st * 4 + Math.sin(t * 1.7 + i) * 5;
@@ -11530,11 +11676,13 @@ function drawCueIcon(icon, x, y, t) {
 /* ---------- 파티클 ---------- */
 function drawAmbient(t) {
   const th = currentMap ? currentMap.theme : 'hub';
+  /* v2.2.7 : 월드 좌표 기준 (기본 변환에 카메라가 들어 있다) — 화면이 어디를 비추든 입자가 보인다 */
+  const bx = Math.round(camX), by = Math.round(camY);
   if (th === 'snow') {
     for (let i = 0; i < 26; i++) {
       const sp = 8 + (i % 5) * 3;
-      const x = ((i * 53 + t * sp * 0.4 + Math.sin(t + i) * 12) % (VIEW_W + 16)) - 8;
-      const y = ((i * 37 + t * sp) % (VIEW_H + 16)) - 8;
+      const x = bx + ((i * 53 + t * sp * 0.4 + Math.sin(t + i) * 12) % (VIEW_W + 16)) - 8;
+      const y = by + ((i * 37 + t * sp) % (VIEW_H + 16)) - 8;
       ctx.globalAlpha = 0.5 + 0.3 * Math.sin(t * 2 + i);
       R(ctx, x, y, 2, 2, i % 4 === 0 ? '#ffffff' : '#fcf3ea');
     }
@@ -11542,16 +11690,16 @@ function drawAmbient(t) {
   } else if (th === 'volcano') {
     for (let i = 0; i < 7; i++) {
       const a = (t * 0.5 + i * 0.9) % 1;
-      const x = (hash(i, 3) * VIEW_W + Math.sin(t + i) * 10) % VIEW_W;
-      const y = 140 - a * 120;
+      const x = bx + ((hash(i, 3) * VIEW_W + Math.sin(t + i) * 10) % VIEW_W);
+      const y = by + 140 - a * 120;
       ctx.globalAlpha = 0.35 * (1 - a);
       R(ctx, x, y, 1, 1, i % 3 ? '#e5ad7d' : '#edc14e');
     }
     ctx.globalAlpha = 1;
   } else if (th === 'coast') {
     for (let i = 0; i < 8; i++) {
-      const x = (i * 37 + t * 9) % (VIEW_W + 20) - 10;
-      const y = 20 + (i * 23) % 100 + Math.sin(t + i) * 6;
+      const x = bx + ((i * 37 + t * 9) % (VIEW_W + 20)) - 10;
+      const y = by + 20 + (i * 23) % 100 + Math.sin(t + i) * 6;
       ctx.globalAlpha = 0.18;
       R(ctx, x, y, 3, 1, '#ffffff');
     }
@@ -11561,8 +11709,8 @@ function drawAmbient(t) {
     const n = 4 + tier * 3;
     for (let i = 0; i < n; i++) {
       const sp = 8 + (i % 4) * 2;
-      const x = ((i * 41 + t * sp) % (VIEW_W + 20)) - 10;
-      const y = ((i * 59 + Math.sin(t + i) * 10 + t * 4) % (VIEW_H + 20)) - 10;
+      const x = bx + ((i * 41 + t * sp) % (VIEW_W + 20)) - 10;
+      const y = by + ((i * 59 + Math.sin(t + i) * 10 + t * 4) % (VIEW_H + 20)) - 10;
       ctx.globalAlpha = 0.5;
       R(ctx, x, y, 2, 1, i % 3 === 0 ? '#fcebf0' : i % 3 === 1 ? '#faf2d2' : '#e6f4c8');
     }
@@ -11573,9 +11721,10 @@ function drawAmbient(t) {
 /* ---------- 지도 전환 지점 표시 (빛나는 문턱 · 화살표) ---------- */
 function drawTransitionMarks(t) {
   const pulse = 0.35 + 0.3 * Math.sin(t * 2.4);
+  /* v2.2.7 : 월드 좌표 그대로 (기본 변환에 카메라가 이미 들어 있다) */
   const mark = (tx, ty, color, chip, chipY) => {
-    const x = tx * T - Math.round(camX), y = ty * T - Math.round(camY);
-    if (x < -40 || y < -40 || x > VIEW_W + 40 || y > VIEW_H + 40) return;
+    const x = tx * T, y = ty * T;
+    if (x < camX - 40 || y < camY - 40 || x > camX + VIEW_W + 40 || y > camY + VIEW_H + 40) return;
     ctx.globalAlpha = pulse;
     R(ctx, x + 1, y + 11, T - 2, 3, color);
     R(ctx, x + 3, y + 3, T - 6, 1, color);
@@ -11595,11 +11744,11 @@ function drawTransitionMarks(t) {
     if (m.doorTile) {
       /* v2.1 : 오두막 건물 그림이 있으면 문이 그림에 또렷이 보이므로 글씨 이름표는 띄우지 않는다 (없으면 예전처럼 표시) */
       const cabinChip = (typeof bldSpriteReady === 'function' && bldSpriteReady('cabin')) ? null : '🚪 오두막';
-      mark(m.doorTile.x, m.doorTile.y, 'rgba(255,206,120,0.85)', cabinChip, m.doorTile.y * T - 16 - Math.round(camY));
+      mark(m.doorTile.x, m.doorTile.y, 'rgba(255,206,120,0.85)', cabinChip, m.doorTile.y * T - 16);
     }
     (m.objects || []).forEach(o => {
       if (o.t === 'dungeonmouth') {
-        mark(o.x + Math.floor(o.w / 2), o.y + o.h, 'rgba(150,220,255,0.8)', '🕳 동굴 입구', o.y * T - 16 - Math.round(camY));
+        mark(o.x + Math.floor(o.w / 2), o.y + o.h, 'rgba(150,220,255,0.8)', '🕳 동굴 입구', o.y * T - 16);
       }
       if (o.t === 'gatearch') {
         mark(o.x + Math.floor(o.w / 2), o.y + o.h, 'rgba(150,210,255,0.9)', null);
@@ -11607,7 +11756,7 @@ function drawTransitionMarks(t) {
     });
   } else if (mapId === 'cabin') {
     const g = currentMap.gates && currentMap.gates.s;
-    if (g) mark(g.tx, g.ty, 'rgba(255,206,120,0.85)', '🚪 마을로', g.ty * T - 10 - Math.round(camY));
+    if (g) mark(g.tx, g.ty, 'rgba(255,206,120,0.85)', '🚪 마을로', g.ty * T - 10);
   }
 }
 
@@ -11775,14 +11924,14 @@ function drawField(t) {
   ctx.fillStyle = PHASE_TINT[phaseIndex()];
   ctx.fillRect(visL - 8, visT - 8, visW + 16, visH + 16);
 
-  /* 밤 등불 */
+  /* 밤 등불 (v2.2.7 : 월드 좌표 그대로 — 기본 변환에 카메라가 들어 있다) */
   if (phaseIndex() === 3) {
     (map.objects || []).forEach(o => {
       if (o.t !== 'lamp' && o.t !== 'campfire' && o.t !== 'forge' && o.t !== 'tavern' && o.t !== 'bank' && o.t !== 'gatearch' && o.t !== 'furnace' && o.t !== 'mill' && o.t !== 'weaver' && o.t !== 'herbhut' && o.t !== 'dangerpost') return;
       const gw = o.t === 'gatearch' ? (o.w || 2) / 2 : 0.5;
       const gh = o.t === 'gatearch' ? (o.h || 2) * 0.6 : 0.5;
-      const x = (o.x + gw) * T - cx, y = (o.y + gh) * T - cy;
-      if (x < -40 || y < -40 || x > VIEW_W + 40 || y > VIEW_H + 40) return;
+      const x = (o.x + gw) * T, y = (o.y + gh) * T;
+      if (x < camX - 40 || y < camY - 40 || x > camX + VIEW_W + 40 || y > camY + VIEW_H + 40) return;
       const grd = ctx.createRadialGradient(x, y, 2, x, y, 30);
       grd.addColorStop(0, 'rgba(255,214,120,0.30)');
       grd.addColorStop(1, 'rgba(255,190,90,0)');
@@ -11791,9 +11940,8 @@ function drawField(t) {
     });
   }
 
-  /* 화면 좌표(0..256 × 0..192) 그대로 그리는 것들 */
+  /* 화면 좌표(0..256 × 0..192) 그대로 그리는 것들 — v2.2.7 : 채집 타이밍 바는 DOM 패널(#ovGather)이 맡는다 */
   screenTransform();
-  drawGatherTiming(t);
   drawAreaBanner();
 
   if (trans.active) {
@@ -11941,70 +12089,106 @@ function fieldTarget() {
   return null;
 }
 
+/* ---------- v2.2.7 : 필드 채집 말풍선 ----------
+   가까이(가로·세로 4칸 이내) 있는 채집터 위에 말풍선 아이콘을 살짝(1~2px) 둥실 띄운다.
+     광맥 = 곡괭이 · 벌목 나무 = 도끼 · 약초밭/온실 약초 = 새싹 · 낚시터 = 물고기
+   그림은 assets/v21/bubbles/*.webp (2×2 초록 배경 크로마키, 무손실 WebP).
+   그리기 좌표는 월드 좌표 그대로 — 캔버스 기본 변환(worldTransform)이 카메라·확대를 맡는다. */
+const GATHER_BUBBLES = {
+  orerock:        { name: 'pickaxe', tip: -2,  label: '채광' },
+  woodtree:       { name: 'axe',     tip: -25, label: '벌목' },
+  herbpatch:      { name: 'sprout',  tip: -1,  label: '약초 채집' },
+  greenhouseherb: { name: 'sprout',  tip: 2,   label: '약초 채집' },
+  fishspot:       { name: 'fish',    tip: 3,   label: '낚시' }
+};
+const GATHER_BUBBLE_RANGE = 4;        /* 플레이어와 가로·세로 4칸 이내면 말풍선을 띄운다 */
+const GATHER_BUBBLE_H = 19;           /* 말풍선 그림 높이 (논리 px · 한 칸 16px 보다 살짝 큼) */
+
+function gatherBubbleFor(o) {
+  if (!o || o.gone) return null;
+  return GATHER_BUBBLES[o.t] || null;
+}
+function gatherBubbleNear(o) {
+  if (!gatherBubbleFor(o)) return false;
+  return Math.max(Math.abs(o.x - player.tx), Math.abs(o.y - player.ty)) <= GATHER_BUBBLE_RANGE;
+}
+/* 말풍선 꼬리 끝이 닿을 월드 좌표 (y) */
+function gatherBubbleTipY(o) {
+  const b = gatherBubbleFor(o);
+  return o.y * T + (b ? b.tip : 0);
+}
+/* 말풍선 하나를 그린다 : (cx, tipY) 에 꼬리 끝이 오게 · 둥실 보빙 1~2px */
+function drawGatherBubble(o, t) {
+  const b = gatherBubbleFor(o);
+  if (!b) return false;
+  const cx = (o.x + 0.5) * T;
+  const tipY = gatherBubbleTipY(o);
+  const bob = Math.sin((t || 0) * 2.6 + o.x * 0.7 + o.y * 1.1) * 1.5;
+  const img = (typeof v21Img === 'function') ? v21Img('bubbles', b.name) : null;
+  if (img && img.width && img.height) {
+    const hpx = GATHER_BUBBLE_H, wpx = hpx * img.width / img.height;
+    if (typeof v21Draw === 'function') v21Draw(ctx, 'bubbles', b.name, cx - wpx / 2, tipY - hpx + bob, wpx, hpx);
+    return true;
+  }
+  /* 그림이 아직 없으면(로드 전 · 테스트) 절차 아이콘으로 대신 */
+  const alt = b.name === 'pickaxe' ? 'pick' : b.name === 'axe' ? 'axe' : b.name === 'fish' ? 'rod' : 'leaf';
+  drawCueIcon(alt, cx, tipY - 2 + bob, t || 0);
+  return false;
+}
+
 function drawFieldCues(t) {
   const map = currentMap;
+  /* v2.2.7 : 기본 변환이 이미 카메라를 포함한다 — 예전처럼 camX/camY 를 빼면 화면 밖으로 밀려 사라졌다 */
   (map.objects || []).forEach(o => {
-    if (!inView(o.x, o.y, 40)) return;
+    if (!inView(o.x, o.y, 48)) return;
     if (o.t === 'starterchest' && !flags.starterChest) {
-      drawCueIcon('gift', (o.x + 0.5) * T - Math.round(camX), o.y * T - 12 - Math.round(camY), t);
+      drawCueIcon('gift', (o.x + 0.5) * T, o.y * T - 12, t);
     }
     if (o.t === 'dungeonmouth') {
-      drawCueIcon('sword', (o.x + 1) * T - Math.round(camX), o.y * T - 12 - Math.round(camY), t);
+      /* v2.2.7 : 동굴 입구는 drawTransitionMarks 의 ‘🕳 동굴 입구’ 이름표가 맡는다 (검 아이콘을 겹쳐 그리지 않는다) */
     }
     if (o.t === 'gatenotice') {
-      drawCueIcon('sword', (o.x + 0.5) * T - Math.round(camX), o.y * T - 10 - Math.round(camY), t);
+      drawCueIcon('sword', (o.x + 0.5) * T, o.y * T - 10, t);
     }
     if (o.t === 'gatearch') {
       const on = gateOpenToday(), done = gateClearedToday();
-      const gx = (o.x + (o.w || 2) / 2) * T - Math.round(camX);
-      const gy = o.y * T - 14 - Math.round(camY);
-      drawWorldChip('🌌 새벽 게이트 ' + (on ? '열림!' : done ? '방어 완료' : 'D-' + gateNextIn()), gx, gy,
-        on ? '#e3f2f8' : done ? '#e6f4c8' : '#e3f2f8');
+      drawWorldChip('🌌 새벽 게이트 ' + (on ? '열림!' : done ? '방어 완료' : 'D-' + gateNextIn()),
+        (o.x + (o.w || 2) / 2) * T, o.y * T - 14, on ? '#e3f2f8' : done ? '#e6f4c8' : '#e3f2f8');
     }
     if (o.t === 'spiritfruit' && !o.gone) {
-      drawCueIcon('gift', (o.x + 0.5) * T - Math.round(camX), o.y * T - 10 - Math.round(camY), t);
+      drawCueIcon('gift', (o.x + 0.5) * T, o.y * T - 10, t);
     }
-    if (o.t === 'herbpatch' && !o.gone) {
-      drawCueIcon('leaf', (o.x + 0.5) * T - Math.round(camX), o.y * T - 4 - Math.round(camY), t);
-    }
-    if (o.t === 'orerock' && !o.gone) {
-      drawCueIcon('pick', (o.x + 0.5) * T - Math.round(camX), o.y * T - 8 - Math.round(camY), t);
-    }
-    if (o.t === 'fishspot' && !o.gone) {
-      drawCueIcon('rod', (o.x + 0.5) * T - Math.round(camX), o.y * T - 4 - Math.round(camY), t);
-    }
-    if (o.t === 'woodtree' && !o.gone) {
-      /* v1.7 : 한눈에 ‘도끼로 베는 나무’임이 보이게 — 작은 이름표를 띄운다 (예전 팻말은 없앰) */
-      drawWorldChip('🪓 도끼로 벌목', (o.x + 0.5) * T - Math.round(camX), o.y * T - 8 - Math.round(camY), '#edc14e');
+    if (o.t === 'herbpatch' || o.t === 'orerock' || o.t === 'fishspot' || o.t === 'woodtree' || o.t === 'greenhouseherb') {
+      /* v2.2.7 : 채집터는 가까이 있을 때만 말풍선 아이콘 (멀리 있는 채집터는 깔끔하게 비워 둔다) */
+      if (!o.gone && gatherBubbleNear(o)) drawGatherBubble(o, t);
+      return;
     }
     if (o.t === 'cache' && !o.gone) {
-      drawCueIcon('gift', (o.x + 0.5) * T - Math.round(camX), o.y * T - 8 - Math.round(camY), t);
-    }
-    if (o.t === 'greenhouseherb' && !o.gone) {
-      drawCueIcon('leaf', (o.x + 0.5) * T - Math.round(camX), o.y * T - 6 - Math.round(camY), t);
+      drawCueIcon('gift', (o.x + 0.5) * T, o.y * T - 8, t);
     }
     if (o.t === 'fruitdrop' && !o.gone) {
-      const fx = (o.x + 0.5) * T - Math.round(camX), fy = o.y * T - 2 - Math.round(camY);
-      if (fx > -20 && fx < VIEW_W + 20 && fy > -20 && fy < VIEW_H + 20) drawCueIcon('gift', fx, fy, t);
+      drawCueIcon('gift', (o.x + 0.5) * T, o.y * T - 2, t);
     }
     if (o.t === 'workbench') {
       /* v2.0 가구 제작처 : 오두막 안 목공대를 한눈에 — 늘 이름표를 띄운다 */
-      drawWorldChip('🪑 목공대 · 가구 제작', (o.x + 0.5) * T - Math.round(camX), o.y * T - 8 - Math.round(camY), '#edc14e');
+      drawWorldChip('🪑 목공대 · 가구 제작', (o.x + 0.5) * T, o.y * T - 8, '#edc14e');
     }
   /* v2.0.7 : 위험도 표지판 · 안내 표지판 위에 뜨던 글씨 칩을 없앴다 (표지판 그림이 자연스럽게 보이도록).
      A 상호작용(fieldTarget)은 그대로 남아 있어 A로 읽을 수 있다. */
   });
-  /* 바라보는 대상 · A 안내 */
+  /* 바라보는 대상 · A 안내 (v2.2.7 : 채집터에 말풍선이 뜨고 있으면 채집터 자체가 표시라 테두리·A 배지를 겹치지 않는다) */
   const tgt = fieldTarget();
-  if (tgt) {
-    const x = (tgt.tx + 0.5) * T - Math.round(camX);
-    const y = tgt.ty * T - 6 - Math.round(camY);
+  const tgtObj = tgt ? (mapObjAt(tgt.tx, tgt.ty) || mapObjAt(player.tx, player.ty)) : null;
+  const tgtHasBubble = !!(tgtObj && gatherBubbleFor(tgtObj) && gatherBubbleNear(tgtObj));
+  if (tgt && !tgtHasBubble) {
+    const x = (tgt.tx + 0.5) * T;
+    const y = tgt.ty * T - 6;
     ctx.globalAlpha = 0.55 + 0.45 * Math.sin(t * 6);
     ctx.strokeStyle = '#fae3ce';
     ctx.lineWidth = 1;
     ctx.strokeRect(x - 8, y - 12, 16, 16);
     ctx.globalAlpha = 1;
-    const px = player.px + 8 - Math.round(camX), py = player.py - 19 - Math.round(camY);
+    const px = player.px + 8, py = player.py - 19;
     R(ctx, px - 5, py - 6, 11, 10, '#ee9274');
     R(ctx, px - 5, py - 6, 11, 1, '#f6c4b1');
     ctx.fillStyle = '#fcf3ea';
@@ -13898,7 +14082,8 @@ function workbenchDialog() {
 /* 배치 커서 · 미리보기 (drawField 안, 화면 좌표) */
 function drawFurnitureCursor(t) {
   if (!placing || mapId !== 'cabin') return;
-  const px = placing.x * T - Math.round(camX), py = placing.y * T - Math.round(camY);
+  /* v2.2.7 : 기본 변환에 카메라가 이미 들어 있다 — 월드 좌표 그대로 (전에는 camX 를 한 번 더 빼서 화면 밖으로 밀렸다) */
+  const px = placing.x * T, py = placing.y * T;
   const bw = placing.w * T, bh = placing.h * T;
   const cur = furnitureAtTile(placing.x, placing.y);
   const ok = cur ? true : canPlaceFurniture(placing.key, placing.x, placing.y);
@@ -14343,22 +14528,112 @@ function gatherNodeKind(kind, source, node) {
   return true;
 }
 
-/* ---------- v1.7 채집 타이밍 미니게임 ----------
-   화면에 긴 가로 막대가 뜨고 선이 왼쪽 ↔ 오른쪽으로 왕복한다.
-   A(또는 화면 터치)로 멈췄을 때 —
-     노란 구간 = 대성공! 2개 획득
-     빨간 구간 = 실패... 0개
-     그 밖의 구간 = 성공! 1개 획득 */
-const GATHER_ZONES = { redL: 0.10, redR: 0.90, goldL: 0.43, goldR: 0.57 };
+/* ---------- v2.2.7 채집 타이밍 미니게임 (채광 · 낚시 · 약초 채집 · 벌목) ----------
+   한지·나무 패널(#ovGather .hwpanel) 위에서 가로 타이밍 바의 흰 표식이 좌우로 오간다.
+   A(또는 A 멈추기 버튼 · 화면 A 버튼 · Space)로 멈췄을 때 —
+     금빛 구간 = 대성공! 2개 획득
+     빨간 구간(양 끝) = 실패... 0개
+     그 밖의 크림 구간 = 성공! 1개 획득
+   난이도(쉬움/보통/어려움)마다 빨강·금빛 폭이 다르고, 금빛 위치는 매 시도마다 무작위다. */
+const GATHER_KINDS = {
+  ore:  { label: '채광',      bubble: 'pickaxe', banner: 'mine', period: 1.45 },
+  fish: { label: '낚시',      bubble: 'fish',    banner: 'fish', period: 1.75 },
+  herb: { label: '약초 채집', bubble: 'sprout',  banner: 'herb', period: 1.55 },
+  wood: { label: '벌목',      bubble: 'axe',     banner: 'wood', period: 1.55 }
+};
+/* 비율은 시안(notes/v23-concept-refs.md · 1000032017) 그대로 —
+   쉬움 = 넓은 금빛 · 아주 좁은 빨강 / 보통 = 중간 / 어려움 = 좁은 금빛 · 넓은 빨강 */
+const GATHER_DIFF = {
+  easy:   { label: '쉬움',   red: 0.04, gold: 0.26 },
+  normal: { label: '보통',   red: 0.09, gold: 0.14 },
+  hard:   { label: '어려움', red: 0.18, gold: 0.085 }
+};
+const GATHER_GOLD_GAP = 0.035;          /* 금빛 구간과 빨강 구간 사이 최소 크림 여유 */
 const gatherGame = {
   active: false, node: null, kind: null, source: 'wild',
-  t: 0, period: 1.55, pos: 0, result: null, resultT: 0, items: null
+  t: 0, period: 1.55, pos: 0, result: null, resultT: 0, items: null,
+  diff: 'normal', zones: null
 };
+
+/* 채집터 위치(마을에서 먼 정도 → 들판 레벨)로 난이도 : 가까우면 쉬움 · 멀면 보통 · 깊은 곳은 어려움.
+   온실 약초는 늘 쉬움. */
+function gatherDiffAt(node, source) {
+  if (source === 'greenhouse') return 'easy';
+  const lv = (node && typeof wildLevelAt === 'function') ? wildLevelAt(node.x, node.y) : 1;
+  if (lv >= 8) return 'hard';
+  if (lv >= 4) return 'normal';
+  return 'easy';
+}
+/* 이번 시도에 쓸 구간 : 금빛 목표 위치를 좌/우로 무작위 배치 (rnd 는 테스트용 0..1) */
+function gatherZoneRoll(diffKey, rnd) {
+  const D = GATHER_DIFF[diffKey] || GATHER_DIFF.normal;
+  const red = D.red, gw = D.gold;
+  const lo = red + GATHER_GOLD_GAP + gw / 2;
+  const hi = 1 - red - GATHER_GOLD_GAP - gw / 2;
+  const r = (typeof rnd === 'number') ? clamp(rnd, 0, 1) : Math.random();
+  const c = lo + (hi - lo) * r;
+  return { diff: diffKey, redL: red, redR: 1 - red, goldL: c - gw / 2, goldR: c + gw / 2, center: c };
+}
+
+/* ---------- 미니게임 패널 (DOM) ---------- */
+function gatherPanelBegin() {
+  const ov = $('ovGather');
+  if (!ov) return;
+  const cfg = GATHER_KINDS[gatherGame.kind] || GATHER_KINDS.herb;
+  const D = GATHER_DIFF[gatherGame.diff] || GATHER_DIFF.normal;
+  const Z = gatherGame.zones;
+  if ($('gtIcon')) $('gtIcon').src = (typeof v21Url === 'function') ? v21Url('bubbles', cfg.bubble) : '';
+  if ($('gtLabel')) $('gtLabel').textContent = cfg.label;
+  if ($('gtDiff')) { $('gtDiff').textContent = D.label; if ($('gtDiff').dataset) $('gtDiff').dataset.d = gatherGame.diff; }
+  if ($('gtBanner')) $('gtBanner').src = (typeof v21Url === 'function') ? v21Url('banners', cfg.banner) : '';
+  if ($('gtFailL')) $('gtFailL').style.width = (Z.redL * 100).toFixed(2) + '%';
+  if ($('gtFailR')) $('gtFailR').style.width = ((1 - Z.redR) * 100).toFixed(2) + '%';
+  if ($('gtGold')) {
+    $('gtGold').style.left = (Z.goldL * 100).toFixed(2) + '%';
+    $('gtGold').style.width = ((Z.goldR - Z.goldL) * 100).toFixed(2) + '%';
+  }
+  if ($('gtMark')) $('gtMark').style.left = '0%';
+  if ($('gtPanel')) $('gtPanel').classList.remove('res-great', 'res-ok', 'res-fail');
+  if ($('gtResult')) $('gtResult').hidden = true;
+  if ($('gtStop')) {
+    $('gtStop').disabled = false;
+    $('gtStop').classList.remove('done');
+    $('gtStop').innerHTML = '<b>A</b> 멈추기';
+  }
+  ov.hidden = false;
+}
+function gatherPanelResult() {
+  const r = gatherGame.result;
+  if (!r) return;
+  const panel = $('gtPanel');
+  if (panel) {
+    panel.classList.remove('res-great', 'res-ok', 'res-fail');
+    panel.classList.add('res-' + r.grade);
+  }
+  if ($('gtResult')) {
+    const list = (gatherGame.items || []).map(i => i.name + (i.n > 1 ? ' ×' + i.n : '')).join(' · ');
+    if ($('gtResTitle')) $('gtResTitle').textContent = r.title;
+    if ($('gtResItems')) $('gtResItems').textContent = r.grade === 'fail' ? '아무것도 얻지 못했다' : list;
+    $('gtResult').hidden = false;
+  }
+  if ($('gtMark')) $('gtMark').style.left = (clamp(r.pos, 0, 1) * 100).toFixed(2) + '%';
+  if ($('gtStop')) {
+    $('gtStop').classList.add('done');
+    $('gtStop').innerHTML = '<b>A</b> 닫기';
+  }
+}
+function gatherPanelClose() {
+  if ($('ovGather')) $('ovGather').hidden = true;
+  if ($('gtPanel')) $('gtPanel').classList.remove('res-great', 'res-ok', 'res-fail');
+  if ($('gtResult')) $('gtResult').hidden = true;
+}
 
 function gatherTimingBegin(kind, source, node) {
   const def = NODE_DEFS[kind];
   if (!def) return false;
   if (def.tool && !hasTool(def.tool)) { gatherNoToolDialog(def); return false; }
+  const cfg = GATHER_KINDS[kind] || GATHER_KINDS.herb;
+  const diff = gatherDiffAt(node, source);
   gatherGame.active = true;
   gatherGame.node = node || null;
   gatherGame.kind = kind;
@@ -14368,32 +14643,58 @@ function gatherTimingBegin(kind, source, node) {
   gatherGame.result = null;
   gatherGame.resultT = 0;
   gatherGame.items = null;
-  gatherGame.period = kind === 'fish' ? 1.75 : kind === 'ore' ? 1.45 : 1.55;
+  gatherGame.diff = diff;
+  gatherGame.zones = gatherZoneRoll(diff);
+  gatherGame.period = cfg.period;
   AudioSys.sfx('ui');
+  gatherPanelBegin();
   updateCtxLine();
   return true;
 }
 
-function gatherTimingCancel() {
+function gatherTimingFinish() {
   if (!gatherGame.active) return;
   gatherGame.active = false;
   gatherGame.result = null;
   gatherGame.node = null;
+  gatherGame.resultT = 0;
+  gatherGame.items = null;
+  gatherPanelClose();
   updateCtxLine();
+}
+
+function gatherTimingCancel() {
+  if (!gatherGame.active) return;
+  if (gatherGame.result) { gatherTimingFinish(); return; }
+  gatherTimingFinish();
+}
+
+/* 결과 화면에서 한 번 더 누르면 바로 닫고, 아직 안 멈췄으면 멈춘다 */
+function gatherTimingPress() {
+  if (!gatherGame.active) return false;
+  if (gatherGame.result) { gatherTimingFinish(); return true; }
+  return gatherTimingStop();
 }
 
 function gatherTimingStop() {
   if (!gatherGame.active || gatherGame.result) return false;
   const pos = clamp(gatherGame.pos, 0, 1);
-  const Z = GATHER_ZONES;
-  let grade = 'ok', count = 1, msg = '성공!';
-  if (pos <= Z.redL || pos >= Z.redR) { grade = 'fail'; count = 0; msg = '실패...'; }
-  else if (pos >= Z.goldL && pos <= Z.goldR) { grade = 'great'; count = 2; msg = '대성공!'; }
+  const Z = gatherGame.zones || gatherZoneRoll('normal');
+  let grade = 'ok', count = 1;
+  if (pos <= Z.redL || pos >= Z.redR) { grade = 'fail'; count = 0; }
+  else if (pos >= Z.goldL && pos <= Z.goldR) { grade = 'great'; count = 2; }
   const items = gatherApply(gatherGame.kind, gatherGame.node, count);
-  gatherGame.result = { grade, count, msg, pos };
+  const cfg = GATHER_KINDS[gatherGame.kind] || { label: '채집' };
+  const title = grade === 'great' ? '★ 대성공! ★' : grade === 'fail' ? '실패...' : '성공!';
+  const msg = grade === 'great' ? '대성공! 2개 획득' : grade === 'fail' ? '실패... 아무것도 얻지 못했다' : '성공! 1개 획득';
+  gatherGame.result = { grade, count, msg, title, pos };
   gatherGame.items = items;
-  gatherGame.resultT = 1.15;
+  gatherGame.resultT = 1.7;
   AudioSys.sfx(count === 0 ? 'ui' : count === 2 ? 'levelup' : 'craft');
+  gatherPanelResult();
+  const names = items.map(i => i.name + (i.n > 1 ? ' ×' + i.n : '')).join(' · ');
+  if (grade === 'fail') showToast(cfg.label + ' 실패... 아무것도 얻지 못했다', 2300);
+  else showToast(cfg.label + ' ' + (grade === 'great' ? '대성공!' : '성공!') + ' ' + names, 2700);
   updateCtxLine();
   return { grade, count, msg, items };
 }
@@ -14402,71 +14703,13 @@ function updateGatherTiming(dt) {
   if (!gatherGame.active) return;
   if (gatherGame.result) {
     gatherGame.resultT -= dt;
-    if (gatherGame.resultT <= 0) {
-      gatherGame.active = false;
-      gatherGame.result = null;
-      gatherGame.node = null;
-      updateCtxLine();
-    }
+    if (gatherGame.resultT <= 0) gatherTimingFinish();
     return;
   }
   gatherGame.t += dt;
   const cyc = (gatherGame.t / gatherGame.period) % 2;
   gatherGame.pos = cyc <= 1 ? cyc : 2 - cyc;
-}
-
-/* 화면에 그리는 타이밍 막대 (256×192 좌표) */
-function drawGatherTiming(t) {
-  if (!gatherGame.active) return;
-  const Z = GATHER_ZONES;
-  const bx = 16, bw = VIEW_W - 32, by = 132, bh = 13;
-  const def = NODE_DEFS[gatherGame.kind] || { name: '채집' };
-  /* 안내 판 */
-  ctx.globalAlpha = 0.88;
-  R(ctx, bx - 4, by - 20, bw + 8, 44, '#2b2922');
-  R(ctx, bx - 4, by - 20, bw + 8, 1, '#edc14e');
-  R(ctx, bx - 4, by + 23, bw + 8, 1, '#855d39');
-  ctx.globalAlpha = 1;
-  if (!gatherGame.result) {
-    ctx.fillStyle = '#faf2d2';
-    ctx.font = 'bold 8px "Noto Sans KR", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(def.name + ' · A(또는 화면)로 멈춰라!', VIEW_W / 2, by - 10);
-    ctx.fillStyle = '#f5df8c';
-    ctx.font = '7px "Noto Sans KR", sans-serif';
-    ctx.fillText('노랑 = 대성공 2개 · 빨강 = 실패 · 그 밖 = 성공 1개', VIEW_W / 2, by - 1);
-    /* 막대 바탕 */
-    R(ctx, bx - 1, by - 1, bw + 2, bh + 2, '#855d39');
-    R(ctx, bx, by, bw, bh, '#e0dac8');
-    /* 빨간 구간 (양 끝) */
-    const rl = Math.round(bw * Z.redL), rr = Math.round(bw * Z.redR);
-    R(ctx, bx, by, rl, bh, '#ee9274'); R(ctx, bx, by, rl, 2, '#f6c4b1');
-    R(ctx, bx + rr, by, bw - rr, bh, '#ee9274'); R(ctx, bx + rr, by, bw - rr, 2, '#f6c4b1');
-    /* 노란 구간 (가운데) */
-    const gl = Math.round(bw * Z.goldL), gr = Math.round(bw * Z.goldR);
-    R(ctx, bx + gl, by, gr - gl, bh, '#edc14e');
-    R(ctx, bx + gl, by, gr - gl, 2, '#fcf3ea');
-    R(ctx, bx + gl, by + bh - 2, gr - gl, 2, '#cb9634');
-    /* 눈금 점선 */
-    for (let i = 1; i < 10; i++) R(ctx, bx + Math.round(bw * i / 10), by + bh - 3, 1, 3, 'rgba(50,37,18,0.45)');
-    /* 선(인디케이터) */
-    const ix = bx + Math.round(bw * clamp(gatherGame.pos, 0, 1));
-    R(ctx, ix - 3, by - 4, 6, bh + 8, '#593d26');
-    R(ctx, ix - 2, by - 3, 4, bh + 6, '#fcf3ea');
-    R(ctx, ix - 1, by - 2, 2, bh + 4, '#ffffff');
-  } else {
-    const r = gatherGame.result;
-    const col = r.grade === 'great' ? '#edc14e' : r.grade === 'fail' ? '#ee9274' : '#faf2d2';
-    ctx.fillStyle = col;
-    ctx.font = 'bold 13px "Noto Sans KR", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(r.grade === 'great' ? '★ 대성공! 2개 획득 ★' : r.grade === 'fail' ? '✕ 실패... 아무것도 얻지 못했다' : '성공! 1개 획득', VIEW_W / 2, by - 1);
-    ctx.fillStyle = '#f5df8c';
-    ctx.font = 'bold 8px "Noto Sans KR", sans-serif';
-    const list = (gatherGame.items || []).map(i => i.name + (i.n > 1 ? ' ×' + i.n : '')).join(' · ');
-    ctx.fillText(list || (def.name + '이(가) 망가졌다...'), VIEW_W / 2, by + 13);
-  }
-  ctx.textAlign = 'left';
+  if ($('gtMark')) $('gtMark').style.left = (clamp(gatherGame.pos, 0, 1) * 100).toFixed(2) + '%';
 }
 
 /* ---------- 하루 ---------- */
@@ -15270,8 +15513,8 @@ function updateCtxLine() {
   if (!el || !lb) return;
   let text = '', enabled = true;
   if (gatherGame.active) {
-    text = gatherGame.result ? '' : 'A · 멈추기 (노랑 대성공 · 빨강 실패 · B 취소)';
-    enabled = !gatherGame.result;
+    text = gatherGame.result ? 'A · 닫기' : 'A · 멈추기 (금빛 대성공 · 빨강 실패 · B 취소)';
+    enabled = true;
   } else if (placing && mode === 'field') {
     text = furnitureAtTile(placing.x, placing.y) ? 'A · 회수  ·  방향키 이동  ·  B 그만두기'
       : (canPlaceFurniture(placing.key, placing.x, placing.y) ? 'A · 여기에 놓기  ·  방향키 이동  ·  B 그만두기' : '빈 바닥으로 옮겨 주세요  ·  B 그만두기');
@@ -15306,6 +15549,7 @@ let menuTab = 'status';
 function openMenu() {
   if (mode === 'battle' || mode === 'dialog' || mode === 'bag' || mode === 'confirm') return;
   if (mode === 'storage') return;
+  if (typeof gatherGame !== 'undefined' && gatherGame.active) return;      /* v2.2.7 : 채집 타이밍 중에는 메뉴를 열지 않는다 */
   prevMode = mode;
   mode = 'menu';
   $('ovMenu').hidden = false;
@@ -15756,6 +16000,7 @@ function openBag() { openBagUI('bag'); }
 /* v2.0 창고 UI 분리 : 맡기기 = 내 가방 인벤토리(pane 'bag') · 꺼내기 = 창고 인벤토리(pane 'box') */
 function openBagUI(kind, pane) {
   if (mode === 'battle' || mode === 'dialog' || mode === 'confirm') return;
+  if (typeof gatherGame !== 'undefined' && gatherGame.active) return;      /* v2.2.7 : 채집 타이밍 중에는 가방을 열지 않는다 */
   if (mode !== 'bag' && mode !== 'storage') prevMode = mode;
   bagUI.kind = kind;
   bagUI.pane = kind === 'storage' ? (pane === 'box' ? 'box' : 'bag') : 'bag';
@@ -17236,6 +17481,7 @@ let mapBig = false;           /* v2.2 : 지도 크게 보기 (범례·정보 숨
 
 function openMapView() {
   if (mode === 'battle' || mode === 'dialog' || mode === 'confirm' || mode === 'menu' || mode === 'bag' || mode === 'storage') return;
+  if (typeof gatherGame !== 'undefined' && gatherGame.active) return;      /* v2.2.7 : 채집 타이밍 중에는 지도를 열지 않는다 */
   if (trans.active) return;
   if (typeof mode !== 'undefined' && mode === 'mapview') return;
   prevMode = (mode === 'dungeon') ? 'dungeon' : 'field';
@@ -18165,7 +18411,7 @@ function pressA() {
   AudioSys.unlock();
   switch (mode) {
     case 'field':
-      if (gatherGame.active) { gatherTimingStop(); break; }
+      if (gatherGame.active) { gatherTimingPress(); break; }        /* v2.2.7 : 멈추기 / 결과면 닫기 */
       if (placing) { furniturePlaceConfirm(); break; }
       interact(); break;
     case 'onboard': onboardNext(); break;
@@ -18317,7 +18563,13 @@ function bindUI() {
   if ($('zoomBtn')) $('zoomBtn').addEventListener('click', e => { e.preventDefault(); AudioSys.unlock(); toggleViewZoom(); syncZoomBtn(); updateCtxLine(); });
   if ($('mapZoomBtn')) $('mapZoomBtn').addEventListener('click', e => { e.preventDefault(); AudioSys.sfx('ui'); if (typeof toggleMapBig === 'function') toggleMapBig(); });
 
-  $('btnA').addEventListener('pointerdown', e => { e.preventDefault(); AudioSys.unlock(); pressA(); $('btnA').classList.add('on'); });
+  if ($('btnA').addEventListener) $('btnA').addEventListener('pointerdown', e => { e.preventDefault(); AudioSys.unlock(); pressA(); $('btnA').classList.add('on'); });
+  /* v2.2.7 : 채집 타이밍 패널의 A 멈추기 버튼 (탭) — 패널 아무 곳이나 눌러도 멈추기/닫기 */
+  if ($('gtStop')) $('gtStop').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); AudioSys.unlock(); gatherTimingPress(); });
+  if ($('gtPanel')) $('gtPanel').addEventListener('pointerdown', e => {
+    if (e.target && e.target.closest && e.target.closest('#gtStop')) return;
+    e.preventDefault(); AudioSys.unlock(); gatherTimingPress();
+  });
   $('btnA').addEventListener('pointerup', () => $('btnA').classList.remove('on'));
   $('btnB').addEventListener('pointerdown', e => { e.preventDefault(); AudioSys.unlock(); pressB(); $('btnB').classList.add('on'); });
   $('btnB').addEventListener('pointerup', () => $('btnB').classList.remove('on'));
@@ -18755,9 +19007,14 @@ window.__PT = {
   clothRecipes: () => CLOTH_RECIPES.map(r => r.give),
   workbench: () => workbenchDialog(),
   gatherStop: () => gatherTimingStop(),
+  gatherPress: () => gatherTimingPress(),
   gatherBegin: (kind, source, node) => gatherTimingBegin(kind, source, node),
-  gatherGame: () => ({ active: gatherGame.active, kind: gatherGame.kind, pos: gatherGame.pos, result: gatherGame.result, items: gatherGame.items, t: gatherGame.t }),
+  gatherGame: () => ({ active: gatherGame.active, kind: gatherGame.kind, pos: gatherGame.pos, result: gatherGame.result, items: gatherGame.items, t: gatherGame.t, diff: gatherGame.diff, zones: gatherGame.zones, period: gatherGame.period, source: gatherGame.source }),
   gatherStep: (dt) => { updateGatherTiming(dt || 0); return gatherGame.pos; },
+  gatherZoneRoll: (diff, rnd) => gatherZoneRoll(diff, rnd),
+  gatherDiffAt: (kind, source, node) => gatherDiffAt(node, source),
+  gatherBubbles: () => Object.keys(GATHER_BUBBLES).map(t => ({ t, name: GATHER_BUBBLES[t].name, label: GATHER_BUBBLES[t].label })),
+  gatherRange: () => GATHER_BUBBLE_RANGE,
   combatState: () => ({ charge: !!battle.bossCharge, charging: !!(battle.enemy && battle.enemy.charging), msg: $('bMsg').textContent, trait: $('bEnemyTrait').textContent }),
   enemyTurnNow: () => enemyTurn(),
   cutAt: (x, y) => {
