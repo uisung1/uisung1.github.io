@@ -74,3 +74,10 @@ v0.4에서 쓰던 외부 CC0 스프라이트(Kenney Tiny Town · Tiny Ski · Tin
 - **화산 광산 다듬기** — `v234PaintVolcanoRim()`(청크 배경)으로 불의 땅 용암 절벽(`tiles23/lava`) 가장자리에 숯검정 화산재 테 · 둥근 모서리 · 검은 화산 바위를 구워 넣었다(충돌 변화 0). `화산 던전 입구` 표지판을 용암 타일(31,131) 위에서 입구 오른쪽 황토 바닥(32,133)으로 내렸다. HD 동굴 그림(`props_v232/dungeonmouth_*`)이 뜨면 `🕳 동굴 입구` 글씨 이름표를 띄우지 않는다.
 - **당산나무 정령 빛무리** — `drawTreeSpirits()` 의 네모 반짝이를 동그랗고 은은한 원형 빛무리로 바꿨다.
 - 변환 스크립트 `work_tmp/v234/build_assets.py` · `build_bgm.py` · 검증 `work_tmp/v234/verify234.py` · `build_v21/tests/t_v234.js` · 미리보기 `previews/rpg-v234/`.
+
+## v2.3.8 (2026-12-30) — 버드 아이템 아이콘 48종 · 두루마리 나무 막대 (원본 자산 281 + 48 = 329장 + ui/scroll_rod 1장)
+- 제작: 백의성 님이 버드로 받아 전달한 `downloads/bird-v238/` 4장(초록 #00ff00 배경 · 우하단 'AI 생성' 배지)을 크로마키 + 초록 번짐 제거(de-spill) → 4×4 칸 분리 → 128×128 정사각형(내용 104px · 12px 여백) 무손실 WebP로 저장. 스크립트 `work_tmp/v238/build_assets.py`.
+- `items/` 48종 — 시트 1(채집·재료·음식 16): mushroom root wood hardwood sap bark wheat flour dough starch wool shell sea_salt sand_glass flint pebble · 시트 2(정령·광물·모자 16): ball bead shard cube relic star_dust hex_core reson fur_hat hat_leaf hat_leather hat_iron hat_ancient hat_star hat_spirit hat_gat · 시트 3(의복·장신구·신발 16): hat_sakkat neck_bead neck_rune neck_silver neck_dragon scarf bottom_pants bottom_scale bottom_iron bottom_wind shoes_moss shoes_wind shoes_snow shoes_hike shoes_kkot shoes_gale.
+- 배지 처리: 1024² 시트 3장의 우하단 4×4 칸(`pebble` · `hat_gat` · `shoes_gale`)에 같은 자리(둥근 알약 x829..998 · y937..998)로 겹쳐 있다. 알약은 20% 흰색 반투명이라 `(c−51)/0.8` 로 되돌려 아래 그림을 살리고, 불투명 흰 잉크(별 + 'AI 생성')만 템플릿 마스크로 지워 RGB·알파 인페인트했다. 새 아이콘 48장 반투명 가장자리 초록 번짐 0.
+- `ui/scroll_rod.webp` (140×913) — `sheet1-gather.png`(1536×1024)의 왼쪽 두루마리 나무 막대만(배지 없음). 두루마리 시작 연출은 아직 승인 전이라 에셋만 준비.
+- 게임 적용: `V21_ITEM_ICON` 에 48종 전원 매핑 → 남은 아이템 118종 100% 아이콘(글자 타일 폴백 0건). `V21_ASSET_LIST.items` 27 → 75(전체 329장). 검증 `work_tmp/v238/verify238.py` · `build_v21/tests/t_v238.js` · 미리보기 `previews/rpg-v238/`.
