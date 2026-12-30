@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v2.3.8</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v2.3.8 — 남아 있던 아이템 48종(채집 재료·음식 · 정령의 혼·광물·모자 · 의복·장신구·신발)에 버드 아이콘을 채워 118종 모두 자기 그림을 가진다. 오두막 상 옆 걸상은 상과 같은 결의 나무 걸상 그림으로 다듬고, 게임 프레임 버전 표기를 PIXEL TALE · v2.3.8 로 통일했다. 집 꾸미기(가구 제작·배치)를 걷어 내고 오두막은 잠자기·주방·서고·나가기만 남겼다. 저장 목록에 실제 지역명 표시, 장비 해제 직후 가방 칸 수 즉시 갱신, 가방 글자 가독성과 아이템 명칭 통일, 실제 조작과 맞춘 조작 안내, 단계별 도입 안내와 건너뛰기, 지도의 현재 위치·채집 표식(약초·광맥·벌목·낚시·열매)과 범례가 들어간 새벽골. v2.3.5 의 지형별 전투 배경(설원·화산·물가·유적·초원)과 조사 자동 보정, 나무 뒤 반투명, 전투 HP·ST·MP 가독성, 눈 경계 번짐도 그대로. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 들어간 새벽골. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기." />
+<title>도트 RPG · 새벽골 v2.3.9</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG — 새벽골 v2.3.9. 게임 이름·버전·저장 스키마를 단일 메타 상수(GAME_META) 한 곳에서 관리해 화면 제목·프레임 표기·타이틀 로고·설정·저장 정보가 어긋나지 않는다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v2.3.8" />
+<meta property="og:title" content="도트 RPG · 새벽골 v2.3.9" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b2922" />
@@ -125,7 +125,7 @@
   .hud .clock { color: #faf2d2; font-weight: 800; white-space: nowrap; }
   .hud .clock.night { color: #e3f2f8; }
   .hud .gold { color: #edc14e; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .hud .gold::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 2px; vertical-align: -1px; background: url('assets/v21/items/coin_pouch.webp') center / contain no-repeat; image-rendering: pixelated; }
+  .hud .gold::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 2px; vertical-align: -1px; background: url('assets/v21/items/coin_pouch.webp') center / contain no-repeat; image-rendering: auto; }
   .hud .sp { color: #e6f4c8; font-weight: 900; white-space: nowrap; }
   .hud .bag {
     color: #faf2d2; white-space: nowrap; cursor: pointer;
@@ -385,7 +385,7 @@
   .choice.sel .cost, .choice:active .cost { opacity: 1; font-weight: 800; color: #855d39; }
   .choice.sel::before, .choice:active::before { content: '▶'; font-size: .78em; color: #dc6d4a; flex: 0 0 auto; }
   .choice.sel .lbl, .choice.sel span:first-child, .choice:active .lbl, .choice:active span:first-child { margin-right: auto; }
-  .choice .cic { width: 20px; height: 20px; flex: 0 0 20px; object-fit: contain; image-rendering: pixelated; }
+  .choice .cic { width: 22px; height: 22px; flex: 0 0 22px; object-fit: contain; image-rendering: auto; }
   .choice .lbl { margin-right: auto; text-align: left; }
   .choice.off { opacity: .42; }
 
@@ -567,7 +567,7 @@
     overflow: hidden;
   }
   .slot i { width: 9px; height: 9px; border-radius: 2px; flex: 0 0 9px; border: 1px solid rgba(0,0,0,.18); }
-  .slot i.ic { width: 16px; height: 16px; flex: 0 0 16px; border: none; border-radius: 0; background-size: contain; background-repeat: no-repeat; background-position: center; image-rendering: pixelated; }
+  .slot i.ic { width: 16px; height: 16px; flex: 0 0 16px; border: none; border-radius: 0; background-size: contain; background-repeat: no-repeat; background-position: center; image-rendering: auto; }
   .slot .nm { font-size: 8px; font-weight: 900; color: #936824; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .slot .nm.empty { color: #c5beaa; }
   .slot .qty { margin-left: auto; font-size: 8px; font-weight: 900; color: #936824; }
@@ -604,7 +604,7 @@
   }
   .eqslot.filled { border-style: solid; border-color: #cb9634; background: #faf2d2; color: var(--ink); }
   .eqslot .t { font-size: 8px; color: #cb9634; }
-  .eqslot .eqic { width: 18px; height: 18px; object-fit: contain; image-rendering: pixelated; }
+  .eqslot .eqic { width: 18px; height: 18px; object-fit: contain; image-rendering: auto; }
   .baginfo {
     padding: 0 10px 4px;
     font-size: 9.5px; color: #855d39; min-height: 1.9em; line-height: 1.3;
@@ -747,7 +747,7 @@
     box-shadow: inset 0 -2px 0 #f5df8c;
   }
   .mnrow button.on { background: #faf2d2; border-color: #cb9634; }
-  .heroprev { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 7px; border: 2px solid #cb9634; background-color: #fcf3ea; background-repeat: no-repeat; background-position: 0 0; background-size: 136px 136px; image-rendering: pixelated; }
+  .heroprev { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 7px; border: 2px solid #cb9634; background-color: #fcf3ea; background-repeat: no-repeat; background-position: 0 0; background-size: 136px 136px; image-rendering: auto; }
   .mnhint { font-size: 9px; color: #936824; line-height: 1.45; margin: 2px 0 7px; }
   .mnclose { width: 100%; padding: 8px; border-radius: 7px; border: 2px solid #b38758;
     background: #fae3ce; color: var(--ink); font: inherit; font-size: 11px; font-weight: 900; cursor: pointer; }
@@ -1047,7 +1047,7 @@
      ================================================================ */
   /* HiDPI 캔버스 : 브라우저 nearest 확대로 깨지지 않게 */
   .screen canvas#cv { image-rendering: auto; }
-  .slot i.ic, .eqslot .eqic, .choice .cic, .heroprev { image-rendering: auto; }
+  .slot i.ic, .slot i.icempty, .eqslot .eqic, .choice .cic, .hud .gold::before, .heroprev { image-rendering: auto; }
 
   /* ---------- 상태 표시줄 (HUD) : 글씨 크게 · 대비 또렷하게 ---------- */
   .hud { font-size: 12.5px; padding: 6px 8px; gap: 5px; }
@@ -1757,13 +1757,105 @@
   .tslot .sm { font-size: 12px; }
   .tslot .ss { font-size: 11.5px; font-weight: 700; color: #5a3d20; line-height: 1.45; }
   .tslot.empty .ss { color: #7d6a50; }
+
+  /* ================================================================
+     v2.3.9 : 가방 가독성 (아이콘 28px · 이름 12px/700) · 통일 빈 슬롯 · 저장 호환 안내
+     - 한글 획 뭉개짐 방지 : 12px · 굵기 700 · font-synthesis-weight none · -webkit-font-smoothing antialiased
+     - 128px 아이콘은 image-rendering: auto + contain 으로 고품질 축소
+     ================================================================ */
+  #ovBag .slotlist {
+    flex: 0 1 auto; min-height: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 5px; padding: 3px 1px;
+    overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+  }
+  #ovBag .slotlist .slot {
+    min-height: 36px; padding: 2px 4px 2px 3px; gap: 4px;
+    align-items: center; overflow: hidden;
+  }
+  #ovBag .slot i.ic, .slot i.ic {
+    width: 30px; height: 30px; flex: 0 0 30px;
+    border-radius: 7px; border: none;
+    background-color: rgba(255, 250, 238, .55);
+    background-size: contain; background-repeat: no-repeat; background-position: center;
+    image-rendering: auto;
+  }
+  #ovBag .slot .nm {
+    font-size: 12px; line-height: 1.15; font-weight: 700; color: #33230f;
+    font-synthesis-weight: none; -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; text-overflow: ellipsis; text-align: left;
+    flex: 1 1 auto; min-width: 0;
+  }
+  #ovBag .slot .nm.empty { font-size: 12px; color: #9c8a68; font-weight: 600; }
+  #ovBag .slot .qty {
+    font-size: 9px; font-weight: 700; font-synthesis-weight: none;
+    letter-spacing: -0.02em;
+  }
+  /* 통일된 한지·목재 빈 슬롯 — 그림이 없거나 로드 실패한 자리 (글자 타일·깨진 엑스박스 대신) */
+  .icempty {
+    display: inline-block; box-sizing: border-box;
+    border: 1.5px dashed #b08b5e; border-radius: 7px;
+    background:
+      repeating-linear-gradient(45deg, rgba(176, 139, 94, .16) 0 3px, transparent 3px 6px),
+      #f6ecd6;
+    background-size: auto;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75);
+    image-rendering: auto;
+  }
+  .slot i.icempty {
+    width: 30px; height: 30px; flex: 0 0 30px; border: 1.5px dashed #b08b5e;
+    background:
+      repeating-linear-gradient(45deg, rgba(176, 139, 94, .16) 0 3px, transparent 3px 6px),
+      #f6ecd6;
+  }
+  #ovBag .slot i.icempty, .slot i.ic.icempty {
+    width: 30px; height: 30px; flex: 0 0 30px;
+    border: 1.5px dashed #b08b5e;
+    background-color: #f6ecd6;
+    background:
+      repeating-linear-gradient(45deg, rgba(176, 139, 94, .16) 0 3px, transparent 3px 6px),
+      #f6ecd6;
+  }
+  .eqslot .eqic { width: 28px; height: 28px; object-fit: contain; image-rendering: auto; }
+  .eqslot .eqic.icempty, .choice .cic.icempty {
+    display: inline-block; border: 1.5px dashed #b08b5e; border-radius: 7px;
+    background:
+      repeating-linear-gradient(45deg, rgba(176, 139, 94, .16) 0 3px, transparent 3px 6px),
+      #f6ecd6;
+    background-size: auto;
+  }
+  .choice .cic { width: 22px; height: 22px; flex: 0 0 22px; image-rendering: auto; }
+  /* 장비 탭 — 같은 기준 (아이콘 28px · 이름 11.5px/700) */
+  #ovBag .eqslot { padding: 4px 2px; gap: 3px; min-height: 64px; }
+  #ovBag .eqslot .t {
+    font-size: 11px; font-weight: 700; font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased; color: #5a4429;
+  }
+  #ovBag .eqslot .eqname {
+    font-size: 11.5px; line-height: 1.18; font-weight: 700; color: #33230f;
+    font-synthesis-weight: none; -webkit-font-smoothing: antialiased;
+    word-break: keep-all; overflow-wrap: anywhere; text-align: center;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  #ovBag .bagstats { font-size: 12px; font-weight: 700; font-synthesis-weight: none; -webkit-font-smoothing: antialiased; }
+  #ovBag .baginfo { font-size: 12px; font-weight: 600; font-synthesis-weight: none; -webkit-font-smoothing: antialiased; }
+  /* 타이틀 설정 주인공 미리보기 — 4×4 걷기 시트의 첫 칸(정면)만 44px 로 크게 (전에는 시트 전체가 작게 보였다) */
+  .heroprev { width: 44px; height: 44px; flex: 0 0 44px; background-size: 240px 240px; background-position: -8px -8px; background-repeat: no-repeat; image-rendering: auto; }
+  /* 저장 슬롯 호환 안내 (옛 appVersion · 스키마) */
+  .tslot .compat {
+    grid-column: 2; font-size: 10.5px; font-weight: 700; font-synthesis-weight: none;
+    color: #8a6a3c; line-height: 1.4;
+  }
 </style>
 </head>
 <body>
 
 <div class="device">
   <div class="brand">
-    <span class="logo">PIXEL TALE · v2.3.8</span>
+    <span class="logo" id="frameLogo">PIXEL TALE · v2.3.9</span>
     <span class="brandr">
       <a class="home" href="../">← 홈</a>
     </span>
@@ -1984,7 +2076,7 @@
       <div class="overlay" id="ovTitle" hidden>
         <div class="titlebg"></div>
         <button id="tBtnMusic" class="tmusic" type="button" aria-label="음악 켜기">🔊 음악 켜기</button>
-        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span>도트 RPG · v2.3.8</span></div>
+        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span id="titleLogoSub">도트 RPG · v2.3.9</span></div>
         <div class="titlemenu">
           <button id="tBtnNew" class="tbtn">처음부터</button>
           <button id="tBtnLoad" class="tbtn">불러오기</button>
@@ -2069,6 +2161,46 @@ window.addEventListener('error', function (e) {
 window.addEventListener('unhandledrejection', function (e) {
   window.__errs.push('promise: ' + String(e.reason && e.reason.message ? e.reason.message : e.reason));
 });
+
+/* ======================== game_meta.js ======================== */
+/* =========================================================
+   v2.3.9 — 게임 메타 단일 상수 (GAME_META)
+   ---------------------------------------------------------
+   게임 이름 · 부제 · 프레임 라벨 · 배포 버전 · 저장 스키마가
+   여기 한 곳에서만 정의된다.
+   - assemble.py 가 이 파일의 값을 읽어 shell_head.html 의
+     {{GAME_FULL_TITLE}} · {{GAME_DESC}} · {{GAME_FRAME_LABEL}} ·
+     {{GAME_NAME}} · {{GAME_LOGO_LINE}} 자리표시자를 채운다.
+   - 런타임( title.js · boot.js · v239.js )도 모두 같은 상수를 쓴다.
+   - 저장 JSON 의 스키마 버전(SAVE_SCHEMA_VERSION · SAVE_LAYOUT_VERSION)과
+     화면에 보여 주는 배포 버전(APP_VERSION · appVersion)은 서로 다른 값이다.
+   ========================================================= */
+const GAME_META = Object.freeze({
+  name: '새벽골',
+  subtitle: '도트 RPG',
+  frameLabel: 'PIXEL TALE',
+  version: 'v2.3.9',
+  edition: '사운드 · HD 한옥 에디션',
+  /* 저장 JSON 구조 버전 — saveGame 의 v / layout 필드 */
+  schema: 13,
+  layout: 13,
+  desc: '모바일에서 가볍게 즐기는 도트 RPG — 새벽골 {v}. 게임 이름·버전·저장 스키마를 단일 메타 상수(GAME_META) 한 곳에서 관리해 화면 제목·프레임 표기·타이틀 로고·설정·저장 정보가 어긋나지 않는다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기.'
+});
+
+/* 저장 스키마 버전 (구조) — 화면에 보이는 배포 버전과 별개 */
+const SAVE_SCHEMA_VERSION = GAME_META.schema;   /* 13 */
+const SAVE_LAYOUT_VERSION = GAME_META.layout;   /* 13 — 160×160 지도 좌표 세대 */
+/* 화면에 보여 주는 배포 버전 — 저장 JSON 의 appVersion 에도 적힌다 */
+const APP_VERSION = GAME_META.version;          /* v2.3.9 */
+
+/* 이 파일 하나에서 파생되는 표시 문자열 */
+const GAME_TITLE = GAME_META.subtitle + ' · ' + GAME_META.name;                 /* 도트 RPG · 새벽골 */
+const GAME_FULL_TITLE = GAME_TITLE + ' ' + GAME_META.version;                   /* 도트 RPG · 새벽골 v2.3.9 */
+const GAME_FRAME_LABEL = GAME_META.frameLabel + ' · ' + GAME_META.version;      /* PIXEL TALE · v2.3.9 */
+const GAME_LOGO_LINE = GAME_META.subtitle + ' · ' + GAME_META.version;          /* 도트 RPG · v2.3.9 */
+const GAME_INFO_LINE = GAME_META.name + ' ' + GAME_META.version + ' · ' + GAME_META.edition;
+const GAME_DESCRIPTION = GAME_META.desc.replace('{v}', GAME_META.version);
+
 
 /* ======================== core.js ======================== */
 /* =========================================================
@@ -2507,6 +2639,233 @@ const PALETTES = {
   volcano: { wall: '#fae3ce', roof: '#dc6d4a', roof2: '#c45032', wood: '#b38758', stone: '#948d7a' }
 };
 function pal(map) { return PALETTES[(map && map.pal) || 'hub'] || PALETTES.hub; }
+
+
+/* ======================== v239.js ======================== */
+/* =========================================================
+   v2.3.9 통일성 리팩터링 — 공통 방어 · 팝업 스택 · 메타 반영
+   ---------------------------------------------------------
+   ① 빈 이미지 / 깨진 이미지 공통 방어
+      - 그림이 없거나 로드에 실패한 칸은 글자 타일·깨진 엑스박스 대신
+        한지·목재 톤의 통일된 빈 슬롯(class="icempty") 또는 조용한 숨김.
+      - <img onerror> 는 문서 캡처 단계 리스너 하나로 받고,
+        배경 이미지(i.ic)는 v239AuditDom 이 미리 불러 보다 실패하면 바꾼다.
+   ② 팝업 · 입력 우선순위 단일 스택 (UI_STACK)
+      - 가방 · 창고 · 지도 · 메뉴 · 대화 · 확인 · 도입 안내가 하나의 스택에 쌓이고
+        B / ESC 는 uiCancelTop() 하나로 맨 위 팝업부터 닫는다.
+   ③ GAME_META 를 문서 제목 · 프레임 라벨 · 타이틀 로고에 반영
+   ========================================================= */
+
+/* ---------- ① 이미지 공통 폴백 ---------- */
+const V239_EMPTY_CLASS = 'icempty';
+const V239_EMPTY_NOTE = '빈 슬롯 (한지·목재 톤)';
+
+/* 통일된 한지·목재 빈 슬롯 태그 — 글자 없음 */
+function v239EmptySlotHtml(extraClass) {
+  return '<i class="' + (extraClass ? extraClass + ' ' : '') + V239_EMPTY_CLASS + '" aria-hidden="true"></i>';
+}
+/* <img> 태그 공통 생성 — 주소가 비면 빈 슬롯으로 */
+function v239ImgTag(cls, url, alt) {
+  if (!url) return v239EmptySlotHtml(cls);
+  return '<img class="' + cls + '" src="' + url + '" alt="' + (alt || '') + '" data-v239-img="1">';
+}
+/* 깨진 이미지가 놓인 자리 —— 어떤 폴백을 쓸지 고른다 */
+function v239FallbackForImg(el) {
+  if (!el) return 'none';
+  const id = String(el.id || '');
+  const cls = String(el.className || '');
+  if (id === 'dPortraitImg' || cls.indexOf('dportrait') >= 0) return 'portrait';
+  if (cls.indexOf('eqic') >= 0) return 'eqslot';
+  if (cls.indexOf('cic') >= 0) return 'choice';
+  if (cls.indexOf('ic') >= 0) return 'slot';
+  if (el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('slot')) return 'slot';
+  return 'hide';
+}
+/* 깨진 <img> 자리에 빈 슬롯 요소를 끼운다 (브라우저 DOM 일 때만) */
+function v239ReplaceWithEmptySlot(el, cls) {
+  if (typeof document === 'undefined' || !document.createElement) return false;
+  if (el && el.parentNode && el.parentNode.replaceChild) {
+    const ph = document.createElement('i');
+    ph.className = (cls ? cls + ' ' : '') + V239_EMPTY_CLASS;
+    el.parentNode.replaceChild(ph, el);
+    return true;
+  }
+  if (el && el.classList) {
+    el.classList.add(V239_EMPTY_CLASS);
+    return true;
+  }
+  return false;
+}
+/* 깨진 이미지를 자리에 맞는 폴백으로 바꾼다 — 반환값은 적용한 폴백 종류 */
+function v239MarkBroken(el) {
+  if (!el) return 'none';
+  const kind = v239FallbackForImg(el);
+  if (el.classList) el.classList.add('broken');
+  if (kind === 'portrait') {
+    /* 초상은 통일 폴백 대신 조용히 숨긴다 (대화는 초상 없이 그대로 진행) */
+    const p = (el.parentNode && el.parentNode.id === 'dPortrait') ? el.parentNode
+      : (typeof $ === 'function' ? $('dPortrait') : null);
+    if (p) p.hidden = true;
+    if (typeof portraitCur !== 'undefined' && typeof PORTRAIT_IMG !== 'undefined' && portraitCur && PORTRAIT_IMG[portraitCur]) {
+      PORTRAIT_IMG[portraitCur].ready = false;
+    }
+    return 'portrait';
+  }
+  if (kind === 'eqslot') { v239ReplaceWithEmptySlot(el, 'eqic'); return 'eqslot'; }
+  if (kind === 'choice') { v239ReplaceWithEmptySlot(el, 'cic'); return 'choice'; }
+  if (kind === 'slot') { v239ReplaceWithEmptySlot(el, 'ic'); return 'slot'; }
+  el.hidden = true;
+  return 'hidden';
+}
+
+/* 문서 캡처 단계 이미지 오류 리스너 — 모든 <img> 의 onerror 를 한 곳에서 받는다 */
+let v239GuardInstalled = false;
+function v239InstallImageGuard() {
+  if (typeof document === 'undefined' || !document.addEventListener) return false;
+  if (v239GuardInstalled) return true;
+  v239GuardInstalled = true;
+  document.addEventListener('error', function (e) {
+    const t = e && e.target;
+    if (t && t.tagName === 'IMG') v239MarkBroken(t);
+  }, true);
+  return true;
+}
+
+/* 화면에 그려진 <img> 중 이미 깨진 것과 배경 이미지(i.ic)를 점검한다.
+   data-v239-bg 가 붙은 요소는 Image 로 미리 불러 보다 실패하면 빈 슬롯으로 바꾼다. */
+function v239AuditDom(root) {
+  if (typeof document === 'undefined') return { scanned: 0, broke: 0, probed: 0 };
+  const scope = root || document;
+  let scanned = 0, broke = 0, probed = 0;
+  let imgs = [];
+  try { imgs = scope.querySelectorAll ? scope.querySelectorAll('img') : []; } catch (e) { imgs = []; }
+  for (let i = 0; i < imgs.length; i++) {
+    const im = imgs[i];
+    scanned++;
+    if (im && im.complete === true && im.naturalWidth === 0 && im.src) {
+      v239MarkBroken(im);
+      broke++;
+    }
+  }
+  let bgs = [];
+  try { bgs = scope.querySelectorAll ? scope.querySelectorAll('[data-v239-bg]') : []; } catch (e) { bgs = []; }
+  for (let i = 0; i < bgs.length; i++) {
+    const el = bgs[i];
+    const url = el.getAttribute ? el.getAttribute('data-v239-bg') : '';
+    if (!url || el._v239Probe) continue;
+    el._v239Probe = url;
+    if (typeof Image === 'undefined') continue;
+    probed++;
+    const probe = new Image();
+    probe.onerror = function () {
+      if (el.classList) { el.classList.remove('ic'); el.classList.add(V239_EMPTY_CLASS); }
+      if (el.style) el.style.backgroundImage = 'none';
+      if (el.removeAttribute) el.removeAttribute('data-v239-bg');
+    };
+    probe.src = url;
+  }
+  return { scanned, broke, probed };
+}
+
+/* ---------- ② 팝업 · 입력 우선순위 단일 스택 ---------- */
+const UI_STACK = [];
+let uiBaseMode = 'field';
+const UI_POPUP_MODES = ['confirm', 'onboard', 'dialog', 'bag', 'storage', 'menu', 'mapview'];
+function uiIsPopupMode(m) { return UI_POPUP_MODES.indexOf(m) >= 0; }
+/* 테스트가 mode 를 직접 바꾼 경우에도 스택이 어긋나지 않게 맞춘다 */
+function uiReconcile() {
+  if (!uiIsPopupMode(mode)) {
+    if (UI_STACK.length) UI_STACK.length = 0;
+    if (mode === 'title' || mode === 'battle' || mode === 'dungeon' || mode === 'field') uiBaseMode = mode;
+    return;
+  }
+  if (!UI_STACK.length) {
+    uiBaseMode = (prevMode && !uiIsPopupMode(prevMode)) ? prevMode
+      : ((typeof titleActive !== 'undefined' && titleActive) ? 'title' : 'field');
+    UI_STACK.push(mode);
+    return;
+  }
+  if (UI_STACK[UI_STACK.length - 1] !== mode) {
+    const i = UI_STACK.indexOf(mode);
+    if (i >= 0) UI_STACK.splice(i, 1);
+    UI_STACK.push(mode);
+  }
+}
+function uiStackPush(name) {
+  if (!uiIsPopupMode(name)) return mode;
+  uiReconcile();
+  const i = UI_STACK.indexOf(name);
+  if (i >= 0) UI_STACK.splice(i, 1);
+  UI_STACK.push(name);
+  mode = name;
+  prevMode = UI_STACK.length > 1 ? UI_STACK[UI_STACK.length - 2] : uiBaseMode;
+  return name;
+}
+function uiStackPop(name) {
+  uiReconcile();
+  const i = UI_STACK.indexOf(name);
+  if (i >= 0) UI_STACK.splice(i, 1);
+  const top = UI_STACK.length ? UI_STACK[UI_STACK.length - 1] : uiBaseMode;
+  mode = top;
+  prevMode = top;
+  return top;
+}
+function uiStackReset(base) {
+  UI_STACK.length = 0;
+  uiBaseMode = base || 'field';
+  mode = uiBaseMode;
+  prevMode = uiBaseMode;
+  return uiBaseMode;
+}
+function uiTopModal() {
+  uiReconcile();
+  return UI_STACK.length ? UI_STACK[UI_STACK.length - 1] : null;
+}
+function uiStackTop() { return uiTopModal(); }
+function uiStackSnapshot() {
+  uiReconcile();
+  return { base: uiBaseMode, stack: UI_STACK.slice(), top: UI_STACK.length ? UI_STACK[UI_STACK.length - 1] : null, mode };
+}
+/* 확인 · 도입 안내가 맨 위에 있으면 다른 입력(A·X·Y·START·SELECT)을 막는다 */
+function uiBlockingTop() {
+  const top = uiTopModal();
+  return (top === 'confirm' || top === 'onboard') ? top : null;
+}
+/* B / ESC — 하나의 판정 함수. 가장 위 팝업부터 하나씩 닫는다. */
+function uiCancelTop() {
+  uiReconcile();
+  const top = uiTopModal();
+  if (top === 'confirm') { closeConfirm(); return 'confirm'; }
+  if (top === 'onboard') return 'onboard';          /* B 로는 건너뛰지 않는다 (A · 버튼만) */
+  if (top === 'dialog') { closeDialog(); return 'dialog'; }
+  if (top === 'bag' || top === 'storage') { closeBag(); return 'bag'; }
+  if (top === 'menu') { closeMenu(); return 'menu'; }
+  if (top === 'mapview') { closeMapView(); return 'mapview'; }
+  if (mode === 'battle') { battleBack(); return 'battle'; }
+  if (mode === 'dungeon') { dungeonEscapeDialog(); return 'dungeon'; }
+  if (mode === 'field' && typeof gatherGame !== 'undefined' && gatherGame.active) { gatherTimingCancel(); return 'gather'; }
+  return null;
+}
+
+/* ---------- ③ GAME_META 화면 반영 ---------- */
+function v239ApplyMeta() {
+  if (typeof document === 'undefined') return false;
+  try { document.title = GAME_FULL_TITLE; } catch (e) {}
+  const fl = (typeof $ === 'function') ? $('frameLogo') : null;
+  if (fl) fl.textContent = GAME_FRAME_LABEL;
+  const tl = (typeof $ === 'function') ? $('titleLogoSub') : null;
+  if (tl) tl.textContent = GAME_LOGO_LINE;
+  try {
+    const tg = document.querySelector ? document.querySelector('.titlelogo') : null;
+    if (tg && tg.setAttribute) tg.setAttribute('data-t', GAME_META.name);
+    const tb = tg && tg.querySelector ? tg.querySelector('b') : null;
+    if (tb) tb.textContent = GAME_META.name;
+  } catch (e) {}
+  return true;
+}
+
+/* 로드 시점에 이미지 오류 가드 설치 (DOM 은 script 앞에 이미 있다) */
+try { v239InstallImageGuard(); } catch (e) {}
 
 
 /* ======================== v21_sprites.js ======================== */
@@ -4155,13 +4514,13 @@ function v21SmallIcon(name) {
   return v21Img(m[0], m[1]);
 }
 
-/* 가방 칸 아이콘 : 버드 그림이 있으면 그림, 없으면 이름 첫 글자를 넣은 색 타일 */
+/* 가방 칸 아이콘 — v2.3.9 : 그림이 있으면 그림, 없거나 로드 실패면 통일된 한지·목재 빈 슬롯.
+   (글자 첫 자를 박은 색 타일은 쓰지 않는다 — v239.js 의 빈 슬롯 폴백) */
 function v21ItemIconTag(key, color) {
   const url = (typeof v21ItemIcon === 'function') ? v21ItemIcon(key) : null;
-  if (url) return '<i class="ic" style="background-image:url(\'' + url + '\')"></i>';
-  const it = (typeof ITEMS !== 'undefined' && ITEMS[key]) ? ITEMS[key] : null;
-  const ch = it && it.name ? String(it.name).slice(0, 1) : '';
-  return '<i class="ictx" style="background:' + color + '">' + ch + '</i>';
+  if (url) return '<i class="ic" data-v239-bg="' + url + '" style="background-image:url(\'' + url + '\')"></i>';
+  if (typeof v239EmptySlotHtml === 'function') return v239EmptySlotHtml('ic');
+  return '<i class="ic icempty" aria-hidden="true"></i>';
 }
 /* 선택지(상점 · 제작) 아이콘 URL — 그림이 없으면 빈 문자열 */
 function v21ChoiceIcon(key) {
@@ -4231,7 +4590,7 @@ function portraitEnsure(id) {
       if (typeof fitDialog === 'function' && typeof dlg !== 'undefined' && dlg.open) fitDialog();
     }
   };
-  rec.img.onerror = () => { /* 그림이 없으면 초상 없이 대화 */ };
+  rec.img.onerror = () => { rec.ready = false; if (portraitCur === id) v233SyncPortraitDom(); /* v2.3.9 : 그림이 없으면 초상은 조용히 숨긴다 */ };
   rec.img.src = PORTRAIT_URL[id];
   PORTRAIT_IMG[id] = rec;
 }
@@ -14593,7 +14952,7 @@ function enterDungeon(id, opts) {
   dungeon.returnTo = opts.returnTo || { map: mapId, tx: player.tx, ty: player.ty, dir: player.dir };
   dungeon.enteredFrom = opts.from || (id === 'gate' ? 'gate' : 'mouth');
   buildTrack();
-  mode = 'dungeon';
+  if (typeof uiStackReset === 'function') uiStackReset('dungeon'); else mode = 'dungeon';
   areaBanner.t = 0;
   AudioSys.setScene('dungeon');
   if (typeof Bgm !== 'undefined') Bgm.setScene(bgmSceneFor());   /* v2.3.3 : 던전·게이트는 기존 오르골(페이드 아웃) */
@@ -14633,7 +14992,7 @@ function leaveDungeonToSurface(reason) {
   dungeon.busy = false;
   dungeon.track = [];
   dungeon.boss = null;
-  mode = 'field';
+  if (typeof uiStackReset === 'function') uiStackReset('field'); else mode = 'field';
   syncDungeonUI();
   setMap(back, rt.tx, rt.ty, rt.dir || 'up');
   if (reason === 'clear') {
@@ -15746,13 +16105,13 @@ function enterCabin() {
   AudioSys.sfx('door');
   dungeon.active = false;
   if (typeof syncDungeonUI === 'function') syncDungeonUI();
-  mode = 'field';
+  if (typeof uiStackReset === 'function') uiStackReset('field'); else mode = 'field';
   fadeTo(() => setMap('cabin', 8, 9, 'up'));
 }
 
 function cabinExit() {
   AudioSys.sfx('door');
-  mode = 'field';
+  if (typeof uiStackReset === 'function') uiStackReset('field'); else mode = 'field';
   fadeTo(() => setMap('town', 70, 73, 'down'));
 }
 
@@ -16034,12 +16393,15 @@ function showConfirm(text, cb) {
   confirmCb = cb;
   $('cfText').textContent = text;
   $('ovConfirm').hidden = false;
-  mode = 'confirm';
+  /* v2.3.9 : 팝업 스택에 확인창을 맨 위로 올린다 — 아래의 메뉴·가방·대화·타이틀을 기억한다 */
+  if (typeof uiStackPush === 'function') uiStackPush('confirm');
+  else mode = 'confirm';
 }
 function closeConfirm() {
   $('ovConfirm').hidden = true;
-  mode = prevMode === 'confirm' ? 'field' : prevMode;
   confirmCb = null;
+  if (typeof uiStackPop === 'function') uiStackPop('confirm');
+  else mode = prevMode === 'confirm' ? 'field' : prevMode;
 }
 
 /* =========================================================
@@ -16056,7 +16418,9 @@ function openDialog(opts) {
   dlg.onEnd = opts.onEnd || null;
   dlg.sel = 0;
   if (mode !== 'dialog') prevMode = mode;
-  mode = 'dialog';
+  /* v2.3.9 : 팝업 스택 — 대화는 늘 맨 위 */
+  if (typeof uiStackPush === 'function') uiStackPush('dialog');
+  else mode = 'dialog';
   $('ovDialog').hidden = false;
   if ($('qbtns')) $('qbtns').hidden = true;
   renderDialog();
@@ -16142,7 +16506,9 @@ function renderDialog() {
     dlg.choices.forEach(c => {
       const b = document.createElement('button');
       b.className = 'choice' + (c.disabled ? ' off' : '');
-      b.innerHTML = (c.icon ? '<img class="cic" src="' + c.icon + '" alt="">' : '') +
+      /* v2.3.9 : 선택지 아이콘도 공통 헬퍼 — 로드 실패 시 한지·목재 빈 슬롯 */
+      const icHtml = c.icon ? ((typeof v239ImgTag === 'function') ? v239ImgTag('cic', c.icon, '') : '<img class="cic" src="' + c.icon + '" alt="">') : '';
+      b.innerHTML = icHtml +
         '<span class="lbl">' + c.label + '</span>' +
         (c.cost ? '<span class="cost">' + c.cost + '</span>' : '');
       b.addEventListener('click', () => {
@@ -16152,6 +16518,7 @@ function renderDialog() {
       });
       ch.appendChild(b);
     });
+    if (typeof v239AuditDom === 'function') v239AuditDom(ch);
     if (dlg.sel >= dlg.choices.length) dlg.sel = 0;
     $('dNext').style.display = 'none';
   } else {
@@ -16182,7 +16549,8 @@ function closeDialog() {
   dlg.open = false;
   $('ovDialog').hidden = true;
   if (typeof v233HidePortrait === 'function') v233HidePortrait();
-  mode = (prevMode && prevMode !== 'dialog' && prevMode !== 'confirm') ? prevMode : 'field';
+  if (typeof uiStackPop === 'function') uiStackPop('dialog');
+  else mode = (prevMode && prevMode !== 'dialog' && prevMode !== 'confirm') ? prevMode : 'field';
   if ($('qbtns')) $('qbtns').hidden = false;
   if (dlg.onEnd) { const f = dlg.onEnd; dlg.onEnd = null; f(); }
 }
@@ -17414,17 +17782,20 @@ function updateCtxLine() {
 /* ---------- 메뉴 ---------- */
 let menuTab = 'status';
 function openMenu() {
-  if (mode === 'battle' || mode === 'dialog' || mode === 'bag' || mode === 'confirm') return;
+  if (mode === 'battle' || mode === 'dialog' || mode === 'bag' || mode === 'confirm' || mode === 'onboard') return;
   if (mode === 'storage') return;
   if (typeof gatherGame !== 'undefined' && gatherGame.active) return;      /* v2.2.7 : 채집 타이밍 중에는 메뉴를 열지 않는다 */
   prevMode = mode;
-  mode = 'menu';
+  /* v2.3.9 : 팝업 스택 — 메뉴를 맨 위에 올린다 (아래 기본 모드 field / dungeon 을 기억) */
+  if (typeof uiStackPush === 'function') uiStackPush('menu');
+  else mode = 'menu';
   $('ovMenu').hidden = false;
   setMenuTab(menuTab);
 }
 function closeMenu() {
   $('ovMenu').hidden = true;
-  mode = prevMode === 'menu' ? 'field' : prevMode;
+  if (typeof uiStackPop === 'function') uiStackPop('menu');
+  else mode = prevMode === 'menu' ? 'field' : prevMode;
   AudioSys.sfx('ui');
   updateCtxLine();
 }
@@ -17874,14 +18245,16 @@ const bagUI = { kind: 'bag', pane: 'bag', i: 0, j: 0 };
 function openBag() { openBagUI('bag'); }
 /* v2.0 창고 UI 분리 : 맡기기 = 내 가방 인벤토리(pane 'bag') · 꺼내기 = 창고 인벤토리(pane 'box') */
 function openBagUI(kind, pane) {
-  if (mode === 'battle' || mode === 'dialog' || mode === 'confirm') return;
+  if (mode === 'battle' || mode === 'dialog' || mode === 'confirm' || mode === 'onboard') return;   /* v2.3.9 : 도입 안내 위에서는 열지 않는다 */
   if (typeof gatherGame !== 'undefined' && gatherGame.active) return;      /* v2.2.7 : 채집 타이밍 중에는 가방을 열지 않는다 */
   if (mode !== 'bag' && mode !== 'storage') prevMode = mode;
   bagUI.kind = kind;
   bagUI.pane = kind === 'storage' ? (pane === 'box' ? 'box' : 'bag') : 'bag';
   bagUI.i = 0; bagUI.j = 0;
   bagTab = 'inv';
-  mode = kind === 'storage' ? 'storage' : 'bag';
+  /* v2.3.9 : 팝업 스택 — 가방/창고를 맨 위에 올린다 */
+  if (typeof uiStackPush === 'function') uiStackPush(kind === 'storage' ? 'storage' : 'bag');
+  else mode = kind === 'storage' ? 'storage' : 'bag';
   $('ovBag').hidden = false;
   if ($('qbtns')) $('qbtns').hidden = true;
   bagMsg = kind === 'storage'
@@ -17898,7 +18271,11 @@ function openStorageWithdraw() { openBagUI('storage', 'box'); }
 function closeBag() {
   if ($('qbtns')) $('qbtns').hidden = false;
   $('ovBag').hidden = true;
-  mode = prevMode === 'bag' || prevMode === 'storage' ? 'field' : prevMode;
+  /* v2.3.9 : 팝업 스택에서 가방/창고를 내린다 — 아래에 깔린 메뉴·대화·기본 모드로 돌아간다 */
+  if (typeof uiStackPop === 'function') {
+    const top = uiTopModal();
+    uiStackPop(top === 'storage' ? 'storage' : (top === 'bag' ? 'bag' : (mode === 'storage' ? 'storage' : 'bag')));
+  } else mode = prevMode === 'bag' || prevMode === 'storage' ? 'field' : prevMode;
   updateHud();
   scheduleSave();
   updateCtxLine();
@@ -17994,6 +18371,7 @@ function renderInv() {
     });
     grid.appendChild(b);
   }
+  if (typeof v239AuditDom === 'function') v239AuditDom(grid);   /* v2.3.9 : 깨진 아이콘 배경 → 한지·목재 빈 슬롯 */
   const s = list[selIdx];
   if (s) {
     const prefix = storageMode ? (showBox ? 'A → 가방으로 꺼내기 · ' : 'A → 창고에 맡기기 · ') : '';
@@ -18058,12 +18436,18 @@ function renderEq() {
     const p = plusOf(slot);
     const b = document.createElement('button');
     b.className = 'eqslot' + (key ? ' filled' : '');
-    const eqIc = (key && typeof v21ChoiceIcon === 'function' && v21ChoiceIcon(key)) ? '<img class="eqic" src="' + v21ChoiceIcon(key) + '" alt="">' : '';
+    /* v2.3.9 : 아이콘 공통 헬퍼 — 주소가 없으면 통일 빈 슬롯, 로드 실패도 같은 폴백 */
+    let eqIc = '';
+    if (key) {
+      const eqUrl = (typeof v21ChoiceIcon === 'function') ? v21ChoiceIcon(key) : '';
+      eqIc = (typeof v239ImgTag === 'function') ? v239ImgTag('eqic', eqUrl, '') : (eqUrl ? '<img class="eqic" src="' + eqUrl + '" alt="">' : '');
+    }
     b.innerHTML = '<span class="t">' + label + '</span>' +
       (key ? eqIc + '<span class="eqname">' + ITEMS[key].name + (p ? ' +' + p : '') + '</span>' : '<span>—</span>');
     b.addEventListener('click', () => unequipSlot(slot));
     box.appendChild(b);
   }
+  if (typeof v239AuditDom === 'function') v239AuditDom(box);
   const worn = EQUIP_SLOTS.filter(([s]) => equip[s]).length;
   const t = totals();
   $('eqStats').textContent = 'ATK ' + t.atk + ' · DEF ' + t.def + ' · SPD ' + t.spd + ' · 장착 ' + worn + '/' + EQUIP_SLOTS.length;
@@ -18294,7 +18678,7 @@ function startBattle(regionKey, shapeKey, opts) {
   stats.battles++;
   floaters = [];
   prevMode = mode;
-  mode = 'battle';
+  if (typeof uiStackReset === 'function') uiStackReset('battle'); else mode = 'battle';
   $('ovBattle').hidden = false;
   $('bEnemyName').textContent = enemy.name;
   $('bEnemyLv').textContent = enemy.lv;
@@ -18940,7 +19324,7 @@ async function playerDefeated() {
   dungeon.active = false;
   dungeon.busy = false;
   if (typeof syncDungeonUI === 'function') syncDungeonUI();
-  mode = 'field';
+  if (typeof uiStackReset === 'function') uiStackReset('field'); else mode = 'field';
   const t = MAPS.town;
   setMap('town', t.spawn.tx, t.spawn.ty, 'up');
   updateHud();
@@ -18967,8 +19351,10 @@ function endBattle(result) {
   battle.guardSkill = false;
   battle.partyActive = false;
   $('ovBattle').hidden = true;
-  mode = battle.returnMode || 'field';
-  prevMode = mode;
+  {
+    const rm = battle.returnMode || 'field';
+    if (typeof uiStackReset === 'function') uiStackReset(rm); else { mode = rm; prevMode = mode; }
+  }
   AudioSys.setScene(sceneForMap());
   if (typeof Bgm !== 'undefined') Bgm.setScene(bgmSceneFor());   /* v2.3.3 : 전투가 끝나면 장소 트랙으로 돌아온다 */
   $('bRoot').hidden = false;
@@ -19616,12 +20002,14 @@ function mapDot(g, x, y, r, fill) {
 }
 
 function openMapView() {
-  if (mode === 'battle' || mode === 'dialog' || mode === 'confirm' || mode === 'menu' || mode === 'bag' || mode === 'storage') return;
+  if (mode === 'battle' || mode === 'dialog' || mode === 'confirm' || mode === 'menu' || mode === 'bag' || mode === 'storage' || mode === 'onboard') return;
   if (typeof gatherGame !== 'undefined' && gatherGame.active) return;      /* v2.2.7 : 채집 타이밍 중에는 지도를 열지 않는다 */
   if (trans.active) return;
   if (typeof mode !== 'undefined' && mode === 'mapview') return;
   prevMode = (mode === 'dungeon') ? 'dungeon' : 'field';
-  mode = 'mapview';
+  /* v2.3.9 : 팝업 스택 — 지도를 맨 위에 올린다 */
+  if (typeof uiStackPush === 'function') uiStackPush('mapview');
+  else mode = 'mapview';
   mapOpen = true;
   const ov = $('ovMap');
   if (ov) ov.hidden = false;
@@ -19649,7 +20037,8 @@ function closeMapView() {
   mapOpen = false;
   const ov = $('ovMap');
   if (ov) ov.hidden = true;
-  mode = prevMode || 'field';
+  if (typeof uiStackPop === 'function') uiStackPop('mapview');
+  else mode = prevMode || 'field';
   AudioSys.sfx('ui');
   updateCtxLine();
 }
@@ -19918,6 +20307,18 @@ function slotSummary(d) {
   }
   return 'Lv.' + (d.lv || 1) + ' · ' + (d.gold || 0) + 'G · ' + cal + ' ' + ph + ' · ' + where + tail;
 }
+/* v2.3.9 : 저장 스키마와 배포 버전 분리 — 옛 슬롯(appVersion 없음 · 다른 appVersion · 다른 스키마)도
+   그대로 열 수 있고, 지금 버전이 아니면 슬롯 아래에 호환 안내를 붙인다. */
+function slotCompat(d) {
+  if (!d) return { ok: true, note: '', legacy: false, appVersion: '', schema: 0 };
+  const av = (typeof d.appVersion === 'string') ? d.appVersion : '';
+  const sv = (typeof d.v === 'number') ? d.v : 0;
+  let note = '';
+  if (!av) note = '이전 버전 저장 · 그대로 이어받기';
+  else if (av !== APP_VERSION) note = av + ' 저장 · 그대로 이어받기 가능';
+  if (sv && sv !== SAVE_SCHEMA_VERSION) note = (note ? note + ' · ' : '') + '저장 형식 v' + sv + ' 호환';
+  return { ok: true, note, legacy: !av, appVersion: av, schema: sv };
+}
 
 /* ---------- v2.3.4 타이틀 음악 토글 (오른쪽 위 한지·목재 알약) ----------
    브라우저 자동재생 정책에 막혀 타이틀 음악이 멈춰 있으면 ‘🔊 음악 켜기’,
@@ -19957,6 +20358,9 @@ function titleMusicToggle() {
 function showTitle() {
   titleActive = true;
   mode = 'title';
+  /* v2.3.9 : 팝업 스택을 비우고 기본 모드를 title 로 — 하위 시트·확인창은 이 위에 쌓인다 */
+  if (typeof uiStackReset === 'function') uiStackReset('title');
+  if (typeof v239ApplyMeta === 'function') v239ApplyMeta();
   if (document.body && document.body.classList) document.body.classList.add('title-on');
   loadTitlePrefs();
   const ov = $('ovTitle');
@@ -19977,6 +20381,17 @@ function hideTitle() {
   if (document.body && document.body.classList) document.body.classList.remove('title-on');
   const ov = $('ovTitle');
   if (ov) ov.hidden = true;
+  /* v2.3.9 : 타이틀 기본 모드였다면 팝업 스택을 field 로 되돌린다 */
+  if (typeof uiStackReset === 'function' && typeof uiBaseMode !== 'undefined' && uiBaseMode === 'title') uiStackReset('field');
+}
+/* v2.3.9 : 타이틀 ESC/뒤로 — 열린 시트 중 맨 위 하나만 닫는다 */
+function titleCancelTop() {
+  if (charSelOpen) { titleCharBack(); return 'charSel'; }
+  const l = $('tLoadSheet'), st = $('tSetSheet'), x = $('tExitOverlay');
+  if (l && !l.hidden) { titleBack(); return 'load'; }
+  if (st && !st.hidden) { titleBack(); return 'set'; }
+  if (x && !x.hidden) { titleExitClose(); return 'exit'; }
+  return null;
 }
 function titleShowSheet(name) {
   const map = { load: 'tLoadSheet', set: 'tSetSheet', exit: 'tExitOverlay' };
@@ -20002,7 +20417,9 @@ function titleRefreshSlots() {
     b.className = 'tslot' + (d ? '' : ' empty');
     const no = '<span class="no">' + i + '</span>';
     if (d) {
-      b.innerHTML = no + '<span class="sm">슬롯 ' + i + ' · ' + (d.name || '모찌') + '의 모험</span><span class="ss">' + slotSummary(d) + '</span>';
+      const cp = slotCompat(d);
+      b.innerHTML = no + '<span class="sm">슬롯 ' + i + ' · ' + (d.name || '모찌') + '의 모험</span><span class="ss">' + slotSummary(d) + '</span>' +
+        (cp.note ? '<span class="compat">' + cp.note + '</span>' : '');
     } else {
       b.innerHTML = no + '<span class="sm">슬롯 ' + i + ' · 빈 슬롯</span><span class="ss">' +
         (slotSheetMode === 'new' ? '눌러서 여기에 새 모험을 시작해요' : '저장된 모험이 없어요') + '</span>';
@@ -20010,6 +20427,7 @@ function titleRefreshSlots() {
     b.onclick = () => titleSlotTap(i);
     box.appendChild(b);
   }
+  if (typeof v239AuditDom === 'function') v239AuditDom(box);
 }
 function titleSlotTap(i) {
   try { AudioSys.sfx('ui'); } catch (e) {}
@@ -20138,7 +20556,9 @@ function renderTitleSettings() {
   hrow.className = 'mnrow';
   const prev = document.createElement('div');
   prev.className = 'heroprev';
-  prev.style.backgroundImage = "url('assets/v21/chars/" + heroGender + ".webp')";
+  const heroUrl = 'assets/v21/chars/' + heroGender + '.webp';
+  prev.style.backgroundImage = "url('" + heroUrl + "')";
+  prev.setAttribute('data-v239-bg', heroUrl);
   const hb1 = document.createElement('button');
   hb1.textContent = '👦 남자 주인공';
   hb1.className = heroGender === 'boy' ? 'on' : '';
@@ -20155,8 +20575,9 @@ function renderTitleSettings() {
   body.appendChild(hint);
   const info = document.createElement('div');
   info.className = 'mnhint';
-  info.textContent = '새벽골 v2.3.8 · 사운드 · HD 한옥 에디션';
+  info.textContent = GAME_INFO_LINE;   /* v2.3.9 : GAME_META 단일 상수에서 파생 */
   body.appendChild(info);
+  if (typeof v239AuditDom === 'function') v239AuditDom(body);
 }
 
 /* ---------- 종료 ---------- */
@@ -20170,7 +20591,13 @@ function titleExitClose() { titleShowSheet(null); }
 function titleInfo() {
   return {
     active: titleActive, mode, slot: activeSlot, sheetMode: slotSheetMode, music: titleMusicIsOn(),
-    slots: [1, 2, 3].map(i => { const d = readSlot(i); return d ? { slot: i, filled: true, summary: slotSummary(d), lv: d.lv, gold: d.gold, day: d.day } : { slot: i, filled: false }; })
+    slots: [1, 2, 3].map(i => {
+      const d = readSlot(i);
+      if (!d) return { slot: i, filled: false };
+      const cp = slotCompat(d);
+      return { slot: i, filled: true, summary: slotSummary(d), lv: d.lv, gold: d.gold, day: d.day,
+        appVersion: cp.appVersion, schema: cp.schema, legacy: cp.legacy, compat: cp.note };
+    })
   };
 }
 
@@ -20229,7 +20656,11 @@ function startOnboarding() {
   if (flags.tutorialDone || flags.tutorialSkip) return false;
   onboard.open = true;
   onboard.step = 0;
-  if (mode !== 'battle') mode = 'onboard';
+  /* v2.3.9 : 팝업 스택에 도입 안내를 올린다 — B/ESC 로는 닫히지 않고 A·버튼만 (기존 규칙 유지) */
+  if (mode !== 'battle') {
+    if (typeof uiStackPush === 'function') uiStackPush('onboard');
+    else mode = 'onboard';
+  }
   const ov = $('ovIntro');
   if (ov) ov.hidden = false;
   renderOnboarding();
@@ -20285,7 +20716,8 @@ function closeOnboarding(silent) {
   onboard.open = false;
   const ov = $('ovIntro');
   if (ov) ov.hidden = true;
-  if (mode === 'onboard') mode = 'field';
+  if (typeof uiStackPop === 'function') uiStackPop('onboard');
+  else if (mode === 'onboard') mode = 'field';
   if (!silent) { /* 사운드 없음 */ }
   return true;
 }
@@ -20364,8 +20796,11 @@ function saveGame() {
     /* v2.3.6 : 저장 시점의 실제 지역명도 함께 적어 둔다 (목록 표시는 좌표로 다시 계산하므로 예전 저장도 그대로 동작) */
     const saveZone = safeMap === 'cabin' ? '오두막'
       : (safeMap === 'town' ? worldZone(spos.tx, spos.ty) : (MAPS[safeMap] && MAPS[safeMap].name) || '들판');
+    /* v2.3.9 : 저장 스키마 버전(v · layout)과 화면에 보여 주는 배포 버전(appVersion)을 분리한다.
+       v = SAVE_SCHEMA_VERSION(13) · layout = SAVE_LAYOUT_VERSION(13) · appVersion = APP_VERSION('v2.3.9') */
     const json = JSON.stringify({
-      v: 13, layout: 13, map: safeMap, zone: saveZone, savedAt: Date.now(),
+      v: SAVE_SCHEMA_VERSION, layout: SAVE_LAYOUT_VERSION, appVersion: APP_VERSION,
+      map: safeMap, zone: saveZone, savedAt: Date.now(),
       name: partner.name,
       tx: spos.tx, ty: spos.ty, dir: spos.dir,
       gold, bank: bank.gold, day: clock.day, phase: clock.phase, tick: clock.tick, hunger,
@@ -20530,7 +20965,7 @@ function loadGame(slot) {
     let ty = clamp(d.ty || m.spawn.ty, 0, m.h - 1);
     if (legacy || (d.v || 0) < 10) { tx = m.spawn.tx; ty = m.spawn.ty; }
     /* v1.2에서 지도가 80×80·정중앙 마을로 바뀌었다 : 옛 좌표는 새 시작점으로 */
-    if (map === 'town' && d.layout !== 13) { tx = m.spawn.tx; ty = m.spawn.ty; }   /* v2.0 : 160×160 · 새 마을 좌표 */
+    if (map === 'town' && d.layout !== SAVE_LAYOUT_VERSION) { tx = m.spawn.tx; ty = m.spawn.ty; }   /* v2.0 : 160×160 · 새 마을 좌표 */
     if (SOLID.includes(m.g[ty][tx])) { tx = m.spawn.tx; ty = m.spawn.ty; }
     const out = { map, tx, ty, dir: d.dir || 'up', migrated: legacy };
     return out;
@@ -20617,6 +21052,8 @@ function pressA() {
 }
 function pressB() {
   if (trans.active) return;
+  /* v2.3.9 : B · ESC 는 uiCancelTop() 하나로 — 팝업 스택 맨 위부터 닫는다 (확인창 → 도입 안내는 무시 → 대화 → 가방 → 메뉴 → 지도 → 전투/던전) */
+  if (typeof uiCancelTop === 'function') { uiCancelTop(); return; }
   switch (mode) {
     case 'field':
       /* v2.2.8 : B 는 오직 취소 — 필드에서는 아무 것도 열지 않는다.
@@ -20754,13 +21191,16 @@ function battleBack() {
 function confirmYes() {
   const cb = confirmCb;
   $('ovConfirm').hidden = true;
-  mode = prevMode === 'confirm' ? 'field' : prevMode;
+  /* v2.3.9 : 확인창만 스택에서 내린다 — 아래의 메뉴·가방·대화·타이틀로 돌아간 뒤 콜백 */
+  if (typeof uiStackPop === 'function') uiStackPop('confirm');
+  else mode = prevMode === 'confirm' ? 'field' : prevMode;
   confirmCb = null;
   if (cb) cb();
 }
 function closeConfirmUI() {
   $('ovConfirm').hidden = true;
-  mode = prevMode === 'confirm' ? 'field' : prevMode;
+  if (typeof uiStackPop === 'function') uiStackPop('confirm');
+  else mode = prevMode === 'confirm' ? 'field' : prevMode;
   confirmCb = null;
   AudioSys.sfx('ui');
 }
@@ -20871,7 +21311,11 @@ function bindUI() {
 
   window.addEventListener('keydown', e => {
     if (titleActive) {
-      if (e.key === 'Escape') { if (typeof charSelOpen !== 'undefined' && charSelOpen) titleCharBack(); else if (slotSheetMode && $('tLoadSheet') && !$('tLoadSheet').hidden) titleBack(); else if ($('tSetSheet') && !$('tSetSheet').hidden) titleBack(); else if ($('tExitOverlay') && !$('tExitOverlay').hidden) titleExitClose(); }
+      if (e.key === 'Escape') {
+        /* v2.3.9 : 타이틀에서도 확인창이 맨 위이면 그것부터, 아니면 열린 시트 하나씩 titleCancelTop() */
+        if (typeof uiTopModal === 'function' && uiTopModal() === 'confirm') closeConfirm();
+        else if (typeof titleCancelTop === 'function') titleCancelTop();
+      }
       return;
     }
     AudioSys.unlock();
@@ -21090,6 +21534,7 @@ function startGame(opts) {
     pendingHeroName = '';
   }
   mode = 'field';
+  if (typeof uiStackReset === 'function') uiStackReset('field');
   buildMaps();
   const start = loadGame(activeSlot);
   if (start) {
@@ -21124,6 +21569,7 @@ function init() {
   bindUI();
   bindTitleUI();
   if (typeof bindOnboardingUI === 'function') bindOnboardingUI();
+  if (typeof v239ApplyMeta === 'function') v239ApplyMeta();       /* v2.3.9 : GAME_META → 문서 제목·프레임 라벨·타이틀 로고 */
   loadCharSprites();
   if (typeof loadV21World === 'function') loadV21World();
   fit();
@@ -21434,6 +21880,9 @@ window.__PT = {
   bgmSetScene: (s) => { if (typeof Bgm !== 'undefined') Bgm.setScene(s); return typeof bgmSceneFor === 'function' ? bgmSceneFor() : null; },
   bgmUnlock: () => { if (typeof Bgm !== 'undefined') Bgm.unlock(); if (typeof AudioSys !== 'undefined') AudioSys.unlock(); },
   portrait: () => (typeof v233PortraitInfo === 'function' ? v233PortraitInfo() : null),
+  /* v2.3.9 : 단일 메타 상수 · 팝업 스택 상태 */
+  meta: () => ({ name: GAME_META.name, version: GAME_META.version, subtitle: GAME_META.subtitle, frameLabel: GAME_META.frameLabel, schema: GAME_META.schema, layout: GAME_META.layout, appVersion: APP_VERSION, saveSchema: SAVE_SCHEMA_VERSION }),
+  uiStack: () => (typeof uiStackSnapshot === 'function' ? uiStackSnapshot() : null),
   dump: (id) => { const m = MAPS[id || mapId]; return m ? m.g.map(r => r.join('')) : null; },
   warns: () => window.__warns || [],
   errs: () => window.__errs.slice()
