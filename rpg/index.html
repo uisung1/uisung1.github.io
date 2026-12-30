@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v2.3.9</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG — 새벽골 v2.3.9. 게임 이름·버전·저장 스키마를 단일 메타 상수(GAME_META) 한 곳에서 관리해 화면 제목·프레임 표기·타이틀 로고·설정·저장 정보가 어긋나지 않는다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기." />
+<title>도트 RPG · 새벽골 v2.4.0</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG — 새벽골 v2.4.0. 게임 이름·버전·저장 스키마를 단일 메타 상수(GAME_META) 한 곳에서 관리해 화면 제목·프레임 표기·타이틀 로고·설정·저장 정보가 어긋나지 않는다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v2.3.9" />
+<meta property="og:title" content="도트 RPG · 새벽골 v2.4.0" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b2922" />
@@ -1849,13 +1849,110 @@
     grid-column: 2; font-size: 10.5px; font-weight: 700; font-synthesis-weight: none;
     color: #8a6a3c; line-height: 1.4;
   }
+  /* ================================================================
+     v2.4.0 : 한지 두루마리 지도 (Y · SELECT) — 펼침 연출
+     ----------------------------------------------------------------
+     · .mapbox : 가운데는 빈 한지 종이결(.hjp · hanji_scroll_bg 가운데),
+       위·아래는 꽃·구름 문양 테두리(.hjt · .hjb · hanji_scroll_bg 위/아래 띠).
+     · .maprod : 나무 두루마리 막대(scroll_rod.webp) 를 좌·우에 세로로 세워
+       한지 양옆 테두리 자리를 덮는다 (오른쪽은 좌우 대칭 scaleX(-1)).
+     · 펼침 : v240.js 가 .mapbox 의 clip-path inset(0 N% 0 N%) 와 막대 left/right 를
+       약 1.1초 동안 가운데 → 양끝으로 움직인다 (영상·GIF 없음).
+       펼침 중 화면을 한 번 탭하면 즉시 완료 · prefers-reduced-motion 이면 바로.
+     ================================================================ */
+  #ovMap {
+    position: fixed; inset: 0; z-index: 30;
+    padding: 8px 8px var(--padReserve, 8px);
+    background: rgba(8, 10, 14, .88);
+    align-items: center; justify-content: center;
+  }
+  #ovMap .mapstage {
+    position: relative; width: 100%; max-width: 520px; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #ovMap .mapscroll {
+    --mfy: clamp(19px, 6.4vw, 30px);          /* 한지 위·아래 테두리 띠 두께 (가로폭의 약 6.5%) */
+    --rodw: clamp(21px, 6.6vw, 30px);         /* 나무 막대 너비 */
+    --rodx: calc(var(--rodw) * -0.257 - 1px); /* 막대 그림의 투명 여백만큼 바깥으로 — 기둥이 종이 끝을 살짝 덮는다 */
+    position: relative; width: 100%; max-width: 470px; height: 100%; max-height: 100%;
+  }
+  #ovMap .mapbox {
+    position: relative; width: 100%; height: 100%; max-height: 100%;
+    display: flex; flex-direction: column; overflow: hidden;
+    padding: calc(var(--mfy) + 2px) calc(var(--mfy) + 6px) calc(var(--mfy) + 1px);
+    border: 0; border-radius: 4px;
+    background: #f4e5c8;
+    color: #4a3218;
+    box-shadow: 0 2px 0 rgba(90, 60, 25, .4), 0 12px 30px rgba(0, 0, 0, .5);
+    will-change: clip-path;
+  }
+  #ovMap .mapbox .hjp,
+  #ovMap .mapbox .hjt,
+  #ovMap .mapbox .hjb {
+    position: absolute; z-index: 0; pointer-events: none;
+    background-image: url(assets/v21/ui/hanji_scroll_bg.webp);
+    background-repeat: no-repeat;
+  }
+  #ovMap .mapbox .hjp {
+    left: 0; right: 0; top: var(--mfy); bottom: var(--mfy);
+    background-color: #f4e5c8; background-position: center; background-size: 250% auto;
+  }
+  #ovMap .mapbox .hjt {
+    left: 0; right: 0; top: 0; height: var(--mfy);
+    background-position: top center; background-size: 100% auto;
+  }
+  #ovMap .mapbox .hjb {
+    left: 0; right: 0; bottom: 0; height: var(--mfy);
+    background-position: bottom center; background-size: 100% auto;
+  }
+  #ovMap .mapbox > *:not(.hjp):not(.hjt):not(.hjb) { position: relative; z-index: 1; }
+  #ovMap .maprod {
+    position: absolute; top: -7px; bottom: -7px; height: calc(100% + 14px);
+    width: var(--rodw); max-width: none; margin: 0;
+    object-fit: fill; z-index: 3; pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .55));
+    will-change: transform, left, right;
+  }
+  #ovMap .maprod.rod-l { left: var(--rodx); }
+  #ovMap .maprod.rod-r { right: var(--rodx); transform: scaleX(-1); }
+  #ovMap .mapbox .ptitle {
+    background: transparent; color: #4a2f14; text-shadow: none;
+    border-bottom: 1.5px dashed rgba(133, 93, 57, .55);
+    border-radius: 0; padding: 0 2px 5px; font-size: 14px;
+  }
+  #ovMap .mapbox .ptitle .sub { color: #8a5f2c; font-size: 10.5px; }
+  #ovMap .mapbox .mapinfo { color: #855d39; font-size: 11px; padding: 5px 2px 2px; font-weight: 800; }
+  #ovMap .mapbox .mapwrap {
+    flex: 1 1 0; min-height: 0; padding: 3px 0 2px;
+    background: transparent; display: flex; justify-content: center; align-items: center;
+  }
+  #ovMap .mapbox .mapwrap canvas {
+    display: block; width: auto; height: auto; max-width: 100%; max-height: 100%;
+    margin: 0 auto; image-rendering: auto;
+    border: 2px solid #855d39; border-radius: 5px;
+    box-shadow: 0 2px 7px rgba(74, 50, 24, .32);
+    background: #2f5f87;
+  }
+  #ovMap .mapbox .maplegend { color: #5a3d20; padding: 4px 2px 2px; font-size: 10.5px; gap: 2px 8px; }
+  #ovMap .mapbox .mapfoot { display: flex; gap: 6px; padding: 3px 0 0; }
+  #ovMap .mapbox .mapfoot button {
+    padding: 9px 6px; border-radius: 9px; border: 2px solid #855d39; font-size: 12px; font-weight: 900; color: #593d26;
+    background: linear-gradient(#fcf3ea, #f5df8c);
+    box-shadow: 0 2px 0 #855d39, inset 0 -2px 0 #edc14e;
+  }
+  #ovMap .mapbox .mapfoot button.mapzk { flex: 0 0 44%; background: linear-gradient(#fff7e6, #fae3ce); }
+  #ovMap .mapbox.big .maplegend, #ovMap .mapbox.big .mapinfo { display: none; }
+  #ovMap .mapbox.big .mapwrap { padding: 4px 0 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    #ovMap .mapbox, #ovMap .maprod { will-change: auto; }
+  }
 </style>
 </head>
 <body>
 
 <div class="device">
   <div class="brand">
-    <span class="logo" id="frameLogo">PIXEL TALE · v2.3.9</span>
+    <span class="logo" id="frameLogo">PIXEL TALE · v2.4.0</span>
     <span class="brandr">
       <a class="home" href="../">← 홈</a>
     </span>
@@ -1962,18 +2059,27 @@
         </div>
       </div>
 
-      <!-- 세계 지도 -->
+      <!-- 세계 지도 (v2.4.0 : 한지 두루마리 — 양옆 나무 막대 · 가운데에서 펼침) -->
       <div class="overlay" id="ovMap" hidden>
-        <div class="mapbox panel">
-          <div class="ptitle"><span>🗺 새벽골과 사방의 들판</span><span class="sub">SELECT · 160×160</span></div>
-          <div class="mapinfo" id="mapInfo">1년 1월 1일 · 아침 · 새벽골</div>
-          <div class="mapwrap"><canvas id="mapcv" width="320" height="240"></canvas></div>
-          <div class="maplegend">
-            <span><i class="mlg cur"></i>현재 위치</span><span><i class="mlg herb"></i>약초</span><span><i class="mlg ore"></i>광맥</span><span><i class="mlg wood"></i>벌목</span><span><i class="mlg fish"></i>낚시</span><span><i class="mlg fruit"></i>열매</span><span><i class="mlg mon"></i>정령(Lv색)</span><span><i class="mlg gate"></i>게이트</span><span><i class="mlg dung"></i>던전</span>
-          </div>
-          <div class="mapfoot">
-            <button id="mapZoomBtn" class="mapzk">🔍 지도 크게 보기</button>
-            <button id="mapClose">지도 닫기</button>
+        <div class="mapstage">
+          <div class="mapscroll" id="mapScroll">
+            <div class="mapbox" id="mapBox">
+              <i class="hjp" aria-hidden="true"></i>
+              <i class="hjt" aria-hidden="true"></i>
+              <i class="hjb" aria-hidden="true"></i>
+              <div class="ptitle"><span>🗺 새벽골과 사방의 들판</span><span class="sub">SELECT · 160×160</span></div>
+              <div class="mapinfo" id="mapInfo">1년 1월 1일 · 아침 · 새벽골</div>
+              <div class="mapwrap"><canvas id="mapcv" width="320" height="240"></canvas></div>
+              <div class="maplegend">
+                <span><i class="mlg cur"></i>현재 위치</span><span><i class="mlg herb"></i>약초</span><span><i class="mlg ore"></i>광맥</span><span><i class="mlg wood"></i>벌목</span><span><i class="mlg fish"></i>낚시</span><span><i class="mlg fruit"></i>열매</span><span><i class="mlg mon"></i>정령(Lv색)</span><span><i class="mlg gate"></i>게이트</span><span><i class="mlg dung"></i>던전</span>
+              </div>
+              <div class="mapfoot">
+                <button id="mapZoomBtn" class="mapzk">🔍 지도 크게 보기</button>
+                <button id="mapClose">지도 닫기</button>
+              </div>
+            </div>
+            <img class="maprod rod-l" id="mapRodL" src="assets/v21/ui/scroll_rod.webp" alt="" aria-hidden="true" draggable="false" />
+            <img class="maprod rod-r" id="mapRodR" src="assets/v21/ui/scroll_rod.webp" alt="" aria-hidden="true" draggable="false" />
           </div>
         </div>
       </div>
@@ -2076,7 +2182,7 @@
       <div class="overlay" id="ovTitle" hidden>
         <div class="titlebg"></div>
         <button id="tBtnMusic" class="tmusic" type="button" aria-label="음악 켜기">🔊 음악 켜기</button>
-        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span id="titleLogoSub">도트 RPG · v2.3.9</span></div>
+        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span id="titleLogoSub">도트 RPG · v2.4.0</span></div>
         <div class="titlemenu">
           <button id="tBtnNew" class="tbtn">처음부터</button>
           <button id="tBtnLoad" class="tbtn">불러오기</button>
@@ -2164,7 +2270,7 @@ window.addEventListener('unhandledrejection', function (e) {
 
 /* ======================== game_meta.js ======================== */
 /* =========================================================
-   v2.3.9 — 게임 메타 단일 상수 (GAME_META)
+   v2.3.9 — 게임 메타 단일 상수 (GAME_META) · v2.4.0 한지 두루마리 지도
    ---------------------------------------------------------
    게임 이름 · 부제 · 프레임 라벨 · 배포 버전 · 저장 스키마가
    여기 한 곳에서만 정의된다.
@@ -2179,12 +2285,12 @@ const GAME_META = Object.freeze({
   name: '새벽골',
   subtitle: '도트 RPG',
   frameLabel: 'PIXEL TALE',
-  version: 'v2.3.9',
+  version: 'v2.4.0',
   edition: '사운드 · HD 한옥 에디션',
   /* 저장 JSON 구조 버전 — saveGame 의 v / layout 필드 */
   schema: 13,
   layout: 13,
-  desc: '모바일에서 가볍게 즐기는 도트 RPG — 새벽골 {v}. 게임 이름·버전·저장 스키마를 단일 메타 상수(GAME_META) 한 곳에서 관리해 화면 제목·프레임 표기·타이틀 로고·설정·저장 정보가 어긋나지 않는다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기.'
+  desc: '모바일에서 가볍게 즐기는 도트 RPG — 새벽골 {v}. 게임 이름·버전·저장 스키마를 단일 메타 상수(GAME_META) 한 곳에서 관리해 화면 제목·프레임 표기·타이틀 로고·설정·저장 정보가 어긋나지 않는다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다.'
 });
 
 /* 저장 스키마 버전 (구조) — 화면에 보이는 배포 버전과 별개 */
@@ -2868,6 +2974,134 @@ function v239ApplyMeta() {
 try { v239InstallImageGuard(); } catch (e) {}
 
 
+/* ======================== v240.js ======================== */
+/* =========================================================
+   v2.4.0 — 한지 두루마리 지도 · 펼침 연출
+   ---------------------------------------------------------
+   · 지도를 열면(openMapView) 가운데에서 좌우로 약 1.1초 동안 스르르 펼쳐진다.
+       - .mapbox : clip-path inset(0 N% 0 N%) — 가운데에서 바깥으로 드러난다.
+       - .maprod : 좌·우 나무 막대가 가운데 → 제자리로 함께 움직인다.
+   · 펼침 중 화면을 한 번 탭하면(mapUnfoldTap) 즉시 다 펼쳐진 상태로 건너뛴다.
+     그 탭의 click 이 닫기 · 크게 보기 버튼으로 새지 않게 padGhostGuard 로 막는다.
+   · prefers-reduced-motion 이면 연출 없이 바로 펼쳐진 상태로 연다.
+   · 영상 · GIF 없이 rAF 한 바퀴에 CSS 값 두어 개만 바꾸는 초경량 연출.
+   ========================================================= */
+const MAP_UNFOLD_MS = 1100;             /* 펼침 시간(ms) */
+const MAP_UNFOLD_GUARD_MS = 420;        /* 스킵 탭 직후 버튼 클릭을 삼키는 시간(ms) */
+const MAP_UNFOLD = { active: false, done: true, raw: 1, p: 1, start: 0, raf: 0 };
+
+function mapUnfoldNow() {
+  return (typeof performance !== 'undefined' && performance && performance.now) ? performance.now() : Date.now();
+}
+function mapUnfoldReduced() {
+  try {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches === true;
+    }
+  } catch (e) {}
+  return false;
+}
+/* 가운데에서 천천히 시작해 가운데에서 부드럽게 멈추는 곡선 (0→1) */
+function mapUnfoldEase(t) {
+  t = Math.max(0, Math.min(1, t));
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+function mapUnfoldParts() {
+  const get = (typeof $ === 'function') ? $ : function (id) {
+    return (typeof document !== 'undefined' && document.getElementById) ? document.getElementById(id) : null;
+  };
+  return { scroll: get('mapScroll'), box: get('mapBox'), rodL: get('mapRodL'), rodR: get('mapRodR') };
+}
+/* raw(0..1 시간 비율) → 화면 상태. 반환값은 이징된 펼침 정도 p(0..1) */
+function mapUnfoldApply(raw) {
+  raw = Math.max(0, Math.min(1, raw));
+  const e = mapUnfoldEase(raw);
+  MAP_UNFOLD.raw = raw;
+  MAP_UNFOLD.p = e;
+  const parts = mapUnfoldParts();
+  const hidden = (1 - e) * 50;
+  const ins = hidden.toFixed(3);
+  if (parts.box) {
+    if (raw >= 1) parts.box.style.clipPath = '';
+    else parts.box.style.clipPath = 'inset(0 ' + ins + '% 0 ' + ins + '%)';
+  }
+  if (parts.rodL) {
+    if (raw >= 1) { parts.rodL.style.left = ''; parts.rodL.style.transform = ''; }
+    else parts.rodL.style.left = 'calc(' + ins + '% + var(--rodx, 0px))';
+  }
+  if (parts.rodR) {
+    if (raw >= 1) { parts.rodR.style.right = ''; parts.rodR.style.transform = ''; }
+    else parts.rodR.style.right = 'calc(' + ins + '% + var(--rodx, 0px))';
+  }
+  return e;
+}
+function mapUnfoldSetClass(on) {
+  const parts = mapUnfoldParts();
+  if (!parts.scroll || !parts.scroll.classList) return;
+  if (on) { parts.scroll.classList.add('unfolding'); parts.scroll.classList.remove('unfolded'); }
+  else { parts.scroll.classList.remove('unfolding'); parts.scroll.classList.add('unfolded'); }
+}
+function mapUnfoldStart() {
+  const st = MAP_UNFOLD;
+  if (st.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(st.raf);
+  st.raf = 0;
+  /* 움직임 줄이기 설정 · 저사양(연출 생략): 바로 다 펼쳐진 상태로 */
+  if (mapUnfoldReduced()) {
+    st.active = false; st.done = true; st.raw = 1; st.p = 1; st.start = 0;
+    mapUnfoldApply(1);
+    mapUnfoldSetClass(false);
+    return 'instant';
+  }
+  st.active = true; st.done = false; st.raw = 0; st.p = 0; st.start = mapUnfoldNow();
+  mapUnfoldSetClass(true);
+  mapUnfoldApply(0);
+  const tick = () => {
+    if (!st.active) return;
+    const raw = Math.min(1, (mapUnfoldNow() - st.start) / MAP_UNFOLD_MS);
+    if (raw >= 1) { mapUnfoldEnd(); return; }
+    mapUnfoldApply(raw);
+    if (typeof requestAnimationFrame === 'function') st.raf = requestAnimationFrame(tick);
+  };
+  if (typeof requestAnimationFrame === 'function') st.raf = requestAnimationFrame(tick);
+  return 'animating';
+}
+function mapUnfoldEnd() {
+  const st = MAP_UNFOLD;
+  st.active = false; st.done = true; st.raw = 1; st.p = 1; st.start = 0;
+  if (st.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(st.raf);
+  st.raf = 0;
+  mapUnfoldApply(1);
+  mapUnfoldSetClass(false);
+  return true;
+}
+/* 펼침 중이면 즉시 완료 — 스킵했으면 true */
+function mapUnfoldSkip() {
+  if (!MAP_UNFOLD.active) return false;
+  mapUnfoldEnd();
+  return true;
+}
+/* 지도를 닫을 때: 진행 중인 펼침을 조용히 되돌린다 */
+function mapUnfoldReset() {
+  const st = MAP_UNFOLD;
+  if (st.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(st.raf);
+  st.active = false; st.done = true; st.raw = 1; st.p = 1; st.start = 0; st.raf = 0;
+  mapUnfoldApply(1);
+  mapUnfoldSetClass(false);
+  return true;
+}
+/* 펼침 중 화면을 탭 → 즉시 완료 + 그 탭의 click 이 버튼으로 새지 않게 유령 클릭 가드 */
+function mapUnfoldTap() {
+  if (!MAP_UNFOLD.active) return false;
+  mapUnfoldSkip();
+  if (typeof padGhostGuard === 'function') padGhostGuard(MAP_UNFOLD_GUARD_MS);
+  return true;
+}
+function mapUnfoldState() {
+  const st = MAP_UNFOLD;
+  return { active: st.active, done: st.done, raw: st.raw, p: st.p, ms: MAP_UNFOLD_MS };
+}
+
+
 /* ======================== v21_sprites.js ======================== */
 /* =========================================================
    v2.1 버드 도트 캐릭터 스프라이트 (4×4 걷기 시트 · 64×64 셀)
@@ -3089,6 +3323,8 @@ const V21_ASSET_LIST = {
      v2.2.4 : + 풀포기 4종(tuft_1..4) · 가을 나무(tree_autumn) 새 그림 교체 */
   flora23: ['tree_autumn', 'tree_volcano', 'dangsan_new', 'fence_h', 'fence_v', 'fence_post',
             'tuft_1', 'tuft_2', 'tuft_3', 'tuft_4'],
+  /* v2.4.0 : 한지 두루마리 지도 바탕 — 우하단 배지를 좌우 반전 패턴으로 덮어 없앤 빈 한지(1536×1024 · 251KB) */
+  ui: ['hanji_scroll_bg'],
   /* v2.2.3 : 4방향 4×4 걷기 정령 시트 15장 (5계열 × 동그라미·세모·네모) — 칸 96px */
   spirits4: ['sp4_forest_circle', 'sp4_forest_triangle', 'sp4_forest_square',
              'sp4_water_circle', 'sp4_water_triangle', 'sp4_water_square',
@@ -3474,6 +3710,13 @@ function v225GardenTile(map, x, y, t) {
   const v = v22TileVariant(x, y, 'grass');
   return { cat: 'tiles22', name: 'grass_' + v, group: 'grass', v, sub: null, rock: false, zone: t.zone, th: t.th, x, y };
 }
+/* v2.4.0 : 절벽 칸 옆이 '열린 면'인지 — 걸을 수 있는 바닥·길이거나 물(‘~’·‘w’)이면 참.
+   나무·바위·건물처럼 눈에 보이는 단단한 것과 경계(#)는 열린 면으로 치지 않는다. */
+function v22CliffEdgeOpen(ch) {
+  if (ch === undefined) return false;
+  if (ch === '~' || ch === 'w') return true;
+  return '#HTobCMxQGNDBR'.indexOf(ch) < 0;
+}
 /* 바닥 문자 → 새 타일 { cat:'tiles22', name, group, v, sub, rock, zone, th } — null 이면 기존 타일(돌·절벽·얼음·마그마·다리 등) */
 function v22TilePick(map, x, y, ch) {
   if (!map || !map.g || !map.g[y]) return null;
@@ -3493,10 +3736,16 @@ function v22TilePick(map, x, y, ch) {
   const T23 = (name, extra) => Object.assign({ cat: 'tiles23', name, group: name, v: 0, sub: null, rock: false, zone, th, x, y }, extra || {});
   if (c === 'R') {
     /* 절벽 : 불의 땅은 용암 바위 · 남쪽으로 땅이 떨어진 자리는 남쪽 절벽면 · 물로 떨어지면 물가 절벽 · 능선 안쪽은 잿빛 돌산 바위
-       v2.2.4 : 돌산(rock) 안과 새벽 게이트·비석을 두른 능선은 차분한 자갈(rocky_calm) — 비석·장승·주인공이 한눈에 보인다 */
+       v2.2.4 : 돌산(rock) 안과 새벽 게이트·비석을 두른 능선은 차분한 자갈(rocky_calm) — 비석·장승·주인공이 한눈에 보인다
+       v2.4.0 : 투명 벽 수정 — 남쪽이 R 이더라도 사방(상·하·좌·우)이 걸을 수 있는 칸(또는 물)과 맞닿은
+                돌산 절벽은 반드시 절벽 그림(cliff_face)으로 그린다. 예전에는 남쪽 칸만 보고 rocky_calm 바닥으로
+                그려서, 돌산 절벽 덩어리의 윗면·옆면이 걸을 수 있는 바닥처럼 보이는 투명 벽이 생겼다. */
     if (fireLand || th === 'volcano') return T23('lava');
     const sCh = at(0, 1);
-    if (sCh === 'R') return T23(v22CalmRock(x, y, zone) ? 'rocky_calm' : 'rocky');
+    if (sCh === 'R') {
+      if (zone === 'rock' && (v22CliffEdgeOpen(at(0, -1)) || v22CliffEdgeOpen(at(-1, 0)) || v22CliffEdgeOpen(at(1, 0)) || v22CliffEdgeOpen(at(0, 1)))) return T23('cliff_face');
+      return T23(v22CalmRock(x, y, zone) ? 'rocky_calm' : 'rocky');
+    }
     const st = v22TilePick(map, x, y + 1, sCh);
     if (st && st.group === 'water') return T23('cliff_grass');
     return T23('cliff_face');
@@ -20016,6 +20265,8 @@ function openMapView() {
   AudioSys.sfx('map');
   if ($('mapInfo')) $('mapInfo').textContent = dateLineFull() + ' · 지금: ' + worldZone(player.tx, player.ty) + ' (Lv.' + wildLevelAt(player.tx, player.ty) + ')';
   syncMapBig();
+  /* v2.4.0 : 한지 두루마리 — 가운데에서 좌우로 펼침 (탭하면 즉시 완료 · 움직임 줄이기면 바로) */
+  if (typeof mapUnfoldStart === 'function') mapUnfoldStart();
   drawMapView(0);
   updateCtxLine();
 }
@@ -20037,6 +20288,7 @@ function closeMapView() {
   mapOpen = false;
   const ov = $('ovMap');
   if (ov) ov.hidden = true;
+  if (typeof mapUnfoldReset === 'function') mapUnfoldReset();      /* v2.4.0 : 펼침 도중 닫아도 다음에 처음부터 */
   if (typeof uiStackPop === 'function') uiStackPop('mapview');
   else mode = prevMode || 'field';
   AudioSys.sfx('ui');
@@ -21308,6 +21560,14 @@ function bindUI() {
   if ($('dgRoll')) $('dgRoll').addEventListener('click', dgRollClick);
   if ($('dgLeave')) $('dgLeave').addEventListener('click', () => { AudioSys.sfx('ui'); dungeonEscapeDialog(); });
   if ($('mapClose')) $('mapClose').addEventListener('click', closeMapView);
+  /* v2.4.0 : 두루마리 펼침 중 화면을 한 번 탭하면 즉시 다 펼친 상태로 —
+     캡처 단계라 닫기·크게 보기 버튼보다 먼저 받고, 그 탭의 click 은 padGhostGuard 가 삼킨다 */
+  if ($('ovMap')) $('ovMap').addEventListener('pointerdown', e => {
+    if (typeof mapUnfoldTap !== 'function' || !mapUnfoldTap()) return;
+    if (e && e.preventDefault) e.preventDefault();
+    if (e && e.stopPropagation) e.stopPropagation();
+    if (e && e.stopImmediatePropagation) e.stopImmediatePropagation();
+  }, true);
 
   window.addEventListener('keydown', e => {
     if (titleActive) {
