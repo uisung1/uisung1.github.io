@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v2.3.6</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v2.3.6 — 저장 목록에 실제 지역명 표시, 장비 해제 직후 가방 칸 수 즉시 갱신, 가방 글자 가독성과 아이템 명칭 통일, 실제 조작과 맞춘 조작 안내, 단계별 도입 안내와 건너뛰기, 지도의 현재 위치·채집 표식(약초·광맥·벌목·낚시·열매)과 범례가 들어간 새벽골. v2.3.5 의 지형별 전투 배경(설원·화산·물가·유적·초원)과 조사 자동 보정, 나무 뒤 반투명, 전투 HP·ST·MP 가독성, 눈 경계 번짐도 그대로. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 들어간 새벽골. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기." />
+<title>도트 RPG · 새벽골 v2.3.7</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG v2.3.7 — 집 꾸미기(가구 제작·배치)를 걷어 내고 오두막은 잠자기·주방·서고·나가기만 남겼다. 저장 목록에 실제 지역명 표시, 장비 해제 직후 가방 칸 수 즉시 갱신, 가방 글자 가독성과 아이템 명칭 통일, 실제 조작과 맞춘 조작 안내, 단계별 도입 안내와 건너뛰기, 지도의 현재 위치·채집 표식(약초·광맥·벌목·낚시·열매)과 범례가 들어간 새벽골. v2.3.5 의 지형별 전투 배경(설원·화산·물가·유적·초원)과 조사 자동 보정, 나무 뒤 반투명, 전투 HP·ST·MP 가독성, 눈 경계 번짐도 그대로. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 들어간 새벽골. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v2.3.6" />
+<meta property="og:title" content="도트 RPG · 새벽골 v2.3.7" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b2922" />
@@ -3710,13 +3710,6 @@ function v21CabinObjectSprite(g, o, t) {
     case 'fireplace': return S('props', 'furnace_smith', H + 2);
     case 'rug': return v21Draw(g, 'interior', 'mat_reed', X + 2, Y + 1, W - 4, H - 2);
     case 'mat': return S('interior', 'mat_reed', 15);
-    case 'workbench': return S('interior', 'desk_scroll', 26);
-    case 'ftable': return S('interior', 'table_tea', 26);
-    case 'fscreen': return S('interior', 'door_screen', H + 2);
-    case 'flamp': return S('interior', 'lamp_stand', 26);
-    case 'fshelf': return S('props', 'shelf_pots', 24);
-    case 'fbench': return S('props', 'bench_platform', 18);
-    case 'fbrazier': return S('props', 'furnace_smith', 20);
     case 'window': {
       /* 창호 : 나무 창틀 + 한지 창 (실내 배경이 그림일 때만) */
       if (!v21Ready('interior', 'floor_plank')) return false;
@@ -4105,10 +4098,8 @@ const V21_ITEM_ICON = {
   coat_dragon: ['items', 'armor_leather'], moss: ['items', 'armor_leather'], vest: ['items', 'armor_leather'],
   top_spirit: ['items', 'armor_leather'],
   top_mu: ['items', 'robe_hanbok'], top_nubi: ['items', 'robe_hanbok'], top_cheongsa: ['items', 'robe_hanbok'],
-  top_bidan: ['items', 'robe_hanbok'], bottom_hanbok: ['items', 'robe_hanbok'],
-  /* 가구 (오두막 · 목공대) */
-  furn_table: ['interior', 'table_tea'], furn_screen: ['interior', 'door_screen'], furn_lamp: ['interior', 'lamp_stand'],
-  furn_shelf: ['props', 'shelf_pots'], furn_bench: ['props', 'bench_platform'], furn_brazier: ['props', 'furnace_smith']
+  top_bidan: ['items', 'robe_hanbok'], bottom_hanbok: ['items', 'robe_hanbok']
+  /* v2.3.7 : 집 꾸미기 제거 — 가구 아이템(furn_*) 아이콘 매핑 삭제 */
 };
 function v21ItemIcon(key) {
   const p = V21_ITEM_ICON[key];
@@ -4795,13 +4786,7 @@ const ITEMS = {
   bottom_hanbok:{ name: '한복 바지', short: '한복 바지', desc: '하의 · DEF +1 SPD +1', color: '#e3f2f8', equip: 'bottom', stats: { def: 1, spd: 1 }, value: 46 },
   shoes_kkot:   { name: '꽃신', short: '꽃신', desc: '신발 · SPD +2', color: '#f6c4b1', equip: 'shoes', stats: { spd: 2 }, value: 66 },
 
-  /* --- v1.7 목재 가구 (목공대에서 제작 → 오두막 안에 배치 · 회수) --- */
-  furn_table:   { name: '나무 찻상', short: '나무 찻상', desc: '가구 · 오두막에 놓을 수 있다 (가방에서 사용)', color: '#d6b892', furn: true, value: 26 },
-  furn_screen:  { name: '병풍', short: '병풍', desc: '가구 · 오두막에 놓을 수 있다 (가방에서 사용)', color: '#f5df8c', furn: true, value: 38 },
-  furn_lamp:    { name: '등불 (초롱)', short: '등불 (초롱)', desc: '가구 · 오두막에 놓을 수 있다 (가방에서 사용)', color: '#edc14e', furn: true, value: 30 },
-  furn_shelf:   { name: '나무 책장', short: '나무 책장', desc: '가구 · 오두막에 놓을 수 있다 (가방에서 사용)', color: '#b38758', furn: true, value: 42 },
-  furn_bench:   { name: '평상', short: '평상', desc: '가구 · 오두막에 놓을 수 있다 (가방에서 사용)', color: '#d6b892', furn: true, value: 34 },
-  furn_brazier: { name: '화로', short: '화로', desc: '가구 · 오두막에 놓을 수 있다 (가방에서 사용)', color: '#ee9274', furn: true, value: 32 },
+  /* --- v2.3.7 : v1.7 목재 가구(furn_*) 6종은 집 꾸미기 제거와 함께 삭제 — 예전 저장에 남은 furn_* 는 불러올 때 조용히 건너뛴다 --- */
   /* --- v2.0 나무 열매 · 정령 소재 · 방앗간 가공 · 주막 요리 · 정령 부적 · 정령 장비 --- */
   tree_fruit:    { name: '나무 열매', short: '나무 열매', desc: 'HP 12 · 배고픔 28 회복 · 나무에서 떨어지는 기본 열매', color: '#f6c4b1', heal: 12, food: 28, value: 5 },
   wheat:         { name: '보리알', short: '보리알', desc: '방앗간에서 빻는 곡물 · 재료', color: '#f5df8c', material: true, value: 6 },
@@ -14005,7 +13990,6 @@ function drawField(t) {
   drawTransitionMarks(t);
   drawAmbient(t);
   drawFieldCues(t);
-  drawFurnitureCursor(t);
 
   /* 시간 색조 (화면을 넉넉히 덮는다 — 확대해도 빈 곳이 없게) */
   ctx.fillStyle = PHASE_TINT[phaseIndex()];
@@ -14156,15 +14140,12 @@ function fieldTarget() {
     if (o.t === 'gatenotice') return { kind: 'gate', cue: 'sword', tx, ty, label: '새벽 게이트 안내 (' + gateLabel() + ')', act: () => gateDialog(true) };
     if (o.t === 'fountain') return { kind: 'fountain', cue: 'well', tx, ty, label: '분수 바라보기', act: () => showToast('맑은 물이 햇빛에 반짝인다. 광장이 한결 시원하다.', 2200) };
     if (o.t === 'well') return { kind: 'well', cue: 'well', tx, ty, label: '우물 들여다보기', act: () => showToast('맑은 물이 찰랑인다. 마을 사람들의 이야기가 들리는 듯하다.', 2600) };
-    /* 오두막 안 가구 */
+    /* 오두막 안 오브젝트 (침대 · 서고 · 주방 · 나가기) */
     if (o.t === 'bed') return { kind: 'bed', cue: 'bed', tx, ty, label: '침대에서 잠들기', act: cabinBed };
     if (o.t === 'homechest') return { kind: 'homechest', cue: 'gift', tx, ty, label: '창고 (촌장 김정웅이 맡는다)', act: openStorage };   /* v2.3.4 : 동선은 촌장 대화 메뉴가 본선 (옛 오브젝트가 남아도 같게) */
     if (o.t === 'archive') return { kind: 'archive', cue: 'talk', tx, ty, label: '서고에서 기록 보기', act: archiveDialog };
     if (o.t === 'stove') return { kind: 'stove', cue: 'fire', tx, ty, label: '주방에서 요리하기', act: cookDialog };
     if (o.t === 'fireplace') return { kind: 'fireplace', cue: 'fire', tx, ty, label: '벽난로에 불을 보다', act: () => showToast('장작이 타닥타닥. 방 안이 따뜻하다.', 2000) };
-    if (o.t === 'workbench') return { kind: 'workbench', cue: 'forge', tx, ty, label: '🪑 목공대 — 가구 만들기 · 배치', act: workbenchDialog };
-    if (o.furn) return { kind: 'furn', cue: 'gift', tx, ty, label: (FURNITURE_DEFS[o.key] ? FURNITURE_DEFS[o.key].name : '가구') + ' 회수하기',
-      act: () => { const f = cabinFurniture.find(x => x.x === o.x && x.y === o.y && x.key === o.key); if (f) retrieveFurniture(f); } };
     if (o.t === 'shelf') return { kind: 'shelf', cue: 'talk', tx, ty, label: '책장 살펴보기', act: () => showToast('여행 기록과 낡은 지도가 꽂혀 있다. 대륙 보드의 길이 그려져 있다.', 2600) };
   }
 
@@ -14278,10 +14259,6 @@ function drawFieldCues(t) {
     if (o.t === 'fruitdrop' && !o.gone) {
       /* v2.3.2 : 열매가 새 그림(버찌 두 알)으로 바뀌어, 선물 상자 표시는 가까이(4칸) 있을 때만 띄운다 */
       if (gatherBubbleNear(o)) drawCueIcon('gift', (o.x + 0.5) * T, o.y * T - 2, t);
-    }
-    if (o.t === 'workbench') {
-      /* v2.0 가구 제작처 : 오두막 안 목공대를 한눈에 — 늘 이름표를 띄운다 */
-      drawWorldChip('🪑 목공대 · 가구 제작', (o.x + 0.5) * T, o.y * T - 8, '#edc14e');
     }
   /* v2.0.7 : 위험도 표지판 · 안내 표지판 위에 뜨던 글씨 칩을 없앴다 (표지판 그림이 자연스럽게 보이도록).
      A 상호작용(fieldTarget)은 그대로 남아 있어 A로 읽을 수 있다. */
@@ -15692,30 +15669,10 @@ function storageUpgrade() {
 /* =========================================================
    v0.7 오두막 안 (침대 · 서고 · 주방)
    v2.3.4 : 오두막 보관함 궤짝(homechest) 제거 — 물건 보관(창고)은 촌장 김정웅이 맡는다
+   v2.3.7 : 집 꾸미기(목공대 · 가구 제작 · 오두막 가구 배치/회수) 제거 — 오두막은 잠자기 · 주방 · 서고 · 나가기만
    ========================================================= */
 /* v2.0 : 오두막 주방도 주막과 같은 조리법 — 생선 요리 + 채집 재료 요리만 남긴다 */
 const CABIN_RECIPES = TAVERN_RECIPES;
-
-/* ---------- v1.7 목재 가구 : 제작 · 오두막 배치 ---------- */
-const FURNITURE_RECIPES = [
-  { give: 'furn_table', need: { wood: 3, sap: 1 } },
-  { give: 'furn_screen', need: { wood: 4, sap: 1 } },
-  { give: 'furn_lamp', need: { wood: 2, sap: 1 } },
-  { give: 'furn_shelf', need: { wood: 5, sap: 1 } },
-  { give: 'furn_bench', need: { wood: 4 } },
-  { give: 'furn_brazier', need: { wood: 2, ore: 1 } }
-];
-/* 아이템 key → 오두막에 놓일 모습(t) · 크기(칸) */
-const FURNITURE_DEFS = {
-  furn_table:   { t: 'ftable', w: 2, h: 1, name: '나무 찻상' },
-  furn_screen:  { t: 'fscreen', w: 2, h: 1, name: '병풍' },
-  furn_lamp:    { t: 'flamp', w: 1, h: 1, name: '등불' },
-  furn_shelf:   { t: 'fshelf', w: 1, h: 1, name: '나무 책장' },
-  furn_bench:   { t: 'fbench', w: 2, h: 1, name: '평상' },
-  furn_brazier: { t: 'fbrazier', w: 1, h: 1, name: '화로' }
-};
-let cabinFurniture = [];      /* [{ key, x, y }] 오두막에 놓은 가구 */
-let placing = null;            /* { key, t, w, h, x, y } 배치 모드 (커서) */
 
 function buildCabin() {
   const w = 16, h = 12, g = makeGrid(w, h, '#');
@@ -15732,7 +15689,6 @@ function buildCabin() {
   addObj(objects, g, { t: 'table', x: 4, y: 6, w: 3, h: 2 }, 'b');
   addObj(objects, g, { t: 'chair', x: 7, y: 6 }, 'b');
   addObj(objects, g, { t: 'fireplace', x: 1, y: 7, w: 1, h: 2 }, 'b');
-  addObj(objects, g, { t: 'workbench', x: 2, y: 9, w: 1, h: 1 }, 'b');   /* v1.7 목공대 : 가구 제작 · 배치 */
   objects.push({ t: 'rug', x: 4, y: 3, w: 6, h: 2 });
   objects.push({ t: 'mat', x: 8, y: 10, w: 1, h: 1 });
   objects.push({ t: 'window', x: 5, y: 0, w: 2, h: 1 });
@@ -15827,7 +15783,7 @@ function cookDialog() {
 
 /* ---------- 그리기 ---------- */
 function drawCabinObject(o, t) {
-  /* v2.1 2단계 : 오두막 가구 버드 그림 (없으면 아래 절차 가구) */
+  /* v2.1 2단계 : 오두막 실내 오브젝트 버드 그림 (없으면 아래 절차 그림) */
   if (typeof v21CabinObjectSprite === 'function' && v21CabinObjectSprite(ctx, o, t)) return;
   const x = o.x * T, y = o.y * T, w = (o.w || 1) * T, h = (o.h || 1) * T;
   switch (o.t) {
@@ -15962,260 +15918,8 @@ function drawCabinObject(o, t) {
       R(ctx, x0 + w / 2 - 1, y0 + 2, 2, h - 4, '#855d39');
       break;
     }
-    /* ---------- v1.7 목재 가구 ---------- */
-    case 'ftable': {
-      /* 나무 찻상 : 낮은 상판 + 다리 + 찻주전자 · 찻잔 */
-      R(ctx, x + 2, y + 6, w - 4, 2, 'rgba(30,20,10,0.25)');
-      R(ctx, x + 1, y + 3, w - 2, 7, '#d6b892');
-      R(ctx, x + 1, y + 3, w - 2, 2, '#edc14e');
-      R(ctx, x + 1, y + 9, w - 2, 2, '#855d39');
-      R(ctx, x + 3, y + 11, 3, 4, '#b38758'); R(ctx, x + w - 6, y + 11, 3, 4, '#b38758');
-      R(ctx, x + 5, y + 1, 7, 3, '#fcf3ea'); R(ctx, x + 6, y + 2, 5, 1, '#fae3ce'); R(ctx, x + 12, y + 2, 3, 2, '#edc14e');
-      R(ctx, x + 17, y + 2, 3, 2, '#f5df8c'); R(ctx, x + 22, y + 2, 3, 2, '#f5df8c');
-      break;
-    }
-    case 'fscreen': {
-      /* 병풍 : 네 폭이 접혀 선 자리 */
-      const pw = Math.floor((w - 2) / 4);
-      for (let i = 0; i < 4; i++) {
-        const px = x + 1 + i * pw, dy = i % 2 ? 1 : 0;
-        R(ctx, px, y + 1 + dy, pw - 1, h - 3, '#f5df8c');
-        R(ctx, px, y + 1 + dy, pw - 1, 1, '#edc14e');
-        R(ctx, px, y + 1 + dy, 1, h - 3, '#855d39');
-        R(ctx, px + 1, y + 4 + dy, pw - 3, 5, i % 2 ? '#ee9274' : '#8cd063');
-        R(ctx, px + 2, y + 6 + dy, 2, 2, '#fcf3ea');
-        R(ctx, px + 1, y + h - 6 + dy, pw - 3, 1, '#cb9634');
-      }
-      break;
-    }
-    case 'flamp': {
-      /* 등불 : 초롱 불빛 */
-      R(ctx, x + 6, y + 12, 4, 4, '#855d39'); R(ctx, x + 4, y + 14, 8, 2, '#b38758');
-      R(ctx, x + 4, y + 4, 8, 8, '#b38758');
-      R(ctx, x + 5, y + 5, 6, 6, '#edc14e');
-      R(ctx, x + 6, y + 6, 4, 4, '#f5cfa8'); R(ctx, x + 7, y + 7, 2, 2, '#fcf3ea');
-      R(ctx, x + 4, y + 3, 8, 1, '#593d26'); R(ctx, x + 4, y + 11, 8, 1, '#593d26');
-      ctx.globalAlpha = 0.16 + 0.06 * Math.sin(t * 4);
-      R(ctx, x - 4, y - 2, 24, 22, '#f5cfa8');
-      ctx.globalAlpha = 1;
-      break;
-    }
-    case 'fshelf': {
-      /* 나무 책장 */
-      R(ctx, x + 1, y + 1, 14, 14, '#855d39');
-      R(ctx, x + 2, y + 2, 12, 12, '#b38758');
-      for (let i = 0; i < 2; i++) {
-        R(ctx, x + 2, y + 7 + i * 6, 12, 1, '#855d39');
-        for (let k = 0; k < 4; k++) R(ctx, x + 3 + k * 3, y + 3 + i * 6, 2, 4, ['#ee9274', '#6eb8de', '#8cd063', '#edc14e'][(i + k) % 4]);
-      }
-      break;
-    }
-    case 'fbench': {
-      /* 평상 : 넓은 나무 마루 + 방석 */
-      R(ctx, x + 1, y + 4, w - 2, 7, '#d6b892');
-      R(ctx, x + 1, y + 4, w - 2, 1, '#edc14e');
-      for (let i = 0; i < 5; i++) R(ctx, x + 2 + i * 7, y + 5, 1, 5, '#b38758');
-      R(ctx, x + 2, y + 11, 3, 4, '#855d39'); R(ctx, x + w - 5, y + 11, 3, 4, '#855d39');
-      R(ctx, x + 9, y + 2, 8, 2, '#fae3ce'); R(ctx, x + 9, y + 2, 8, 1, '#fcf3ea');
-      break;
-    }
-    case 'fbrazier': {
-      /* 화로 : 숯불이 타닥타닥 */
-      R(ctx, x + 2, y + 7, 12, 6, '#666153');
-      R(ctx, x + 2, y + 7, 12, 1, '#948d7a');
-      R(ctx, x + 4, y + 5, 8, 2, '#855d39');
-      const fl = Math.round(Math.sin(t * 6) * 1);
-      R(ctx, x + 5, y + 4 + fl, 6, 3, '#e5ad7d');
-      R(ctx, x + 6, y + 3 + fl, 4, 2, '#edc14e');
-      R(ctx, x + 7, y + 3 + fl, 2, 1, '#fcf3ea');
-      R(ctx, x + 3, y + 12, 3, 3, '#593d26'); R(ctx, x + 10, y + 12, 3, 3, '#593d26');
-      ctx.globalAlpha = 0.16 + 0.06 * Math.sin(t * 5);
-      R(ctx, x - 2, y - 2, 20, 18, '#e5ad7d');
-      ctx.globalAlpha = 1;
-      break;
-    }
-    case 'workbench': {
-      /* 목공대 : 널판과 톱이 올려진 작업대 */
-      R(ctx, x + 1, y + 5, 14, 5, '#d6b892');
-      R(ctx, x + 1, y + 5, 14, 1, '#edc14e');
-      R(ctx, x + 1, y + 10, 14, 1, '#855d39');
-      R(ctx, x + 2, y + 11, 2, 4, '#855d39'); R(ctx, x + 12, y + 11, 2, 4, '#855d39');
-      R(ctx, x + 2, y + 1, 8, 2, '#f5df8c'); R(ctx, x + 2, y + 1, 8, 1, '#fcf3ea');
-      R(ctx, x + 9, y + 2, 6, 2, '#e0dac8'); R(ctx, x + 13, y + 2, 2, 2, '#b38758');
-      break;
-    }
     default: break;
   }
-}
-
-/* =========================================================
-   v1.7 목재 가구 : 오두막에 놓고 회수하기
-   - 목공대(오두막 2,9)에서 가구를 만들고, 배치 모드에서 원하는 바닥 칸에 놓는다.
-   - 가방에서 가구 아이템을 사용해도 배치 모드로 들어간다 (오두막 안에서만).
-   - 이미 놓인 가구를 바라보고 A → 회수 / 배치 커서로 그 칸에서 A → 회수.
-   ========================================================= */
-function furnitureDefOf(key) { return (ITEMS[key] && ITEMS[key].furn) ? (FURNITURE_DEFS[key] || null) : null; }
-
-function furnitureAtTile(tx, ty) {
-  return cabinFurniture.find(f => {
-    const d = FURNITURE_DEFS[f.key];
-    if (!d) return false;
-    return tx >= f.x && tx < f.x + d.w && ty >= f.y && ty < f.y + d.h;
-  }) || null;
-}
-
-/* 배치 목록을 MAPS.cabin.objects 에 다시 반영한다 (저장 복원 · 배치 · 회수 뒤 호출) */
-function applyCabinFurniture() {
-  const m = MAPS.cabin;
-  if (!m) return;
-  for (let i = m.objects.length - 1; i >= 0; i--) if (m.objects[i].furn) m.objects.splice(i, 1);
-  cabinFurniture.forEach(f => {
-    const d = FURNITURE_DEFS[f.key];
-    if (!d) return;
-    m.objects.push({ t: d.t, x: f.x, y: f.y, w: d.w, h: d.h, key: f.key, furn: true });
-  });
-  invalidateStatic('cabin');
-}
-
-function canPlaceFurniture(key, tx, ty) {
-  const m = MAPS.cabin, d = FURNITURE_DEFS[key];
-  if (!m || !d) return false;
-  if (tx < 1 || ty < 1 || tx + d.w > m.w - 1 || ty + d.h > m.h - 1) return false;
-  /* 플레이어가 서 있는 칸과 문 앞 통로(마중 자리)는 피한다 */
-  if (player.tx >= tx && player.tx < tx + d.w && player.ty >= ty && player.ty < ty + d.h) return false;
-  for (let yy = ty; yy < ty + d.h; yy++) for (let xx = tx; xx < tx + d.w; xx++) {
-    if (m.g[yy][xx] !== '.') return false;
-    if ((m.objects || []).some(o => !o.furn && xx >= o.x && xx < o.x + (o.w || 1) && yy >= o.y && yy < o.y + (o.h || 1))) return false;
-    if ((m.objects || []).some(o => o.furn && xx >= o.x && xx < o.x + (o.w || 1) && yy >= o.y && yy < o.y + (o.h || 1))) return false;
-  }
-  return true;
-}
-
-function placeFurniture(key, tx, ty) {
-  const d = FURNITURE_DEFS[key];
-  if (!furnitureDefOf(key)) return false;
-  if (!canPlaceFurniture(key, tx, ty)) {
-    showToast('여기에는 놓을 수 없습니다 (빈 바닥 칸을 고르세요)', 1600);
-    AudioSys.sfx('ui');
-    return false;
-  }
-  if (!takeItem(key, 1)) return false;
-  cabinFurniture.push({ key, x: tx, y: ty });
-  const m = MAPS.cabin;
-  for (let yy = ty; yy < ty + d.h; yy++) for (let xx = tx; xx < tx + d.w; xx++) m.g[yy][xx] = 'b';
-  applyCabinFurniture();
-  AudioSys.sfx('craft');
-  showToast(d.name + josa(d.name, '을', '를') + ' 놓았다!', 1700);
-  updateHud();
-  scheduleSave();
-  return true;
-}
-
-function retrieveFurniture(f) {
-  if (!f) return false;
-  const idx = cabinFurniture.indexOf(f);
-  if (idx < 0) return false;
-  const d = FURNITURE_DEFS[f.key];
-  if (!canAddItem(f.key)) { showToast('가방이 가득 차서 회수할 수 없습니다', 2000); AudioSys.sfx('ui'); return false; }
-  cabinFurniture.splice(idx, 1);
-  const m = MAPS.cabin;
-  for (let yy = f.y; yy < f.y + (d ? d.h : 1); yy++) for (let xx = f.x; xx < f.x + (d ? d.w : 1); xx++) if (m.g[yy] && m.g[yy][xx] === 'b') m.g[yy][xx] = '.';
-  applyCabinFurniture();
-  addItem(f.key, 1);
-  AudioSys.sfx('ui');
-  showToast((ITEMS[f.key] ? ITEMS[f.key].name : '가구') + josa(ITEMS[f.key] ? ITEMS[f.key].name : '가구', '을', '를') + ' 회수해 가방에 넣었다', 1800);
-  updateHud();
-  scheduleSave();
-  return true;
-}
-
-function startFurniturePlace(key) {
-  const d = furnitureDefOf(key);
-  if (!d) return false;
-  if (mapId !== 'cabin') { showToast('오두막 안에서만 가구를 놓을 수 있어요', 2000); return false; }
-  if (!bagCount(key)) { showToast('가구가 가방에 없습니다', 1500); return false; }
-  if (mode !== 'field' || trans.active) return false;
-  placing = { key, t: d.t, w: d.w, h: d.h, x: player.tx, y: player.ty };
-  /* 커서 자리가 막혀 있으면 가까운 빈 칸을 골라 준다 */
-  if (!canPlaceFurniture(key, placing.x, placing.y)) {
-    let found = null;
-    for (let r = 1; r <= 6 && !found; r++) {
-      for (let dy = -r; dy <= r && !found; dy++) for (let dx = -r; dx <= r && !found; dx++) {
-        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
-        const nx = player.tx + dx, ny = player.ty + dy;
-        if (canPlaceFurniture(key, nx, ny)) found = [nx, ny];
-      }
-    }
-    if (found) { placing.x = found[0]; placing.y = found[1]; }
-  }
-  AudioSys.sfx('ui');
-  updateCtxLine();
-  return true;
-}
-function cancelFurniturePlace() { placing = null; AudioSys.sfx('ui'); updateCtxLine(); }
-function furniturePlaceMove(d) {
-  if (!placing) return;
-  const [dx, dy] = DIRS[d];
-  placing.x = clamp(placing.x + dx, 1, MAPS.cabin.w - 1 - placing.w);
-  placing.y = clamp(placing.y + dy, 1, MAPS.cabin.h - 1 - placing.h);
-  updateCtxLine();
-}
-function furniturePlaceConfirm() {
-  if (!placing) return false;
-  /* 그 칸에 이미 놓인 가구가 있으면 회수 */
-  const cur = furnitureAtTile(placing.x, placing.y);
-  if (cur) {
-    const ok = retrieveFurniture(cur);
-    if (ok) { placing = null; updateCtxLine(); }
-    return ok;
-  }
-  const ok = placeFurniture(placing.key, placing.x, placing.y);
-  if (ok) { placing = null; updateCtxLine(); }
-  return ok;
-}
-
-function workbenchDialog() {
-  AudioSys.sfx('ui');
-  const hasFurn = inv.find(s => ITEMS[s.key] && ITEMS[s.key].furn);
-  openDialog({
-    name: '🪑 목공대 · 가구 제작',
-    pages: ['오두막 안 목공대 — 목재를 다듬어 오두막에 놓을 가구를 만드는 곳이다.\n' +
-      '가진 목재 ' + bagCount('wood') + ' · 수지 ' + bagCount('sap') + ' · 광석 ' + bagCount('ore') + ' · 통나무 ' + bagCount('hardwood')],
-    choices: [
-      { label: '🔨 제작한다', cost: '가구 6종 (목재)', fn: () => craftDialog('🪑 목공대', '“목재를 가져오면 오두막에 놓을 가구를 만들어 드리지요.”', FURNITURE_RECIPES, workbenchDialog) },
-      { label: '📐 가구를 배치한다', cost: hasFurn ? (ITEMS[hasFurn.key].name + ' ×' + bagCount(hasFurn.key)) : '가구 없음', disabled: !hasFurn,
-        fn: () => { closeDialog(); startFurniturePlace(hasFurn.key); } },
-      { label: '👋 대화를 종료한다', fn: closeDialog }
-    ]
-  });
-}
-
-/* 배치 커서 · 미리보기 (drawField 안, 화면 좌표) */
-function drawFurnitureCursor(t) {
-  if (!placing || mapId !== 'cabin') return;
-  /* v2.2.7 : 기본 변환에 카메라가 이미 들어 있다 — 월드 좌표 그대로 (전에는 camX 를 한 번 더 빼서 화면 밖으로 밀렸다) */
-  const px = placing.x * T, py = placing.y * T;
-  const bw = placing.w * T, bh = placing.h * T;
-  const cur = furnitureAtTile(placing.x, placing.y);
-  const ok = cur ? true : canPlaceFurniture(placing.key, placing.x, placing.y);
-  /* 미리보기 (반투명) */
-  if (!cur) {
-    ctx.save();
-    ctx.globalAlpha = ok ? 0.62 : 0.30;
-    /* v2.2 : 기본 변환에 카메라가 이미 들어 있다 — 월드 좌표 그대로 */
-    drawCabinObject({ t: placing.t, x: placing.x, y: placing.y, w: placing.w, h: placing.h }, t);
-    ctx.restore();
-    ctx.globalAlpha = 1;
-  }
-  /* 커서 테두리 : 놓을 수 있으면 금빛, 막혔으면 붉게, 회수면 하늘빛 */
-  ctx.globalAlpha = 0.65 + 0.35 * Math.sin(t * 6);
-  ctx.strokeStyle = cur ? '#aed8ec' : ok ? '#edc14e' : '#ee9274';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(px + 1, py + 1, bw - 2, bh - 2);
-  ctx.globalAlpha = 1;
-  /* 안내 글 */
-  const tip = cur ? 'A 회수 · B 그만두기' : (ok ? 'A 놓기 · B 그만두기 · 방향키로 이동' : '여기에는 못 놓음 · 방향키로 이동 · B 그만두기');
-  drawWorldChip(tip, px + bw / 2, py - 6, cur ? '#e3f2f8' : ok ? '#edc14e' : '#f6c4b1');
 }
 
 
@@ -16907,7 +16611,7 @@ function signDialog(o) {
   const text = o && o.label
     ? '🪧 ' + o.label + '\n\n' +
       '새벽골 광장을 둘러싼 고리 길에서 골목으로 이어진다.\n' +
-      '만물상(구매·판매) · 대장간 · 방앗간 · 약방 · 주막 · 옷방 · 수련장은 각자의 골목 끝에 있고, 오두막 안에는 목공대가 있다.\n' +
+      '만물상(구매·판매) · 대장간 · 방앗간 · 약방 · 주막 · 옷방 · 수련장은 각자의 골목 끝에 있고, 오두막 안에는 침대와 주방이 있다.\n' +
       '마을 밖은 네 권역 — 서쪽 새벽숲(숲의 정령), 동쪽 은빛 물가(물의 정령), 남서 돌산·불의 땅(바위·불 정령), 북부 설원(바람·서리 정령).\n' +
       '은빛 강과 숲속 시내에는 다리가 놓여 있고, 마을에서 멀수록 정령의 Lv 이 높아진다.\n' +
       '새벽 게이트: ' + gateLabel() + ' · SELECT(지도)로 주변을 살펴보자.'
@@ -17417,8 +17121,7 @@ const TUTORIAL_PAGES = {
     title: '④ 제작',
     pages: [
       '“마을 곳곳에 전문 제작소가 있지. 만물상(구매 · 판매) · 대장간(무기 · 도구 · 갑옷 · 강화) · 방앗간(곡물 · 가루) · 약방(약초 · 회복약 · 정령 부적) · 주막(생선 · 채집 요리 · 휴식) · 옷방(옷 · 갓 · 신발)에서 말을 걸고 [제작한다]를 고르게.”',
-      '“정령을 물리쳐 얻은 숲 · 물 · 불 · 서리 정령석으로 새 장비와 부적을 만들 수 있고, 대장간 강화로 장비를 +5 이상 단단하게 만들 수 있지. 만물상에서 재료를 살 수도 있지.”',
-      '“가구는 오두막 안 목공대에서 목재로 만든다네. 오두막 옆 표지판을 따라가 보게. 가구는 오두막에 놓고 다시 회수할 수 있지.”'
+      '“정령을 물리쳐 얻은 숲 · 물 · 불 · 서리 정령석으로 새 장비와 부적을 만들 수 있고, 대장간 강화로 장비를 +5 이상 단단하게 만들 수 있지. 만물상에서 재료를 살 수도 있지.”'
     ]
   }
 };
@@ -17434,7 +17137,7 @@ function startTutorial() {
       { label: '① 채집 의뢰를 듣는다', cost: '나무 열매 · 약초 · 벌목', fn: () => tutorialStep(1) },
       { label: '② 전투를 듣는다', cost: '정령 · 방어 · 스킬', fn: () => tutorialStep(2) },
       { label: '③ 새벽 게이트를 듣는다', cost: '사당 · 주사위 길 · 동료', fn: () => tutorialStep(3) },
-      { label: '④ 제작을 듣는다', cost: '제작소 분업 · 목공대', fn: () => tutorialStep(4) },
+      { label: '④ 제작을 듣는다', cost: '제작소 분업', fn: () => tutorialStep(4) },
       { label: '튜토리얼 건너뛰기(스킵)', cost: flags.tutorialDone ? '이미 마침' : '건너뛰기', fn: skipTutorial },
       { label: '대화를 종료한다', fn: closeDialog }
     ]
@@ -17535,7 +17238,7 @@ function kidTalk(npc) {
   AudioSys.sfx('ui');
   openDialog({
     name: npc.name,
-    pages: ['“너 새로 온 모험가지? 내가 안내인 박민이야!”', '“광장을 빙 도는 고리 길을 따라가면 만물상은 북동, 대장간은 서쪽, 약방은 남서, 주막은 남쪽, 옷방과 수련장은 동쪽에 있어. 오두막 안에는 가구를 만드는 목공대가 있고!”', '“북문 밖 숲길 끝 사당에 새벽 게이트가 열려. 동료는 마을에서 모셔서 게이트나 던전에 들어갈 때만 데려가면 돼.”'],
+    pages: ['“너 새로 온 모험가지? 내가 안내인 박민이야!”', '“광장을 빙 도는 고리 길을 따라가면 만물상은 북동, 대장간은 서쪽, 약방은 남서, 주막은 남쪽, 옷방과 수련장은 동쪽에 있어.”', '“북문 밖 숲길 끝 사당에 새벽 게이트가 열려. 동료는 마을에서 모셔서 게이트나 던전에 들어갈 때만 데려가면 돼.”'],
     choices: [
       { label: '📖 이야기를 한다', cost: '마을 길 안내', fn: () => npcChat(npc, ['“표지판 글씨를 읽으면 어느 골목으로 가야 할지 금방 알 수 있어.”', '“위험한 곳에는 경고 돌기둥이 서 있어. Lv 이 높으면 먼저 힘을 키우자!”'], () => kidTalk(npc)) },
       { label: '👋 대화를 종료한다', fn: closeDialog }
@@ -17641,10 +17344,6 @@ function updateCtxLine() {
   let text = '', enabled = true;
   if (gatherGame.active) {
     text = gatherGame.result ? 'A · 닫기' : 'A · 멈추기 (금빛 대성공 · 빨강 실패 · B 취소)';
-    enabled = true;
-  } else if (placing && mode === 'field') {
-    text = furnitureAtTile(placing.x, placing.y) ? 'A · 회수  ·  ←↑↓→ 이동  ·  B 그만두기'
-      : (canPlaceFurniture(placing.key, placing.x, placing.y) ? 'A · 여기에 놓기  ·  ←↑↓→ 이동  ·  B 그만두기' : '빈 바닥으로 옮겨 주세요  ·  ←↑↓→ 이동  ·  B 그만두기');
     enabled = true;
   } else if (mode === 'field') {
     const tgt = fieldTarget();
@@ -18375,13 +18074,6 @@ function bagUse() {
   const key = slotKeyAt('bag', bagUI.i);
   if (!key) { bagMsg = '쓸 물건을 골라 주세요.'; renderBag(); return; }
   const it = ITEMS[key];
-  if (it.furn) {
-    /* v1.7 가구 : 오두막 안에서 가방의 가구를 사용하면 배치 모드로 들어간다 */
-    if (mapId !== 'cabin') { bagMsg = '오두막 안에서만 가구를 놓을 수 있어요.'; renderBag(); return; }
-    closeBag();
-    startFurniturePlace(key);
-    return;
-  }
   if (key === 'ball') { bagMsg = '포획구는 전투에서 쓸 수 있어요.'; renderBag(); return; }
   if (it.book) {
     if (flags.recipes) { bagMsg = '이미 조합법을 모두 익혔어요.'; renderBag(); return; }
@@ -20424,7 +20116,7 @@ function renderTitleSettings() {
   body.appendChild(hint);
   const info = document.createElement('div');
   info.className = 'mnhint';
-  info.textContent = '새벽골 v2.3.6 · 사운드 · HD 한옥 에디션';
+  info.textContent = '새벽골 v2.3.7 · 사운드 · HD 한옥 에디션';
   body.appendChild(info);
 }
 
@@ -20651,7 +20343,7 @@ function saveGame() {
       story: { ...story },
       daily: { day: dailyQuest.day, done: { ...dailyQuest.done }, kills: { ...(dailyQuest.kills || {}) } },
       storage: storage.map(s => ({ key: s.key, n: s.n })),
-      furn: cabinFurniture.map(f => ({ key: f.key, x: f.x, y: f.y })),
+      /* v2.3.7 : 집 꾸미기(가구 배치) 제거 — 예전 저장의 furn 배열은 불러올 때 조용히 무시한다 */
       forge: { ...forge },
       skills: { ...learnedSkills },
       magic: { ...learnedMagic },
@@ -20698,7 +20390,7 @@ function applySave(d, legacy) {
 
   inv = [];
   (d.inv || []).forEach(it => {
-    if (!ITEMS[it.key]) return;
+    if (!ITEMS[it.key]) return;      /* v2.3.7 : 사라진 아이템(예: furn_*)은 오류 없이 건너뛴다 */
     addItem(it.key, it.n || 1);
   });
   if (d.equip) for (const slot of Object.keys(equip)) {
@@ -20723,34 +20415,8 @@ function applySave(d, legacy) {
       if (ITEMS[k]) itemPlus[k] = clamp(d.itemPlus[k] | 0, 0, 6);
     }
   }
-  /* v1.7 오두막 가구 배치 복원 */
-  if (MAPS.cabin) {
-    const m0 = MAPS.cabin;
-    cabinFurniture.forEach(f => {
-      const fd0 = FURNITURE_DEFS[f.key];
-      if (!fd0) return;
-      for (let yy = f.y; yy < f.y + fd0.h; yy++) for (let xx = f.x; xx < f.x + fd0.w; xx++)
-        if (m0.g[yy] && m0.g[yy][xx] === 'b' && !(m0.objects || []).some(o => !o.furn && xx >= o.x && xx < o.x + (o.w || 1) && yy >= o.y && yy < o.y + (o.h || 1))) m0.g[yy][xx] = '.';
-    });
-  }
-  cabinFurniture.length = 0;
-  if (Array.isArray(d.furn) && MAPS.cabin) {
-    const m = MAPS.cabin;
-    d.furn.forEach(f => {
-      if (!f || !FURNITURE_DEFS[f.key]) return;
-      const fd = FURNITURE_DEFS[f.key];
-      if (!(f.x >= 1 && f.y >= 1 && f.x + fd.w <= m.w - 1 && f.y + fd.h <= m.h - 1)) return;
-      let free = true;
-      for (let yy = f.y; yy < f.y + fd.h && free; yy++) for (let xx = f.x; xx < f.x + fd.w && free; xx++) {
-        if (m.g[yy][xx] !== '.') free = false;
-        else if (cabinFurniture.some(g => xx >= g.x && xx < g.x + FURNITURE_DEFS[g.key].w && yy >= g.y && yy < g.y + FURNITURE_DEFS[g.key].h)) free = false;
-      }
-      if (!free) return;
-      cabinFurniture.push({ key: f.key, x: f.x, y: f.y });
-      for (let yy = f.y; yy < f.y + fd.h; yy++) for (let xx = f.x; xx < f.x + fd.w; xx++) m.g[yy][xx] = 'b';
-    });
-  }
-  if (typeof applyCabinFurniture === 'function') applyCabinFurniture();
+  /* v2.3.7 : 집 꾸미기 제거 — 예전 저장의 furn(오두막에 놓았던 가구) 배열은 읽어도 조용히 무시한다.
+     furn_* 아이템도 ITEMS 에서 빠졌으므로 위 가방·보관함 복원 루프가 오류 없이 건너뛰고, 오두막에는 아무 가구도 놓이지 않는다. */
   /* v1.1 : 마을 가꾸기는 없어졌다 (읽어도 무시) */
   village.lv = 0;
   if (d.tree) {
@@ -20869,7 +20535,6 @@ function keyDirOf(k) {
 function pressDir(d) {
   if (trans.active) return;
   if (gatherGame.active) return;          /* 채집 타이밍 중에는 이동하지 않는다 */
-  if (placing && mode === 'field') { furniturePlaceMove(d); return; }
   if (mode === 'field') { tryMove(d); return; }
   if (mode === 'onboard') { if (d === 'left' || d === 'up') return onboardPrev(); return onboardNext(); }
   if (mode === 'bag' || mode === 'storage') { bagMove(d); return; }
@@ -20900,7 +20565,6 @@ function pressA() {
   switch (mode) {
     case 'field':
       if (gatherGame.active) { gatherTimingPress(); break; }        /* v2.2.7 : 멈추기 / 결과면 닫기 */
-      if (placing) { furniturePlaceConfirm(); break; }
       interact(); break;
     case 'onboard': onboardNext(); break;
     case 'dungeon': interact(); break;
@@ -20920,7 +20584,6 @@ function pressB() {
          (예전에는 여기서 openMenu() 를 불러, 메뉴의 '오두막에서 잠자기' 가 손가락 아래 눌려
           오두막으로 워프되는 사고가 났다. 메뉴는 START / X 는 가방 / Y 는 지도.) */
       if (gatherGame.active) { gatherTimingCancel(); break; }
-      if (placing) { cancelFurniturePlace(); break; }
       break;
     case 'onboard': break;
     case 'dungeon': dungeonEscapeDialog(); break;
@@ -20935,7 +20598,7 @@ function pressB() {
 /* v2.2.8 : X = 가방 · Y = 지도 · SELECT = 기록(도감) · START = 메뉴
    - X : 필드/던전에서 가방을 열고, 가방이 이미 열려 있으면 닫는다. 메뉴 위에서 누르면 가방 탭으로.
    - Y : 필드/던전에서 세계 지도를 열고, 지도가 열려 있으면 닫는다.
-   - 채집 타이밍 · 가구 배치 · 전투 · 대화 · 페이드 중에는 안전하게 무시한다. */
+   - 채집 타이밍 · 전투 · 대화 · 페이드 중에는 안전하게 무시한다. */
 function pressX() {
   if (trans.active) return;
   if (titleActive) return;
@@ -20944,7 +20607,6 @@ function pressX() {
   if (mode === 'bag') { closeBag(); return; }
   if (mode === 'menu') { setMenuTab('bag'); return; }
   if (mode === 'field' || mode === 'dungeon') {
-    if (placing) return;
     openBag();
   }
 }
@@ -20955,7 +20617,6 @@ function pressY() {
   if (gatherGame.active) return;
   if (mode === 'mapview') { closeMapView(); return; }
   if (mode === 'field' || mode === 'dungeon') {
-    if (placing) return;
     openMapView();
   }
 }
@@ -20966,7 +20627,6 @@ function pressSelect() {
   if (gatherGame.active) return;
   if (mode === 'menu') { AudioSys.sfx('ui'); setMenuTab('log'); return; }
   if (mode === 'field' || mode === 'dungeon') {
-    if (placing) return;
     openMenu();
     if (mode === 'menu') { AudioSys.sfx('ui'); setMenuTab('log'); }
   }
@@ -20977,7 +20637,7 @@ function pressStart() {
   AudioSys.unlock();
   if (mode === 'menu') { closeMenu(); return; }
   if (mode === 'field' || mode === 'dungeon') {
-    if (gatherGame.active || placing) return;
+    if (gatherGame.active) return;
     openMenu();
   } else if (mode === 'dialog') advanceDialog();
 }
@@ -21272,7 +20932,7 @@ function update(dt, t) {
       finishStep();
       if (player.moving || trans.active) break;                      /* 문 · 게이트 · 대화 전환 */
       if (mode !== 'field' && mode !== 'dungeon') break;
-      if (dlg.open || gatherGame.active || placing) break;
+      if (dlg.open || gatherGame.active) break;
       const hd = heldDirNow();
       if (!hd) break;                                                /* 손을 뗐다 → 그 자리에 선다 */
       tryMove(hd);                                                   /* 다음 타일로 이어 걷기 */
@@ -21408,7 +21068,7 @@ function startGame(opts) {
           '돌담으로 둘러싸인 마을, 한가운데 넓은 돌광장과 당산나무가 서 있다. 광장을 도는 고리 길과 꺾인 골목 사이로 청사초롱이 흔들리고,\n만물상 · 대장간 · 방앗간 · 약방 · 주막 · 옷방 · 수련장이 저마다 골목 끝에 자리한다.',
           '마을은 160×160 들판의 한가운데다. 사방이 모두 야생 정령의 땅이다.\n서쪽은 새벽숲(숲의 정령), 동쪽은 은빛 강과 물빛 호수(물의 정령), 남서쪽은 잿빛 돌산과 불의 땅(바위·불 정령), 북쪽은 서리바람 설원(바람·서리 정령).',
           '북문을 나서 숲길을 오르면 빛나는 돌길과 장승이 세워진 오래된 사당이 있다.\n혼령들이 모여들어 사당 안에 균열을 열면, 16개의 디딤돌을 주사위로 건너 수호자를 물리치고 보물을 얻는다.',
-          '마을에서 멀어질수록 정령의 Lv 이 높아진다 — 경고 표지와 몬스터 배지를 보고 Lv.6 이상은 조심하자.\n물건은 촌장 김정웅에게 맡기고, 골드는 당산나무 앞 놋단지에 넣고, 오두막 안 목공대에서 가구를 만들자.'
+          '마을에서 멀어질수록 정령의 Lv 이 높아진다 — 경고 표지와 몬스터 배지를 보고 Lv.6 이상은 조심하자.\n물건은 촌장 김정웅에게 맡기고, 골드는 당산나무 앞 놋단지에 넣자.'
         ],
         choices: [{ label: '모험을 시작한다', fn: closeDialog }],
         onEnd: () => { if (!flags.tutorialDone && !flags.tutorialSkip) setTimeout(() => { if (mode === 'field') startTutorial(); }, 260); }
@@ -21530,10 +21190,10 @@ window.__PT = {
   advance: () => advanceDialog(), closeDialog,
   startTutorial, tutorialStep, skipTutorial, completeTutorial,
   tutorial: () => ({ done: !!flags.tutorialDone, skip: !!flags.tutorialSkip, gather: !!flags.tutorialGather }),
-  recipesOf: (kind) => ({
+  recipesOf: (kind) => (kind === 'furniture' ? [] : ({
     blacksmith: BLACKSMITH_RECIPES, mill: MILL_RECIPES, apothecary: APOTHECARY_RECIPES,
-    tavern: TAVERN_RECIPES, cloth: CLOTH_RECIPES, furniture: FURNITURE_RECIPES, cabin: CABIN_RECIPES
-  }[kind] || CRAFT_RECIPES).map(r => r.give),
+    tavern: TAVERN_RECIPES, cloth: CLOTH_RECIPES, cabin: CABIN_RECIPES
+  }[kind] || CRAFT_RECIPES)).map(r => r.give),   /* v2.3.7 : 가구 제작(furniture)은 빈 목록 */
   wildZones: () => Object.keys(WILD_ZONES).map(k => ({ key: k, name: WILD_ZONES[k].name, spirit: WILD_ZONES[k].spirit, types: WILD_ZONES[k].list.map(t => ({ key: t, name: WILD_TYPES[t].name, minLv: WILD_TYPES[t].minLv, shape: WILD_TYPES[t].shape })) })),
   wildInfo: (x, y) => ({ zone: wildZoneAt(x, y), zoneName: worldZone(x, y), lv: wildLevelAt(x, y), type: wildTypeAt(x, y), name: (WILD_TYPES[wildTypeAt(x, y)] || {}).name }),
   monsterList: () => wildMonsters.map(m => ({ x: m.x, y: m.y, type: m.type, shape: m.shape, lv: m.lv, gone: m.gone })),
@@ -21578,18 +21238,7 @@ window.__PT = {
     if (!o) return null;
     return { t: o.t, gone: !!o.gone, kind: o.kind };
   },
-  furnPlace: (key, x, y) => placeFurniture(key, x, y),
-  furnStart: (key) => startFurniturePlace(key),
-  furnMove: (d) => furniturePlaceMove(d),
-  furnConfirm: () => furniturePlaceConfirm(),
-  furnCancel: () => cancelFurniturePlace(),
-  furnList: () => cabinFurniture.map(f => ({ key: f.key, x: f.x, y: f.y })),
-  furnState: () => placing ? { key: placing.key, x: placing.x, y: placing.y, w: placing.w, h: placing.h } : null,
-  furnRecipes: () => FURNITURE_RECIPES.map(r => r.give),
-  furnCanPlace: (key, x, y) => canPlaceFurniture(key, x, y),
-  furnRetrieveAt: (x, y) => { const f = furnitureAtTile(x, y); return f ? retrieveFurniture(f) : false; },
   clothRecipes: () => CLOTH_RECIPES.map(r => r.give),
-  workbench: () => workbenchDialog(),
   gatherStop: () => gatherTimingStop(),
   gatherPress: () => gatherTimingPress(),
   gatherBegin: (kind, source, node) => gatherTimingBegin(kind, source, node),
