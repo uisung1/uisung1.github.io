@@ -252,7 +252,7 @@ let steer = null;             // { id, x, y } touch / mouse held on the stage
 canvas.addEventListener('pointerdown', e => {
   e.preventDefault();
   if(steer === null){
-    steer = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    steer = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: undefined, ly: undefined };
     try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
     dismissHint();
   }
@@ -396,7 +396,8 @@ function update(dt){
     if(dx === 0 && dy === 0 && steer){
       const sx = (px - camX) * scale, sy = (py - 22 - camY) * scale;
       const vx = steer.x - sx, vy = steer.y - sy, L = Math.hypot(vx, vy);
-      if(L > 14){ dx = vx / L; dy = vy / L; }
+      if(L > 14){ dx = vx / L; dy = vy / L; steer.lx = dx; steer.ly = dy; }
+      else if(steer.lx !== undefined){ dx = steer.lx; dy = steer.ly; }   // 손가랑이 가까워도 누르고 있는 동안은 걷던 방향 유지
     }
   }
   const mag = Math.hypot(dx, dy);
