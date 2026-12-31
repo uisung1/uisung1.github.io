@@ -116,3 +116,11 @@ v0.4에서 쓰던 외부 CC0 스프라이트(Kenney Tiny Town · Tiny Ski · Tin
 - **전투 배경 일러스트 12종** `battlebg243/{plain, water, rocky, desert, snow, volcano, ruin, forest_dungeon, ice_dungeon, sea_dungeon, volcano_dungeon, dawn_gate}.webp` (896폭 · 47~183KB · q84 · 합 1.1MB) — 우하단 모서리(340×180)를 좌하단 모서리 좌우 거울로 페더 복원(배지 흔적 0) · `volcano_dungeon` 은 아래 단색 여백을 잘라 896×523. 전투 시작 때 그 배경 한 장만 지연 로드하고, 아직 안 왔으면 기존 절차 배경(v235)으로 폴백. 전장 띠(위 논리 100px)에 바닥 시작 줄이 논리 y 76(새벽 게이트 80)에 오도록 그림별 top 값을 정해 잘라 그린다.
 - **게임 적용** — `v243.js`: `V243_EXTRA_ASSETS`(tiles243·props243 8장) · `V243_BG_ASSETS` 12장 · `v243PaintMacroTile`(16칸 주기 이어 그리기) · `v243PaintGroundDecors` · `v243BattleBgKey/v243DungeonBgKey/v243PaintBattleBg`. 경계 번짐 띠(`v230PaintTerrainTrims`)는 새 타일이 있으면 단색 대신 그 지형의 텍스처를 잔물결로 잘라(clip) 이어 그리고, 모서리 둥글기·절벽 발치 블레이드·설원 번짐 색도 새 타일 색에 맞췄다. 기존 들꽃 흩뿌림은 30%→10%·풀포기 15%→8.5%로 낮춰 새 초원 타일과 겹치지 않게 했다. 들판 조우는 돌산 권역을 자리 따라 rocky/desert(남쪽 해변)/volcano(불의 땅)로, 던전 5종·새벽 게이트는 `battle.bgKey` 로 각 던전 그림을 쓴다.
 - 검증 `work_tmp/v243/verify243.py` · `live243.py` · `build_v21/tests/t_v243.js` · 미리보기 `previews/rpg-v243/`.
+
+## v2.5.0 (2026-12-31) — 탐색 지도 · 버드 수채화 룰렛 본게임 이식 · 남은 랜드마크 3종 연결
+- **새 에셋 묶음 `assets/v25/` (60파일 · 888KB)** — `hotspot-demo` 에서 검증한 버드 그림을 본게임 자산 폴더로 옮겨 hotspot-demo 경로 의존을 없앴다. 내용은 그대로(재인코딩 없음, md5 동일).
+  - `assets/v25/map_clean.webp` (1248×832 · 276,430B) — 새벽골 전체 탐색 지도(마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구).
+  - `assets/v25/wheel/` (59파일) — 칸 그림 55장(`w_<key>_<30|45|60|75|90>.webp` · 11종 이벤트 × 5각도) + 테두리 `ring.webp` · 중심 배지 `hub.webp` · 화살표 `arrow.webp` + `manifest.json`.
+- **게임 적용** — `build_v21/hotspot_mode.js`(신규): `#ovHotspot` 오버레이(mode `hotspot` · uiStack), Y 지도 `🧭 탐색 지도 · 룰렛` 버튼 · HUD `🧭 탐색` 칩으로 진입, 6개 핫스팟(마을 광장 안전 메뉴 — 만물상·촌장·숙박 회복·저장 / 나머지 5곳 버드 수채화 룰렛 → 실제 `partner.hp`·`gold`·`addItem`·`gainExp` 연동 + `saveGame()`). 75°/90° 칸의 깎인 모서리 틈은 같은 그림을 1.18배/1.34배로 뒤에 한 장 더 깔아 채운다(클립 원 밖은 테두리 아래로 숨음). 룰렛 slices 는 15° 배수·합 360°·같은 아이콘 중복 0.
+- **랜드마크 3종** — v2.4.4 까지 정의만 있고 열리지 않던 `bridge`(지름길 다리) · `pier`(비밀 낚시터) · `cache`(비밀 금고)를 던전 정화(`clear_forest` → 다리, `clear_coast` → 낚시터, `clear_volcano` → 금고)로 열리게 연결(`v250CheckLandmarkTriggers`). 기존 `LANDMARKS.apply`·`openLandmark`·`openCache`·`fieldTarget` 를 그대로 쓴다.
+- 검증 `build_v21/tests/t_v250.js` · `work_tmp/v250/run_tests.sh` · `work_tmp/v250/probe_reach.js`(BFS 도달성).

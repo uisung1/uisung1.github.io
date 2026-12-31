@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v2.4.4</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG — 새벽골 v2.4.4. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. v2.4.4에서는 다섯 사람(강돌쇠·한이슬·서실비·백별하·당산나무)의 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다." />
+<title>도트 RPG · 새벽골 v2.5.0</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG — 새벽골 v2.5.0. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. v2.5.0에서는 Y 지도와 HUD에서 한 번에 여는 탐색 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v2.4.4" />
+<meta property="og:title" content="도트 RPG · 새벽골 v2.5.0" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b2922" />
@@ -2050,13 +2050,247 @@
     flex: 0 0 auto; padding: 0 2px; background: transparent;
     font-size: 9.5px; font-weight: 700; color: #8a6a3c;
   }
+  /* ================================================================
+     v2.5.0 : 탐색 지도 · 버드 수채화 룰렛 (#ovHotspot)
+     ----------------------------------------------------------------
+     · fixed 전체 화면 오버레이 — z-index 32 (지도 30 · 확인 40 · 토스트 41)
+     · 아래 조작부(.pad z-index 45)를 피해 var(--padReserve) 만큼 아래 여백을 둔다
+     · 자산: assets/v25/map_clean.webp · assets/v25/wheel/*.webp (59장)
+     ================================================================ */
+  #ovHotspot {
+    position: fixed; inset: 0; z-index: 32;
+    padding: 8px 8px var(--padReserve, 8px);
+    background: rgba(8, 10, 14, .88);
+    align-items: stretch; justify-content: center;
+    overflow: hidden;
+    --hs-ink: #4A3123; --hs-ink2: #7B6250;
+    --hs-brown: #7A4E34; --hs-brown2: #A98264;
+    --hs-gold: #D9A441; --hs-goldd: #A9731D;
+  }
+  #ovHotspot .hs-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  #ovHotspot .hs-wrap { position: relative; width: 100%; max-width: 520px; height: 100%; min-height: 0; display: flex; flex-direction: column; color: var(--hs-ink); }
+  #ovHotspot .hs-screen {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    display: flex; flex-direction: column; padding: 9px 11px 8px;
+    border: 2px solid #C29A72; border-radius: 16px;
+    background:
+      radial-gradient(120% 70% at 50% 0%, #FCF5E4 0%, rgba(252,245,228,0) 62%),
+      linear-gradient(180deg, #F7EFDC 0%, #EFE0C2 100%);
+    box-shadow: 0 6px 0 rgba(122,78,52,.16), 0 14px 30px rgba(0,0,0,.45), inset 0 1px 0 #fff;
+  }
+  #ovHotspot .hs-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 0 2px; flex: 0 0 auto; }
+  #ovHotspot .hs-title { margin: 0; font: 900 18px/1.2 "Noto Serif CJK KR", "Nanum Myeongjo", "AppleMyungjo", serif; letter-spacing: -.02em; color: var(--hs-ink); }
+  #ovHotspot .hs-subtx { margin: 3px 0 0; font-size: 10.5px; font-weight: 700; color: var(--hs-ink2); }
+  #ovHotspot .hs-close {
+    flex: 0 0 auto; padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--hs-brown);
+    background: rgba(255,252,243,.92); color: var(--hs-brown); font: 800 11px/1 sans-serif; cursor: pointer;
+    box-shadow: 0 2px 0 rgba(122,78,52,.22);
+  }
+  #ovHotspot .hs-close:active { transform: translateY(2px); box-shadow: none; }
+  #ovHotspot .hs-mapbody { margin: auto 0; padding-top: 8px; display: flex; flex-direction: column; min-height: 0; }
+  #ovHotspot .hs-mapcard {
+    position: relative; border-radius: 18px; overflow: hidden; border: 2px solid #C29A72; background: #EFE3C8;
+    box-shadow: 0 3px 0 rgba(122,78,52,.12), 0 6px 14px rgba(74,49,35,.22);
+    touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
+  }
+  #ovHotspot .hs-mapcard > img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+  #ovHotspot .hs-route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; opacity: 1; transition: opacity .22s ease; }
+  #ovHotspot .hs-route.fade { opacity: 0; }
+  #ovHotspot .hs-route path { fill: none; stroke: #E8B94E; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; filter: drop-shadow(0 1px 1px rgba(122,78,52,.35)); }
+  #ovHotspot .hs-marker {
+    position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; padding: 0; border: 0; background: none;
+    display: grid; place-items: center; cursor: pointer; z-index: 3; color: var(--hs-brown);
+  }
+  #ovHotspot .hs-marker .hs-ring {
+    width: 23px; height: 23px; border-radius: 50%;
+    background: rgba(255,250,236,.88); border: 2px solid var(--hs-brown);
+    font: 800 11px/1 "Noto Serif CJK KR", serif; display: grid; place-items: center; color: var(--hs-ink);
+    box-shadow: 0 0 0 2px rgba(255,255,255,.42), 0 2px 5px rgba(74,49,35,.3);
+    transition: transform .18s ease, background .18s, box-shadow .18s;
+  }
+  #ovHotspot .hs-marker.sel { z-index: 5; }
+  #ovHotspot .hs-marker.sel .hs-ring {
+    width: 31px; height: 31px; font-size: 13px; color: #6B4A1C;
+    background: #FFF7DF; border: 2.5px solid var(--hs-gold);
+    box-shadow: 0 0 0 3px rgba(244,208,124,.6), 0 3px 8px rgba(74,49,35,.32);
+  }
+  #ovHotspot .hs-marker.sel::before {
+    content: ""; position: absolute; width: 31px; height: 31px; border-radius: 50%;
+    border: 2px solid #E8B94E; animation: hsPulse 1.8s ease-out infinite; pointer-events: none;
+  }
+  @keyframes hsPulse { 0% { transform: scale(1); opacity: .85; } 100% { transform: scale(1.95); opacity: 0; } }
+  #ovHotspot .hs-marker .hs-tag {
+    display: none; position: absolute; white-space: nowrap; align-items: center; gap: 4px;
+    background: rgba(255,252,242,.97); border: 1.5px solid var(--hs-brown); border-radius: 999px;
+    padding: 3px 8px 3px 6px; font: 800 10.5px/1.2 sans-serif; color: var(--hs-ink);
+    box-shadow: 0 2px 5px rgba(74,49,35,.25); pointer-events: none;
+  }
+  #ovHotspot .hs-marker.sel .hs-tag { display: flex; }
+  #ovHotspot .hs-marker .hs-tag b { font: 900 11px/1 "Noto Serif CJK KR", serif; color: var(--hs-goldd); }
+  #ovHotspot .hs-marker[data-pos="top"] .hs-tag { left: 50%; bottom: 100%; transform: translateX(-50%); }
+  #ovHotspot .hs-marker[data-pos="bottom"] .hs-tag { left: 50%; top: 100%; transform: translateX(-50%); }
+  #ovHotspot .hs-marker[data-pos="left"] .hs-tag { right: 100%; top: 50%; transform: translateY(-50%); }
+  #ovHotspot .hs-marker[data-pos="right"] .hs-tag { left: 100%; top: 50%; transform: translateY(-50%); }
+  #ovHotspot .hs-marker.arrive::after {
+    content: ""; position: absolute; width: 31px; height: 31px; border-radius: 50%;
+    border: 3px solid #E8B94E; animation: hsRipple .55s ease-out forwards; pointer-events: none;
+  }
+  @keyframes hsRipple { 0% { transform: scale(.6); opacity: .95; } 100% { transform: scale(2.3); opacity: 0; } }
+  #ovHotspot .hs-dot {
+    position: absolute; width: 14px; height: 14px; border-radius: 50%; z-index: 6; pointer-events: none;
+    background: radial-gradient(circle at 34% 28%, #FFF3CF, #E2A43E 58%, #B97B2A);
+    border: 2px solid #FFF9EA;
+    box-shadow: 0 0 0 2px var(--hs-brown), 0 3px 8px rgba(74,49,35,.45);
+    transform: translate(-50%,-50%) translate(var(--ox,-12px), var(--oy,11px)) scale(var(--s,1));
+    transition: transform .2s ease;
+  }
+  #ovHotspot .hs-dot.traveling { transition: none; z-index: 7; }
+  #ovHotspot .hs-guide {
+    position: absolute; top: 7px; left: 8px; z-index: 8;
+    display: inline-flex; align-items: center; gap: 5px; height: 26px;
+    background: rgba(255,251,240,.96); border: 1.5px solid var(--hs-brown); border-radius: 999px;
+    padding: 0 10px 0 8px; font: 800 10px/1 sans-serif; color: var(--hs-ink);
+    box-shadow: 0 3px 8px rgba(74,49,35,.3); white-space: nowrap; pointer-events: none;
+  }
+  #ovHotspot .hs-guide .hs-gdot { width: 6px; height: 6px; border-radius: 50%; background: #E8B94E; box-shadow: 0 0 0 3px rgba(232,185,78,.35); flex: 0 0 auto; }
+  #ovHotspot .hs-guide.hide { display: none; }
+  #ovHotspot .hs-picker { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; padding: 0 2px; }
+  #ovHotspot .hs-arrow {
+    width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; border: 2px solid var(--hs-brown);
+    background: linear-gradient(#FFFCF3,#F5EAD3); color: var(--hs-brown);
+    font: 900 20px/1 sans-serif; display: grid; place-items: center; cursor: pointer;
+    box-shadow: 0 3px 0 rgba(122,78,52,.3), 0 5px 10px rgba(74,49,35,.14);
+  }
+  #ovHotspot .hs-arrow:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(122,78,52,.3); }
+  #ovHotspot .hs-pickinfo { flex: 1; min-width: 0; text-align: center; }
+  #ovHotspot .hs-pickname { display: flex; justify-content: center; align-items: baseline; gap: 6px; font: 900 20px/1.2 "Noto Serif CJK KR","Nanum Myeongjo",serif; letter-spacing: -.02em; color: var(--hs-ink); }
+  #ovHotspot .hs-pickname .num { font-size: 16px; color: var(--hs-goldd); }
+  #ovHotspot .hs-pickname .sep { color: var(--hs-brown2); font-weight: 600; font-size: 16px; }
+  #ovHotspot .hs-picksub { margin-top: 2px; display: flex; justify-content: center; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 10px; font-weight: 700; color: var(--hs-ink2); }
+  #ovHotspot .hs-safechip { font: 800 9px/1 sans-serif; font-style: normal; color: #3E6B2C; background: #DDEED0; border: 1.5px solid #7FA868; border-radius: 999px; padding: 2px 6px; }
+  #ovHotspot .hs-dots { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 7px; }
+  #ovHotspot .hs-dots i { display: block; width: 6px; height: 6px; border-radius: 99px; background: #D9C3A4; transition: width .25s ease, background .25s ease; }
+  #ovHotspot .hs-dots i.on { width: 20px; background: linear-gradient(90deg,#E3B45C,#C9912F); }
+  #ovHotspot .hs-desc { margin: 6px 0 0; text-align: center; font-size: 10.5px; line-height: 1.35; color: var(--hs-ink2); }
+  #ovHotspot .hs-cta {
+    margin-top: 9px; width: 100%; height: 44px; border-radius: 999px; border: 2px solid #6E4322;
+    background: linear-gradient(180deg,#A97144,#87562F); color: #FFF9EC;
+    font: 900 15px/1 sans-serif; letter-spacing: .02em; cursor: pointer;
+    box-shadow: 0 4px 0 #6E4322, 0 8px 16px rgba(74,49,35,.22);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  #ovHotspot .hs-cta:active { transform: translateY(3px); box-shadow: 0 1px 0 #6E4322; }
+  #ovHotspot .hs-cta:disabled { filter: saturate(.6) brightness(1.05); cursor: default; }
+  #ovHotspot .hs-foothint { margin: 6px 0 0; text-align: center; font-size: 9.5px; font-weight: 700; color: var(--hs-brown2); }
+
+  /* ── 룰렛 · 마을 (hs-sub 공통) ── */
+  #ovHotspot .hs-sub {
+    position: absolute; inset: 0; z-index: 6; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 9px 11px 12px; border: 2px solid #C29A72; border-radius: 16px;
+    background: linear-gradient(180deg, #F7EFDC 0%, #EFE0C2 100%);
+    box-shadow: 0 6px 0 rgba(122,78,52,.16), 0 14px 30px rgba(0,0,0,.45), inset 0 1px 0 #fff;
+  }
+  #ovHotspot .hs-subinner { width: 100%; max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; }
+  #ovHotspot .hs-subtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+  #ovHotspot .hs-backchip {
+    display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid var(--hs-brown); border-radius: 999px;
+    background: rgba(255,252,243,.92); color: var(--hs-brown); padding: 6px 11px 6px 8px;
+    font: 800 11px/1 sans-serif; cursor: pointer; box-shadow: 0 2px 0 rgba(122,78,52,.22);
+  }
+  #ovHotspot .hs-subtag { font: 800 9.5px/1 sans-serif; color: #8a5f2c; background: #F6E2B8; border: 1px solid #C79A4C; border-radius: 999px; padding: 4px 8px; }
+  #ovHotspot .hs-card {
+    position: relative; background: rgba(255,251,241,.975); border: 2px solid #D3B48D; border-radius: 18px;
+    padding: 11px 11px 10px; box-shadow: 0 10px 24px rgba(74,49,35,.2), inset 0 1px 0 #fff;
+  }
+  #ovHotspot .hs-cardhead h3 { margin: 0; font: 900 18px/1.2 "Noto Serif CJK KR","Nanum Myeongjo",serif; letter-spacing: -.02em; color: var(--hs-ink); }
+  #ovHotspot .hs-placeline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+  #ovHotspot .hs-placepill { background: #F6E2B8; border: 1.5px solid var(--hs-goldd); color: #6B4A1C; border-radius: 999px; padding: 3px 8px; font: 800 10.5px/1.3 sans-serif; white-space: nowrap; }
+  #ovHotspot .hs-placenote { font-size: 10px; color: var(--hs-ink2); }
+  #ovHotspot .hs-wheelrow { display: flex; align-items: center; gap: 9px; margin-top: 10px; }
+  #ovHotspot .hs-wheelbox { position: relative; width: 148px; height: 148px; flex: 0 0 auto; }
+  #ovHotspot #hsWheelSvg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 4px 7px rgba(74,49,35,.18)); }
+  #ovHotspot .hs-legend { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  #ovHotspot .hs-legendrow { display: flex; align-items: center; gap: 5px; padding: 2px 4px 2px 2px; border-radius: 8px; transition: background .15s; }
+  #ovHotspot .hs-lgicon { width: 21px; height: 21px; border-radius: 7px; background: var(--c); flex: 0 0 auto; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px rgba(122,78,52,.35); }
+  #ovHotspot .hs-lgicon svg { width: 17px; height: 17px; display: block; }
+  #ovHotspot .hs-lgname { font: 800 11px/1.2 sans-serif; color: var(--hs-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #ovHotspot .hs-lgpct { margin-left: auto; font: 900 11.5px/1 sans-serif; color: var(--cd); font-variant-numeric: tabular-nums; }
+  #ovHotspot .hs-legendrow.active { background: #FFF1CE; box-shadow: inset 0 0 0 1.5px #E9BF66; }
+  #ovHotspot .hs-actions { margin-top: 10px; }
+  #ovHotspot .hs-btn {
+    width: 100%; height: 44px; border-radius: 999px; border: 2px solid #6E4322; padding: 0 12px;
+    font: 900 14px/1 sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  #ovHotspot .hs-btn.primary { background: linear-gradient(180deg,#A97144,#87562F); color: #FFF9EC; box-shadow: 0 4px 0 #6E4322, 0 6px 12px rgba(74,49,35,.2); }
+  #ovHotspot .hs-btn.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #6E4322; }
+  #ovHotspot .hs-btn.primary:disabled { filter: saturate(.55) brightness(1.08); cursor: default; transform: none; }
+  #ovHotspot .hs-btn.ghost { background: linear-gradient(#FFFCF3,#F3E7CF); color: var(--hs-brown); border-color: var(--hs-brown); box-shadow: 0 4px 0 rgba(122,78,52,.35); }
+  #ovHotspot .hs-btn.ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(122,78,52,.35); }
+  #ovHotspot .hs-btnrow { display: flex; gap: 7px; }
+  #ovHotspot .hs-btnrow .hs-btn { flex: 1; font-size: 13px; height: 42px; }
+  #ovHotspot .hs-cardfoot { margin: 8px 0 0; text-align: center; font-size: 9.5px; color: var(--hs-brown2); }
+
+  /* 결과 카드 */
+  #ovHotspot .hs-resultslot { margin-top: 10px; border-radius: 14px; border: 2px solid #E2C79D; background: #FFFDF7; overflow: hidden; }
+  #ovHotspot .hs-reshead { display: flex; align-items: center; gap: 8px; padding: 9px 9px 0; }
+  #ovHotspot .hs-resicon { width: 38px; height: 38px; border-radius: 12px; background: var(--c); flex: 0 0 auto; display: grid; place-items: center; border: 2px solid rgba(122,78,52,.5); }
+  #ovHotspot .hs-resicon svg { width: 27px; height: 27px; display: block; }
+  #ovHotspot .hs-reskicker { font: 900 9.5px/1.2 sans-serif; color: var(--cd); letter-spacing: .02em; }
+  #ovHotspot .hs-restitle { margin: 2px 0 0; font: 900 14.5px/1.25 "Noto Serif CJK KR","Nanum Myeongjo",serif; letter-spacing: -.02em; color: var(--hs-ink); }
+  #ovHotspot .hs-resbody { padding: 6px 9px 9px; }
+  #ovHotspot .hs-resdesc { margin: 0; font-size: 10.5px; line-height: 1.5; color: var(--hs-ink2); }
+  #ovHotspot .hs-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  #ovHotspot .hs-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px 4px 6px; border-radius: 999px; background: #FBF1D9; border: 1.5px solid #D9BE93; font: 800 10.5px/1.2 sans-serif; color: var(--hs-ink); }
+  #ovHotspot .hs-chip svg { width: 15px; height: 15px; display: block; }
+  #ovHotspot .hs-chip.hurt { background: #FBE4DD; border-color: #D99B8B; color: #8C3F2E; }
+  #ovHotspot .hs-chip.good { background: #E8F3DD; border-color: #A9C68E; color: #3F6A2E; }
+  #ovHotspot .hs-reshp { margin-top: 5px; font-size: 10px; font-weight: 800; color: var(--hs-ink2); }
+  #ovHotspot .hs-resnote { margin-top: 5px; font-size: 9.5px; line-height: 1.45; color: #8a5f2c; background: #FBF3DF; border: 1px dashed #CDAE84; border-radius: 8px; padding: 5px 7px; }
+  #ovHotspot .hs-compassnav { display: flex; gap: 6px; margin-top: 8px; }
+  #ovHotspot .hs-compassbtn { flex: 1; height: 36px; font-size: 11px; }
+
+  /* 마을 광장 안전 메뉴 */
+  #ovHotspot .hs-vhead { display: flex; flex-direction: column; }
+  #ovHotspot .hs-vbadge { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; background: #DDEED0; border: 1.5px solid #7FA868; color: #3E6B2C; border-radius: 999px; padding: 3px 8px; font: 800 10px/1.3 sans-serif; }
+  #ovHotspot .hs-vbadge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #6BA64C; }
+  #ovHotspot .hs-vhead h3 { margin: 5px 0 0; font: 900 20px/1.2 "Noto Serif CJK KR","Nanum Myeongjo",serif; }
+  #ovHotspot .hs-vhead .hs-placenote { margin-top: 3px; }
+  #ovHotspot .hs-vhp { display: flex; align-items: center; gap: 8px; margin-top: 9px; padding: 8px 9px; border-radius: 12px; background: #FFF8EA; border: 1.5px solid #E2C79D; }
+  #ovHotspot .hs-vhpi { width: 28px; height: 28px; border-radius: 50%; background: #FBE4DD; display: grid; place-items: center; flex: 0 0 auto; }
+  #ovHotspot .hs-vhpi svg { width: 18px; height: 18px; display: block; }
+  #ovHotspot .hs-vhpm { flex: 1; min-width: 0; }
+  #ovHotspot .hs-vhpt { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; margin-bottom: 3px; color: var(--hs-ink); }
+  #ovHotspot .hs-hpbar { width: 100%; height: 7px; border-radius: 99px; background: #E4D5BD; overflow: hidden; border: 1px solid #C9AE8A; }
+  #ovHotspot .hs-hpbar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg,#8CC06A,#6BA64C); }
+  #ovHotspot .hs-vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 9px; }
+  #ovHotspot .hs-vbtn { display: flex; align-items: center; gap: 7px; text-align: left; padding: 7px 8px; border-radius: 12px; border: 1.5px solid #D3B48D; background: linear-gradient(180deg,#FFFDF6,#F8EEDB); box-shadow: 0 3px 0 rgba(122,78,52,.18); cursor: pointer; color: var(--hs-ink); }
+  #ovHotspot .hs-vbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(122,78,52,.18); }
+  #ovHotspot .hs-vico { width: 32px; height: 32px; border-radius: 10px; background: var(--c); display: grid; place-items: center; flex: 0 0 auto; box-shadow: inset 0 0 0 1.5px rgba(122,78,52,.3); }
+  #ovHotspot .hs-vico svg { width: 22px; height: 22px; display: block; }
+  #ovHotspot .hs-vtxt b { display: block; font: 900 12px/1.2 sans-serif; color: var(--hs-ink); }
+  #ovHotspot .hs-vtxt small { display: block; font-size: 9px; line-height: 1.25; color: var(--hs-ink2); margin-top: 1px; }
+  #ovHotspot .hs-vmsg { margin-top: 9px; padding: 8px 9px; border-radius: 11px; background: #FBF3DF; border: 1.5px dashed #CDAE84; font-size: 10.5px; line-height: 1.45; color: #5E4636; min-height: 38px; display: flex; align-items: center; }
+  #ovHotspot .hs-vmsg.flash { animation: hsFlash .45s ease; }
+  @keyframes hsFlash { 0% { background: #FFE7AF; } 100% { background: #FBF3DF; } }
+  #ovHotspot .hs-vactions { margin-top: 9px; }
+
+  /* HUD · 지도 버튼 */
+  .hud .hsclip { margin-left: auto; display: inline-flex; align-items: center; gap: 2px; padding: 1px 6px; border-radius: 9px; background: rgba(0,0,0,.26); border: 1px solid rgba(244,208,124,.55); color: #fae3ce; font-weight: 900; font-size: 9px; white-space: nowrap; cursor: pointer; }
+  .hud .hsclip:active { background: rgba(0,0,0,.42); }
+  .hud .hsclip + .gatechip { margin-left: 0; }
+  #ovMap .mapbox .mapfoot button.maphs { flex: 1 1 100%; background: linear-gradient(#fff7e6, #f5df8c); }
+  @media (max-width: 360px) {
+    #ovHotspot .hs-wheelbox { width: 132px; height: 132px; }
+    #ovHotspot .hs-pickname { font-size: 18px; }
+  }
 </style>
 </head>
 <body>
 
 <div class="device">
   <div class="brand">
-    <span class="logo" id="frameLogo">PIXEL TALE · v2.4.4</span>
+    <span class="logo" id="frameLogo">PIXEL TALE · v2.5.0</span>
     <span class="brandr">
       <a class="home" href="../">← 홈</a>
     </span>
@@ -2075,6 +2309,7 @@
       <span class="clock" id="hudClock">1일째 아침</span>
       <div class="bar food" id="hudFoodBar" aria-label="배고픔"><i></i></div>
       <span class="foodval" id="hudFoodTxt">🍖</span>
+      <span class="hsclip" id="hudHotspot" role="button" aria-label="탐색 지도">🧭 탐색</span>
       <span class="gatechip" id="hudGate" role="button" aria-label="새벽 게이트">🌌 D-2</span>
       <span class="sp" id="hudParty" style="display:none">👥 0</span>
     </div>
@@ -2180,6 +2415,9 @@
               <div class="maplegend">
                 <span><i class="mlg cur"></i>현재 위치</span><span><i class="mlg herb"></i>약초</span><span><i class="mlg ore"></i>광맥</span><span><i class="mlg wood"></i>벌목</span><span><i class="mlg fish"></i>낚시</span><span><i class="mlg fruit"></i>열매</span><span><i class="mlg monb"></i>정령 쉬움</span><span><i class="mlg mony"></i>비슷</span><span><i class="mlg monr"></i>위험</span><span><i class="mlg gate"></i>게이트</span><span><i class="mlg dung"></i>던전</span>
               </div>
+              <div class="mapfoot mapfoot-hs">
+                <button id="mapHotspotBtn" class="maphs">🧭 탐색 지도 · 룰렛</button>
+              </div>
               <div class="mapfoot">
                 <button id="mapZoomBtn" class="mapzk">🔍 지도 크게 보기</button>
                 <button id="mapClose">지도 닫기</button>
@@ -2188,6 +2426,248 @@
             <img class="maprod rod-l" id="mapRodL" src="assets/v21/ui/scroll_rod.webp" alt="" aria-hidden="true" draggable="false" />
             <img class="maprod rod-r" id="mapRodR" src="assets/v21/ui/scroll_rod.webp" alt="" aria-hidden="true" draggable="false" />
           </div>
+        </div>
+      </div>
+
+      <!-- v2.5.0 탐색 지도 · 버드 수채화 룰렛 (핫스팟 6곳 · 마을 광장 안전 메뉴) -->
+      <div class="overlay" id="ovHotspot" hidden aria-label="탐색 지도">
+        <svg class="hs-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="hs-ic-treasure" viewBox="0 0 40 40">
+        <rect x="6.5" y="16" width="27" height="17" rx="3" fill="#E8B95A" stroke="#7A4E34" stroke-width="2.2"/>
+        <path d="M6.5 16 V12.5 Q6.5 7.5 11.5 7.5 H28.5 Q33.5 7.5 33.5 12.5 V16 Z" fill="#F6D27A" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M6.5 16 H33.5" stroke="#7A4E34" stroke-width="2.2"/>
+        <path d="M14 8.2 V32.6 M26 8.2 V32.6" stroke="#7A4E34" stroke-width="1.9" fill="none"/>
+        <circle cx="20" cy="20.5" r="3.2" fill="#FFF6DD" stroke="#7A4E34" stroke-width="2"/>
+        <circle cx="20" cy="20.5" r="1" fill="#7A4E34"/>
+      </symbol>
+    <symbol id="hs-ic-trap" viewBox="0 0 40 40">
+        <path d="M4.5 28.5 Q20 34.5 35.5 28.5 L34 34 Q20 39.6 6 34 Z" fill="#7A5B48" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M8 31 L12.5 18.5 L17 31 Z" fill="#FFF6E2" stroke="#7A4E34" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M15 31.5 L20 11.5 L25 31.5 Z" fill="#FFF6E2" stroke="#7A4E34" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M23 31 L27.5 17.5 L32 31 Z" fill="#FFF6E2" stroke="#7A4E34" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+    <symbol id="hs-ic-spirit" viewBox="0 0 40 40">
+        <path d="M20 5.5 C13 5.5 8.5 11 8.5 18.5 V29.5 Q8.5 33.5 12 31.2 Q14.3 29.6 16.5 31.4 Q18.3 33 20 31.4 Q21.7 33 23.5 31.4 Q25.7 29.6 28 31.2 Q31.5 33.5 31.5 29.5 V18.5 C31.5 11 27 5.5 20 5.5 Z" fill="#DDF2F8" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="15.8" cy="18.5" r="2" fill="#5A4030"/>
+        <circle cx="24.2" cy="18.5" r="2" fill="#5A4030"/>
+        <path d="M17.8 23.5 Q20 25.4 22.2 23.5" fill="none" stroke="#7A4E34" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M31.5 8 l1.1 2.6 2.6 1.1 -2.6 1.1 -1.1 2.6 -1.1 -2.6 -2.6 -1.1 2.6 -1.1 z" fill="#F5C84E" stroke="#7A4E34" stroke-width="1" stroke-linejoin="round"/>
+      </symbol>
+    <symbol id="hs-ic-herb" viewBox="0 0 40 40">
+        <path d="M19.5 34 V20" stroke="#7A4E34" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <path d="M19.5 27.5 C12.5 27.5 9 24 9 20 C14 20 19.5 22.5 19.5 27.5 Z" fill="#8CC06A" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M19.5 25.5 C26.5 25.5 30 22 30 18 C25 18 19.5 20.5 19.5 25.5 Z" fill="#A4D07F" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M19.5 19.5 C13.5 19.5 10.5 16 10.5 12 C15.5 12 19.5 14.5 19.5 19.5 Z" fill="#A4D07F" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="28.6" cy="9.4" r="2.5" fill="#F3A7B8" stroke="#7A4E34" stroke-width="1.8"/>
+        <circle cx="32.6" cy="13.6" r="2.2" fill="#F3A7B8" stroke="#7A4E34" stroke-width="1.8"/>
+        <circle cx="24.6" cy="13.6" r="2.2" fill="#F3A7B8" stroke="#7A4E34" stroke-width="1.8"/>
+        <circle cx="28.6" cy="13.2" r="1.7" fill="#F5C84E" stroke="#7A4E34" stroke-width="1.5"/>
+      </symbol>
+    <symbol id="hs-ic-potion" viewBox="0 0 40 40">
+        <circle cx="20" cy="24.5" r="11.5" fill="#F7B3AC" stroke="#7A4E34" stroke-width="2.2"/>
+        <path d="M16.2 13.8 V10 H23.8 V13.8" fill="#FFF6E6" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="15.2" y="6.4" width="9.6" height="3.8" rx="1.7" fill="#C99A6A" stroke="#7A4E34" stroke-width="2"/>
+        <path d="M11.8 25.6 Q20 22 28.2 25.6" fill="none" stroke="#FFEDE2" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="16.6" cy="28" r="1.5" fill="#FFEDE2"/><circle cx="22.8" cy="30.4" r="1.1" fill="#FFEDE2"/>
+      </symbol>
+    <symbol id="hs-ic-wood" viewBox="0 0 40 40">
+        <rect x="9" y="8.5" width="26" height="9" rx="4.5" fill="#E7B074" stroke="#7A4E34" stroke-width="2.2"/>
+        <rect x="5" y="18.5" width="26" height="9" rx="4.5" fill="#F0C286" stroke="#7A4E34" stroke-width="2.2"/>
+        <rect x="10" y="28.5" width="24" height="8" rx="4" fill="#DBA468" stroke="#7A4E34" stroke-width="2.2"/>
+        <ellipse cx="11.5" cy="13" rx="2.7" ry="3.7" fill="#FBE3BC" stroke="#7A4E34" stroke-width="1.9"/>
+        <ellipse cx="7.5" cy="23" rx="2.7" ry="3.7" fill="#FBE3BC" stroke="#7A4E34" stroke-width="1.9"/>
+        <ellipse cx="12.5" cy="32.5" rx="2.4" ry="3.3" fill="#FBE3BC" stroke="#7A4E34" stroke-width="1.9"/>
+        <circle cx="11.5" cy="13" r="1" fill="#B98A55"/>
+        <circle cx="7.5" cy="23" r="1" fill="#B98A55"/>
+        <circle cx="12.5" cy="32.5" r=".9" fill="#B98A55"/>
+      </symbol>
+    <symbol id="hs-ic-fish" viewBox="0 0 40 40">
+        <path d="M14.5 12 Q17.5 7.5 21.5 8.5 L19.5 13 Z" fill="#7FB9D6" stroke="#7A4E34" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M5.5 21.5 C10 13 20 11 26.5 15.5 C29.5 17.5 31.5 19.8 33 21.5 C31.5 23.2 29.5 25.5 26.5 27.5 C20 32 10 30 5.5 21.5 Z" fill="#9FD2E8" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M33 21.5 L37.5 16 Q36.2 21.5 37.5 27 Z" fill="#7FB9D6" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M16.5 15.8 Q19.5 21.5 16.5 27.2" fill="none" stroke="#5E93B0" stroke-width="1.9" stroke-linecap="round"/>
+        <circle cx="11" cy="20" r="1.7" fill="#4A3123"/>
+        <circle cx="10.3" cy="19.3" r=".55" fill="#FFF6E6"/>
+      </symbol>
+    <symbol id="hs-ic-wind" viewBox="0 0 40 40">
+        <path d="M4.5 15.5 H23.5 Q29.5 15.5 29.5 10.8 Q29.5 6.8 25.3 6.8 Q22.2 6.8 21.6 10" fill="none" stroke="#7A4E34" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M4.5 21.5 H29.5 Q35.5 21.5 35.5 26.2 Q35.5 30.2 31.3 30.2 Q28.2 30.2 27.6 27" fill="none" stroke="#7A4E34" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M7.5 27.5 H18.5 Q22.5 27.5 22.5 31.1 Q22.5 34.2 19.6 34.2 Q17.4 34.2 16.9 31.6" fill="none" stroke="#7A4E34" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M8 10.5 Q12 7.5 16 10.5" fill="none" stroke="#6FB8A8" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    <symbol id="hs-ic-food" viewBox="0 0 40 40">
+        <path d="M6 21 C6 13.5 12 8.5 20 8.5 C28.5 8.5 34 13.5 34 20.5 C34 27.5 28.5 32 20.5 32 C12.5 32 6 28 6 21 Z" fill="#E7A068" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M11.5 15.5 Q17.5 19.5 13.5 26.5 M18.5 13.5 Q25 18.5 21 27.5 M25.5 14.5 Q30.5 18 27.5 24.5" fill="none" stroke="#95521F" stroke-width="2" stroke-linecap="round"/>
+        <path d="M9.5 14.5 Q11 11.5 14 10.5" fill="none" stroke="#F8D3A6" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    <symbol id="hs-ic-compass" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="14.8" fill="#C9B5EE" stroke="#7A4E34" stroke-width="2.2"/>
+        <circle cx="20" cy="20" r="10.4" fill="#F8F1FF" stroke="#7A4E34" stroke-width="1.6"/>
+        <path d="M20 7.6 L22.5 17.5 L32.4 20 L22.5 22.5 L20 32.4 L17.5 22.5 L7.6 20 L17.5 17.5 Z" fill="#F4D07C" stroke="#7A4E34" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="20" cy="20" r="1.9" fill="#7A4E34"/>
+      </symbol>
+    <symbol id="hs-ic-scroll" viewBox="0 0 40 40">
+        <rect x="10" y="9" width="20" height="22" fill="#F8E7BC" stroke="#7A4E34" stroke-width="2.2"/>
+        <rect x="6.5" y="5.5" width="27" height="5.5" rx="2.7" fill="#EDD49B" stroke="#7A4E34" stroke-width="2"/>
+        <rect x="6.5" y="29" width="27" height="5.5" rx="2.7" fill="#EDD49B" stroke="#7A4E34" stroke-width="2"/>
+        <rect x="10" y="17.5" width="20" height="4.5" fill="#D2553F" stroke="#7A4E34" stroke-width="1.6"/>
+        <path d="M30 19.7 Q35.5 15.5 36.5 19.7 Q35 23 30 19.7 Z" fill="#E8745E" stroke="#7A4E34" stroke-width="1.5" stroke-linejoin="round"/>
+      </symbol>
+    <symbol id="hs-ic-coin" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="14" fill="#F4D07C" stroke="#7A4E34" stroke-width="2.4"/>
+        <circle cx="20" cy="20" r="9.5" fill="none" stroke="#B98A3A" stroke-width="2"/>
+        <path d="M20 14.5 l1.7 3.6 3.9 .5 -2.9 2.7 .8 3.9 -3.5 -2 -3.5 2 .8 -3.9 -2.9 -2.7 3.9 -.5 z" fill="#FFF3CF" stroke="#7A4E34" stroke-width="1.3" stroke-linejoin="round"/>
+      </symbol>
+    <symbol id="hs-ic-shield" viewBox="0 0 40 40">
+        <path d="M20 5 L33 10 V20 C33 28.5 27.5 33.6 20 36 C12.5 33.6 7 28.5 7 20 V10 Z" fill="#E0B279" stroke="#7A4E34" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M20 6 V35 M8 19 H32" stroke="#7A4E34" stroke-width="2" fill="none"/>
+      </symbol>
+    <symbol id="hs-ic-heart" viewBox="0 0 40 40">
+        <path d="M20 33 C11 27 6 22 6 15.5 C6 10.5 10 7 14.5 7 C17 7 19 8.3 20 10.4 C21 8.3 23 7 25.5 7 C30 7 34 10.5 34 15.5 C34 22 29 27 20 33 Z" fill="#EE9A8C" stroke="#7A4E34" stroke-width="2.4" stroke-linejoin="round"/>
+      </symbol>
+    <symbol id="hs-ic-bag" viewBox="0 0 40 40">
+        <path d="M8 30 C8 21 13.5 15.5 20 15.5 C26.5 15.5 32 21 32 30 C32 33 29.5 34.5 20 34.5 C10.5 34.5 8 33 8 30 Z" fill="#F2C864" stroke="#7A4E34" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M15.5 16 C14 11 16 7.5 20 9 C24 7.5 26 11 24.5 16" fill="none" stroke="#7A4E34" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M11 24 Q20 28 29 24" fill="none" stroke="#B98A3A" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+    <symbol id="hs-ic-chat" viewBox="0 0 40 40">
+        <path d="M8 9 H32 Q34.5 9 34.5 11.5 V25 Q34.5 27.5 32 27.5 H19 L12 34 V27.5 H8 Q5.5 27.5 5.5 25 V11.5 Q5.5 9 8 9 Z" fill="#B9DEEC" stroke="#7A4E34" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="14" cy="18" r="2" fill="#7A4E34"/><circle cx="20" cy="18" r="2" fill="#7A4E34"/><circle cx="26" cy="18" r="2" fill="#7A4E34"/>
+      </symbol>
+    <symbol id="hs-ic-moon" viewBox="0 0 40 40">
+        <path d="M24 5.5 A14.5 14.5 0 1 0 34.5 27.5 A11.5 11.5 0 1 1 24 5.5 Z" fill="#F4D07C" stroke="#7A4E34" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M29 10.5 l1.1 2.6 2.6 1.1 -2.6 1.1 -1.1 2.6 -1.1 -2.6 -2.6 -1.1 2.6 -1.1 z" fill="#FFF3CF" stroke="#7A4E34" stroke-width="1.1" stroke-linejoin="round"/>
+      </symbol>
+    <symbol id="hs-ic-book" viewBox="0 0 40 40">
+        <rect x="8" y="6.5" width="24" height="27" rx="3.5" fill="#A9D193" stroke="#7A4E34" stroke-width="2.4"/>
+        <path d="M13 6.5 V33.5" stroke="#7A4E34" stroke-width="2.2"/>
+        <path d="M23 6.5 H29 V17 L26 14.5 L23 17 Z" fill="#EE9A8C" stroke="#7A4E34" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M16.5 22.5 H26 M16.5 27.5 H22.5" stroke="#7A4E34" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+      </symbol>
+    <symbol id="hs-ic-hero" viewBox="0 0 40 40">
+        <path d="M6 37 C6 30 12 26.5 20 26.5 C28 26.5 34 30 34 37 Z" fill="#8FB5D6" stroke="#7A4E34" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M20 27 L16 37 M20 27 L24 37" stroke="#7A4E34" stroke-width="2" fill="none" opacity=".75"/>
+        <circle cx="20" cy="15" r="9" fill="#FFE0BE" stroke="#7A4E34" stroke-width="2.4"/>
+        <path d="M11 14.5 C11.5 8 15.5 5 20 5 C24.5 5 28.5 8 29 14.5 C26.5 11.5 23 10.2 20 10.2 C17 10.2 13.5 11.5 11 14.5 Z" fill="#6B4A33" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="16.5" cy="16" r="1.4" fill="#5A4030"/><circle cx="23.5" cy="16" r="1.4" fill="#5A4030"/>
+        <path d="M17.5 20 Q20 22 22.5 20" fill="none" stroke="#7A4E34" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+    <symbol id="hs-ic-sword" viewBox="0 0 40 40">
+        <path d="M33 6 L35.5 10 L19 27 L13 21 Z" fill="#ECE6DC" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M9.5 19.5 L20.5 30" stroke="#7A4E34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M13.5 25.5 L8.5 30.5" stroke="#7A4E34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <circle cx="7.5" cy="31.5" r="2.4" fill="#F4D07C" stroke="#7A4E34" stroke-width="2"/>
+      </symbol>
+    <symbol id="hs-ic-chev-left" viewBox="0 0 20 20">
+        <path d="M12.5 3.5 L6 10 L12.5 16.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    <symbol id="hs-ic-chev-right" viewBox="0 0 20 20">
+        <path d="M7.5 3.5 L14 10 L7.5 16.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+        </svg>
+        <div class="hs-wrap">
+          <div class="hs-screen" id="hsMapScreen">
+            <header class="hs-top">
+              <div>
+                <h2 class="hs-title">🧭 탐색 지도</h2>
+                <p class="hs-subtx">갈 곳을 고르고, 이쪽으로! 하고 떠나요</p>
+              </div>
+              <button class="hs-close" id="hsClose" type="button" aria-label="탐색 지도 닫기">닫기 ✕</button>
+            </header>
+            <div class="hs-mapbody">
+              <div class="hs-mapcard" id="hsMapCard">
+                <img id="hsMapImg" src="assets/v25/map_clean.webp" width="1248" height="832" alt="새벽골 탐색 지도 — 마을 광장, 사당, 당산나무, 약초밭, 폭포·연못, 던전 입구" draggable="false" />
+                <svg class="hs-route" id="hsRoute" viewBox="0 0 1248 832" preserveAspectRatio="none" aria-hidden="true">
+                  <path id="hsRoutePath" d="" pathLength="1" vector-effect="non-scaling-stroke"></path>
+                </svg>
+                <div id="hsMarkers"></div>
+                <div class="hs-dot" id="hsDot" aria-hidden="true"></div>
+                <div class="hs-guide" id="hsGuide" role="status"><span class="hs-gdot"></span>동그라미를 골라 이동할 곳을 정해 보세요</div>
+              </div>
+              <section class="hs-picker" aria-label="장소 고르기">
+                <button class="hs-arrow" id="hsPrev" type="button" aria-label="이전 장소">‹</button>
+                <div class="hs-pickinfo">
+                  <div class="hs-pickname" id="hsPickName" aria-live="polite"></div>
+                  <div class="hs-picksub" id="hsPickSub"></div>
+                </div>
+                <button class="hs-arrow" id="hsNext" type="button" aria-label="다음 장소">›</button>
+              </section>
+              <div class="hs-dots" id="hsDots" aria-hidden="true"></div>
+              <p class="hs-desc" id="hsPickDesc"></p>
+              <button class="hs-cta" id="hsGo" type="button">이쪽으로! <span aria-hidden="true">→</span></button>
+              <p class="hs-foothint">화살표를 누르거나 좌우로 밀어 장소를 골라요 · B/ESC 닫기</p>
+            </div>
+          </div>
+
+          <section class="hs-sub" id="hsRoulette" hidden aria-label="운명의 룰렛">
+            <div class="hs-subinner">
+              <div class="hs-subtop">
+                <button class="hs-backchip" id="hsRouletteBack" type="button">‹ 지도</button>
+                <span class="hs-subtag">버드 수채화 룰렛</span>
+              </div>
+              <div class="hs-card" id="hsRouletteCard" data-state="idle">
+                <div class="hs-cardhead">
+                  <h3>운명의 룰렛</h3>
+                  <div class="hs-placeline">
+                    <span class="hs-placepill" id="hsRPlace">2 · 사당</span>
+                    <span class="hs-placenote">여기서 만날 일을 룰렛으로 정해요</span>
+                  </div>
+                </div>
+                <div class="hs-wheelrow">
+                  <div class="hs-wheelbox"><svg id="hsWheelSvg" viewBox="0 0 200 200" role="img" aria-label="이벤트 룰렛"></svg></div>
+                  <ul class="hs-legend" id="hsLegend" aria-label="이 장소의 이벤트 확률"></ul>
+                </div>
+                <div class="hs-resultslot" id="hsResult" hidden aria-live="polite"></div>
+                <div class="hs-actions" id="hsActions"></div>
+                <p class="hs-cardfoot" id="hsFoot">버튼을 누르면 룰렛이 돌아가요</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="hs-sub" id="hsVillage" hidden aria-label="마을 광장">
+            <div class="hs-subinner">
+              <div class="hs-subtop">
+                <button class="hs-backchip" id="hsVillageBack" type="button">‹ 지도</button>
+                <span class="hs-subtag">안전지대 · 룰렛 없음</span>
+              </div>
+              <div class="hs-card">
+                <div class="hs-vhead">
+                  <span class="hs-vbadge">안전한 곳</span>
+                  <h3>마을 광장</h3>
+                  <p class="hs-placenote">여기서는 룰렛이 돌지 않아요. 편하게 쉬었다 가요.</p>
+                </div>
+                <div class="hs-vhp">
+                  <span class="hs-vhpi"><svg><use href="#hs-ic-heart"/></svg></span>
+                  <div class="hs-vhpm">
+                    <div class="hs-vhpt"><span>내 HP</span><span id="hsVHpText">34 / 34</span></div>
+                    <div class="hs-hpbar"><i id="hsVHpBar" style="width:100%"></i></div>
+                  </div>
+                </div>
+                <div class="hs-vgrid">
+                  <button class="hs-vbtn" type="button" data-act="shop">
+                    <span class="hs-vico" style="--c:#F4D07C"><svg><use href="#hs-ic-bag"/></svg></span>
+                    <span class="hs-vtxt"><b>상점</b><small>만물상 · 사고팔기</small></span>
+                  </button>
+                  <button class="hs-vbtn" type="button" data-act="talk">
+                    <span class="hs-vico" style="--c:#A9D6E5"><svg><use href="#hs-ic-chat"/></svg></span>
+                    <span class="hs-vtxt"><b>촌장 대화</b><small>창고 · 이야기</small></span>
+                  </button>
+                  <button class="hs-vbtn" type="button" data-act="rest">
+                    <span class="hs-vico" style="--c:#F4D07C"><svg><use href="#hs-ic-moon"/></svg></span>
+                    <span class="hs-vtxt"><b>숙박 회복</b><small>HP·ST·MP 가득</small></span>
+                  </button>
+                  <button class="hs-vbtn" type="button" data-act="save">
+                    <span class="hs-vico" style="--c:#B7D89B"><svg><use href="#hs-ic-book"/></svg></span>
+                    <span class="hs-vtxt"><b>저장</b><small>여정 기록하기</small></span>
+                  </button>
+                </div>
+                <div class="hs-vmsg" id="hsVMsg" role="status" aria-live="polite">어떤 걸 할까요? 버튼을 눌러 보세요.</div>
+                <div class="hs-actions hs-vactions">
+                  <button class="hs-btn ghost" id="hsVToMap" type="button">지도로</button>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
 
@@ -2290,7 +2770,7 @@
       <div class="overlay" id="ovTitle" hidden>
         <div class="titlebg"></div>
         <button id="tBtnMusic" class="tmusic" type="button" aria-label="음악 켜기">🔊 음악 켜기</button>
-        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span id="titleLogoSub">도트 RPG · v2.4.4</span></div>
+        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span id="titleLogoSub">도트 RPG · v2.5.0</span></div>
         <div class="titlemenu">
           <button id="tBtnNew" class="tbtn">처음부터</button>
           <button id="tBtnLoad" class="tbtn">불러오기</button>
@@ -2378,7 +2858,7 @@ window.addEventListener('unhandledrejection', function (e) {
 
 /* ======================== game_meta.js ======================== */
 /* =========================================================
-   v2.3.9 — 게임 메타 단일 상수 (GAME_META) · v2.4.0 한지 두루마리 지도 · v2.4.1 던전 5종·채집 전후·말풍선 · v2.4.2 마을 대정비·새 버드 에셋·투명 절벽 0칸
+   v2.3.9 — 게임 메타 단일 상수 (GAME_META) · v2.4.0 한지 두루마리 지도 · v2.4.1 던전 5종·채집 전후·말풍선 · v2.4.2 마을 대정비·새 버드 에셋·투명 절벽 0칸 · v2.5.0 탐색 지도·버드 룰렛·남은 랜드마크 3종
    ---------------------------------------------------------
    게임 이름 · 부제 · 프레임 라벨 · 배포 버전 · 저장 스키마가
    여기 한 곳에서만 정의된다.
@@ -2393,12 +2873,12 @@ const GAME_META = Object.freeze({
   name: '새벽골',
   subtitle: '도트 RPG',
   frameLabel: 'PIXEL TALE',
-  version: 'v2.4.4',
+  version: 'v2.5.0',
   edition: '사운드 · HD 한옥 에디션',
   /* 저장 JSON 구조 버전 — saveGame 의 v / layout 필드 */
   schema: 13,
   layout: 13,
-  desc: '모바일에서 가볍게 즐기는 도트 RPG — 새벽골 {v}. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. v2.4.4에서는 다섯 사람(강돌쇠·한이슬·서실비·백별하·당산나무)의 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다.'
+  desc: '모바일에서 가볍게 즐기는 도트 RPG — 새벽골 {v}. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. v2.5.0에서는 Y 지도와 HUD에서 한 번에 여는 탐색 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다.'
 });
 
 /* 저장 스키마 버전 (구조) — 화면에 보이는 배포 버전과 별개 */
@@ -2984,7 +3464,7 @@ function v239AuditDom(root) {
 /* ---------- ② 팝업 · 입력 우선순위 단일 스택 ---------- */
 const UI_STACK = [];
 let uiBaseMode = 'field';
-const UI_POPUP_MODES = ['confirm', 'onboard', 'dialog', 'bag', 'storage', 'menu', 'mapview'];
+const UI_POPUP_MODES = ['confirm', 'onboard', 'dialog', 'bag', 'storage', 'menu', 'mapview', 'hotspot'];
 function uiIsPopupMode(m) { return UI_POPUP_MODES.indexOf(m) >= 0; }
 /* 테스트가 mode 를 직접 바꾼 경우에도 스택이 어긋나지 않게 맞춘다 */
 function uiReconcile() {
@@ -3055,6 +3535,8 @@ function uiCancelTop() {
   if (top === 'bag' || top === 'storage') { closeBag(); return 'bag'; }
   if (top === 'menu') { closeMenu(); return 'menu'; }
   if (top === 'mapview') { closeMapView(); return 'mapview'; }
+  /* v2.5.0 : 탐색 지도 — 룰렛·마을에서는 한 단계 뒤로(지도), 지도에서는 닫기 */
+  if (top === 'hotspot') { if (typeof hsBack === 'function') hsBack(); return 'hotspot'; }
   if (mode === 'battle') { battleBack(); return 'battle'; }
   if (mode === 'dungeon') { dungeonEscapeDialog(); return 'dungeon'; }
   if (mode === 'field' && typeof gatherGame !== 'undefined' && gatherGame.active) { gatherTimingCancel(); return 'gather'; }
@@ -16445,6 +16927,8 @@ async function onGateBossWin() {
   const def = dungeon.def;
   flags['clear_' + dungeon.id] = true;
   if (def.gate) flags.gateClearedDay = clock.day;
+  /* v2.5.0 : 남은 랜드마크 3종 연결 — 새벽숲(다리) · 해저(낚시터) · 화산(비밀 금고) 정화로 열린다 */
+  if (typeof v250CheckLandmarkTriggers === 'function') v250CheckLandmarkTriggers();
   const bonus = def.reward || (90 + DUNGEON_ORDER.indexOf(dungeon.region) * 40);
   gold += bonus;
   gainExp(28 + DUNGEON_ORDER.indexOf(dungeon.region) * 12);
@@ -19175,6 +19659,9 @@ function updateCtxLine() {
   } else if (mode === 'mapview') {
     text = 'Y · 지도 닫기 (B)';
     enabled = true;
+  } else if (mode === 'hotspot') {
+    text = 'B · 탐색 지도 닫기 (룰렛·마을에선 한 단계 뒤로)';
+    enabled = false;
   } else if (mode === 'storage') {
     text = bagUI.pane === 'box' ? 'A · 가방으로 꺼내기 · ←↑↓→ 고르기 · B 닫기' : 'A · 창고에 맡기기 · ←↑↓→ 고르기 · B 닫기';
     enabled = true;
@@ -21435,7 +21922,7 @@ function mapDot(g, x, y, r, fill) {
 }
 
 function openMapView() {
-  if (mode === 'battle' || mode === 'dialog' || mode === 'confirm' || mode === 'menu' || mode === 'bag' || mode === 'storage' || mode === 'onboard') return;
+  if (mode === 'battle' || mode === 'dialog' || mode === 'confirm' || mode === 'menu' || mode === 'bag' || mode === 'storage' || mode === 'onboard' || mode === 'hotspot') return;
   if (typeof gatherGame !== 'undefined' && gatherGame.active) return;      /* v2.2.7 : 채집 타이밍 중에는 지도를 열지 않는다 */
   if (trans.active) return;
   if (typeof mode !== 'undefined' && mode === 'mapview') return;
@@ -21601,7 +22088,8 @@ function drawMapView(t) {
   const SC = MAP_SC;
   const W = m.w * SC, H = m.h * SC;
   if (cv2.width !== W || cv2.height !== H) { cv2.width = W; cv2.height = H; }
-  const key = dateLine() + '|' + clock.day + '|' + inv.length + '|' + (flags.gateClearedDay || 0);
+  /* v2.5.0 : 랜드마크가 열려 다리·금고 자리가 바뀌면 지도 바탕도 다시 굽는다 */
+  const key = dateLine() + '|' + clock.day + '|' + inv.length + '|' + (flags.gateClearedDay || 0) + '|' + Object.keys(lands).sort().join(',');
   const base = (mapCacheCv && mapCacheKey === key) ? mapCacheCv : buildMapBase(m);
   if (base !== cv2) { try { g.drawImage(base, 0, 0); } catch (e) { g.clearRect(0, 0, W, H); } }
   mapCacheKey = key;
@@ -22209,6 +22697,1015 @@ function bindOnboardingUI() {
 }
 
 
+/* ======================== hotspot_mode.js ======================== */
+/* =========================================================
+   v2.5.0 탐색 지도 · 버드 수채화 룰렛 · 남은 랜드마크 3종 연결
+   ---------------------------------------------------------
+   ① 탐색 지도(#ovHotspot) — 6곳 핫스팟 (마을 광장 + 사당 ·
+      당산나무 · 약초밭 · 폭포·연못 · 던전 입구)
+      · 진입: Y 지도(#ovMap) '🧭 탐색 지도' 버튼 · HUD '🧭 탐색' 칩
+      · 닫기 버튼 · B / ESC — uiStack 'hotspot' (룰렛/마을에서는 한 단계 뒤로)
+   ② 마을 광장은 룰렛 없이 안전 메뉴 — 상점(marketDialog) ·
+      촌장 대화(chiefDialog) · 숙박 회복 · 저장(saveGame)
+   ③ 나머지 5곳은 버드 수채화 룰렛 — assets/v25/wheel/*.webp
+      (중심 배지 · 테두리 · 화살표 + 75°/90° 모서리 클립 언더레이 보정)
+      · slices 는 15° 배수, 합 360°, 같은 아이콘 중복 0
+      · 결과를 실제 게임 상태에 반영: partner.hp · gold · addItem · gainExp
+      · 결과마다 updateHud() · saveGame()
+   ④ 남은 랜드마크 연결 — bridge(새벽숲 정화) · pier(해저 정화) ·
+      cache(화산 정화) → openLandmark + 안내 토스트
+   ========================================================= */
+
+const HS_MAP_SRC = 'assets/v25/map_clean.webp';
+const HS_WHEEL_DIR = 'assets/v25/wheel/';
+
+/* 칸 종류 11종 — 칸 색은 버드 수채화 조각의 배경색에서 뽑았다. */
+const HS_EVENTS = [
+  { key: 'treasure', name: '보물상자', color: '#CCEBFD', dark: '#1F6E8C', icon: 'hs-ic-treasure' },
+  { key: 'trap',     name: '함정',     color: '#FDBCB1', dark: '#AE5137', icon: 'hs-ic-trap' },
+  { key: 'spirit',   name: '새싹 정령', color: '#CFEAA0', dark: '#477C35', icon: 'hs-ic-spirit' },
+  { key: 'herb',     name: '약초',     color: '#F6DD9B', dark: '#8A6A1A', icon: 'hs-ic-herb' },
+  { key: 'compass',  name: '나침반',   color: '#EDDFF7', dark: '#6B4E9B', icon: 'hs-ic-compass' },
+  { key: 'potion',   name: '회복 포션', color: '#FCC8C4', dark: '#A84558', icon: 'hs-ic-potion' },
+  { key: 'wood',     name: '목재',     color: '#FCD797', dark: '#8A5A22', icon: 'hs-ic-wood' },
+  { key: 'fish',     name: '물고기',   color: '#B2DCF3', dark: '#2B738F', icon: 'hs-ic-fish' },
+  { key: 'wind',     name: '바람',     color: '#C7E4DA', dark: '#2F7A6B', icon: 'hs-ic-wind' },
+  { key: 'food',     name: '고기 음식', color: '#FCCF9D', dark: '#9A5A1E', icon: 'hs-ic-food' },
+  { key: 'scroll',   name: '두루마리', color: '#FDE5B3', dark: '#8A6A1A', icon: 'hs-ic-scroll' }
+];
+function hsEventByKey(key) {
+  for (let i = 0; i < HS_EVENTS.length; i++) if (HS_EVENTS[i].key === key) return HS_EVENTS[i];
+  return null;
+}
+
+/* hotspots: 좌표는 지도 기준 비율(0~1). 1번 마을 광장은 안전지대(룰렛 없음).
+   slices: 12시부터 시계방향으로 놓이는 칸 목록. deg는 칸 각도(도)이며 15의 배수, 각 지점 합은 정확히 360.
+   같은 종류는 한 바퀴에 한 칸만 — 같은 아이콘이 두 번 나오지 않는다. */
+const HS_SPOTS = [
+  { id: 1, name: '마을 광장', x: 0.285, y: 0.722, tag: 'bottom', kind: 'village', slices: null,
+    desc: '우물과 장독대가 있는 마을 한가운데' },
+  { id: 2, name: '사당', x: 0.631, y: 0.246, tag: 'top', kind: 'roulette', slices: [
+      { key: 'spirit', deg: 75 }, { key: 'compass', deg: 75 }, { key: 'treasure', deg: 60 }, { key: 'scroll', deg: 45 },
+      { key: 'potion', deg: 30 }, { key: 'herb', deg: 45 }, { key: 'trap', deg: 30 } ],
+    desc: '벚꽃과 석등이 있는 기와 사당' },
+  { id: 3, name: '당산나무', x: 0.321, y: 0.274, tag: 'top', kind: 'roulette', slices: [
+      { key: 'spirit', deg: 75 }, { key: 'herb', deg: 75 }, { key: 'treasure', deg: 60 }, { key: 'wind', deg: 45 },
+      { key: 'trap', deg: 45 }, { key: 'food', deg: 30 }, { key: 'scroll', deg: 30 } ],
+    desc: '색 띠를 두른 마을의 큰 당산나무' },
+  { id: 4, name: '약초밭', x: 0.789, y: 0.538, tag: 'top', kind: 'roulette', slices: [
+      { key: 'herb', deg: 90 }, { key: 'potion', deg: 75 }, { key: 'food', deg: 45 }, { key: 'treasure', deg: 45 },
+      { key: 'trap', deg: 30 }, { key: 'wind', deg: 30 }, { key: 'wood', deg: 45 } ],
+    desc: '울타리 안 약초 이랑과 작은 창고' },
+  { id: 5, name: '폭포·연못', x: 0.795, y: 0.829, tag: 'top', kind: 'roulette', slices: [
+      { key: 'fish', deg: 90 }, { key: 'potion', deg: 75 }, { key: 'scroll', deg: 45 }, { key: 'herb', deg: 30 },
+      { key: 'treasure', deg: 45 }, { key: 'spirit', deg: 45 }, { key: 'trap', deg: 30 } ],
+    desc: '작은 폭포 아래 맑은 연못' },
+  { id: 6, name: '던전 입구', x: 0.861, y: 0.196, tag: 'left', kind: 'roulette', slices: [
+      { key: 'trap', deg: 90 }, { key: 'treasure', deg: 75 }, { key: 'compass', deg: 60 }, { key: 'potion', deg: 45 },
+      { key: 'spirit', deg: 45 }, { key: 'scroll', deg: 45 } ],
+    desc: '바위 절벽의 덩굴 덮인 돌문' }
+];
+const HS_ORD = ['첫', '두', '세', '네', '다섯', '여섯'];
+
+/* 룰렛 자산 좌표계 (hotspot-demo 와 같은 값) */
+const HS_WHEEL_GEO = {
+  cx: 100, cy: 100, R: 82,
+  sliceSrc: 512, fanR: 234.5, fanCy: 255.5,
+  ringW: 600, ringH: 598, ringInner: 266,
+  hubW: 399, hubH: 600, hubCy: 191, hubD: 0.115,
+  arrowW: 600, arrowH: 566, arrowFrac: 0.15
+};
+
+/* ---------- 상태 ---------- */
+let hsSelected = 0;
+let hsCurPos = 0;
+let hsRSpot = -1;
+let hsSpinning = false;
+let hsTraveling = false;
+let hsRotation = 346;
+let hsSpinDuration = 2200;
+let hsRafToken = 0;
+let hsSpinTimer = 0;
+let hsMoveTimer = 0;
+let hsLastResult = null;
+let hsVillageOpen = false;
+let hsRouletteOpen = false;
+let hsGuideHidden = false;
+let hsWheelPreloaded = false;
+let hsRotorEl = null;
+let hsLegendRows = [];
+const hsMarkerEls = [];
+const hsDotEls = [];
+
+/* ---------- DOM ---------- */
+const hsOverlay = $('ovHotspot'), hsMapScreen = $('hsMapScreen'), hsMapCard = $('hsMapCard'),
+  hsMarkersEl = $('hsMarkers'), hsDotEl = $('hsDot'), hsRouteEl = $('hsRoute'), hsRoutePath = $('hsRoutePath'),
+  hsGuideEl = $('hsGuide'), hsPickName = $('hsPickName'), hsPickSub = $('hsPickSub'), hsPickDesc = $('hsPickDesc'),
+  hsDotsEl = $('hsDots'), hsPrevBtn = $('hsPrev'), hsNextBtn = $('hsNext'), hsGoBtn = $('hsGo'),
+  hsCloseBtn = $('hsClose'), hsRouletteEl = $('hsRoulette'), hsRouletteCard = $('hsRouletteCard'),
+  hsRPlacePill = $('hsRPlace'), hsWheelSvg = $('hsWheelSvg'), hsLegendEl = $('hsLegend'),
+  hsResultSlot = $('hsResult'), hsActionsEl = $('hsActions'), hsCardFoot = $('hsFoot'),
+  hsRouletteBack = $('hsRouletteBack'),
+  hsVillageEl = $('hsVillage'), hsVillageBack = $('hsVillageBack'), hsVToMap = $('hsVToMap'),
+  hsVMsgEl = $('hsVMsg'), hsVHpText = $('hsVHpText'), hsVHpBar = $('hsVHpBar');
+
+function hsNow() {
+  return (typeof performance !== 'undefined' && performance && performance.now) ? performance.now() : Date.now();
+}
+function hsEsc(s) {
+  return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+}
+function hsStyleSet(el, prop, val) {
+  try {
+    if (!el || !el.style) return;
+    if (typeof el.style.setProperty === 'function') el.style.setProperty(prop, val);
+    else el.style[prop] = val;
+  } catch (e) { /* 테스트 환경 */ }
+}
+function hsStyleRemove(el, prop) {
+  try {
+    if (el && el.style && typeof el.style.removeProperty === 'function') el.style.removeProperty(prop);
+  } catch (e) { /* 테스트 환경 */ }
+}
+
+/* ════════════ 지도 마커 ════════════ */
+function hsBuildMarkers() {
+  if (!hsMarkersEl || !hsMarkersEl.appendChild) return;
+  HS_SPOTS.forEach(function (s, i) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hs-marker'; b.dataset.pos = s.tag; b.dataset.i = i;
+    b.style.left = (s.x * 100) + '%'; b.style.top = (s.y * 100) + '%';
+    b.setAttribute('aria-label', s.id + ' ' + s.name + (s.kind === 'village' ? ' — 안전한 곳' : ''));
+    b.innerHTML = '<span class="hs-ring">' + s.id + '</span><span class="hs-tag"><b>' + s.id + '</b>' + hsEsc(s.name) + '</span>';
+    b.addEventListener('click', function () {
+      if (hsSwipeJustHappened()) return;
+      hsMarkerTap(i);
+    });
+    hsMarkersEl.appendChild(b);
+    hsMarkerEls.push(b);
+  });
+  HS_SPOTS.forEach(function (s, i) {
+    const d = document.createElement('i');
+    if (hsDotsEl) hsDotsEl.appendChild(d);
+    hsDotEls.push(d);
+  });
+}
+
+function hsMarkerTap(i) {
+  hsHideGuide();
+  if (hsTraveling) return;
+  if (hsSelected !== i) hsSelect(i);
+  else hsGo();
+}
+
+function hsSelect(i, opts) {
+  opts = opts || {};
+  hsSelected = ((i % HS_SPOTS.length) + HS_SPOTS.length) % HS_SPOTS.length;
+  const s = HS_SPOTS[hsSelected];
+  hsMarkerEls.forEach(function (m, k) {
+    m.classList.toggle('sel', k === hsSelected);
+    m.setAttribute('aria-pressed', k === hsSelected ? 'true' : 'false');
+  });
+  hsDotEls.forEach(function (d, k) { d.classList.toggle('on', k === hsSelected); });
+  if (hsPickName) hsPickName.innerHTML = '<span class="num">' + s.id + '</span><span class="sep">·</span><span class="nm">' + hsEsc(s.name) + '</span>';
+  if (hsPickSub) hsPickSub.innerHTML = '여섯 곳 중 ' + HS_ORD[hsSelected] + ' 번째 장소' +
+    (s.kind === 'village' ? ' <i class="hs-safechip">안전지대 · 룰렛 없음</i>' : '');
+  if (hsPickDesc) hsPickDesc.textContent = s.desc;
+  if (!opts.silent) hsHideGuide();
+}
+
+function hsHideGuide() {
+  if (hsGuideHidden) return;
+  hsGuideHidden = true;
+  if (hsGuideEl) hsGuideEl.classList.add('hide');
+}
+
+/* ════════════ 스와이프 ════════════ */
+const hsSw = { active: false, x: 0, y: 0, id: -1, lastSwipe: 0 };
+function hsSwipeJustHappened() { return (hsNow() - hsSw.lastSwipe) < 350; }
+function hsBindSwipe() {
+  if (!hsMapCard || !hsMapCard.addEventListener) return;
+  hsMapCard.addEventListener('pointerdown', function (e) {
+    if (hsTraveling) return;
+    if (e.button !== undefined && e.button !== 0) return;
+    hsSw.active = true; hsSw.x = e.clientX; hsSw.y = e.clientY; hsSw.id = e.pointerId;
+  });
+  hsMapCard.addEventListener('pointermove', function (e) {
+    if (!hsSw.active || e.pointerId !== hsSw.id) return;
+  });
+  hsMapCard.addEventListener('pointerup', function (e) {
+    if (!hsSw.active || (e && e.pointerId !== undefined && e.pointerId !== hsSw.id)) return;
+    hsSw.active = false;
+    const dx = (e ? e.clientX : hsSw.x) - hsSw.x, dy = (e ? e.clientY : hsSw.y) - hsSw.y;
+    if (Math.abs(dx) > 34 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      hsSw.lastSwipe = hsNow();
+      hsHideGuide();
+      if (hsTraveling || hsSpinning) return;
+      hsSelect(hsSelected + (dx < 0 ? 1 : -1));
+    }
+  });
+  hsMapCard.addEventListener('pointercancel', function () { hsSw.active = false; });
+}
+
+/* ════════════ 이동 애니메이션 ════════════ */
+function hsPt(s) { return { x: s.x * 1248, y: s.y * 832 }; }
+function hsSetDotAtSpot(s) {
+  if (!hsDotEl || !s) return;
+  hsDotEl.style.left = (s.x * 100) + '%';
+  hsDotEl.style.top = (s.y * 100) + '%';
+}
+function hsEaseInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+function hsGo() {
+  if (hsTraveling || hsSpinning || mode !== 'hotspot') return false;
+  if (hsVillageOpen || hsRouletteOpen) return false;
+  hsHideGuide();
+  const target = hsSelected, from = hsCurPos;
+  if (target === from) { hsArrive(target); return true; }
+  hsTraveling = true;
+  if (hsGoBtn) hsGoBtn.disabled = true;
+  const token = ++hsRafToken;
+  const a = hsPt(HS_SPOTS[from]), b = hsPt(HS_SPOTS[target]);
+  const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+  if (hsDotEl) hsDotEl.classList.add('traveling');
+  let nx = -dy / d, ny = dx / d;
+  if (ny > 0) { nx = -nx; ny = -ny; }
+  const cx = (a.x + b.x) / 2 + nx * d * 0.16;
+  const cy = (a.y + b.y) / 2 + ny * d * 0.16;
+  if (hsRoutePath) {
+    hsRoutePath.setAttribute('d', 'M ' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1));
+    hsRoutePath.style.strokeDashoffset = '1';
+  }
+  if (hsRouteEl) hsRouteEl.classList.remove('fade');
+  const t0 = hsNow(), dur = 600;
+  (function step(now) {
+    if (token !== hsRafToken) return;
+    const t = Math.min(1, (now - t0) / dur), e = hsEaseInOutCubic(t), u = 1 - e;
+    const x = u * u * a.x + 2 * u * e * cx + e * e * b.x;
+    const y = u * u * a.y + 2 * u * e * cy + e * e * b.y;
+    if (hsDotEl) {
+      hsDotEl.style.left = (x / 1248 * 100) + '%';
+      hsDotEl.style.top = (y / 832 * 100) + '%';
+    }
+    hsStyleSet(hsDotEl, '--ox', '0px');
+    hsStyleSet(hsDotEl, '--oy', '0px');
+    hsStyleSet(hsDotEl, '--s', (1 + 0.35 * Math.sin(Math.PI * e)).toFixed(3));
+    if (hsRoutePath) hsRoutePath.style.strokeDashoffset = String(1 - e);
+    if (t < 1) requestAnimationFrame(step); else hsArrive(target, token);
+  })(t0);
+  /* 안전 장치 — rAF 가 없거나(테스트) 탭이 가려져 멈춰도 도착한다 */
+  clearTimeout(hsMoveTimer);
+  hsMoveTimer = setTimeout(function () { if (token === hsRafToken) hsArrive(target, token); }, 720);
+  return true;
+}
+
+function hsArrive(target, token) {
+  if (token != null && token !== hsRafToken) return;
+  clearTimeout(hsMoveTimer);
+  hsCurPos = target;
+  hsTraveling = false;
+  if (hsGoBtn) hsGoBtn.disabled = false;
+  hsSetDotAtSpot(HS_SPOTS[target]);
+  if (hsDotEl) hsDotEl.classList.remove('traveling');
+  hsStyleRemove(hsDotEl, '--s');
+  hsStyleRemove(hsDotEl, '--ox');
+  hsStyleRemove(hsDotEl, '--oy');
+  if (hsRouteEl) hsRouteEl.classList.add('fade');
+  const m = hsMarkerEls[target];
+  if (m) {
+    m.classList.remove('arrive'); void m.offsetWidth; m.classList.add('arrive');
+    setTimeout(function () { m.classList.remove('arrive'); }, 650);
+  }
+  const tok = hsRafToken;
+  clearTimeout(hsMoveTimer);
+  hsMoveTimer = setTimeout(function () {
+    if (tok !== hsRafToken) return;
+    if (HS_SPOTS[target].kind === 'village') hsOpenVillage();
+    else hsOpenRoulette(target);
+  }, 90);
+}
+
+/* ════════════ 룰렛 기하 ════════════ */
+function hsSlicesOf(s) { return (s && s.slices) ? s.slices : []; }
+function hsSliceDegs(slices) { return slices.map(function (sl) { return sl.deg; }); }
+function hsSliceBounds(slices) {
+  let acc = 0;
+  return slices.map(function (sl) { const a0 = acc; acc += sl.deg; return [a0, acc]; });
+}
+function hsPickWeighted(degs, rnd) {
+  rnd = rnd || Math.random;
+  const total = degs.reduce(function (a, b) { return a + b; }, 0);
+  let r = rnd() * total;
+  for (let k = 0; k < degs.length; k++) {
+    r -= degs[k];
+    if (r < 0) return k;
+  }
+  return degs.length - 1;
+}
+function hsEventAtRotation(slices, rot) {
+  const b = hsSliceBounds(slices);
+  const ang = ((-rot % 360) + 360) % 360;
+  for (let k = 0; k < b.length; k++) if (ang >= b[k][0] && ang < b[k][1]) return k;
+  return b.length - 1;
+}
+function hsComputeTargetRotation(slices, evIdx, r0, rnd) {
+  rnd = rnd || Math.random;
+  const b = hsSliceBounds(slices), a0 = b[evIdx][0], a1 = b[evIdx][1], span = a1 - a0;
+  const pad = Math.min(span * 0.2, 4.5);
+  const L = a0 + pad + rnd() * Math.max(0.001, span - 2 * pad);
+  const rTarget = (((360 - L) % 360) + 360) % 360;
+  const d = (((rTarget - r0) % 360) + 360) % 360;
+  const turns = 5 + Math.floor(rnd() * 2);
+  return r0 + d + turns * 360;
+}
+
+/* ════════════ 룰렛 그리기 (버드 수채화 자산) ════════════ */
+/* 자산 좌표계: 칸 그림 512×512 캔버스, 룰렛 중심은 캔버스 한가운데 (256, 255.5),
+   부채꼴 반지름 234.5px, 12시 방향이 0도. viewBox 200×200 안에서 반지름 WHEEL_GEO.R로 그린다. */
+function hsN2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+function hsWheelSlicesHTML(slices) {
+  const g = HS_WHEEL_GEO, b = hsSliceBounds(slices);
+  let s = '';
+  const S = g.R * g.sliceSrc / g.fanR;              /* 칸 그림 한 장을 그리는 정사각형 크기 */
+  const x0 = g.cx - S / 2;
+  const y0 = g.cy - (g.fanCy / g.sliceSrc) * S;     /* 부채꼴 꼭짓점이 룰렛 중심에 오게 */
+  /* 칸 그림은 모두 꼭짓점이 중심에 오게 두고, 75°·90° 칸은 바깥 모서리가 둥글게 깎여 있어
+     이웃 칸과의 사이에 부채꼴 틈이 생긴다. 같은 그림을 살짝 키워 뒤에 한 장 더 깔아 그 틈을
+     자기 색으로 채운다(클립 원 밖은 테두리 아래로 숨는다). */
+  function sliceImg(sl) {
+    return '<image href="' + HS_WHEEL_DIR + 'w_' + sl.key + '_' + sl.deg + '.webp" x="' + hsN2(x0) + '" y="' + hsN2(y0) +
+      '" width="' + hsN2(S) + '" height="' + hsN2(S) + '" preserveAspectRatio="xMidYMid meet" draggable="false"/>';
+  }
+  s += '<defs><clipPath id="hsWheelClip"><circle cx="' + g.cx + '" cy="' + g.cy + '" r="' + g.R + '"/></clipPath></defs>';
+  s += '<g id="hsWheelRotor" clip-path="url(#hsWheelClip)" transform="rotate(' + hsRotation.toFixed(2) + ' ' + g.cx + ' ' + g.cy + ')">';
+  for (let i = 0; i < slices.length; i++) {
+    const sl = slices[i], mid = (b[i][0] + b[i][1]) / 2;
+    const k = sl.deg >= 90 ? 1.34 : (sl.deg >= 75 ? 1.18 : 0);
+    s += '<g transform="rotate(' + hsN2(mid) + ' ' + g.cx + ' ' + g.cy + ')">';
+    if (k > 0) {
+      s += '<g transform="translate(' + g.cx + ' ' + g.cy + ') scale(' + k + ') translate(' + (-g.cx) + ' ' + (-g.cy) + ')">' + sliceImg(sl) + '</g>';
+    }
+    s += sliceImg(sl) + '</g>';
+  }
+  s += '</g>';
+  /* 나무 테두리: 안쪽 지름이 칸 원보다 살짝 안으로 들어와 칸 끝 이음매를 덮는다. */
+  const Rw = g.R * (g.ringW / g.ringInner) * 0.958, Rh = Rw * g.ringH / g.ringW;
+  s += '<image href="' + HS_WHEEL_DIR + 'ring.webp" x="' + hsN2(g.cx - Rw / 2) + '" y="' + hsN2(g.cy - Rh / 2) +
+    '" width="' + hsN2(Rw) + '" height="' + hsN2(Rh) + '" preserveAspectRatio="none" draggable="false"/>';
+  /* 가운데 꽃 문양 배지 + 매듭 장식 */
+  const Hw = g.hubD * 2 * g.R, Hh = Hw * g.hubH / g.hubW;
+  const hx = g.cx - Hw / 2, hy = g.cy - Hh * (g.hubCy / g.hubH);
+  s += '<image href="' + HS_WHEEL_DIR + 'hub.webp" x="' + hsN2(hx) + '" y="' + hsN2(hy) +
+    '" width="' + hsN2(Hw) + '" height="' + hsN2(Hh) + '" preserveAspectRatio="none" draggable="false"/>';
+  /* 12시에 고정된 나무 화살표: 꼭대기를 칸 원 상단에 물린다. */
+  const Aw = g.arrowFrac * 2 * g.R, Ah = Aw * g.arrowH / g.arrowW;
+  s += '<image href="' + HS_WHEEL_DIR + 'arrow.webp" x="' + hsN2(g.cx - Aw / 2) + '" y="' + hsN2(g.cy - g.R) +
+    '" width="' + hsN2(Aw) + '" height="' + hsN2(Ah) + '" preserveAspectRatio="none" draggable="false"/>';
+  return s;
+}
+function hsPreloadWheelAssets() {
+  if (hsWheelPreloaded) return;
+  hsWheelPreloaded = true;
+  if (typeof Image === 'undefined') return;
+  ['ring', 'hub', 'arrow'].forEach(function (n) { const im = new Image(); im.src = HS_WHEEL_DIR + n + '.webp'; });
+  const degs = [30, 45, 60, 75, 90];
+  HS_EVENTS.forEach(function (e) {
+    degs.forEach(function (d) { const im = new Image(); im.src = HS_WHEEL_DIR + 'w_' + e.key + '_' + d + '.webp'; });
+  });
+}
+function hsBuildWheel(slices) {
+  if (hsWheelSvg) hsWheelSvg.innerHTML = hsWheelSlicesHTML(slices);
+  hsRotorEl = document.getElementById('hsWheelRotor') || null;
+}
+function hsSetRotor(deg) {
+  if (hsRotorEl && hsRotorEl.setAttribute) hsRotorEl.setAttribute('transform', 'rotate(' + deg.toFixed(3) + ' 100 100)');
+}
+function hsFmtPct(deg) {
+  const p = Math.round(deg / 3.6 * 10) / 10;
+  return (Math.abs(p - Math.round(p)) < 0.05) ? String(Math.round(p)) : p.toFixed(1);
+}
+function hsRenderLegend(s) {
+  if (!hsLegendEl) return;
+  hsLegendEl.innerHTML = '';
+  hsLegendRows = [];
+  const slices = hsSlicesOf(s), sum = {};
+  slices.forEach(function (sl) { sum[sl.key] = (sum[sl.key] || 0) + sl.deg; });
+  HS_EVENTS.forEach(function (e) {
+    const w = sum[e.key] || 0;
+    if (!w) { hsLegendRows.push(null); return; }
+    const li = document.createElement('li');
+    li.className = 'hs-legendrow'; li.dataset.key = e.key;
+    li.innerHTML = '<span class="hs-lgicon" style="--c:' + e.color + '"><svg><use href="#' + e.icon + '"/></svg></span>' +
+      '<span class="hs-lgname">' + hsEsc(e.name) + '</span>' +
+      '<span class="hs-lgpct" style="--cd:' + e.dark + '">' + hsFmtPct(w) + '%</span>';
+    hsLegendEl.appendChild(li);
+    hsLegendRows.push(li);
+  });
+}
+function hsSetLegendActive(key) {
+  hsLegendRows.forEach(function (li) { if (li) li.classList.toggle('active', li.dataset.key === key); });
+}
+
+/* ════════════ 룰렛 진행 ════════════ */
+function hsSetCardState(state) {
+  if (hsRouletteCard) hsRouletteCard.dataset.state = state;
+  if (!hsActionsEl) return;
+  if (state === 'idle') {
+    hsActionsEl.innerHTML = '<button class="hs-btn primary" id="hsSpinBtn" type="button">룰렛 돌리기</button>';
+    if (hsCardFoot) hsCardFoot.textContent = '버튼을 누르면 룰렛이 돌아가요';
+  } else if (state === 'spinning') {
+    hsActionsEl.innerHTML = '<button class="hs-btn primary" id="hsSpinBtn" type="button" disabled>운명을 고르는 중…</button>';
+    if (hsCardFoot) hsCardFoot.textContent = '룰렛이 감속하며 멈추고 있어요…';
+  } else if (state === 'result') {
+    hsActionsEl.innerHTML = '<div class="hs-btnrow">' +
+      '<button class="hs-btn primary" id="hsAgainBtn" type="button">다시 돌리기</button>' +
+      '<button class="hs-btn ghost" id="hsToMapBtn" type="button">지도로</button></div>';
+    if (hsCardFoot) hsCardFoot.textContent = '결과는 바로 저장돼요 — 다른 곳에서도 돌려 보세요';
+  }
+}
+
+function hsSpin(forceKey) {
+  if (hsSpinning || hsRSpot < 0 || mode !== 'hotspot') return false;
+  const slices = hsSlicesOf(HS_SPOTS[hsRSpot]);
+  const degs = hsSliceDegs(slices);
+  let evIdx = -1;
+  if (forceKey) {
+    for (let q = 0; q < slices.length; q++) if (slices[q].key === forceKey) evIdx = q;
+    if (evIdx < 0) return false;
+  }
+  if (evIdx < 0) evIdx = hsPickWeighted(degs);
+
+  hsSpinning = true;
+  hsLastResult = null;
+  if (hsResultSlot) { hsResultSlot.hidden = true; hsResultSlot.innerHTML = ''; }
+  const r0 = ((hsRotation % 360) + 360) % 360;
+  const target = hsComputeTargetRotation(slices, evIdx, r0);
+  const delta = target - r0;
+  hsSetCardState('spinning');
+  const token = ++hsRafToken;
+  const t0 = hsNow(), dur = hsSpinDuration;
+  let finished = false;
+  function finishOnce() {
+    if (finished) return;
+    finished = true;
+    if (token !== hsRafToken) return;
+    hsFinishSpin(evIdx, target, slices);
+  }
+  (function frame(now) {
+    if (token !== hsRafToken) return;
+    const t = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - t, 3);           /* 감속 (easeOutCubic) */
+    hsRotation = r0 + delta * e;
+    hsSetRotor(hsRotation);
+    hsSetLegendActive(slices[hsEventAtRotation(slices, hsRotation)].key);
+    if (t < 1) requestAnimationFrame(frame); else finishOnce();
+  })(t0);
+  /* rAF 가 없는 환경(quickjs 테스트)에서도 같은 시점에 결과가 난다 */
+  clearTimeout(hsSpinTimer);
+  hsSpinTimer = setTimeout(finishOnce, dur + 120);
+  return true;
+}
+
+function hsFinishSpin(evIdx, target, slices) {
+  clearTimeout(hsSpinTimer);
+  hsSpinning = false;
+  hsRotation = target;
+  hsSetRotor(hsRotation);
+  const key = slices[evIdx].key;
+  hsSetLegendActive(key);
+  const res = hsApplyEvent(key);
+  hsLastResult = res;
+  const spot = HS_SPOTS[hsRSpot] || { name: '새벽골' };
+  hsRenderResult(spot, key, res);
+  hsSetCardState('result');
+  if (hsResultSlot) {
+    hsResultSlot.hidden = false;
+    try { if (typeof hsResultSlot.scrollIntoView === 'function') hsResultSlot.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  }
+  return res;
+}
+
+/* ════════════ 실제 게임 보상/이벤트 연동 ════════════ */
+function hsMaxHp() { return (typeof totals === 'function') ? totals().maxHp : partner.maxHp; }
+
+function hsGrantItem(key, n) {
+  if (!ITEMS[key]) return { ok: false, key: key, n: 0, gold: 0 };
+  if (addItem(key, n)) return { ok: true, key: key, n: n, gold: 0 };
+  const v = Math.max(4, Math.round((ITEMS[key].value || 10) / 2)) * n;
+  gold += v;
+  return { ok: false, key: key, n: n, gold: v };
+}
+
+function hsApplyEvent(key) {
+  const spot = (hsRSpot >= 0 && HS_SPOTS[hsRSpot]) ? HS_SPOTS[hsRSpot] : { name: '새벽골' };
+  const maxHp = hsMaxHp();
+  const res = {
+    key: key, spot: spot.name, title: '', desc: '', chips: [],
+    healed: 0, hurt: 0, gold: 0, exp: 0, levels: 0, item: null, itemN: 0, note: '', hpLine: '', near: null
+  };
+  if (key === 'treasure') {
+    const g = 20;
+    gold += g; res.gold = g;
+    res.title = '보물상자를 발견했어요!';
+    res.desc = spot.name + '에서 낡은 나무 상자를 열었어요. 안에서 반짝이는 금화가 나왔어요.';
+    res.chips.push({ text: '금화 ' + g + 'G', icon: 'hs-ic-coin', tone: 'good' });
+  } else if (key === 'trap') {
+    const before = partner.hp;
+    partner.hp = Math.min(maxHp, Math.max(1, partner.hp - 4));
+    res.hurt = Math.round((before - partner.hp) * 10) / 10;
+    res.title = '함정에 빠졌어요!';
+    res.desc = spot.name + '의 흙바닥이 꺼지며 가시 구덩이가 드러났어요. (HP는 최소 1은 남아요)';
+    res.chips.push({ text: res.hurt > 0 ? 'HP -' + res.hurt : 'HP 변화 없음', icon: 'hs-ic-heart', tone: 'hurt' });
+    res.hpLine = '남은 HP ' + Math.ceil(partner.hp) + ' / ' + maxHp + (partner.hp <= 4 ? ' — 마을 광장에서 쉬어 가세요' : '');
+  } else if (key === 'spirit') {
+    res.exp = 6;
+    res.levels = gainExp(res.exp);
+    res.title = '새싹 정령과 마주쳤어요!';
+    res.desc = spot.name + '의 풀숲에서 새싹 정령이 통통 튀어 나와 응원해 줘요. “힘내! 함께 가자!”';
+    res.chips.push({ text: 'EXP +' + res.exp, icon: 'hs-ic-spirit', tone: 'good' });
+    if (res.levels > 0) res.chips.push({ text: 'Lv.' + partner.lv + ' 달성!', icon: 'hs-ic-heart', tone: 'good' });
+  } else if (key === 'herb') {
+    const gr = hsGrantItem('herb', 2);
+    res.title = '약초를 캤어요!';
+    res.desc = spot.name + '에서 향긋한 들약초 두 뿌리를 캤어요.';
+    if (gr.ok) { res.item = 'herb'; res.itemN = 2; res.chips.push({ text: '들약초 x2', icon: 'hs-ic-herb', tone: 'good' }); }
+    else { res.gold = gr.gold; res.chips.push({ text: '가방 가득 → ' + gr.gold + 'G', icon: 'hs-ic-coin' }); }
+  } else if (key === 'compass') {
+    const near = hsNearestSpotToPlayer();
+    res.near = near;
+    res.title = '나침반이 길을 가리켰어요!';
+    res.desc = spot.name + '에서 낡은 나침반을 주웠어요. 바늘이 ' + near.name + ' 쪽으로 가리켜요. (지금: ' +
+      hsPlayerZone() + ' · 약 ' + near.dist + '칸)';
+    res.chips.push({ text: near.name + ' 쪽', icon: 'hs-ic-compass', tone: 'good' });
+    res.note = '던전 입구나 사당으로 바로 이동할 수 있어요.';
+  } else if (key === 'potion') {
+    const before = partner.hp;
+    partner.hp = Math.min(maxHp, partner.hp + 3);
+    res.healed = Math.round((partner.hp - before) * 10) / 10;
+    res.title = '회복 포션을 얻었어요!';
+    res.desc = spot.name + '에서 꽃잎이 떠 있는 빨간 포션을 주웠어요.';
+    res.chips.push(res.healed > 0
+      ? { text: 'HP +' + res.healed, icon: 'hs-ic-heart', tone: 'good' }
+      : { text: 'HP 가득', icon: 'hs-ic-heart', tone: 'good' });
+    res.chips.push({ text: '회복 포션', icon: 'hs-ic-potion' });
+    res.hpLine = '남은 HP ' + Math.ceil(partner.hp) + ' / ' + maxHp;
+  } else if (key === 'food') {
+    const before = partner.hp;
+    partner.hp = Math.min(maxHp, partner.hp + 2);
+    res.healed = Math.round((partner.hp - before) * 10) / 10;
+    res.title = '고기 요리를 먹었어요!';
+    res.desc = spot.name + '에서 노릇하게 구운 고기를 발견해 맛있게 먹었어요.';
+    res.chips.push(res.healed > 0
+      ? { text: 'HP +' + res.healed, icon: 'hs-ic-heart', tone: 'good' }
+      : { text: 'HP 가득 — 든든해요', icon: 'hs-ic-heart', tone: 'good' });
+    res.chips.push({ text: '고기 음식', icon: 'hs-ic-food' });
+    res.hpLine = '남은 HP ' + Math.ceil(partner.hp) + ' / ' + maxHp;
+  } else if (key === 'wood') {
+    const gr = hsGrantItem('wood', 3);
+    res.title = '목재를 주웠어요!';
+    res.desc = spot.name + ' 근처에 쌓인 통나무에서 쓸 만한 목재를 골랐어요.';
+    if (gr.ok) { res.item = 'wood'; res.itemN = 3; res.chips.push({ text: '목재 x3', icon: 'hs-ic-wood', tone: 'good' }); }
+    else { res.gold = gr.gold; res.chips.push({ text: '가방 가득 → ' + gr.gold + 'G', icon: 'hs-ic-coin' }); }
+  } else if (key === 'fish') {
+    const gr = hsGrantItem('fish', 2);
+    res.title = '물고기를 잡았어요!';
+    res.desc = spot.name + '의 맑은 물에서 은빛 물고기가 펄떡 뛰어올랐어요.';
+    if (gr.ok) { res.item = 'fish'; res.itemN = 2; res.chips.push({ text: '생선 x2', icon: 'hs-ic-fish', tone: 'good' }); }
+    else { res.gold = gr.gold; res.chips.push({ text: '가방 가득 → ' + gr.gold + 'G', icon: 'hs-ic-coin' }); }
+  } else if (key === 'wind') {
+    res.title = '산들바람이 불어왔어요!';
+    res.desc = spot.name + '의 나뭇잎이 사르르 흔들렸어요. 잠시 숨을 고르고 다시 길을 나서요.';
+    res.chips.push({ text: '변화 없음', icon: 'hs-ic-wind' });
+  } else if (key === 'scroll') {
+    /* 본게임에는 '두루마리' 아이템 ID 가 없다 → 재료 '고대 조각(relic)' 으로 대신하고 결과에 분명히 적는다 */
+    const gr = hsGrantItem('relic', 1);
+    res.title = '낡은 두루마리를 찾았어요!';
+    res.desc = spot.name + '에서 붉은 띠로 묶인 두루마리를 주웠어요. 안에는 지도 조각이 그려져 있어요.';
+    if (gr.ok) { res.item = 'relic'; res.itemN = 1; res.chips.push({ text: '고대 조각 x1', icon: 'hs-ic-scroll', tone: 'good' }); }
+    else { res.gold = gr.gold; res.chips.push({ text: '가방 가득 → ' + gr.gold + 'G', icon: 'hs-ic-coin' }); }
+    res.note = '본게임에는 두루마리 전용 아이템이 없어 재료인 고대 조각으로 대신했어요.';
+  } else {
+    res.title = '알 수 없는 기운이 스쳐 지나갔어요.';
+    res.desc = spot.name + '의 공기가 잠시 일렁였어요.';
+    res.chips.push({ text: '변화 없음', icon: 'hs-ic-wind' });
+  }
+  updateHud();
+  const toastMsg = (function () {
+    if (key === 'trap') return res.hurt > 0 ? '함정! HP -' + res.hurt : '함정을 피했다';
+    if (key === 'potion') return res.healed > 0 ? '회복 포션 — HP +' + res.healed : '회복 포션 — 이미 HP 가득';
+    if (key === 'food') return res.healed > 0 ? '고기 음식 — HP +' + res.healed : '고기 음식 — 이미 HP 가득';
+    if (key === 'treasure') return '보물상자 — 금화 ' + res.gold + 'G';
+    if (key === 'herb') return res.item ? '들약초 x2 획득' : '가방 가득 — ' + res.gold + 'G';
+    if (key === 'wood') return res.item ? '목재 x3 획득' : '가방 가득 — ' + res.gold + 'G';
+    if (key === 'fish') return res.item ? '생선 x2 획득' : '가방 가득 — ' + res.gold + 'G';
+    if (key === 'scroll') return res.item ? '고대 조각 x1 획득 (두루마리 대용)' : '가방 가득 — ' + res.gold + 'G';
+    if (key === 'spirit') return '새싹 정령의 응원 — EXP +' + res.exp;
+    if (key === 'compass') return '나침반 — ' + (res.near ? res.near.name + ' 쪽 (약 ' + res.near.dist + '칸)' : '길을 가리킨다');
+    return '산들바람이 불어왔다';
+  })();
+  showToast(toastMsg, 1800);
+  saveGame();                       /* 진행 후 자동 저장 */
+  return res;
+}
+
+/* ════════════ 결과 카드 ════════════ */
+function hsRenderResult(spot, key, res) {
+  const ev = hsEventByKey(key) || HS_EVENTS[0];
+  const kicker = ev.name + ' · ' + spot.name;
+  let chips = '';
+  (res.chips || []).forEach(function (c) {
+    chips += '<span class="hs-chip ' + (c.tone || '') + '"><svg><use href="#' + c.icon + '"/></svg>' + hsEsc(c.text) + '</span>';
+  });
+  let body = '<div class="hs-chips">' + chips + '</div>';
+  if (res.hpLine) body += '<div class="hs-reshp">' + hsEsc(res.hpLine) + '</div>';
+  if (res.note) body += '<div class="hs-resnote">' + hsEsc(res.note) + '</div>';
+  if (key === 'compass') {
+    body += '<div class="hs-compassnav">' +
+      '<button class="hs-btn ghost hs-compassbtn" id="hsCompassDungeon" type="button">던전 입구로 이동</button>' +
+      '<button class="hs-btn ghost hs-compassbtn" id="hsCompassShrine" type="button">사당으로 이동</button></div>';
+  }
+  if (hsResultSlot) {
+    hsResultSlot.innerHTML = '<div class="hs-reshead" style="--c:' + ev.color + ';--cd:' + ev.dark + '">' +
+      '<span class="hs-resicon"><svg><use href="#' + ev.icon + '"/></svg></span>' +
+      '<div><div class="hs-reskicker">' + hsEsc(kicker) + '</div><h4 class="hs-restitle">' + hsEsc(res.title) + '</h4></div></div>' +
+      '<div class="hs-resbody"><p class="hs-resdesc">' + hsEsc(res.desc) + '</p>' + body + '</div>';
+    hsResultSlot.dataset.event = key;
+  }
+  return true;
+}
+
+/* ════════════ 나침반 — 가까운 지점 안내 · 빠른 이동 ════════════ */
+function hsPlayerZone() {
+  try { return (typeof worldZone === 'function') ? worldZone(player.tx, player.ty) : '새벽골'; }
+  catch (e) { return '새벽골'; }
+}
+function hsNearestObj(types) {
+  let best = null;
+  const objs = (typeof MAPS !== 'undefined' && MAPS.town && MAPS.town.objects) ? MAPS.town.objects : [];
+  objs.forEach(function (o) {
+    if (types.indexOf(o.t) < 0) return;
+    const d = Math.hypot((o.x + 0.5) - (player.tx + 0.5), (o.y + 0.5) - (player.ty + 0.5));
+    if (!best || d < best.d) best = { x: o.x, y: o.y, d: d, t: o.t, dungeon: o.dungeon || null };
+  });
+  return best;
+}
+/* 각 핫스팟이 가리키는 실제 세계의 자리 (안내·빠른 이동에 쓴다) */
+function hsSpotWorld(i) {
+  const s = HS_SPOTS[i];
+  if (!s) return null;
+  if (s.id === 1) return { x: 80, y: 86, name: s.name };
+  if (s.id === 2) return { x: 80, y: 58, name: s.name };
+  if (s.id === 3) return { x: 80, y: 83, name: s.name };
+  if (s.id === 4) { const n = hsNearestObj(['herbpatch', 'greenhouseherb']); return n ? { x: n.x, y: n.y, name: s.name } : { x: 80, y: 86, name: s.name }; }
+  if (s.id === 5) { const n = hsNearestObj(['fishspot']); return n ? { x: n.x, y: n.y, name: s.name } : { x: 80, y: 86, name: s.name }; }
+  if (s.id === 6) { const n = hsNearestObj(['dungeonmouth']); return n ? { x: n.x, y: n.y, name: s.name } : { x: 16, y: 56, name: s.name }; }
+  return { x: 80, y: 86, name: s.name };
+}
+function hsNearestSpotToPlayer() {
+  let best = null;
+  for (let i = 0; i < HS_SPOTS.length; i++) {
+    if (HS_SPOTS[i].kind === 'village') continue;          /* 안전 허브(마을 광장)는 빼고 안내 */
+    const a = hsSpotWorld(i);
+    const d = Math.round(Math.hypot(a.x - player.tx, a.y - player.ty));
+    if (!best || d < best.dist) best = { i: i, id: HS_SPOTS[i].id, name: HS_SPOTS[i].name, x: a.x, y: a.y, dist: d };
+  }
+  return best || { i: 0, id: 1, name: HS_SPOTS[0].name, x: 80, y: 86, dist: 0 };
+}
+function hsWalkableTile(m, x, y) {
+  if (!m || !m.g) return false;
+  if (y < 0 || y >= m.h || x < 0 || x >= m.w) return false;
+  const ch = m.g[y][x];
+  if (ch === undefined || SOLID.includes(ch) || ch === 'E') return false;
+  if (typeof NPCS !== 'undefined' && NPCS.some(function (n) { return n.map === m.id && n.tx === x && n.ty === y; })) return false;
+  return true;
+}
+function hsSafeTileNear(x, y) {
+  const m = MAPS.town;
+  if (!m) return null;
+  const prefs = [[0, 1], [0, 2], [-1, 1], [1, 1], [0, 0], [-1, 0], [1, 0], [0, -1]];
+  for (let i = 0; i < prefs.length; i++) {
+    const nx = clamp(x + prefs[i][0], 0, m.w - 1), ny = clamp(y + prefs[i][1], 0, m.h - 1);
+    if (hsWalkableTile(m, nx, ny)) return { x: nx, y: ny };
+  }
+  for (let r = 1; r <= 8; r++) {
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+      const nx = x + dx, ny = y + dy;
+      if (hsWalkableTile(m, nx, ny)) return { x: nx, y: ny };
+    }
+  }
+  return null;
+}
+function hsCompassMove(which) {
+  if (mode !== 'hotspot') return null;
+  let target = null;
+  if (which === 'dungeon') {
+    const n = hsNearestObj(['dungeonmouth']);
+    if (n) target = { x: n.x, y: n.y, name: (typeof DUNGEONS !== 'undefined' && DUNGEONS[n.dungeon]) ? DUNGEONS[n.dungeon].name + ' 입구' : '던전 입구' };
+  } else if (which === 'shrine') {
+    target = { x: 80, y: 58, name: '사당' };
+  }
+  if (!target) return null;
+  const sp = hsSafeTileNear(target.x, target.y);
+  if (!sp) return null;
+  closeHotspot();
+  setMap('town', sp.x, sp.y, 'down');
+  showToast('🧭 ' + target.name + ' 쪽으로 빠르게 이동했다', 2200);
+  scheduleSave();
+  return { x: sp.x, y: sp.y, name: target.name };
+}
+
+/* ════════════ 화면 전환 ════════════ */
+function openHotspot() {
+  if (typeof titleActive !== 'undefined' && titleActive) return false;
+  if (typeof trans !== 'undefined' && trans.active) return false;
+  if (typeof gatherGame !== 'undefined' && gatherGame.active) return false;
+  if (typeof dungeon !== 'undefined' && dungeon.active) { showToast('던전 밖에서만 탐색 지도를 열 수 있어요', 1800); return false; }
+  if (mode === 'battle' || mode === 'dialog' || mode === 'confirm' || mode === 'bag' || mode === 'storage' || mode === 'menu' || mode === 'onboard') return false;
+  if (mode === 'hotspot') return true;
+  if (mode === 'mapview') closeMapView();
+  if (mode !== 'field') { if (typeof uiStackReset === 'function') uiStackReset('field'); else mode = 'field'; }
+  prevMode = 'field';
+  if (typeof uiStackPush === 'function') uiStackPush('hotspot'); else mode = 'hotspot';
+  AudioSys.sfx('map');
+  hsRouletteOpen = false; hsVillageOpen = false; hsRSpot = -1;
+  hsSpinning = false; hsTraveling = false;
+  hsRafToken++;
+  if (hsRouletteEl) hsRouletteEl.hidden = true;
+  if (hsVillageEl) hsVillageEl.hidden = true;
+  if (hsMapScreen) hsMapScreen.hidden = false;
+  if (hsOverlay) hsOverlay.hidden = false;
+  hsGuideHidden = false;
+  if (hsGuideEl) hsGuideEl.classList.remove('hide');
+  hsSelected = hsCurPos;
+  hsSelect(hsCurPos, { silent: true });
+  hsSetDotAtSpot(HS_SPOTS[hsCurPos]);
+  if (hsGoBtn) hsGoBtn.disabled = false;
+  hsUpdateVillage();
+  updateCtxLine();
+  return true;
+}
+function hsOpenFromMap() {
+  if (mode === 'mapview') closeMapView();
+  return openHotspot();
+}
+function closeHotspot() {
+  if (mode !== 'hotspot') return false;
+  hsRafToken++;
+  hsSpinning = false; hsTraveling = false;
+  clearTimeout(hsSpinTimer); clearTimeout(hsMoveTimer);
+  if (hsRouletteEl) hsRouletteEl.hidden = true;
+  if (hsVillageEl) hsVillageEl.hidden = true;
+  if (hsMapScreen) hsMapScreen.hidden = false;
+  if (hsOverlay) hsOverlay.hidden = true;
+  hsRouletteOpen = false; hsVillageOpen = false; hsRSpot = -1;
+  if (typeof uiStackPop === 'function') uiStackPop('hotspot'); else mode = prevMode || 'field';
+  AudioSys.sfx('ui');
+  updateCtxLine();
+  return true;
+}
+function hsShowMap() {
+  if (mode !== 'hotspot') return false;
+  hsRafToken++;
+  hsSpinning = false; hsTraveling = false;
+  clearTimeout(hsSpinTimer); clearTimeout(hsMoveTimer);
+  if (hsRouletteEl) hsRouletteEl.hidden = true;
+  if (hsVillageEl) hsVillageEl.hidden = true;
+  if (hsMapScreen) hsMapScreen.hidden = false;
+  hsRouletteOpen = false; hsVillageOpen = false; hsRSpot = -1;
+  if (hsGoBtn) hsGoBtn.disabled = false;
+  hsSelect(hsCurPos, { silent: true });
+  hsSetDotAtSpot(HS_SPOTS[hsCurPos]);
+  AudioSys.sfx('ui');
+  return true;
+}
+/* B / ESC — uiCancelTop('hotspot') 이 부른다. 룰렛·마을에서는 지도로, 지도에서는 닫기. */
+function hsBack() {
+  if (mode !== 'hotspot') return 'none';
+  if (hsSpinning) return 'spinning';
+  if (hsVillageOpen || hsRouletteOpen) { hsShowMap(); return 'map'; }
+  closeHotspot();
+  return 'close';
+}
+
+function hsOpenVillage() {
+  hsVillageOpen = true; hsRouletteOpen = false;
+  if (hsMapScreen) hsMapScreen.hidden = true;
+  if (hsRouletteEl) hsRouletteEl.hidden = true;
+  if (hsVillageEl) hsVillageEl.hidden = false;
+  hsUpdateVillage();
+  if (hsVMsgEl) hsVMsgEl.textContent = '어떤 걸 할까요? 버튼을 눌러 보세요.';
+  if (hsVillageEl) hsVillageEl.scrollTop = 0;
+  AudioSys.sfx('ui');
+  return true;
+}
+function hsOpenRoulette(idx) {
+  if (idx < 0 || idx >= HS_SPOTS.length) return false;
+  hsRSpot = idx;
+  const s = HS_SPOTS[idx];
+  hsRouletteOpen = true; hsVillageOpen = false;
+  if (hsRPlacePill) hsRPlacePill.textContent = s.id + ' · ' + s.name;
+  hsRotation = 360 - hsSlicesOf(s)[0].deg / 2;   /* 대기 상태: 12시 화살표가 첫 칸 가운데를 가리킨다 */
+  hsBuildWheel(hsSlicesOf(s));
+  hsRenderLegend(s);
+  hsSetLegendActive(null);
+  if (hsResultSlot) { hsResultSlot.hidden = true; hsResultSlot.innerHTML = ''; }
+  hsLastResult = null;
+  hsSpinning = false;
+  hsSetCardState('idle');
+  if (hsMapScreen) hsMapScreen.hidden = true;
+  if (hsVillageEl) hsVillageEl.hidden = true;
+  if (hsRouletteEl) { hsRouletteEl.hidden = false; hsRouletteEl.scrollTop = 0; }
+  setTimeout(hsPreloadWheelAssets, 350);   /* 첫 룰렛을 띄운 뒤 나머지 칸 그림을 미리 받아 둔다 */
+  AudioSys.sfx('ui');
+  return true;
+}
+
+/* ════════════ 마을 광장 안전 메뉴 ════════════ */
+function hsUpdateVillage() {
+  const maxHp = hsMaxHp();
+  if (hsVHpText) hsVHpText.textContent = Math.ceil(partner.hp) + ' / ' + maxHp;
+  if (hsVHpBar) hsVHpBar.style.width = Math.max(0, Math.min(100, partner.hp / maxHp * 100)) + '%';
+}
+function hsSetVMsg(text) {
+  if (!hsVMsgEl) return;
+  hsVMsgEl.textContent = text;
+  hsVMsgEl.classList.remove('flash'); void hsVMsgEl.offsetWidth; hsVMsgEl.classList.add('flash');
+}
+function hsVillageAct(act) {
+  if (mode !== 'hotspot') return false;
+  const maxHp = hsMaxHp();
+  const maxSt = (typeof totals === 'function') ? totals().maxSt : partner.maxSt;
+  const maxMp = (typeof totals === 'function') ? totals().maxMp : partner.maxMp;
+  if (act === 'shop') {
+    closeHotspot();
+    marketDialog();                       /* 실제 만물상 대화 (구매·판매·이야기) */
+    return true;
+  }
+  if (act === 'talk') {
+    closeHotspot();
+    const chief = (typeof NPCS !== 'undefined') ? NPCS.find(function (n) { return n.id === 'chief'; }) : null;
+    if (chief) chiefDialog(chief);        /* 실제 촌장 대화 (튜토리얼·창고·당산나무·이야기) */
+    else showToast('촌장을 찾을 수 없어요');
+    return true;
+  }
+  if (act === 'rest') {
+    if (partner.hp >= maxHp && partner.st >= maxSt && partner.mp >= maxMp) {
+      hsSetVMsg('이미 기운이 가득해요. (HP ' + Math.ceil(partner.hp) + ' / ' + maxHp + ')');
+      return false;
+    }
+    partner.hp = maxHp; partner.st = maxSt; partner.mp = maxMp;
+    hunger = Math.max(hunger, 60);
+    if (typeof partyHealAll === 'function') partyHealAll(1);
+    AudioSys.sfx('bless');
+    updateHud();
+    saveGame();
+    hsUpdateVillage();
+    hsSetVMsg('푹 쉬었어요! HP·ST·MP 가 가득 찼어요. (' + Math.ceil(partner.hp) + ' / ' + maxHp + ')');
+    showToast('숙박 완료 — HP·ST·MP 가득 회복!', 2000);
+    return true;
+  }
+  if (act === 'save') {
+    saveGame();
+    hsSetVMsg('여정을 저장했어요.');
+    showToast('여정을 저장했어요', 1600);
+    return true;
+  }
+  return false;
+}
+
+/* ════════════ 남은 랜드마크 3종 연결 (v2.5.0) ════════════
+   v2.4.4 까지 bridge · pier · cache 는 LANDMARKS 정의만 있고 여는 코드가 없었다.
+   기존 던전 정화(clear_forest / clear_coast / clear_volcano)가 곧 열쇠가 되게 이어 준다.
+   이미 열린 랜드마크는 건너뛰고, applyLandmarks 가 여러 번 불려도 중복 오브젝트가 생기지 않는다. */
+const V250_LANDMARK_TRIGGERS = [
+  { id: 'bridge', flag: 'clear_forest', hint: '새벽숲 수호자를 물리치면 남쪽 강에 지름길 다리가 놓인다' },
+  { id: 'pier', flag: 'clear_coast', hint: '해저 수호자를 물리치면 호수 안쪽 비밀 낚시터가 열린다' },
+  { id: 'cache', flag: 'clear_volcano', hint: '화산 수호자를 물리치면 바위 지대 비밀 금고가 드러난다' }
+];
+function v250CheckLandmarkTriggers(quiet) {
+  if (typeof MAPS === 'undefined' || !MAPS.town) return [];
+  const opened = [];
+  V250_LANDMARK_TRIGGERS.forEach(function (t) {
+    if (lands[t.id]) return;
+    if (!flags[t.flag]) return;
+    if (typeof openLandmark !== 'function') return;
+    if (openLandmark(t.id, true)) opened.push(t.id);
+  });
+  if (opened.length) {
+    const names = opened.map(function (id) { return LANDMARKS[id] ? LANDMARKS[id].name : id; }).join(' · ');
+    try { AudioSys.sfx('bless'); } catch (e) {}
+    showToast('🏛 ' + names + ' 열림!', 3400);
+    if (quiet !== true) scheduleSave();
+  }
+  return opened;
+}
+function v250LandmarkTriggerInfo() {
+  return V250_LANDMARK_TRIGGERS.map(function (t) {
+    return { id: t.id, flag: t.flag, open: !!lands[t.id], flagOn: !!flags[t.flag], name: LANDMARKS[t.id] ? LANDMARKS[t.id].name : t.id };
+  });
+}
+
+/* ════════════ 이벤트 연결 ════════════ */
+function hsBindHotspotUI() {
+  if (hsCloseBtn) hsCloseBtn.addEventListener('click', function () { AudioSys.sfx('ui'); closeHotspot(); });
+  if (hsPrevBtn) hsPrevBtn.addEventListener('click', function () { if (!hsTraveling && !hsSpinning) hsSelect(hsSelected - 1); });
+  if (hsNextBtn) hsNextBtn.addEventListener('click', function () { if (!hsTraveling && !hsSpinning) hsSelect(hsSelected + 1); });
+  if (hsGoBtn) hsGoBtn.addEventListener('click', function () { AudioSys.sfx('ui'); hsGo(); });
+  if (hsRouletteBack) hsRouletteBack.addEventListener('click', function () { if (!hsSpinning) hsShowMap(); });
+  if (hsVillageBack) hsVillageBack.addEventListener('click', hsShowMap);
+  if (hsVToMap) hsVToMap.addEventListener('click', hsShowMap);
+  if (hsActionsEl) hsActionsEl.addEventListener('click', function (e) {
+    const t = (e && e.target && e.target.closest) ? e.target.closest('button') : null;
+    if (!t) return;
+    if (t.id === 'hsSpinBtn') hsSpin();
+    else if (t.id === 'hsAgainBtn') {
+      if (hsResultSlot) { hsResultSlot.hidden = true; hsResultSlot.innerHTML = ''; }
+      hsSetLegendActive(null);
+      hsSpin();
+    } else if (t.id === 'hsToMapBtn') { if (!hsSpinning) hsShowMap(); }
+  });
+  if (hsResultSlot) hsResultSlot.addEventListener('click', function (e) {
+    const t = (e && e.target && e.target.closest) ? e.target.closest('button') : null;
+    if (!t) return;
+    if (t.id === 'hsCompassDungeon') hsCompassMove('dungeon');
+    else if (t.id === 'hsCompassShrine') hsCompassMove('shrine');
+  });
+  if (hsVillageEl) hsVillageEl.addEventListener('click', function (e) {
+    const b = (e && e.target && e.target.closest) ? e.target.closest('.hs-vbtn') : null;
+    if (b) hsVillageAct(b.dataset.act);
+  });
+  const mhs = $('mapHotspotBtn');
+  if (mhs) mhs.addEventListener('click', function () { AudioSys.sfx('ui'); hsOpenFromMap(); });
+  const hhs = $('hudHotspot');
+  if (hhs) hhs.addEventListener('click', function (e) { if (e && e.preventDefault) e.preventDefault(); AudioSys.unlock(); openHotspot(); });
+  hsBindSwipe();
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('keydown', function (e) {
+      if (mode !== 'hotspot' || hsVillageOpen || hsRouletteOpen) return;
+      if (e.key === 'ArrowLeft') { if (!hsTraveling) { e.preventDefault(); hsSelect(hsSelected - 1); } }
+      else if (e.key === 'ArrowRight') { if (!hsTraveling) { e.preventDefault(); hsSelect(hsSelected + 1); } }
+    });
+  }
+}
+
+/* ════════════ 초기화 · 검증용 핸들 ════════════ */
+hsBuildMarkers();
+hsSelect(0, { silent: true });
+hsSetDotAtSpot(HS_SPOTS[hsCurPos]);
+hsBindHotspotUI();
+
+window.__HS = {
+  mapSrc: HS_MAP_SRC,
+  wheelDir: HS_WHEEL_DIR,
+  eventKeys: HS_EVENTS.map(function (e) { return e.key; }),
+  spots: HS_SPOTS.map(function (s) { return { id: s.id, name: s.name, kind: s.kind, slices: s.slices, x: s.x, y: s.y }; }),
+  wheelGeo: HS_WHEEL_GEO,
+  state: function () {
+    return {
+      open: mode === 'hotspot' && hsOverlay && !hsOverlay.hidden,
+      mode: mode,
+      selected: hsSelected, curPos: hsCurPos, rSpot: hsRSpot,
+      spinning: hsSpinning, traveling: hsTraveling, rotation: hsRotation,
+      villageOpen: hsVillageOpen, rouletteOpen: hsRouletteOpen,
+      resultShown: !!(hsResultSlot && !hsResultSlot.hidden),
+      lastResult: hsLastResult
+    };
+  },
+  open: openHotspot, openFromMap: hsOpenFromMap, close: closeHotspot, back: hsBack,
+  select: hsSelect, go: hsGo, showMap: hsShowMap,
+  openVillage: hsOpenVillage, openRoulette: hsOpenRoulette,
+  spin: hsSpin, spinTo: function (key) { return hsSpin(key); },
+  finishSpin: hsFinishSpin,
+  applyEvent: hsApplyEvent,
+  renderResult: hsRenderResult,
+  villageAct: hsVillageAct,
+  compassMove: hsCompassMove,
+  nearestSpot: hsNearestSpotToPlayer,
+  spotWorld: hsSpotWorld,
+  anchor: function (i) { return hsSpotWorld(i); },
+  slicesOf: function (i) { return hsSlicesOf(HS_SPOTS[i]); },
+  angleSum: function (i) { return hsSliceDegs(hsSlicesOf(HS_SPOTS[i])).reduce(function (a, b) { return a + b; }, 0); },
+  eventAtRotation: function (i, rot) { return hsEventAtRotation(hsSlicesOf(HS_SPOTS[i]), rot); },
+  computeTargetRotation: function (i, evIdx, r0, rnd) { return hsComputeTargetRotation(hsSlicesOf(HS_SPOTS[i]), evIdx, r0, rnd); },
+  geometryCheck: function (i, trials) {
+    trials = trials || 500;
+    const sl = hsSlicesOf(HS_SPOTS[i]), degs = hsSliceDegs(sl);
+    let bad = 0;
+    for (let t = 0; t < trials; t++) {
+      const ev = hsPickWeighted(degs), r0 = Math.random() * 360;
+      const target = hsComputeTargetRotation(sl, ev, r0);
+      if (hsEventAtRotation(sl, target) !== ev) bad++;
+    }
+    return { spot: i, trials: trials, bad: bad };
+  },
+  markerCount: function () { return hsMarkerEls.length; },
+  wheelMarkup: function (i) { return hsWheelSlicesHTML(hsSlicesOf(HS_SPOTS[i])); },
+  landmarkTriggers: v250LandmarkTriggerInfo,
+  checkLandmarks: v250CheckLandmarkTriggers
+};
+
+
 /* ======================== boot.js ======================== */
 /* =========================================================
    v0.7 저장 · 입력 · 루프 · 시작
@@ -22384,6 +23881,8 @@ function applySave(d, legacy) {
   if (d.night) night.fatigued = !!d.night.fatigued;
   if (d.hero) applyHeroGender(d.hero);
   clampVitals();
+  /* v2.5.0 : 예전 저장에서 이미 던전을 정화했다면 남은 랜드마크(다리·낚시터·금고)도 같이 열어 준다 */
+  if (typeof v250CheckLandmarkTriggers === 'function') v250CheckLandmarkTriggers(true);
 }
 function loadGame(slot) {
   const sn = clamp(slot || activeSlot || 1, 1, 3);

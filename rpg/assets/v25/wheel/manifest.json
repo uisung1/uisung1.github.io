@@ -1,0 +1,79 @@
+{
+ "potion": {
+  "30": "w_potion_30.webp",
+  "45": "w_potion_45.webp",
+  "60": "w_potion_60.webp",
+  "75": "w_potion_75.webp",
+  "90": "w_potion_90.webp"
+ },
+ "wood": {
+  "30": "w_wood_30.webp",
+  "45": "w_wood_45.webp",
+  "60": "w_wood_60.webp",
+  "75": "w_wood_75.webp",
+  "90": "w_wood_90.webp"
+ },
+ "fish": {
+  "30": "w_fish_30.webp",
+  "45": "w_fish_45.webp",
+  "60": "w_fish_60.webp",
+  "75": "w_fish_75.webp",
+  "90": "w_fish_90.webp"
+ },
+ "herb": {
+  "30": "w_herb_30.webp",
+  "45": "w_herb_45.webp",
+  "60": "w_herb_60.webp",
+  "75": "w_herb_75.webp",
+  "90": "w_herb_90.webp"
+ },
+ "wind": {
+  "30": "w_wind_30.webp",
+  "45": "w_wind_45.webp",
+  "60": "w_wind_60.webp",
+  "75": "w_wind_75.webp",
+  "90": "w_wind_90.webp"
+ },
+ "treasure": {
+  "30": "w_treasure_30.webp",
+  "45": "w_treasure_45.webp",
+  "60": "w_treasure_60.webp",
+  "75": "w_treasure_75.webp",
+  "90": "w_treasure_90.webp"
+ },
+ "trap": {
+  "30": "w_trap_30.webp",
+  "45": "w_trap_45.webp",
+  "60": "w_trap_60.webp",
+  "75": "w_trap_75.webp",
+  "90": "w_trap_90.webp"
+ },
+ "spirit": {
+  "30": "w_spirit_30.webp",
+  "45": "w_spirit_45.webp",
+  "60": "w_spirit_60.webp",
+  "75": "w_spirit_75.webp",
+  "90": "w_spirit_90.webp"
+ },
+ "food": {
+  "30": "w_food_30.webp",
+  "45": "w_food_45.webp",
+  "60": "w_food_60.webp",
+  "75": "w_food_75.webp",
+  "90": "w_food_90.webp"
+ },
+ "compass": {
+  "30": "w_compass_30.webp",
+  "45": "w_compass_45.webp",
+  "60": "w_compass_60.webp",
+  "75": "w_compass_75.webp",
+  "90": "w_compass_90.webp"
+ },
+ "scroll": {
+  "30": "w_scroll_30.webp",
+  "45": "w_scroll_45.webp",
+  "60": "w_scroll_60.webp",
+  "75": "w_scroll_75.webp",
+  "90": "w_scroll_90.webp"
+ }
+}
