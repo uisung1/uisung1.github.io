@@ -17163,80 +17163,7 @@ function dungeonSpaceIconUrl(kind) {
 }
 
 
-/* 던전 보드 칸 밑그림·아이콘을 배경과 구분되게 밝게 (하양 기미) — 결과를 케시 */
-const DG_LIGHT_CACHE = {};
-function dgLightImg(img, amt, key, rgb) {
-  if (!img) return null;
-  const col = rgb || '255,252,244';
-  const k = key + '|' + amt + '|' + col;
-  const hit = DG_LIGHT_CACHE[k];
-  if (hit && hit.src === img) return hit.cv;
-  const cv = document.createElement('canvas');
-  cv.width = img.width; cv.height = img.height;
-  const x = cv.getContext('2d');
-  x.drawImage(img, 0, 0);
-  x.globalCompositeOperation = 'source-atop';
-  x.fillStyle = 'rgba(' + col + ',' + amt + ')';
-  x.fillRect(0, 0, cv.width, cv.height);
-  x.globalCompositeOperation = 'source-over';
-  DG_LIGHT_CACHE[k] = { src: img, cv: cv };
-  return cv;
-}
-
-/* 던전 배경 띠를 뿌옇게 — 가장자리 번짐을 막으려 여백을 두고 미리 흐리게 구워 둔다 */
-const DG_BLUR_CACHE = {};
-function dgBlurBg(img, px, key) {
-  if (!img) return null;
-  const k = key + '|' + px;
-  const hit = DG_BLUR_CACHE[k];
-  if (hit && hit.src === img) return hit;
-  try {
-    if (typeof document === 'undefined' || !document.createElement) return null;
-    const pad = Math.ceil(px * 2);
-    const cv = document.createElement('canvas');
-    cv.width = img.width + pad * 2; cv.height = img.height + pad * 2;
-    const x = cv.getContext('2d');
-    if (!x || typeof x.filter !== 'string') return null;
-    x.filter = 'blur(' + px + 'px)';
-    /* 가장자리 늘려 채우기 */
-    x.drawImage(img, 0, 0, img.width, 1, 0, 0, cv.width, pad + 1);
-    x.drawImage(img, 0, img.height - 1, img.width, 1, 0, cv.height - pad - 1, cv.width, pad + 1);
-    x.drawImage(img, 0, 0, 1, img.height, 0, 0, pad + 1, cv.height);
-    x.drawImage(img, img.width - 1, 0, 1, img.height, cv.width - pad - 1, 0, pad + 1, cv.height);
-    x.drawImage(img, pad, pad);
-    x.filter = 'none';
-    DG_BLUR_CACHE[k] = { src: img, cv: cv, pad: pad };
-    return DG_BLUR_CACHE[k];
-  } catch (e) { return null; }
-}
-
-/* 던전 칸 블록·아이콘을 살짝 뿌옇게 (흐림 + 선택적 하양 기미) — 결과 켐시 */
-const DG_SOFT_CACHE = {};
-function dgSoftImg(img, px, amt, key) {
-  if (!img) return null;
-  const k = key + '|' + px + '|' + amt;
-  const hit = DG_SOFT_CACHE[k];
-  if (hit && hit.src === img) return hit;
-  try {
-    if (typeof document === 'undefined' || !document.createElement) return null;
-    const pad = Math.ceil(px * 2);
-    const cv = document.createElement('canvas');
-    cv.width = img.width + pad * 2; cv.height = img.height + pad * 2;
-    const x = cv.getContext('2d');
-    if (!x || typeof x.filter !== 'string') return null;
-    x.filter = 'blur(' + px + 'px)';
-    x.drawImage(img, pad, pad);
-    x.filter = 'none';
-    if (amt > 0) {
-      x.globalCompositeOperation = 'source-atop';
-      x.fillStyle = 'rgba(255,252,244,' + amt + ')';
-      x.fillRect(0, 0, cv.width, cv.height);
-      x.globalCompositeOperation = 'source-over';
-    }
-    DG_SOFT_CACHE[k] = { src: img, cv: cv, pad: pad };
-    return DG_SOFT_CACHE[k];
-  } catch (e) { return null; }
-}
+/* v2.5.0 — 던전 보드 흐림·틴트 제거 : 배경·블록·아이콘 모두 원본 이미지를 그대로 선명하게 그린다 */
 function drawDungeonRow(t) {
   const dg = $('dgcv');
   if (!dg) return;
@@ -17263,14 +17190,11 @@ function drawDungeonRow(t) {
   const cam = Math.round(d.viewX);
 
   if (bgImg) {
-    /* 가로 배경 띠 — 가로를 꽉 채우고(덮개) 바닥을 캔버스 밑변에 맞춘다 */
-    const bl = null; /* 배경 흐림 해제 — 원래 배경 그대로 */
-    const srcBg = bgImg;
-    const padN = 0;
+    /* 가로 배경 띠 — 가로를 꽉 채우고(덮개) 바닥을 캔버스 밑변에 맞춘다 (원본 그대로) */
     const k = Math.max(W / bgImg.width, H / bgImg.height);
     const iw = bgImg.width * k, ih = bgImg.height * k;
-    g.drawImage(srcBg, -Math.round((iw - W) / 2) - Math.round(padN * k), Math.round(H - ih) - Math.round(padN * k),
-      Math.round(iw + padN * k * 2), Math.round(ih + padN * k * 2));
+    g.drawImage(bgImg, -Math.round((iw - W) / 2), Math.round(H - ih),
+      Math.round(iw), Math.round(ih));
     /* 칸 줄 아래를 은은하게 가라앉혀 보드가 배경에서 떠 보이게 */
     if (typeof g.createLinearGradient === 'function') {
       const sh = g.createLinearGradient(0, TRACK_TOP - 20, 0, H);
@@ -17334,13 +17258,7 @@ function drawDungeonRow(t) {
       g.fillRect(tx + 4, y + node.h - 3, node.w - 8, 6);
       g.fillRect(tx + 7, y + node.h + 1, node.w - 14, 3);
       g.globalAlpha = used ? 0.60 : 1;
-      const sb = dgSoftImg(blkImg, 5, 0, 'blk/' + theme);
-      if (sb) {
-        const kk = node.w / blkImg.width, pp = sb.pad * kk;
-        g.drawImage(sb.cv, Math.round(tx - pp), Math.round(y - pp), Math.round(node.w + pp * 2), Math.round(node.h + pp * 2));
-      } else {
-        g.drawImage(blkImg, Math.round(tx), Math.round(y), Math.round(node.w), Math.round(node.h));
-      }
+      g.drawImage(blkImg, Math.round(tx), Math.round(y), Math.round(node.w), Math.round(node.h));
       g.globalAlpha = 1;
       if (used) {
         g.fillStyle = 'rgba(22,14,8,0.24)';
@@ -17372,14 +17290,7 @@ function drawDungeonRow(t) {
       const k2 = box / Math.max(ic.width, ic.height);
       const dw = ic.width * k2, dh = ic.height * k2;
       g.globalAlpha = used ? 0.74 : 1;
-      const si = dgSoftImg(ic, 5, 0.42, 'ic/' + icName);
-      if (si) {
-        const kk2 = dw / ic.width, pp2 = si.pad * kk2;
-        g.drawImage(si.cv, Math.round(tx + node.w / 2 - dw / 2 - pp2), Math.round(y + node.h / 2 - dh / 2 - 1 - pp2),
-          Math.round(dw + pp2 * 2), Math.round(dh + pp2 * 2));
-      } else {
-        g.drawImage(dgLightImg(ic, 0.42, 'ic/' + icName) || ic, Math.round(tx + node.w / 2 - dw / 2), Math.round(y + node.h / 2 - dh / 2 - 1), Math.round(dw), Math.round(dh));
-      }
+      g.drawImage(ic, Math.round(tx + node.w / 2 - dw / 2), Math.round(y + node.h / 2 - dh / 2 - 1), Math.round(dw), Math.round(dh));
       g.globalAlpha = 1;
     } else if (!blkImg || node.kind !== 'entry') {
       if (node.kind !== 'entry' || !blkImg) trackIcon(g, node, tx + node.w / 2, y + (blkImg ? 16 : 12), t);
