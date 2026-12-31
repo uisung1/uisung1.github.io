@@ -16649,6 +16649,25 @@ function dungeonSpaceIconUrl(kind) {
   return nm ? v21Url('dgicons', nm) : null;
 }
 
+
+/* 던전 보드 칸 밑그림·아이콘을 배경과 구분되게 밝게 (하양 기미) — 결과를 케시 */
+const DG_LIGHT_CACHE = {};
+function dgLightImg(img, amt, key) {
+  if (!img) return null;
+  const k = key + '|' + amt;
+  const hit = DG_LIGHT_CACHE[k];
+  if (hit && hit.src === img) return hit.cv;
+  const cv = document.createElement('canvas');
+  cv.width = img.width; cv.height = img.height;
+  const x = cv.getContext('2d');
+  x.drawImage(img, 0, 0);
+  x.globalCompositeOperation = 'source-atop';
+  x.fillStyle = 'rgba(255,252,244,' + amt + ')';
+  x.fillRect(0, 0, cv.width, cv.height);
+  x.globalCompositeOperation = 'source-over';
+  DG_LIGHT_CACHE[k] = { src: img, cv: cv };
+  return cv;
+}
 function drawDungeonRow(t) {
   const dg = $('dgcv');
   if (!dg) return;
@@ -16741,11 +16760,11 @@ function drawDungeonRow(t) {
       g.fillStyle = '#0c0804';
       g.fillRect(tx + 4, y + node.h - 3, node.w - 8, 6);
       g.fillRect(tx + 7, y + node.h + 1, node.w - 14, 3);
-      g.globalAlpha = used ? 0.50 : 0.80;
-      g.drawImage(blkImg, Math.round(tx), Math.round(y), Math.round(node.w), Math.round(node.h));
+      g.globalAlpha = used ? 0.60 : 1;
+      g.drawImage(dgLightImg(blkImg, 0.34, 'blk/' + theme) || blkImg, Math.round(tx), Math.round(y), Math.round(node.w), Math.round(node.h));
       g.globalAlpha = 1;
       if (used) {
-        g.fillStyle = 'rgba(22,14,8,0.16)';
+        g.fillStyle = 'rgba(22,14,8,0.24)';
         g.fillRect(tx + 2, y + 2, node.w - 4, node.h - 4);
       }
     } else {
@@ -16773,8 +16792,8 @@ function drawDungeonRow(t) {
       const box = isBoss ? 34 : (node.kind === 'elite' ? 31 : 29);
       const k2 = box / Math.max(ic.width, ic.height);
       const dw = ic.width * k2, dh = ic.height * k2;
-      g.globalAlpha = used ? 0.62 : 0.86;
-      g.drawImage(ic, Math.round(tx + node.w / 2 - dw / 2), Math.round(y + node.h / 2 - dh / 2 - 1), Math.round(dw), Math.round(dh));
+      g.globalAlpha = used ? 0.74 : 1;
+      g.drawImage(dgLightImg(ic, 0.42, 'ic/' + icName) || ic, Math.round(tx + node.w / 2 - dw / 2), Math.round(y + node.h / 2 - dh / 2 - 1), Math.round(dw), Math.round(dh));
       g.globalAlpha = 1;
     } else if (!blkImg || node.kind !== 'entry') {
       if (node.kind !== 'entry' || !blkImg) trackIcon(g, node, tx + node.w / 2, y + (blkImg ? 16 : 12), t);
