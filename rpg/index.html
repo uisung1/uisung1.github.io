@@ -16821,7 +16821,7 @@ function drawDungeonRow(t) {
       g.fillRect(tx + 4, y + node.h - 3, node.w - 8, 6);
       g.fillRect(tx + 7, y + node.h + 1, node.w - 14, 3);
       g.globalAlpha = used ? 0.60 : 1;
-      const sb = dgSoftImg(blkImg, 10, 0, 'blk/' + theme);
+      const sb = dgSoftImg(blkImg, 5, 0, 'blk/' + theme);
       if (sb) {
         const kk = node.w / blkImg.width, pp = sb.pad * kk;
         g.drawImage(sb.cv, Math.round(tx - pp), Math.round(y - pp), Math.round(node.w + pp * 2), Math.round(node.h + pp * 2));
@@ -16859,7 +16859,7 @@ function drawDungeonRow(t) {
       const k2 = box / Math.max(ic.width, ic.height);
       const dw = ic.width * k2, dh = ic.height * k2;
       g.globalAlpha = used ? 0.74 : 1;
-      const si = dgSoftImg(ic, 9, 0.42, 'ic/' + icName);
+      const si = dgSoftImg(ic, 5, 0.42, 'ic/' + icName);
       if (si) {
         const kk2 = dw / ic.width, pp2 = si.pad * kk2;
         g.drawImage(si.cv, Math.round(tx + node.w / 2 - dw / 2 - pp2), Math.round(y + node.h / 2 - dh / 2 - 1 - pp2),
