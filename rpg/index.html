@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v2.4.3</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG — 새벽골 v2.4.3. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다." />
+<title>도트 RPG · 새벽골 v2.4.4</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG — 새벽골 v2.4.4. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. v2.4.4에서는 다섯 사람(강돌쇠·한이슬·서실비·백별하·당산나무)의 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v2.4.3" />
+<meta property="og:title" content="도트 RPG · 새벽골 v2.4.4" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b2922" />
@@ -485,6 +485,8 @@
   }
   .broot button.smash .bcost { font-size: .78em; font-weight: 700; color: #dc6d4a; opacity: .85; }
   .broot button.smash.sel .bcost { color: #c45032; opacity: 1; }
+  .broot button.run .bcost { font-size: .76em; font-weight: 800; color: #3a7a4f; opacity: .9; }
+  .broot button.run.sel .bcost { color: #2f6b45; opacity: 1; }
   .broot button.locked-skill { opacity: .68; }
   .broot.locked, .blist.locked { opacity: .55; pointer-events: none; }
 
@@ -711,6 +713,8 @@
 
   /* ---------- 토스트 · 확인 ---------- */
   #ovToast { align-items: flex-start; justify-content: center; padding-top: 8px; pointer-events: none; z-index: 9; }
+  /* v2.4.4 : 전투 중 토스트는 적 정보판 아래로 (이름 · Lv · HP 를 가리지 않게) */
+  #ovToast.inbattle { padding-top: 64px; }
   #toastText {
     max-width: 94%;
     padding: 4px 10px;
@@ -1006,11 +1010,12 @@
     border: 2px solid #b38758; background: #fcf3ea; color: #593d26;
     box-shadow: inset 0 -2px 0 #f5df8c;
   }
-  .tslots { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 7px; overflow-y: auto; }
+  /* v2.4.4 : 3번 슬롯 테두리가 4px 잘리지 않게 간격과 안쪽 여백을 줄여 세 칸이 스크롤 없이 들어간다 */
+  .tslots { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
   .tslot {
     display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto;
     column-gap: 9px; row-gap: 1px; align-items: center; text-align: left;
-    padding: 8px 9px; border-radius: 9px; cursor: pointer; font: inherit; color: var(--ink);
+    padding: 7px 9px; border-radius: 9px; cursor: pointer; font: inherit; color: var(--ink);
     border: 2px solid #cb9634; background: #fcf3ea;
     box-shadow: inset 0 -2px 0 #f5df8c, 0 2px 0 rgba(89, 61, 38, .18);
   }
@@ -1417,7 +1422,8 @@
   }
   .mnbody { padding: 2px 3px 4px; scrollbar-color: #d9b672 #f2e5c8; }
   .mnbody::-webkit-scrollbar-thumb { background: #d9b672; }
-  .mnrow2 { font-size: 11.5px; padding: 5px 3px; color: #6b543a; border-bottom: 1px dashed #cdb790; line-height: 1.45; }
+  /* v2.4.4 : 상태 탭 맨 아래 두 버튼이 15px 스크롤에 묻히지 않도록 행 여백을 조금 줄인다 */
+  .mnrow2 { font-size: 11.5px; padding: 3px 3px; color: #6b543a; border-bottom: 1px dashed #cdb790; line-height: 1.45; }
   .mnrow2 b { color: #3a2410; font-weight: 900; }
   .mnsub {
     margin: 10px 0 5px; padding: 0 1px 3px; font-size: 11.5px; font-weight: 900;
@@ -1732,6 +1738,10 @@
   .maplegend i.mlg.fish { background: #1d6fd6; }
   .maplegend i.mlg.fruit { background: #e8476f; }
   .maplegend i.mlg.mon { background: linear-gradient(135deg, #3a7a4f 0 25%, #936824 25% 50%, #dc6d4a 50% 75%, #943e5d 75%); }
+  /* v2.4.4 : 정령 점 색 = 필드 오라와 같은 3색(내 레벨 기준 파랑 쉬움 · 노랑 비슷 · 빨강 위험) */
+  .maplegend i.mlg.monb { background: #3b9be8; }
+  .maplegend i.mlg.mony { background: #e6b422; }
+  .maplegend i.mlg.monr { background: #e6453d; }
   .maplegend i.mlg.gate { background: #aed8ec; }
   .maplegend i.mlg.dung { background: #943e5d; }
 
@@ -2046,7 +2056,7 @@
 
 <div class="device">
   <div class="brand">
-    <span class="logo" id="frameLogo">PIXEL TALE · v2.4.3</span>
+    <span class="logo" id="frameLogo">PIXEL TALE · v2.4.4</span>
     <span class="brandr">
       <a class="home" href="../">← 홈</a>
     </span>
@@ -2168,7 +2178,7 @@
               <div class="mapinfo" id="mapInfo">1년 1월 1일 · 아침 · 새벽골</div>
               <div class="mapwrap"><canvas id="mapcv" width="320" height="240"></canvas></div>
               <div class="maplegend">
-                <span><i class="mlg cur"></i>현재 위치</span><span><i class="mlg herb"></i>약초</span><span><i class="mlg ore"></i>광맥</span><span><i class="mlg wood"></i>벌목</span><span><i class="mlg fish"></i>낚시</span><span><i class="mlg fruit"></i>열매</span><span><i class="mlg mon"></i>정령(Lv색)</span><span><i class="mlg gate"></i>게이트</span><span><i class="mlg dung"></i>던전</span>
+                <span><i class="mlg cur"></i>현재 위치</span><span><i class="mlg herb"></i>약초</span><span><i class="mlg ore"></i>광맥</span><span><i class="mlg wood"></i>벌목</span><span><i class="mlg fish"></i>낚시</span><span><i class="mlg fruit"></i>열매</span><span><i class="mlg monb"></i>정령 쉬움</span><span><i class="mlg mony"></i>비슷</span><span><i class="mlg monr"></i>위험</span><span><i class="mlg gate"></i>게이트</span><span><i class="mlg dung"></i>던전</span>
               </div>
               <div class="mapfoot">
                 <button id="mapZoomBtn" class="mapzk">🔍 지도 크게 보기</button>
@@ -2280,7 +2290,7 @@
       <div class="overlay" id="ovTitle" hidden>
         <div class="titlebg"></div>
         <button id="tBtnMusic" class="tmusic" type="button" aria-label="음악 켜기">🔊 음악 켜기</button>
-        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span id="titleLogoSub">도트 RPG · v2.4.3</span></div>
+        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span id="titleLogoSub">도트 RPG · v2.4.4</span></div>
         <div class="titlemenu">
           <button id="tBtnNew" class="tbtn">처음부터</button>
           <button id="tBtnLoad" class="tbtn">불러오기</button>
@@ -2383,12 +2393,12 @@ const GAME_META = Object.freeze({
   name: '새벽골',
   subtitle: '도트 RPG',
   frameLabel: 'PIXEL TALE',
-  version: 'v2.4.3',
+  version: 'v2.4.4',
   edition: '사운드 · HD 한옥 에디션',
   /* 저장 JSON 구조 버전 — saveGame 의 v / layout 필드 */
   schema: 13,
   layout: 13,
-  desc: '모바일에서 가볍게 즐기는 도트 RPG — 새벽골 {v}. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다.'
+  desc: '모바일에서 가볍게 즐기는 도트 RPG — 새벽골 {v}. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. v2.4.4에서는 다섯 사람(강돌쇠·한이슬·서실비·백별하·당산나무)의 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다.'
 });
 
 /* 저장 스키마 버전 (구조) — 화면에 보이는 배포 버전과 별개 */
@@ -7166,6 +7176,23 @@ function wildLevelAt(x, y) {
   const d = Math.hypot(x - TOWN_CENTER.x, y - TOWN_CENTER.y);
   return clamp(1 + Math.floor(Math.max(0, d - 16) / 7), 1, 13);
 }
+/* ---------- v2.4.4 : 권역별 정령 레벨 범위 — 한 곳(wildLevelAt)에서 실제 타일을 세어 만든다 ----------
+   지도 라벨이 하드코딩 값(설원 Lv.4~9 등)으로 실제 규칙과 어꺋나는 일을 막는다. */
+const WILD_ZONE_LEVEL_RANGE = {};
+function wildZoneLevelRange(zone) {
+  if (WILD_ZONE_LEVEL_RANGE[zone]) return WILD_ZONE_LEVEL_RANGE[zone];
+  let lo = 99, hi = 0;
+  for (let y = 0; y < WORLD_H; y++) for (let x = 0; x < WORLD_W; x++) {
+    if (wildZoneAt(x, y) !== zone) continue;
+    if (!monsterTileOK(x, y)) continue;
+    const lv = wildLevelAt(x, y);
+    if (lv < lo) lo = lv;
+    if (lv > hi) hi = lv;
+  }
+  if (hi === 0) { lo = 1; hi = 1; }
+  WILD_ZONE_LEVEL_RANGE[zone] = [lo, hi];
+  return WILD_ZONE_LEVEL_RANGE[zone];
+}
 function wildZoneMetaAt(x, y) {
   return WILD_ZONES[wildZoneAt(x, y)] || null;
 }
@@ -8355,29 +8382,30 @@ function buildWorld() {
     lilies++;
   }
 
-  /* ===== 위험도 표지 (권역 경계 · 길목) : 눈으로 보이는 위험 표시 ===== */
+  /* ===== 위험도 표지 (권역 경계 · 길목) : 눈으로 보이는 위험 표시 =====
+     v2.4.4 : Lv 는 손으로 적지 않고 그 자리의 wildLevelAt 에서 만든다 (표지가 거짓말하지 않게) */
   const dangerPosts = [
-    [64, 79, '서쪽 새벽숲 · 숲의 정령 Lv.1~'],
-    [10, 79, '깊은 새벽숲 · Lv.5~'],
-    [96, 79, '은빛 물가 · 물의 정령 Lv.1~'],
-    [120, 79, '은빛 강 건너 · Lv.3~'],
-    [79, 95, '남쪽 돌산 · 바위와 불 Lv.1~'],
-    [79, 113, '깊은 돌산 · Lv.5~'],
-    [83, 63, '북쪽 새벽숲 · Lv.2~'],
-    [82, 44, '서리바람 설원 · 바람과 서리 Lv.4~'],
-    [40, 42, '설원 경계 · Lv.5~'],
-    [20, 113, '경계 · 불의 땅 Lv.6~'],
-    [54, 117, '돌산 깊은 곳 · Lv.5~'],
-    [126, 92, '물빛 호수 가는 길 · Lv.4~'],
-    [146, 106, '호수 동쪽 · Lv.6~'],
-    [118, 140, '남쪽 물가 · Lv.6~'],
-    [58, 47, '설원 경계 · Lv.5~']
+    [64, 79, '서쪽 새벽숲 · 숲의 정령'],
+    [10, 79, '깊은 새벽숲'],
+    [96, 79, '은빛 물가 · 물의 정령'],
+    [120, 79, '은빛 강 건너'],
+    [79, 95, '남쪽 돌산 · 바위와 불'],
+    [79, 113, '깊은 돌산'],
+    [83, 63, '북쪽 새벽숲'],
+    [82, 44, '서리바람 설원 · 바람과 서리'],
+    [40, 42, '설원 경계'],
+    [20, 113, '경계 · 불의 땅'],
+    [54, 117, '돌산 깊은 곳'],
+    [126, 92, '물빛 호수 가는 길'],
+    [146, 106, '호수 동쪽'],
+    [118, 140, '남쪽 물가'],
+    [58, 47, '설원 경계']
   ];
-  dangerPosts.forEach(([dx, dy, label]) => {
+  dangerPosts.forEach(([dx, dy, base]) => {
     const ch = gAt(dx, dy);
     if (ch === '#' || gSolid(dx, dy) || ch === ',' || ch === 'S' || ch === '~' || ch === 'w' || ch === 'E') return;
     if (busy(dx, dy) || nodeTaken(dx, dy)) return;
-    addObj(objects, g, { t: 'dangerpost', x: dx, y: dy, label }, 'b');
+    addObj(objects, g, { t: 'dangerpost', x: dx, y: dy, label: base + ' · Lv.' + wildLevelAt(dx, dy) + '~' }, 'b');
   });
 
   /* ===== 유적 밖 들판 표지 · 돌탑 이정표 ===== */
@@ -16400,7 +16428,7 @@ function dungeonBossBattle() {
   const enemy = makeGateBoss();
   areaBanner.t = 0;
   AudioSys.sfx('trap');
-  dgLog('수호자 「' + enemy.name + '」가 길을 막아선다!', 'bad');
+  dgLog('수호자 「' + enemy.name + '」' + josa(enemy.name, '이', '가') + ' 길을 막아선다!', 'bad');
   startBattle(dungeon.region, enemy.shape, {
     enemy,
     bgKey: (typeof v243DungeonBgKey === 'function') ? v243DungeonBgKey(dungeon) : null,
@@ -16493,7 +16521,8 @@ function syncDungeonUI() {
   const roll = $('dgRoll');
   const rollLbl = dungeon.pos >= TRACK_LEN - 1 ? '수호자와 싸운다' : '주사위 굴리기';
   if (roll) {
-    roll.disabled = dungeon.busy || dungeon.pos >= TRACK_LEN - 1 || dungeon.bossDefeated;
+    /* v2.4.4 : 보스 칸(pos 15)에서도 '수호자와 싸운다' 버튼을 누를 수 있다 (예전엔 pos 조건 때문에 disabled) */
+    roll.disabled = dungeon.busy || dungeon.bossDefeated;
     if ($('dgRollLbl')) $('dgRollLbl').textContent = rollLbl;
     else roll.textContent = rollLbl;
   }
@@ -17678,6 +17707,8 @@ function showToast(text, ms) {
   const box = $('ovToast');
   const tx = $('toastText');
   if (!box || !tx) return;
+  /* v2.4.4 : 전투 중에는 적 정보판(이름 · Lv · HP)을 가리지 않게 토스트를 그 아래로 내린다 */
+  box.classList.toggle('inbattle', !!(typeof battle !== 'undefined' && battle && battle.active));
   tx.textContent = text;
   box.hidden = false;
   box.classList.add('on');
@@ -18076,13 +18107,14 @@ function gatherRollPick(kind) {
   return out;
 }
 
-/* count 번의 채집 결과를 가방에 넣는다 (0 = 실패). 노드는 그날 몫으로 사라진다. */
+/* count 번의 채집 결과를 가방에 넣는다 (0 = 실패). 성공(count>0)하면 노드는 그날 몫으로 사라지고,
+   v2.4.4 : 실패하면 노드를 그대로 남겨 다시 도전할 수 있다. */
 function gatherApply(kind, node, count) {
   const total = {};
   for (let i = 0; i < count; i++) {
     gatherRollPick(kind).forEach(([k, n]) => { giveItem(k, n); total[k] = (total[k] || 0) + n; });
   }
-  if (node) node.gone = true;
+  if (node && count > 0) node.gone = true;
   if (kind === 'fish') stats.fish = (stats.fish || 0) + count;
   if (kind === 'wood') stats.woodcut = (stats.woodcut || 0) + count;
   if (count > 0) stats.gathered = (stats.gathered || 0) + 1;
@@ -18688,30 +18720,55 @@ function questBoard() {
 }
 
 /* ---------- 대화 ---------- */
+/* v2.4.4 : STORY_QUESTS 구조는 { npcName, title, chapters:[{ need, pages, reward, done }] } 다.
+   예전 storyDialog 는 chapters 를 거치지 않고 [p].ask/.desc/.rewardText 를 읽다 TypeError 로 죽어
+   5명의 '이야기' 와 랜드마크가 전부 잠겨 있었다. chapters[p] 의 pages · need · reward · done 을 그대로 쓴다. */
+function storyRewardText(rw) {
+  rw = rw || {};
+  const parts = [];
+  if (rw.gold) parts.push(won(rw.gold));
+  if (rw.items) rw.items.forEach(k => { if (ITEMS[k]) parts.push(ITEMS[k].name); });
+  if (rw.skill && SKILLS[rw.skill]) parts.push('기술 · ' + SKILLS[rw.skill].name);
+  if (rw.magic && MAGIC[rw.magic]) parts.push('마법 · ' + MAGIC[rw.magic].name);
+  if (rw.blessHp) parts.push('최대 HP +' + rw.blessHp);
+  if (rw.energy) parts.push('정령 기운 +' + rw.energy);
+  if (rw.land && LANDMARKS[rw.land]) parts.push('🏛 ' + LANDMARKS[rw.land].name);
+  return parts.join(' · ');
+}
+function storyNeedText(ch) {
+  const parts = Object.keys(ch.need || {}).map(k => (ITEMS[k] ? ITEMS[k].name : k) + ' ' + bagCount(k) + '/' + ch.need[k]);
+  if (ch.needGold) parts.push('골드 ' + gold + '/' + ch.needGold);
+  return parts.length ? parts.join(' · ') : '없음';
+}
 function storyDialog(npcId, back) {
   const npc = NPCS.find(n => n.id === npcId);
-  const nm = npc ? npc.name : '마을 사람';
-  const p = storyProgress(npcId);
-  if (p >= 3) {
+  const s = STORY_QUESTS[npcId];
+  if (!s) return;
+  const nm = npc ? npc.name : s.npcName;
+  const i = storyProgress(npcId);
+  const ch = s.chapters && s.chapters[i];
+  if (!ch) {
     openDialog({ name: nm, pages: ['“자네 덕분에 마을이 한결 넉넉해졌네. 고맙네.”', storyDoneLine(npcId)], choices: [{ label: '← 대화로 돌아가기', fn: back || closeDialog }] });
     return;
   }
+  const rw = storyRewardText(ch.reward);
+  const pages = (ch.pages || []).slice();
   if (storyReady(npcId)) {
-    const def = STORY_QUESTS[npcId][p];
+    pages.push('📜 ' + s.title + ' (' + (i + 1) + '/' + s.chapters.length + '장) — 필요한 것을 모두 모았다.\n의뢰를 마치면 ' + (rw ? rw + josa(rw, '을', '를') : '고마움') + ' 받는다.');
     openDialog({
       name: nm,
-      pages: ['“' + def.ask + '”', '“' + def.rewardText + '”'],
+      pages,
       choices: [
-        { label: '📜 의뢰를 마친다', cost: def.title, fn: () => { storyGive(npcId); storyDialog(npcId, back); } },
+        { label: '📜 의뢰를 마친다', cost: (i + 1) + '/' + s.chapters.length + '장', fn: () => { if (!storyGive(npcId)) storyDialog(npcId, back); } },
         { label: '← 대화로 돌아가기', fn: back || closeDialog }
       ]
     });
     return;
   }
-  const def = STORY_QUESTS[npcId][p];
+  pages.push('📜 ' + s.title + ' (' + (i + 1) + '/' + s.chapters.length + '장)\n보상: ' + (rw || '없음') + '\n모은 것: ' + storyNeedText(ch));
   openDialog({
     name: nm,
-    pages: ['“' + def.ask + '”', '“' + def.desc + '”'],
+    pages,
     choices: [{ label: '← 대화로 돌아가기', fn: back || closeDialog }]
   });
 }
@@ -18867,7 +18924,7 @@ const TUTORIAL_PAGES = {
     title: '② 전투',
     pages: [
       '“들판의 정령은 네 권역 — 숲 · 물 · 바위와 불 · 바람과 서리 — 에 살지. 마을에서 멀수록 Lv 이 높아진다네.”',
-      '“몬스터 머리 위 Lv 배지와 경계의 경고 표지(⚠)를 꼭 보게. Lv.6 이상은 붉게 빛나니 아직은 피하는 게 상책이지.”',
+      '“정령 둘레의 오라 색이 내 레벨과 견줘 위험도를 알려 주지. 파랑은 쉬움, 노랑은 비슷, 빨강은 위험일세. 경계의 경고 표지(⚠)의 Lv 도 꼭 보게.”',
       '“정령에게 부딪히거나 바라보고 A를 누르면 싸움이 시작된다. 베기 · 강타 · 스킬 · 아이템, 그리고 방어! 보스가 기운을 모으면 다음 차례에 큰 기술을 쓰니, 방어나 수련장의 방어 스킬 「철벽 방어」로 막아 피해를 크게 줄이게.”'
     ]
   },
@@ -19971,7 +20028,7 @@ const battle = {
   active: false, enemy: null, region: 'forest', bgKey: null, busy: false,
   guard: false, guardSkill: false, slow: 0, menu: 'root', sel: 0, rows: [],
   boss: false, returnMode: 'field', onWin: null, onFlee: null, turn: 1, special: null,
-  ambush: false, actor: '', bossCharge: false, turnMsg: null,
+  ambush: false, actor: '', bossCharge: false, turnMsg: null, fleeFail: 0,
   /* v2.0 동료는 던전·새벽 게이트에서만 함께 싸운다 (마을·들판 싸움은 주인공 혼자) */
   partyActive: false
 };
@@ -20027,6 +20084,7 @@ function startBattle(regionKey, shapeKey, opts) {
   battle.partyActive = inDungeon || opts.partyActive === true;
   if (enemy) enemy.charging = false;
   battle.special = opts.specialKey || null;
+  battle.fleeFail = 0;
   battle.onWin = opts.onWin || null;
   battle.onFlee = opts.onFlee || null;
   battle.ambush = !!opts.ambush;
@@ -20145,6 +20203,7 @@ function renderBattleMenu() {
       if (a.act === 'smash') b.className = 'smash' + (learnedSkills.heavy ? '' : ' locked-skill');
       if (battle.sel === i) b.classList.add('sel');
       const cost = a.act === 'smash' ? '<span class="ic">' + a.icon + '</span>강타<b class="bcost">ST ' + SKILLS.heavy.st + '</b>'
+        : (a.act === 'run' && !battle.boss) ? '<span class="ic">' + a.icon + '</span>' + a.label + '<b class="bcost">' + Math.round(fleeChance() * 100) + '%</b>'
         : '<span class="ic">' + a.icon + '</span>' + a.label;
       b.innerHTML = cost;
       b.addEventListener('click', () => { battle.sel = i; doRootAct(a.act); });
@@ -20264,6 +20323,14 @@ function backToRoot() {
 function effAtk() { return totals().atk; }
 function effDef() { return totals().def; }
 function enemySpd() { return Math.max(1, battle.enemy.spd - battle.slow); }
+
+/* v2.4.4 : 도망 확률 — 기본 45% + 속도 차이×3%p.
+   방어·철벽 방어로 버틴 다음 턴은 확정(100%), 도망에 연달아 실패할 때마다 +25%p(최대 90%). */
+function fleeChance() {
+  if (battle.guard) return 1;
+  const base = 0.45 + (totals().spd - enemySpd()) * 0.03;
+  return clamp(base + (battle.fleeFail || 0) * 0.25, 0.15, 0.9);
+}
 
 function calcPlayerDamage(mult, magic) {
   const e = battle.enemy;
@@ -20558,11 +20625,12 @@ async function tryFlee() {
     AudioSys.sfx('ui');
     return;
   }
-  const chance = clamp(0.45 + (totals().spd - enemySpd()) * 0.03, 0.15, 0.9);
+  const chance = fleeChance();
   battle.busy = true;
   setBattleMsg('도망을 시도한다...');
   await sleep(420);
   if (Math.random() < chance) {
+    battle.fleeFail = 0;
     AudioSys.sfx('door');
     setBattleMsg('무사히 도망쳤다!');
     await sleep(500);
@@ -20570,7 +20638,8 @@ async function tryFlee() {
     endBattle('flee');
     if (cb) cb();
   } else {
-    setBattleMsg('도망치지 못했다!');
+    battle.fleeFail = (battle.fleeFail || 0) + 1;
+    setBattleMsg('도망치지 못했다! 다음에는 더 잘 통한다 (' + Math.round(fleeChance() * 100) + '%)');
     await sleep(340);
     battle.busy = false;
     await enemyTurn();
@@ -20654,13 +20723,19 @@ async function battleVictory() {
   if (winCb) winCb();
 }
 
-/* ---------- 패배 : 가방과 들고 있던 골드를 모두 잃는다 ---------- */
+/* ---------- 패배 : 가방과 들고 있던 골드를 잃는다 (도구는 남는다) ---------- */
 function applyDeathPenalty() {
   const lostGold = gold;
-  const lostItems = inv.reduce((n, s) => n + s.n, 0);
-  const lostKinds = inv.length;
+  /* v2.4.4 : 기본 도구(곡괭이·낚싯대·도끼 등 도구 칸 아이템)는 가방에 남긴다 — 0G 가 되어도 채집 길이 막히지 않는다 */
+  const keep = [], drop = [];
+  inv.forEach(s => {
+    const it = ITEMS[s.key];
+    if (it && it.equip === 'tool') keep.push(s); else drop.push(s);
+  });
+  const lostItems = drop.reduce((n, s) => n + s.n, 0);
+  const lostKinds = drop.length;
   gold = 0;
-  inv = [];
+  inv = keep;
   return { lostGold, lostItems, lostKinds };
 }
 
@@ -20690,9 +20765,9 @@ async function playerDefeated() {
   openDialog({
     name: '쓰러졌다',
     pages: [
-      '눈앞이 깜깜해졌다. 정신을 차리니 새벽골 오두막 앞이다. 마을 사람이 업고 와 주었다.',
-      '잃은 것: 가방의 물건 ' + lost.lostItems + '개(' + lost.lostKinds + '종) · 들고 있던 골드 ' + won(lost.lostGold),
-      '지킨 것: 장착한 장비 · 촌장 보관함 · 놋단지에 맡긴 골드 ' + won(bank.gold),
+      '눈앞이 깜깜해졌다. 정신을 차리니 새벽골 광장(당산나무 앞)이다. 마을 사람이 업고 와 주었다.',
+      '잃은 것: 가방의 물건 ' + lost.lostItems + '개(' + lost.lostKinds + '종) · 들고 있던 골드 ' + won(lost.lostGold) + '\n' +
+      '지킨 것: 도구 · 장착한 장비 · 촌장 보관함 · 놋단지에 맡긴 골드 ' + won(bank.gold) + '\n' +
       '사냥 전에 당산나무 앞 놋단지에 골드를 맡기고, 귀한 물건은 촌장 김정웅에게 맡기자.'
     ],
     choices: [{ label: '다시 일어난다', fn: closeDialog }]
@@ -21481,22 +21556,24 @@ function buildMapBase(m) {
     }
   });
 
-  /* 라벨 (v2.2 : 6px/칸 해상도에 맞춰 글씨를 크게 — 좁은 화면에서도 지명이 읽힌다) */
+  /* 라벨 (v2.2 : 6px/칸 해상도에 맞춰 글씨를 크게 — 좁은 화면에서도 지명이 읽힌다)
+     v2.4.4 : 정령 레벨 범위는 하드코딩하지 않고 wildZoneLevelRange() 로 실제 규칙에서 뽑는다 */
   g.textAlign = 'center';
+  const zr = (z, nm) => { const r = wildZoneLevelRange(z); return nm + ' Lv.' + r[0] + '~' + r[1]; };
   const labels = [
     ['새벽골', 80.5 * SC, 82 * SC, '#fff7e6', 34],
     ['새벽 게이트', 80.5 * SC, 51 * SC, '#e3f2f8', 25],
     ['서쪽 새벽숲', 22 * SC, 60 * SC, '#d8f0b8', 27],
-    ['숲의 정령 Lv.1~8', 22 * SC, 68 * SC, '#a8e07a', 21],
+    [zr('forest', '숲의 정령'), 22 * SC, 68 * SC, '#a8e07a', 21],
     ['은빛 강', 97 * SC, 61 * SC, '#bfe4f4', 22],
     ['고대 유적', 131 * SC, 76 * SC, '#fbe0ea', 25],
     ['은빛 물가', 134 * SC, 98 * SC, '#bfe4f4', 27],
-    ['물의 정령 Lv.1~9', 134 * SC, 128 * SC, '#8cc8e8', 21],
+    [zr('water', '물의 정령'), 134 * SC, 128 * SC, '#8cc8e8', 21],
     ['물빛 호수', 128 * SC, 112 * SC, '#e3f2f8', 22],
     ['잿빛 돌산 · 불의 땅', 30 * SC, 136 * SC, '#ffd6c4', 26],
-    ['바위·불 정령 Lv.1~9', 30 * SC, 145 * SC, '#ff9c7a', 21],
+    [zr('rock', '바위·불 정령'), 30 * SC, 145 * SC, '#ff9c7a', 21],
     ['서리바람 설원', 80 * SC, 20 * SC, '#eaf6fb', 30],
-    ['바람·서리 정령 Lv.4~9', 80 * SC, 29 * SC, '#b8dff0', 21],
+    [zr('frost', '바람·서리 정령'), 80 * SC, 29 * SC, '#b8dff0', 21],
     ['은빛 바다', 80 * SC, 155 * SC, '#bfe4f4', 25]
   ];
   labels.forEach(([txt, lx, ly, col, sz]) => {
@@ -21541,11 +21618,13 @@ function drawMapView(t) {
     g.fillRect(gx, gy + 1, 3, 3);
   });
 
-  /* 몬스터 (위험도 색) — v2.3.6 : 어두운 테를 둘러 작은 점도 배경에 묻히지 않게 */
+  /* 몬스터 (위험도 색) — v2.3.6 : 어두운 테를 둘러 작은 점도 배경에 묻히지 않게
+     v2.4.4 : 필드 오라와 같은 규칙 — 내 레벨 기준 3색(파랑 쉬움 · 노랑 비슷 · 빨강 위험) */
   wildMonsters.forEach(mo => {
     if (mo.gone > 0) return;
     const lv = mo.lv != null ? mo.lv : wildLevelAt(mo.x, mo.y);
-    const col = lv <= 2 ? '#3a7a4f' : lv <= 5 ? '#936824' : lv <= 8 ? '#dc6d4a' : '#943e5d';
+    const plv = (typeof partner !== 'undefined' && partner && partner.lv) ? partner.lv : 1;
+    const col = FIELD_AURA_COLORS[fieldAuraTier(lv, plv)].outer;
     const mx = mo.x * SC + SC / 2, my = mo.y * SC + SC / 2;
     g.beginPath(); g.arc(mx, my, 5.2, 0, Math.PI * 2); g.fillStyle = '#241a10'; g.fill();
     g.beginPath(); g.arc(mx, my, 3.8, 0, Math.PI * 2); g.fillStyle = col; g.fill();
@@ -22148,10 +22227,13 @@ function saveGame() {
   if (!saveReady) return;
   try {
     const isDungeon = dungeon.active;
+    /* v2.4.4 : 던전 안에서 저장하면 나가기 좌표(dungeon.returnTo)를 적는다.
+       surfacePos 는 setMap 때만 갱신돼, 걸어서 입구에 간 경우 마을 광장으로 되돌아갔다. */
+    const rt = (isDungeon && dungeon.returnTo && MAPS[dungeon.returnTo.map]) ? dungeon.returnTo : null;
     const safeMap = isDungeon
-      ? (MAPS[surfaceMap] ? surfaceMap : 'town')
+      ? (rt ? rt.map : (MAPS[surfaceMap] ? surfaceMap : 'town'))
       : (MAPS[mapId] ? mapId : 'town');
-    const spos = isDungeon ? surfacePos
+    const spos = isDungeon ? (rt || surfacePos)
       : { map: safeMap, tx: player.tx, ty: player.ty, dir: player.dir };
     const slot = clamp(activeSlot || 1, 1, 3);
     /* v2.3.6 : 저장 시점의 실제 지역명도 함께 적어 둔다 (목록 표시는 좌표로 다시 계산하므로 예전 저장도 그대로 동작) */
@@ -22921,7 +23003,7 @@ function startGame(opts) {
           '돌담으로 둘러싸인 마을, 한가운데 넓은 돌광장과 당산나무가 서 있다. 광장을 도는 고리 길과 꺾인 골목 사이로 청사초롱이 흔들리고,\n만물상 · 대장간 · 방앗간 · 약방 · 주막 · 옷방 · 수련장이 저마다 골목 끝에 자리한다.',
           '마을은 160×160 들판의 한가운데다. 사방이 모두 야생 정령의 땅이다.\n서쪽은 새벽숲(숲의 정령), 동쪽은 은빛 강과 물빛 호수(물의 정령), 남서쪽은 잿빛 돌산과 불의 땅(바위·불 정령), 북쪽은 서리바람 설원(바람·서리 정령).',
           '북문을 나서 숲길을 오르면 빛나는 돌길과 장승이 세워진 오래된 사당이 있다.\n혼령들이 모여들어 사당 안에 균열을 열면, 16개의 디딤돌을 주사위로 건너 수호자를 물리치고 보물을 얻는다.',
-          '마을에서 멀어질수록 정령의 Lv 이 높아진다 — 경고 표지와 몬스터 배지를 보고 Lv.6 이상은 조심하자.\n물건은 촌장 김정웅에게 맡기고, 골드는 당산나무 앞 놋단지에 넣자.'
+          '마을에서 멀어질수록 정령의 Lv 이 높아진다 — 경고 표지의 Lv 와 정령 오라 색(파랑 쉬움 · 노랑 비슷 · 빨강 위험)을 보며 다니자.\n물건은 촌장 김정웅에게 맡기고, 골드는 당산나무 앞 놋단지에 넣자.'
         ],
         choices: [{ label: '모험을 시작한다', fn: closeDialog }],
         onEnd: () => { if (!flags.tutorialDone && !flags.tutorialSkip) setTimeout(() => { if (mode === 'field') startTutorial(); }, 260); }
