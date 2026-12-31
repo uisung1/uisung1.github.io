@@ -16793,7 +16793,7 @@ function drawDungeonRow(t) {
       g.fillRect(tx + 4, y + node.h - 3, node.w - 8, 6);
       g.fillRect(tx + 7, y + node.h + 1, node.w - 14, 3);
       g.globalAlpha = used ? 0.60 : 1;
-      g.drawImage(dgLightImg(blkImg, 0.34, 'blk/' + theme) || blkImg, Math.round(tx), Math.round(y), Math.round(node.w), Math.round(node.h));
+      g.drawImage(blkImg || blkImg, Math.round(tx), Math.round(y), Math.round(node.w), Math.round(node.h));
       g.globalAlpha = 1;
       if (used) {
         g.fillStyle = 'rgba(22,14,8,0.24)';
