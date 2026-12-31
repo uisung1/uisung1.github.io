@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f1ebd9">
+<meta name="description" content="새벽골 수채화 9구역 월드 걸어보기 데모">
+<title>새벽골 · 수채화 월드 (wc-demo)</title>
+<style>
+  :root{
+    --paper:#f6f0df; --paper-2:#efe7d2; --ink:#5a4530; --ink-soft:#7c6750;
+    --line:#c9b48a; --line-soft:#dccba8; --accent:#a56a33; --accent-dark:#86521f; --accent-ink:#fff8e9;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body{ margin:0; height:100%; overflow:hidden; overscroll-behavior:none; background:#efe8d5; }
+  body{
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Nanum Gothic", sans-serif;
+    color:var(--ink); user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+  }
+  #stage{ position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+
+  .hanji{
+    background:linear-gradient(180deg, rgba(253,249,238,.94), rgba(243,235,216,.92));
+    border:1.5px solid var(--line);
+    box-shadow:0 3px 10px rgba(92,70,35,.16), inset 0 1px 0 rgba(255,255,255,.65);
+    backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+  }
+
+  /* ── 상단 좌측: 현재 구역 이름 배지 ── */
+  #zoneBadge{
+    position:fixed; left:calc(14px + env(safe-area-inset-left)); top:calc(14px + env(safe-area-inset-top));
+    display:flex; align-items:center; gap:8px;
+    padding:8px 15px 9px 12px; border-radius:14px;
+    font-size:17px; font-weight:800; letter-spacing:-.01em; color:var(--ink);
+    white-space:nowrap; transform-origin:left center;
+  }
+  #zoneBadge .mark{ width:20px; height:20px; flex:none; color:var(--accent); }
+  #zoneBadge.pop{ animation:badgePop .34s ease; }
+  @keyframes badgePop{
+    0%{ transform:scale(.9); } 55%{ transform:scale(1.06); } 100%{ transform:scale(1); }
+  }
+
+  /* ── 상단 우측: 미니 3×3 지도 + 전환/디버그 버튼 ── */
+  #hudRight{
+    position:fixed; right:calc(14px + env(safe-area-inset-right)); top:calc(14px + env(safe-area-inset-top));
+    display:flex; flex-direction:column; align-items:flex-end; gap:8px;
+  }
+  #minimap{
+    display:grid; grid-template-columns:repeat(3, 26px); grid-template-rows:repeat(3, 26px); gap:3px;
+    padding:6px; border-radius:11px;
+  }
+  #minimap .cell{ border-radius:5px; background:var(--c,#ddd); opacity:.72; position:relative; transition:transform .18s ease, opacity .18s ease; }
+  #minimap .cell.cur{
+    opacity:1; transform:scale(1.06);
+    box-shadow:0 0 0 2px var(--accent-dark), 0 2px 6px rgba(90,60,20,.3);
+  }
+  #minimap .cell.cur::after{
+    content:""; position:absolute; left:50%; top:50%; width:7px; height:7px; margin:-3.5px 0 0 -3.5px;
+    border-radius:50%; background:#fff8e8; box-shadow:0 0 0 1.5px var(--accent-dark);
+  }
+  #hudBtns{ display:flex; align-items:center; gap:6px; }
+  .seg{ display:flex; border-radius:999px; overflow:hidden; padding:0; }
+  .seg button{
+    appearance:none; border:0; background:transparent; font:inherit; font-size:13px; font-weight:800;
+    color:var(--ink-soft); padding:6px 11px; cursor:pointer; touch-action:none; line-height:1.1;
+  }
+  .seg button + button{ border-left:1px solid var(--line-soft); }
+  .seg button.on{ background:var(--accent); color:var(--accent-ink); }
+  .seg button:active{ filter:brightness(.94); }
+  #btnDebug{
+    appearance:none; font:inherit; font-size:13px; font-weight:800; cursor:pointer; touch-action:none;
+    border-radius:999px; padding:6px 12px; color:var(--ink-soft); line-height:1.1;
+  }
+  #btnDebug.on{ background:#b74a3d; border-color:#8d3328; color:#fff6ef; }
+  #btnDebug:active{ filter:brightness(.94); }
+
+  /* ── 하단: 십자 패드 ── */
+  #dpad{
+    position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+    width:172px; height:172px; padding:8px; border-radius:50%;
+    display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:2px;
+    background:radial-gradient(circle at 50% 42%, rgba(252,248,236,.55), rgba(240,231,208,.38));
+    box-shadow:0 5px 18px rgba(80,60,30,.20), inset 0 0 0 1.5px rgba(201,180,138,.65), inset 0 1px 0 rgba(255,255,255,.5);
+    backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); touch-action:none;
+  }
+  #dpad .hub{ border-radius:50%; background:rgba(201,180,138,.35); margin:34%; }
+  #dpad button{
+    appearance:none; border:1.5px solid rgba(201,180,138,.9); border-radius:50%;
+    background:rgba(255,251,240,.82); color:#6b5136; cursor:pointer; touch-action:none; padding:0;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 2px 5px rgba(90,70,40,.16), inset 0 1px 0 rgba(255,255,255,.8);
+    transition:transform .06s ease, background .06s ease, color .06s ease;
+  }
+  #dpad button svg{ width:22px; height:22px; display:block; }
+  #dpad button.up{ grid-area:1 / 2; }
+  #dpad button.left{ grid-area:2 / 1; }
+  #dpad button.right{ grid-area:2 / 3; }
+  #dpad button.down{ grid-area:3 / 2; }
+  #dpad button.pressed{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent-dark); transform:scale(.93); }
+  #dpad button.left svg{ transform:rotate(-90deg); }
+  #dpad button.right svg{ transform:rotate(90deg); }
+  #dpad button.down svg{ transform:rotate(180deg); }
+  #dpad .hub{ grid-area:2 / 2; }
+
+  /* ── 안내 문구 (첫 조작 전까지) ── */
+  #hint{
+    position:fixed; left:50%; bottom:calc(198px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+    padding:6px 13px; border-radius:999px; font-size:12px; font-weight:700; color:var(--ink-soft);
+    white-space:nowrap; transition:opacity .35s ease; pointer-events:none;
+    background:rgba(251,246,233,.86); border:1px solid var(--line-soft);
+  }
+  #hint.hide{ opacity:0; }
+
+  /* ── 구역 전환 페이드 ── */
+  #fade{
+    position:fixed; inset:0; pointer-events:none; opacity:0;
+    background:radial-gradient(circle at 50% 45%, #fdf9ee 0%, #f2ead6 70%, #eae0c6 100%);
+    transition:opacity .17s ease;
+  }
+  #fade.on{ opacity:1; }
+
+  @media (max-width:420px){
+    #zoneBadge{ font-size:15.5px; padding:7px 12px 8px 10px; gap:6px; }
+    #zoneBadge .mark{ width:18px; height:18px; }
+    #minimap{ grid-template-columns:repeat(3, 23px); grid-template-rows:repeat(3, 23px); }
+    .seg button{ font-size:12px; padding:6px 9px; }
+    #btnDebug{ font-size:12px; padding:6px 10px; }
+  }
+  /* 가로 화면이 낮은 기기(폰 가로 보기 등) */
+  @media (max-height:480px){
+    #zoneBadge{ font-size:14.5px; padding:5px 11px 6px 9px; gap:6px; }
+    #zoneBadge .mark{ width:17px; height:17px; }
+    #minimap{ grid-template-columns:repeat(3, 19px); grid-template-rows:repeat(3, 19px); padding:4px; gap:2px; border-radius:9px; }
+    .seg button, #btnDebug{ font-size:11.5px; padding:4px 9px; }
+    #hudRight{ gap:5px; }
+    #dpad{ width:126px; height:126px; padding:6px; bottom:calc(8px + env(safe-area-inset-bottom)); }
+    #dpad button svg{ width:16px; height:16px; }
+    #dpad .hub{ margin:32%; }
+    #hint{ bottom:auto; top:calc(10px + env(safe-area-inset-top)); font-size:11px; padding:5px 11px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="새벽골 수채화 월드"></canvas>
+
+<div id="zoneBadge" class="hanji" aria-live="polite">
+  <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 1.8c1.5 5.2 4.9 8.6 10.2 10.2-5.3 1.6-8.7 5-10.2 10.2C10.5 17 7.1 13.6 1.8 12 7.1 10.4 10.5 7 12 1.8z" fill="currentColor"/>
+    <circle cx="12" cy="12" r="2.1" fill="#fdf8ea"/>
+  </svg>
+  <span id="zoneName">중앙 사거리</span>
+</div>
+
+<div id="hudRight">
+  <div id="minimap" class="hanji" role="img" aria-label="3×3 미니 지도"></div>
+  <div id="hudBtns">
+    <div class="seg hanji" role="group" aria-label="주인공 전환">
+      <button id="btnGirl" type="button" class="on" aria-pressed="true">여주</button>
+      <button id="btnBoy" type="button" aria-pressed="false">남주</button>
+    </div>
+    <button id="btnDebug" type="button" class="hanji" aria-pressed="false">충돌</button>
+  </div>
+</div>
+
+<div id="dpad" aria-label="이동 패드">
+  <div class="hub"></div>
+  <button class="up" type="button" data-dir="up" aria-label="위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6l8.2 12.6H3.8z" fill="currentColor"/></svg></button>
+  <button class="left" type="button" data-dir="left" aria-label="왼쪽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6l8.2 12.6H3.8z" fill="currentColor"/></svg></button>
+  <button class="right" type="button" data-dir="right" aria-label="오른쪽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6l8.2 12.6H3.8z" fill="currentColor"/></svg></button>
+  <button class="down" type="button" data-dir="down" aria-label="아래로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6l8.2 12.6H3.8z" fill="currentColor"/></svg></button>
+</div>
+
+<div id="hint">화면을 누르거나 패드·방향키로 걸어보세요</div>
+<div id="fade" class="on"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ───────────────────────── 월드 데이터 (빌드 시 주입) ───────────────────────── */
+const WORLD = {"W":1134,"H":756,"R":10,"names":{"bg_nw_herbs":"북서 · 약초밭","bg_north_shrine":"북 · 사당","bg_ne_valley":"북동 · 강과 계곡","bg_west":"서 · 초원","bg_center":"중앙 사거리","bg_east":"동 · 초원","bg_sw_cotton":"남서 · 목화밭","bg_south_field":"남 · 들판","bg_se_ruins":"남동 · 유적지"},"colors":{"bg_nw_herbs":"#b9d39a","bg_north_shrine":"#e0c4ae","bg_ne_valley":"#9fcbdc","bg_west":"#c8dca9","bg_center":"#efe1c0","bg_east":"#c8dca9","bg_sw_cotton":"#f1ecdc","bg_south_field":"#e5d8a2","bg_se_ruins":"#c6cbb9"},"grid":[["bg_nw_herbs","bg_north_shrine","bg_ne_valley"],["bg_west","bg_center","bg_east"],["bg_sw_cotton","bg_south_field","bg_se_ruins"]],"exits":{"bg_center":{"N":[486,628],"S":[432,688],"W":[478,528],"E":[360,430]},"bg_north_shrine":{"S":[430,660],"W":[336,404],"E":[402,476]},"bg_nw_herbs":{"E":[352,430],"S":[430,678]},"bg_ne_valley":{"W":[402,476],"S":[382,505]},"bg_west":{"N":[430,690],"E":[490,527],"S":[500,760]},"bg_east":{"W":[360,430],"N":[330,570],"S":[420,700]},"bg_south_field":{"N":[486,630],"W":[345,404],"E":[434,544]},"bg_sw_cotton":{"N":[500,755],"E":[350,432]},"bg_se_ruins":{"N":[486,630],"W":[434,544]}},"neigh":{"bg_center":{"N":["bg_north_shrine","S"],"S":["bg_south_field","N"],"W":["bg_west","E"],"E":["bg_east","W"]},"bg_west":{"N":["bg_nw_herbs","S"],"E":["bg_center","W"],"S":["bg_sw_cotton","N"]},"bg_east":{"W":["bg_center","E"],"N":["bg_ne_valley","S"],"S":["bg_se_ruins","N"]},"bg_north_shrine":{"S":["bg_center","N"],"W":["bg_nw_herbs","E"],"E":["bg_ne_valley","W"]},"bg_south_field":{"N":["bg_center","S"],"W":["bg_sw_cotton","E"],"E":["bg_se_ruins","W"]},"bg_nw_herbs":{"E":["bg_north_shrine","W"],"S":["bg_west","N"]},"bg_ne_valley":{"W":["bg_north_shrine","E"],"S":["bg_east","N"]},"bg_sw_cotton":{"N":["bg_west","S"],"E":["bg_south_field","W"]},"bg_se_ruins":{"N":["bg_east","S"],"W":["bg_south_field","E"]}},"zones":{"bg_nw_herbs":{"solids":[["e",72,235,56,52],["e",255,135,58,48],["e",395,96,46,34],["e",740,116,42,38],["e",910,140,58,48],["e",1075,240,56,48],["e",30,480,46,50],["e",140,640,56,60],["e",1085,620,58,55],["e",36,690,60,66],["e",860,742,110,30],["e",1090,742,70,28],["e",600,100,62,42],["c",215,265,420,225,72],["c",680,200,870,270,76],["c",215,480,420,492,82],["c",790,560,930,582,72],["e",265,605,35,15],["e",618,258,30,18],["e",275,600,34,15]],"water":[],"passages":[]},"bg_north_shrine":{"solids":[["r",418,238,294,98],["c",300,388,365,362,28],["c",365,382,492,384,30],["c",505,372,505,420,12],["c",626,372,626,424,12],["c",646,388,838,380,28],["c",840,380,862,348,26],["e",70,225,56,52],["e",250,150,56,46],["e",910,145,58,50],["e",1075,240,56,50],["e",1085,615,56,56],["e",150,635,58,56],["e",345,285,46,42],["e",795,285,46,42],["e",22,684,56,66],["e",895,722,102,44],["e",315,436,46,30],["e",832,438,56,30],["e",695,490,21,42],["e",45,445,56,34],["e",122,468,20,16],["e",1030,355,60,30],["e",1010,396,20,12],["e",750,530,20,10],["e",270,595,32,14]],"water":[],"passages":[]},"bg_ne_valley":{"solids":[["e",72,235,56,52],["e",255,135,58,48],["e",905,145,56,48],["e",1075,240,56,50],["e",150,640,58,56],["e",1088,630,58,56],["e",20,690,55,66],["e",880,722,105,46],["e",505,72,55,34],["e",1075,365,60,30],["e",610,430,58,40],["e",660,462,52,22],["e",1008,360,28,16],["e",530,255,35,25],["e",588,82,24,16],["e",795,642,26,14],["e",275,600,34,15],["e",880,628,26,14]],"water":[["p",[[907,386],[873,368],[831,373],[823,339],[727,297],[634,319],[641,348],[722,388],[755,440],[756,478],[711,497],[729,567],[647,596],[595,635],[586,691],[554,726],[547,755],[711,755],[740,672],[773,634],[820,616],[833,590],[856,590],[880,543],[910,541],[915,499],[872,475],[874,428],[909,410]]],["p",[[735,0],[679,0],[687,38],[667,61],[491,158],[476,183],[480,219],[563,261],[574,289],[679,264],[679,243],[603,198],[606,162],[627,156],[628,139],[698,124],[749,65]]]],"passages":[[[556,280],[756,252],[764,304],[566,334]]]},"bg_west":{"solids":[["e",212,150,54,46],["e",58,228,56,52],["e",878,148,56,48],["e",1056,252,60,52],["e",48,590,56,54],["e",980,638,56,54],["e",210,712,102,50],["e",1090,702,80,56],["c",0,348,82,336,14],["c",108,322,248,310,14],["c",248,310,306,248,14],["e",382,270,20,12],["e",410,280,10,8],["e",796,240,22,16],["e",288,512,26,18],["e",330,526,14,10],["e",846,598,20,14],["e",870,596,10,8],["e",402,560,10,8],["e",1052,442,22,16],["e",1102,466,24,18]],"water":[],"passages":[]},"bg_center":{"solids":[["e",74,268,58,52],["e",256,152,54,46],["e",908,140,58,50],["e",1064,248,56,52],["e",146,610,58,56],["e",1072,628,62,56],["e",22,692,58,66],["e",884,700,110,56],["c",872,302,1010,298,15],["e",56,452,52,20],["e",270,594,32,14]],"water":[],"passages":[]},"bg_east":{"solids":[["e",58,232,56,52],["e",215,138,56,48],["e",1060,250,58,52],["e",45,630,56,54],["e",1110,525,48,52],["e",985,640,56,54],["e",222,716,100,46],["e",1090,712,70,54],["c",122,312,252,300,14],["e",793,216,34,16],["e",700,252,14,8],["e",748,242,14,8],["e",730,290,16,8],["e",455,600,30,12],["e",855,590,24,14]],"water":[["p",[[601,0],[601,12],[674,56],[681,80],[814,120],[829,160],[863,162],[866,178],[966,192],[978,118],[895,118],[867,67],[759,42],[725,0]]]],"passages":[]},"bg_sw_cotton":{"solids":[["e",68,235,56,52],["e",255,135,58,48],["e",905,145,56,48],["e",1070,240,56,48],["e",1085,620,58,56],["e",880,726,110,42],["e",1090,742,70,30],["c",452,170,302,255,14],["c",295,260,300,332,14],["c",300,336,365,436,14],["c",525,536,750,566,15],["p",[[0,322],[288,332],[365,446],[520,536],[750,570],[742,756],[0,756]]]],"water":[],"passages":[]},"bg_south_field":{"solids":[["e",120,105,56,46],["e",25,240,46,46],["e",168,300,62,50],["e",910,145,58,48],["e",1070,235,55,48],["e",1080,30,60,30],["e",15,470,50,50],["e",150,635,58,56],["e",1085,615,60,56],["e",22,692,52,62],["e",872,722,100,44],["e",234,324,54,38],["c",790,520,950,482,16],["e",268,108,32,13],["e",275,597,34,14]],"water":[],"passages":[]},"bg_se_ruins":{"solids":[["e",68,240,56,52],["e",257,140,58,48],["e",905,145,56,48],["e",1075,235,56,48],["e",152,640,58,56],["e",1088,630,58,56],["e",25,690,55,66],["e",895,720,105,46],["e",15,366,36,32],["c",170,372,400,230,34],["e",418,250,30,62],["e",262,352,24,34],["c",772,185,772,285,60],["c",700,205,850,225,32],["c",858,240,1010,330,34],["c",905,360,1035,360,30],["e",868,350,24,46],["c",250,495,440,600,36],["e",448,575,26,50],["c",690,600,880,495,36],["e",712,492,24,52],["e",435,132,46,32],["e",762,78,30,18],["e",720,672,34,20],["e",920,610,36,18],["e",275,600,34,15],["e",165,405,30,14]],"water":[],"passages":[]}}};
+
+const W = WORLD.W, H = WORLD.H, R = WORLD.R;
+const NAMES = WORLD.names, EXITS = WORLD.exits, NEIGH = WORLD.neigh, ZONES = WORLD.zones, GRID = WORLD.grid;
+const COLORS = WORLD.colors;
+
+/* ───────────────────────── 상수 ───────────────────────── */
+const SPEED = 168;            // world px / s
+const CELL_W = 112, CELL_H = 192, ANCHOR_X = 56, ANCHOR_Y = 180;
+const DIR_ROW = { down: 0, left: 1, right: 2, up: 3 };
+const TRIG = 8;               // edge trigger depth (world px)
+const PAD = 2;                // extra tolerance on exit range
+const FRAME_FPS = 7.5;        // walk cycle frames per second
+
+/* ───────────────────────── 상태 ───────────────────────── */
+let cur = 'bg_center';
+let px = 567, py = 486;       // player feet position (world coords)
+let dir = 'down';
+let animT = 0, moving = false;
+let charKey = 'girl';
+let debug = false;
+let transitioning = false;
+let started = false;
+
+let viewW = 1, viewH = 1, dpr = 1, scale = 1;
+let camX = 0, camY = 0;
+
+/* ───────────────────────── DOM ───────────────────────── */
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d', { alpha: false });
+const fade = document.getElementById('fade');
+const zoneBadge = document.getElementById('zoneBadge');
+const zoneName = document.getElementById('zoneName');
+const minimap = document.getElementById('minimap');
+const btnGirl = document.getElementById('btnGirl');
+const btnBoy = document.getElementById('btnBoy');
+const btnDebug = document.getElementById('btnDebug');
+const dpad = document.getElementById('dpad');
+const hint = document.getElementById('hint');
+
+/* ───────────────────────── 이미지 ───────────────────────── */
+const bgImgs = {}, spriteImgs = {};
+function loadImg(map, key, src){
+  let im = map[key];
+  if(!im){
+    im = new Image();
+    im.decoding = 'async';
+    im.src = src;
+    map[key] = im;
+  }
+  return im;
+}
+const bgSrc = z => 'assets/' + z + '.webp';
+function preloadNeighbors(z){
+  const nb = NEIGH[z] || {};
+  for(const edge in nb) loadImg(bgImgs, nb[edge][0], bgSrc(nb[edge][0]));
+}
+
+/* ───────────────────────── 충돌 ───────────────────────── */
+function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+
+function pointInPoly(x, y, poly){
+  let inside = false;
+  for(let i = 0, j = poly.length - 1; i < poly.length; j = i++){
+    const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+    if(((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi + 1e-12) + xi)) inside = !inside;
+  }
+  return inside;
+}
+function distSeg(x, y, x1, y1, x2, y2){
+  const dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy;
+  if(L2 === 0) return Math.hypot(x - x1, y - y1);
+  let t = ((x - x1) * dx + (y - y1) * dy) / L2;
+  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  return Math.hypot(x - (x1 + t * dx), y - (y1 + t * dy));
+}
+function hitShape(s, x, y, r){
+  switch(s[0]){
+    case 'e': {
+      const dx = (x - s[1]) / (s[3] + r), dy = (y - s[2]) / (s[4] + r);
+      return dx * dx + dy * dy < 1;
+    }
+    case 'r':
+      return x > s[1] - r && x < s[1] + s[3] + r && y > s[2] - r && y < s[2] + s[4] + r;
+    case 'c':
+      return distSeg(x, y, s[1], s[2], s[3], s[4]) < s[5] + r;
+    case 'p': {
+      const poly = s[1];
+      if(pointInPoly(x, y, poly)) return true;
+      for(let i = 0, j = poly.length - 1; i < poly.length; j = i++){
+        if(distSeg(x, y, poly[j][0], poly[j][1], poly[i][0], poly[i][1]) < r) return true;
+      }
+      return false;
+    }
+  }
+  return false;
+}
+function blocked(z, x, y, r){
+  const zd = ZONES[z];
+  const solids = zd.solids;
+  for(let i = 0; i < solids.length; i++) if(hitShape(solids[i], x, y, r)) return true;
+  if(zd.water.length){
+    let inPassage = false;
+    for(let i = 0; i < zd.passages.length; i++) if(pointInPoly(x, y, zd.passages[i])){ inPassage = true; break; }
+    if(!inPassage) for(let i = 0; i < zd.water.length; i++) if(hitShape(zd.water[i], x, y, r)) return true;
+  }
+  return false;
+}
+
+/* ───────────────────────── 입력 ───────────────────────── */
+const keys = new Set();
+const KEYMAP = { arrowup: 'up', arrowdown: 'down', arrowleft: 'left', arrowright: 'right', w: 'up', s: 'down', a: 'left', d: 'right' };
+window.addEventListener('keydown', e => {
+  const d = KEYMAP[(e.key || '').toLowerCase()];
+  if(d){ keys.add(d); e.preventDefault(); dismissHint(); }
+}, { passive: false });
+window.addEventListener('keyup', e => {
+  const d = KEYMAP[(e.key || '').toLowerCase()];
+  if(d){ keys.delete(d); e.preventDefault(); }
+}, { passive: false });
+window.addEventListener('blur', () => { keys.clear(); dpadPtr.clear(); steer = null; });
+
+const dpadPtr = new Map();    // pointerId -> dir
+let steer = null;             // { id, x, y }
+
+dpad.querySelectorAll('button').forEach(btn => {
+  const d = btn.dataset.dir;
+  btn.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    try{ btn.setPointerCapture(e.pointerId); }catch(_){}
+    dpadPtr.set(e.pointerId, d);
+    btn.classList.add('pressed');
+    dismissHint();
+  });
+  const release = e => {
+    if(dpadPtr.get(e.pointerId) === d){
+      dpadPtr.delete(e.pointerId);
+      let still = false;
+      for(const v of dpadPtr.values()) if(v === d) still = true;
+      if(!still) btn.classList.remove('pressed');
+    }
+  };
+  btn.addEventListener('pointerup', release);
+  btn.addEventListener('pointercancel', release);
+  btn.addEventListener('lostpointercapture', release);
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+});
+
+canvas.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  if(steer === null){
+    steer = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
+    dismissHint();
+  }
+});
+canvas.addEventListener('pointermove', e => {
+  if(steer && steer.id === e.pointerId){ steer.x = e.clientX; steer.y = e.clientY; }
+});
+const steerEnd = e => { if(steer && steer.id === e.pointerId) steer = null; };
+canvas.addEventListener('pointerup', steerEnd);
+canvas.addEventListener('pointercancel', steerEnd);
+canvas.addEventListener('lostpointercapture', steerEnd);
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+function dismissHint(){ hint.classList.add('hide'); }
+
+/* ───────────────────────── HUD ───────────────────────── */
+const cells = {};
+GRID.forEach((row, r) => row.forEach((z, c) => {
+  const d = document.createElement('div');
+  d.className = 'cell';
+  d.style.setProperty('--c', COLORS[z] || '#ddd');
+  d.title = NAMES[z] || z;
+  d.dataset.zone = z;
+  minimap.appendChild(d);
+  cells[z] = d;
+}));
+function updateHUD(popBadge){
+  zoneName.textContent = NAMES[cur] || cur;
+  for(const z in cells) cells[z].classList.toggle('cur', z === cur);
+  if(popBadge){
+    zoneBadge.classList.remove('pop');
+    void zoneBadge.offsetWidth;
+    zoneBadge.classList.add('pop');
+  }
+}
+function setChar(key){
+  charKey = key;
+  btnGirl.classList.toggle('on', key === 'girl');
+  btnBoy.classList.toggle('on', key === 'boy');
+  btnGirl.setAttribute('aria-pressed', key === 'girl' ? 'true' : 'false');
+  btnBoy.setAttribute('aria-pressed', key === 'boy' ? 'true' : 'false');
+}
+btnGirl.addEventListener('click', () => { setChar('girl'); dismissHint(); });
+btnBoy.addEventListener('click', () => { setChar('boy'); dismissHint(); });
+btnDebug.addEventListener('click', () => {
+  debug = !debug;
+  btnDebug.classList.toggle('on', debug);
+  btnDebug.setAttribute('aria-pressed', debug ? 'true' : 'false');
+});
+
+/* ───────────────────────── 카메라 ───────────────────────── */
+function resize(){
+  viewW = window.innerWidth; viewH = window.innerHeight;
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(viewW * dpr);
+  canvas.height = Math.round(viewH * dpr);
+  canvas.style.width = viewW + 'px';
+  canvas.style.height = viewH + 'px';
+  const cover = Math.max(viewW / W, viewH / H);
+  const contain = Math.min(viewW / W, viewH / H);
+  if(viewW < viewH){
+    // 세로 화면: 화면 폭에 맞춰 적당히 당겨 보고(월드 높이는 통째로 보임) 좌우로 카메라가 따라간다
+    scale = Math.min(cover, viewW / 520);
+  } else {
+    // 가로 화면: 월드를 통째로 담을 수 있을 만큼 크면 전체가 보이게(액자처럼), 아니면 꽉 채우기
+    scale = contain >= 0.88 ? contain : cover;
+  }
+  snapCamera();
+}
+function camTarget(){
+  const vwW = viewW / scale, vwH = viewH / scale;
+  const tx = vwW >= W ? (W - vwW) / 2 : clamp(px - vwW / 2, 0, W - vwW);
+  const ty = vwH >= H ? (H - vwH) / 2 : clamp(py - 58 - vwH / 2, 0, H - vwH);
+  return [tx, ty];
+}
+function snapCamera(){
+  const t = camTarget();
+  camX = t[0]; camY = t[1];
+}
+
+/* ───────────────────────── 구역 전환 ───────────────────────── */
+function checkExit(){
+  const ex = EXITS[cur];
+  if(!ex) return;
+  if(ex.N && py <= TRIG && px >= ex.N[0] - PAD && px <= ex.N[1] + PAD) return transition('N');
+  if(ex.S && py >= H - TRIG && px >= ex.S[0] - PAD && px <= ex.S[1] + PAD) return transition('S');
+  if(ex.W && px <= TRIG && py >= ex.W[0] - PAD && py <= ex.W[1] + PAD) return transition('W');
+  if(ex.E && px >= W - TRIG && py >= ex.E[0] - PAD && py <= ex.E[1] + PAD) return transition('E');
+}
+function transition(edge){
+  if(transitioning) return;
+  const nb = NEIGH[cur] && NEIGH[cur][edge];
+  if(!nb) return;
+  const nz = nb[0], nedge = nb[1];
+  const a = EXITS[cur][edge], b = EXITS[nz][nedge];
+  if(!a || !b) return;
+  let t = (px - a[0]) / (a[1] - a[0]);
+  t = clamp(t, 0, 1);
+  const c = b[0] + t * (b[1] - b[0]);
+  let nx = px, ny = py;
+  if(nedge === 'S'){ ny = H - 16; nx = c; }
+  else if(nedge === 'N'){ ny = 16; nx = c; }
+  else if(nedge === 'E'){ nx = W - 16; ny = c; }
+  else if(nedge === 'W'){ nx = 16; ny = c; }
+  // 안전: 목적지가 막혀 있으면 안쪽으로 조금 밀어 놓는다
+  if(blocked(nz, nx, ny, R)){
+    let done = false;
+    for(let k = 1; k <= 40 && !done; k++){
+      for(const s of [1, -1]){
+        const xx = nedge === 'E' ? W - 16 - k * 4 : nedge === 'W' ? 16 + k * 4 : nx;
+        const yy = nedge === 'S' ? H - 16 - k * 4 : nedge === 'N' ? 16 + k * 4 : ny;
+        if(!blocked(nz, xx, yy, R)){ nx = xx; ny = yy; done = true; break; }
+      }
+    }
+  }
+  transitioning = true;
+  fade.classList.add('on');
+  setTimeout(() => {
+    cur = nz; px = nx; py = ny;
+    loadImg(bgImgs, cur, bgSrc(cur));
+    preloadNeighbors(cur);
+    updateHUD(true);
+    snapCamera();
+    requestAnimationFrame(() => {
+      fade.classList.remove('on');
+      setTimeout(() => { transitioning = false; }, 190);
+    });
+  }, 175);
+}
+
+/* ───────────────────────── 업데이트 ───────────────────────── */
+function update(dt){
+  let dx = 0, dy = 0;
+  if(!transitioning){
+    if(keys.has('left')) dx -= 1;
+    if(keys.has('right')) dx += 1;
+    if(keys.has('up')) dy -= 1;
+    if(keys.has('down')) dy += 1;
+    for(const d of dpadPtr.values()){
+      if(d === 'left') dx -= 1; else if(d === 'right') dx += 1;
+      else if(d === 'up') dy -= 1; else if(d === 'down') dy += 1;
+    }
+    if(dx === 0 && dy === 0 && steer){
+      const sx = (px - camX) * scale, sy = (py - 26 - camY) * scale;
+      const vx = steer.x - sx, vy = steer.y - sy, L = Math.hypot(vx, vy);
+      if(L > 14){ dx = vx / L; dy = vy / L; }
+    }
+  }
+  const mag = Math.hypot(dx, dy);
+  if(mag > 0){
+    dx /= mag; dy /= mag;
+    moving = true;
+    const step = SPEED * dt;
+    const nx = px + dx * step, ny = py + dy * step;
+    if(!blocked(cur, nx, py, R)) px = nx;
+    if(!blocked(cur, px, ny, R)) py = ny;
+    if(Math.abs(dx) > Math.abs(dy) + 1e-6) dir = dx > 0 ? 'right' : 'left';
+    else if(Math.abs(dy) > Math.abs(dx) + 1e-6) dir = dy > 0 ? 'down' : 'up';
+    animT += dt;
+    if(!transitioning) checkExit();
+  } else {
+    moving = false; animT = 0;
+  }
+  if(!transitioning){
+    px = clamp(px, 2, W - 2);
+    py = clamp(py, 2, H - 2);
+  }
+  const t = camTarget();
+  if(transitioning){ camX = t[0]; camY = t[1]; }
+  else {
+    const k = 1 - Math.exp(-dt * 9);
+    camX += (t[0] - camX) * k;
+    camY += (t[1] - camY) * k;
+  }
+}
+
+/* ───────────────────────── 그리기 ───────────────────────── */
+function drawDebug(){
+  const zd = ZONES[cur];
+  ctx.lineWidth = 1.4 / scale;
+  // solid shapes
+  for(const s of zd.solids){
+    ctx.beginPath();
+    if(s[0] === 'e'){
+      ctx.ellipse(s[1], s[2], s[3], s[4], 0, 0, Math.PI * 2);
+    } else if(s[0] === 'r'){
+      ctx.rect(s[1], s[2], s[3], s[4]);
+    } else if(s[0] === 'c'){
+      const dx = s[3] - s[1], dy = s[4] - s[2], L = Math.hypot(dx, dy) || 1;
+      const nx = -dy / L * s[5], ny = dx / L * s[5];
+      ctx.moveTo(s[1] + nx, s[2] + ny); ctx.lineTo(s[3] + nx, s[4] + ny);
+      ctx.lineTo(s[3] - nx, s[4] - ny); ctx.lineTo(s[1] - nx, s[2] - ny); ctx.closePath();
+      ctx.moveTo(s[1] + s[5], s[2]); ctx.arc(s[1], s[2], s[5], 0, Math.PI * 2);
+      ctx.moveTo(s[3] + s[5], s[4]); ctx.arc(s[3], s[4], s[5], 0, Math.PI * 2);
+    } else if(s[0] === 'p'){
+      const p = s[1]; ctx.moveTo(p[0][0], p[0][1]);
+      for(let i = 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]);
+      ctx.closePath();
+    }
+    ctx.fillStyle = 'rgba(214, 52, 44, 0.28)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(170, 28, 22, 0.9)'; ctx.stroke();
+  }
+  // water
+  for(const s of zd.water){
+    const p = s[1];
+    ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]);
+    for(let i = 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(36, 102, 214, 0.28)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(24, 74, 170, 0.85)'; ctx.stroke();
+  }
+  // passages (bridge)
+  for(const p of zd.passages){
+    ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]);
+    for(let i = 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(34, 172, 84, 0.28)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(20, 120, 58, 0.9)'; ctx.stroke();
+  }
+  // exits
+  const ex = EXITS[cur] || {};
+  ctx.lineWidth = 5 / scale; ctx.strokeStyle = 'rgba(255, 208, 0, 0.95)';
+  ctx.beginPath();
+  if(ex.N){ ctx.moveTo(ex.N[0], 3); ctx.lineTo(ex.N[1], 3); }
+  if(ex.S){ ctx.moveTo(ex.S[0], H - 3); ctx.lineTo(ex.S[1], H - 3); }
+  if(ex.W){ ctx.moveTo(3, ex.W[0]); ctx.lineTo(3, ex.W[1]); }
+  if(ex.E){ ctx.moveTo(W - 3, ex.E[0]); ctx.lineTo(W - 3, ex.E[1]); }
+  ctx.stroke();
+  // player collision circle
+  ctx.beginPath(); ctx.arc(px, py, R, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(60, 230, 90, 0.35)'; ctx.fill();
+  ctx.lineWidth = 1.6 / scale; ctx.strokeStyle = 'rgba(20, 130, 40, 0.95)'; ctx.stroke();
+}
+
+function draw(){
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // 종이 바탕 (세로 화면에서 월드 위아래 여백)
+  const g = ctx.createRadialGradient(viewW * 0.5, viewH * 0.45, 0, viewW * 0.5, viewH * 0.5, Math.max(viewW, viewH) * 0.78);
+  g.addColorStop(0, '#fbf6e8'); g.addColorStop(0.65, '#f2ebd8'); g.addColorStop(1, '#e6dcc3');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, viewW, viewH);
+
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+
+  ctx.save();
+  ctx.translate(-camX * scale, -camY * scale);
+  ctx.scale(scale, scale);
+
+  const wW = W * scale, wH = H * scale;
+  const img = bgImgs[cur];
+  if((wW < viewW - 1 || wH < viewH - 1) && img && img.complete && img.naturalWidth){
+    ctx.save();
+    ctx.shadowColor = 'rgba(96, 74, 38, 0.30)';
+    ctx.shadowBlur = 22 / scale;
+    ctx.shadowOffsetY = 6 / scale;
+    ctx.fillStyle = '#f6f0df';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+  if(img && img.complete && img.naturalWidth){
+    ctx.drawImage(img, 0, 0, W, H);
+  }
+
+  // 부드러운 수채화 접지 그림자
+  ctx.save();
+  ctx.translate(px, py - 2);
+  ctx.scale(1, 0.4);
+  const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, 30);
+  sg.addColorStop(0, 'rgba(58, 46, 24, 0.34)');
+  sg.addColorStop(0.55, 'rgba(58, 46, 24, 0.19)');
+  sg.addColorStop(1, 'rgba(58, 46, 24, 0)');
+  ctx.fillStyle = sg;
+  ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // 주인공 (4방향 × 4프레임 걷기)
+  const sheet = spriteImgs[charKey];
+  if(sheet && sheet.complete && sheet.naturalWidth){
+    const col = moving ? (Math.floor(animT * FRAME_FPS) % 4) : 0;
+    const row = DIR_ROW[dir];
+    ctx.drawImage(sheet, col * CELL_W, row * CELL_H, CELL_W, CELL_H, px - ANCHOR_X, py - ANCHOR_Y, CELL_W, CELL_H);
+  }
+
+  if(debug) drawDebug();
+  ctx.restore();
+
+  // 은은한 비네트
+  const vg = ctx.createRadialGradient(viewW * 0.5, viewH * 0.5, Math.min(viewW, viewH) * 0.42, viewW * 0.5, viewH * 0.5, Math.max(viewW, viewH) * 0.72);
+  vg.addColorStop(0, 'rgba(70, 54, 28, 0)');
+  vg.addColorStop(1, 'rgba(70, 54, 28, 0.12)');
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, viewW, viewH);
+}
+
+/* ───────────────────────── 루프 ───────────────────────── */
+let last = performance.now();
+function tick(now){
+  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+  last = now;
+  update(dt);
+  draw();
+  requestAnimationFrame(tick);
+}
+
+/* ───────────────────────── 시작 ───────────────────────── */
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', () => setTimeout(resize, 120));
+if(window.visualViewport) window.visualViewport.addEventListener('resize', resize);
+
+resize();
+updateHUD(false);
+loadImg(spriteImgs, 'girl', 'assets/girl_walk.webp');
+loadImg(spriteImgs, 'boy', 'assets/boy_walk.webp');
+const first = loadImg(bgImgs, cur, bgSrc(cur));
+preloadNeighbors(cur);
+function startGame(){ if(started) return; started = true; fade.classList.remove('on'); }
+if(first.decode) first.decode().then(startGame).catch(startGame);
+else { first.onload = startGame; setTimeout(startGame, 1500); }
+setTimeout(startGame, 3000);   // 안전장치
+
+requestAnimationFrame(tick);
+
+/* 디버그용 핸들 (콘솔 확인용) */
+window.__wcDemo = {
+  state: () => ({ zone: cur, px, py, dir, charKey, debug, transitioning, scale, camX, camY }),
+  teleport: (z, x, y) => { cur = z; px = x; py = y; loadImg(bgImgs, z, bgSrc(z)); preloadNeighbors(z); updateHUD(false); snapCamera(); },
+  blocked: (z, x, y, r) => blocked(z || cur, x, y, r === undefined ? R : r),
+  exits: (z) => EXITS[z || cur],
+  neighbor: (z, edge) => (NEIGH[z || cur] || {})[edge],
+  zones: () => Object.keys(ZONES)
+};
+})();
+</script>
+</body>
+</html>
