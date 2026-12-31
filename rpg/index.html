@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v2.5.0</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG — 새벽골 v2.5.0. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. v2.5.0에서는 Y 지도와 HUD에서 한 번에 여는 탐색 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다." />
+<title>도트 RPG · 새벽골 v2.6.0</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG — 새벽골 v2.6.0. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. 탐색 지도에는 Y 지도 안의 버튼으로 여는 한 장 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다. v2.6.0에서는 게임을 시작하면 버드가 그린 여덟 구역(마을·초원·숲·호수·사당·당산나무·설원·유적지)의 수채화 통짜 배경이 기본 메인 화면으로 펼쳐진다. 흙길을 따라 넉넉한 징검다리 노드가 이어지고, 모험 구역에는 지형에 어울리는 자리(물가엔 물고기, 풀숲엔 약초, 나무 곁엔 목재)에만 랜덤 이벤트 아이콘이 2~4개 떠오른다. 그 아이콘을 누르면 그 길로 걸어가 그 아이콘을 가장 큰 칸에 놓은 버드 수채화 룰렛이 열리는데, 멀리 갈수록 함정 칸이 30도에서 60도, 90도로 커진다. 주요 장소는 금빛 원 테두리와 아이콘으로 강조해 촌장 대화, 만물상, 당산나무와 우물, 쉼터, 룰렛, 던전 입구까지 그대로 이어진다. 마을 밖에서 탐험을 마치고 떠나면 아침·낮·노을·밤 시간대가 한 칸씩 흐르고, 초원 노을과 네 구역의 밤은 전용 그림으로, 나머지는 부드러운 시간 틴트로 바뀐다. 상단의 도트 버튼으로 언제든 기존 도트 필드와 오갈 수 있다." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v2.5.0" />
+<meta property="og:title" content="도트 RPG · 새벽골 v2.6.0" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b2922" />
@@ -2284,13 +2284,294 @@
     #ovHotspot .hs-wheelbox { width: 132px; height: 132px; }
     #ovHotspot .hs-pickname { font-size: 18px; }
   }
+  /* ================================================================
+     v2.6.0 : 버드 8구역 통짜 배경 월드 뷰 (#v26Stage) — 기본 메인 화면
+     z-index 2 (픽셀 캔버스·HUD 위, 대화 z5 · 메뉴/가방 z25 · 지도 z30 ·
+     탐색 z32 · 확인 z40 · 토스트 z41 · 조작부 z45 아래)
+     ================================================================ */
+  #v26Stage {
+    position: fixed; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; gap: 3px;
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 8px var(--padReserve, 40px);
+    background:
+      radial-gradient(120% 70% at 50% 0%, #fbf4e4 0%, rgba(251, 244, 228, 0) 62%),
+      radial-gradient(130% 80% at 50% 100%, #e7dabd 0%, rgba(231, 218, 189, 0) 64%),
+      #efe6d2;
+    color: #4a3a22;
+    font-family: "Noto Serif CJK KR", "Nanum Myeongjo", "AppleMyungjo", serif;
+    touch-action: manipulation;
+    overflow: hidden;
+  }
+  #v26Stage .v26-top { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; min-width: 0; }
+  #v26Stage .v26-plaque {
+    flex: 1 1 auto; min-width: 70px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 16px 2px;
+    background: url("assets/v26/plaque_banner.webp") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 2px 2px rgba(74, 52, 28, .25));
+  }
+  #v26Stage #v26ZoneName {
+    font: 900 14px/1 "Noto Serif CJK KR", "Nanum Myeongjo", serif; letter-spacing: -.02em;
+    color: #4a2f16; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  #v26Stage .v26-stats {
+    flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px;
+    font: 800 10px/1.15 sans-serif; color: #4a3a22; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  #v26Stage #v26Gold { color: #8a5a14; font-weight: 900; }
+  #v26Stage .v26-acts { flex: 0 0 auto; display: flex; gap: 3px; }
+  #v26Stage .v26-abtn {
+    min-width: 42px; height: 34px; padding: 0 6px;
+    border-radius: 10px; border: 1.6px solid #7a4e34;
+    background: linear-gradient(#fffaf0, #f0e2c4); color: #5a3a1e;
+    font: 900 10.5px/1 sans-serif; cursor: pointer;
+    box-shadow: 0 2px 0 rgba(110, 70, 34, .45), inset 0 1px 0 #fff;
+  }
+  #v26Stage .v26-abtn:active { transform: translateY(2px); box-shadow: 0 0 0 rgba(110,70,34,.4); }
+  #v26Stage .v26-abtn.on { background: linear-gradient(#f6d889, #e2b04a); border-color: #7a4e34; color: #3f2a12; }
+
+  #v26Stage .v26-tools { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; min-width: 0; }
+  #v26Stage .v26-time {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 0 9px;
+    border-radius: 999px; border: 1.5px solid #b99764;
+    background: linear-gradient(#fffdf5, #f4e7cb); color: #5a3c18;
+    font: 900 10.5px/1 "Noto Sans KR", sans-serif; white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(74, 52, 28, .22);
+  }
+  #v26Stage .v26-chips {
+    flex: 1 1 auto; min-width: 0; display: flex; gap: 4px; overflow-x: auto;
+    padding: 2px 1px 3px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  #v26Stage .v26-chips::-webkit-scrollbar { display: none; }
+  #v26Stage .v26-chip {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+    height: 30px; padding: 0 10px; border-radius: 999px;
+    border: 1.5px solid #b99764; background: linear-gradient(#fffcf3, #f2e6cc);
+    color: #6a4a24; font: 800 11.5px/1 "Noto Sans KR", sans-serif; cursor: pointer; white-space: nowrap;
+  }
+  #v26Stage .v26-chip.on {
+    background: linear-gradient(#f6d889, #e2b04a); border-color: #7a4e34; color: #3f2a12;
+    box-shadow: 0 2px 0 #a9793a, 0 0 8px rgba(244, 208, 124, .75);
+  }
+  #v26Stage .v26-chipdot { width: 6px; height: 6px; border-radius: 50%; background: #c79a4c; display: block; }
+  #v26Stage .v26-chip.on .v26-chipdot { background: #7a4e34; }
+
+  #v26Stage .v26-body { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 2px 0; }
+  #v26Stage .v26-frame {
+    position: relative; width: 100%; max-width: 100%; aspect-ratio: 1536 / 1024;
+    border-radius: 12px; overflow: hidden; background: #e9dfc8;
+    border: 3px solid #7a4e34;
+    box-shadow: 0 0 0 2px #f6e7c8, 0 8px 18px rgba(74, 52, 28, .28);
+    touch-action: manipulation;
+  }
+  #v26Stage .v26-frame > img.v26-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    object-fit: fill; pointer-events: none; -webkit-user-drag: none;
+  }
+  /* 시간대 틴트 (전용 그림이 없는 구역·시간대에만 보인다) */
+  #v26Stage .v26-tint { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+  #v26Stage .v26-frame[data-time="morning"][data-real="0"] .v26-tint { opacity: .30; background: linear-gradient(180deg, #fff4c6 0%, #ffeab6 100%); mix-blend-mode: soft-light; }
+  #v26Stage .v26-frame[data-time="day"] .v26-tint { opacity: 0; }
+  #v26Stage .v26-frame[data-time="sunset"][data-real="0"] .v26-tint { opacity: .62; background: linear-gradient(180deg, #ffc266 0%, #ff8a45 100%); mix-blend-mode: multiply; }
+  #v26Stage .v26-frame[data-time="night"][data-real="0"] .v26-tint { opacity: .62; background: linear-gradient(180deg, #27386e 0%, #0d1530 100%); mix-blend-mode: multiply; }
+  #v26Stage .v26-frame[data-time="night"][data-real="0"]::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(80% 60% at 72% 10%, rgba(190, 214, 255, .28) 0%, rgba(190, 214, 255, 0) 62%);
+  }
+
+  /* 징검다리 노드 */
+  #v26Stage .v26-trail { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  #v26Stage .v26-node {
+    position: absolute; left: var(--x); top: var(--y); width: 30px; height: 30px;
+    margin: 0; padding: 0; border: 0; background: transparent; transform: translate(-50%, -50%);
+    display: grid; place-items: center; cursor: pointer; pointer-events: auto;
+  }
+  #v26Stage .v26-node .v26-dot {
+    display: block; width: 12px; height: 12px; border-radius: 50%;
+    background: rgba(253, 242, 216, .88); border: 1.6px solid rgba(122, 78, 52, .62);
+    box-shadow: 0 1px 2px rgba(60, 40, 20, .35), inset 0 1px 0 #fff;
+  }
+  #v26Stage .v26-node.junc .v26-dot { width: 14px; height: 14px; border-color: #a9793a; box-shadow: 0 0 0 2px rgba(244, 208, 124, .5), inset 0 1px 0 #fff; }
+  #v26Stage .v26-node.ev { z-index: 5; }
+  #v26Stage .v26-node.ev .v26-dot { opacity: .3; }
+  #v26Stage .v26-node .v26-evi {
+    position: absolute; left: 50%; top: 50%; width: 25px; height: 25px; transform: translate(-50%, -50%);
+    border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 28%, #fffdf4, #f8e3b4);
+    border: 1.8px solid #a9793a;
+    box-shadow: 0 2px 4px rgba(60, 40, 20, .35), 0 0 8px rgba(255, 208, 110, .85);
+    animation: v26EvPulse 1.8s ease-in-out infinite;
+  }
+  #v26Stage .v26-node .v26-evi svg { width: 17px; height: 17px; display: block; }
+  @keyframes v26EvPulse {
+    0%, 100% { box-shadow: 0 2px 4px rgba(60, 40, 20, .35), 0 0 5px rgba(255, 208, 110, .7); transform: translate(-50%, -50%) scale(1); }
+    50% { box-shadow: 0 2px 4px rgba(60, 40, 20, .35), 0 0 14px rgba(255, 196, 74, 1); transform: translate(-50%, -50%) scale(1.08); }
+  }
+
+  /* 주요 장소 — 금빛 원(납작하게 눕힌 타원) + 아이콘 배지 + 이름표 */
+  #v26Stage .v26-spots { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  #v26Stage .v26-spot {
+    position: absolute; left: var(--x); top: var(--y); width: 42px; height: 42px;
+    margin: 0; padding: 0; border: 0; background: transparent; transform: translate(-50%, -50%);
+    cursor: pointer; pointer-events: auto;
+  }
+  #v26Stage .v26-spot .v26-ring {
+    position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; pointer-events: none;
+    transform: translate(-50%, -50%) scaleY(.42);
+    filter: drop-shadow(0 0 5px rgba(255, 196, 74, .9));
+    animation: v26RingPulse 2.6s ease-in-out infinite;
+  }
+  #v26Stage .v26-spot:nth-child(2n) .v26-ring { animation-delay: -1.3s; }
+  @keyframes v26RingPulse {
+    0%, 100% { transform: translate(-50%, -50%) scaleY(.42) scale(1); opacity: .88; }
+    50% { transform: translate(-50%, -50%) scaleY(.42) scale(1.12); opacity: 1; }
+  }
+  #v26Stage .v26-badge {
+    position: absolute; left: 50%; top: -22px; width: 28px; height: 28px; transform: translateX(-50%);
+    border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 28%, #fffdf4, #f6e2b4 70%, #e8c98a);
+    border: 2px solid #7a4e34;
+    box-shadow: 0 2px 0 rgba(74, 49, 35, .45), 0 0 0 2px rgba(255, 247, 225, .75);
+    animation: v26Bob 3.2s ease-in-out infinite;
+  }
+  #v26Stage .v26-badge svg { width: 19px; height: 19px; display: block; }
+  @keyframes v26Bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-3px); }
+  }
+  #v26Stage .v26-tag {
+    position: absolute; left: 50%; top: calc(100% + 2px); transform: translateX(-50%);
+    font: 900 9.5px/1 "Noto Sans KR", sans-serif; color: #3f2a12; white-space: nowrap; pointer-events: none;
+    background: rgba(255, 248, 230, .92); border: 1.2px solid #a9793a; border-radius: 999px; padding: 2.5px 6px;
+    box-shadow: 0 1px 2px rgba(60, 40, 20, .3);
+  }
+  #v26Stage .v26-spot:active .v26-badge { animation: none; transform: translateX(-50%) scale(.94); }
+
+  /* 현재 위치 마커 (내가 선 징검다리) */
+  #v26Stage .v26-marker {
+    position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: 34px; height: 34px; z-index: 6;
+    transform: translate(-50%, -50%); pointer-events: none;
+    transition: left .13s linear, top .13s linear;
+  }
+  #v26Stage .v26-marker img {
+    position: absolute; left: 50%; top: 50%; width: 50px; height: 50px;
+    transform: translate(-50%, -50%) scaleY(.5); opacity: .95;
+    filter: drop-shadow(0 0 6px rgba(255, 214, 110, 1));
+  }
+  #v26Stage .v26-marker i {
+    position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; transform: translate(-50%, -50%);
+    border-radius: 50%; background: #fff3cf; border: 2px solid #7a4e34;
+    box-shadow: 0 0 9px rgba(255, 220, 120, 1);
+  }
+
+  #v26Stage .v26-foot {
+    flex: 0 0 auto; text-align: center; font: 800 10.5px/1.35 "Noto Sans KR", sans-serif;
+    color: #6a5a40; padding: 2px 4px 0;
+  }
+
+  /* ---------- 운명의 룰렛 팝업 ---------- */
+  #v26Wheel {
+    position: fixed; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center;
+    padding: 12px 12px calc(var(--padReserve, 12px) + 4px);
+    background: rgba(20, 14, 8, .62);
+    color: #4a3320;
+  }
+  #v26Wheel .v26-wcard {
+    width: min(94vw, 404px); max-height: 100%; overflow-y: auto;
+    background: #fbf1dc; border: 3px solid #7a4e34; border-radius: 14px;
+    padding: 10px 11px 9px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .45), inset 0 0 0 2px #fff6e2;
+  }
+  #v26Wheel .v26-whead {
+    height: 44px; margin: -2px -2px 6px; display: flex; align-items: center; justify-content: center;
+    background: url("assets/v26/plaque_banner.webp") center / 100% 100% no-repeat;
+  }
+  #v26Wheel .v26-whead h3 { margin: 0; font: 900 15px/1 "Noto Serif CJK KR", serif; letter-spacing: -.02em; color: #4a2f16; }
+  #v26Wheel .v26-wplace { text-align: center; font: 800 11px/1.35 "Noto Sans KR", sans-serif; color: #8a6a3c; margin-bottom: 6px; }
+  #v26Wheel .v26-wrow { display: flex; align-items: center; gap: 9px; }
+  #v26Wheel .v26-wbox { position: relative; width: 150px; height: 150px; flex: 0 0 auto; }
+  #v26Wheel #v26WheelSvg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 4px 7px rgba(74, 49, 35, .2)); }
+  #v26Wheel .v26-legend { list-style: none; margin: 0; padding: 0; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  #v26Wheel .v26-lgrow { display: flex; align-items: center; gap: 5px; padding: 2px 4px 2px 2px; border-radius: 8px; }
+  #v26Wheel .v26-lgicon { width: 21px; height: 21px; border-radius: 7px; background: var(--c); flex: 0 0 auto; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px rgba(122, 78, 52, .35); }
+  #v26Wheel .v26-lgicon svg { width: 17px; height: 17px; display: block; }
+  #v26Wheel .v26-lgname { font: 800 11px/1.2 "Noto Sans KR", sans-serif; color: #4a3320; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #v26Wheel .v26-lgpct { margin-left: auto; font: 900 11.5px/1 "Noto Sans KR", sans-serif; color: var(--cd); font-variant-numeric: tabular-nums; }
+  #v26Wheel .v26-lgrow.active { background: #FFF1CE; box-shadow: inset 0 0 0 1.5px #E9BF66; }
+  #v26Wheel .v26-resultslot { margin-top: 9px; border-radius: 14px; border: 2px solid #E2C79D; background: #FFFDF7; overflow: hidden; }
+  #v26Wheel .v26-reshead { display: flex; align-items: center; gap: 8px; padding: 9px 9px 0; }
+  #v26Wheel .v26-resicon { width: 38px; height: 38px; border-radius: 12px; background: var(--c); flex: 0 0 auto; display: grid; place-items: center; border: 2px solid rgba(122, 78, 52, .5); }
+  #v26Wheel .v26-resicon svg { width: 27px; height: 27px; display: block; }
+  #v26Wheel .v26-reskicker { font: 900 9.5px/1.2 "Noto Sans KR", sans-serif; color: var(--cd); letter-spacing: .02em; }
+  #v26Wheel .v26-restitle { margin: 2px 0 0; font: 900 14.5px/1.25 "Noto Serif CJK KR", "Nanum Myeongjo", serif; letter-spacing: -.02em; color: #4a3320; }
+  #v26Wheel .v26-resbody { padding: 6px 9px 9px; }
+  #v26Wheel .v26-resdesc { margin: 0; font-size: 10.5px; line-height: 1.5; color: #6a5236; }
+  #v26Wheel .v26-rchips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  #v26Wheel .v26-rchip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px 4px 6px; border-radius: 999px; background: #FBF1D9; border: 1.5px solid #D9BE93; font: 800 10.5px/1.2 "Noto Sans KR", sans-serif; color: #4a3320; }
+  #v26Wheel .v26-rchip svg { width: 15px; height: 15px; display: block; }
+  #v26Wheel .v26-rchip.hurt { background: #FBE4DD; border-color: #D99B8B; color: #8C3F2E; }
+  #v26Wheel .v26-rchip.good { background: #E8F3DD; border-color: #A9C68E; color: #3F6A2E; }
+  #v26Wheel .v26-reshp { margin-top: 5px; font-size: 10px; font-weight: 800; color: #8a6a3c; }
+  #v26Wheel .v26-resnote { margin-top: 5px; font-size: 9.5px; line-height: 1.45; color: #8a5f2c; background: #FBF3DF; border: 1px dashed #CDAE84; border-radius: 8px; padding: 5px 7px; }
+  #v26Wheel .v26-actions { margin-top: 9px; }
+  #v26Wheel .v26-btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 44px;
+    border-radius: 12px; border: 0; cursor: pointer; font: 900 14px/1 "Noto Serif CJK KR", "Noto Sans KR", sans-serif; letter-spacing: -.01em;
+  }
+  #v26Wheel .v26-btn.primary { background: linear-gradient(180deg, #A97144, #87562F); color: #FFF9EC; box-shadow: 0 4px 0 #6E4322, 0 6px 12px rgba(74, 49, 35, .2); }
+  #v26Wheel .v26-btn.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #6E4322; }
+  #v26Wheel .v26-btn.primary:disabled { filter: saturate(.55) brightness(1.08); cursor: default; transform: none; }
+  #v26Wheel .v26-btn.ghost { background: linear-gradient(#FFFCF3, #F3E7CF); color: #7a4e2a; border: 2px solid #7a4e2a; box-shadow: 0 4px 0 rgba(122, 78, 52, .35); }
+  #v26Wheel .v26-btn.ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(122, 78, 52, .35); }
+  #v26Wheel .v26-btnrow { display: flex; gap: 7px; }
+  #v26Wheel .v26-btnrow .v26-btn { flex: 1; font-size: 13px; height: 42px; }
+  #v26Wheel .v26-wfoot { margin: 8px 0 0; text-align: center; font-size: 9.5px; color: #8a6a3c; }
+
+  /* ---------- 갈림길 선택 시트 ---------- */
+  #v26Sheet {
+    position: fixed; inset: 0; z-index: 4; display: flex; align-items: flex-end; justify-content: center;
+    padding: 10px 10px calc(var(--padReserve, 10px) + 4px);
+    background: rgba(20, 14, 8, .5);
+  }
+  #v26Sheet .v26-sheetcard {
+    width: min(94vw, 404px); max-height: 100%; overflow-y: auto;
+    background: #fbf1dc; border: 3px solid #7a4e34; border-radius: 14px; padding: 9px 10px 10px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .45), inset 0 0 0 2px #fff6e2;
+  }
+  #v26Sheet .v26-sheethead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  #v26Sheet .v26-sheethead b { font: 900 14px/1.25 "Noto Serif CJK KR", serif; color: #4a2f16; }
+  #v26Sheet .v26-sheethead button {
+    border: 1.5px solid #b99764; background: #fffaf0; color: #6a4a24; border-radius: 999px;
+    font: 800 10.5px/1 "Noto Sans KR", sans-serif; padding: 6px 10px; cursor: pointer;
+  }
+  #v26Sheet .v26-sheetlist { display: flex; flex-direction: column; gap: 6px; }
+  #v26Sheet .v26-sheetbtn {
+    display: flex; align-items: center; gap: 8px; text-align: left; width: 100%;
+    padding: 7px 9px; border-radius: 12px; border: 1.5px solid #D3B48D;
+    background: linear-gradient(180deg, #FFFDF6, #F8EEDB); box-shadow: 0 3px 0 rgba(122, 78, 52, .18);
+    cursor: pointer; color: #4a3320;
+  }
+  #v26Sheet .v26-sheetbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(122, 78, 52, .18); }
+  #v26Sheet .v26-sheetico { width: 32px; height: 32px; border-radius: 10px; background: #F4E3BC; display: grid; place-items: center; flex: 0 0 auto; box-shadow: inset 0 0 0 1.5px rgba(122, 78, 52, .3); }
+  #v26Sheet .v26-sheetico svg { width: 22px; height: 22px; display: block; }
+  #v26Sheet .v26-sheettx b { display: block; font: 900 12.5px/1.25 "Noto Sans KR", sans-serif; }
+  #v26Sheet .v26-sheettx small { display: block; font-size: 10px; line-height: 1.25; color: #8a6a3c; margin-top: 1px; }
+
+  @media (max-width: 380px) {
+    #v26Stage .v26-abtn { min-width: 38px; height: 32px; font-size: 10px; padding: 0 4px; }
+    #v26Stage .v26-spot .v26-ring { width: 54px; height: 54px; }
+    #v26Stage .v26-badge { width: 25px; height: 25px; top: -20px; }
+    #v26Stage .v26-badge svg { width: 17px; height: 17px; }
+    #v26Wheel .v26-wbox { width: 130px; height: 130px; }
+  }
 </style>
 </head>
 <body>
 
 <div class="device">
   <div class="brand">
-    <span class="logo" id="frameLogo">PIXEL TALE · v2.5.0</span>
+    <span class="logo" id="frameLogo">PIXEL TALE · v2.6.0</span>
     <span class="brandr">
       <a class="home" href="../">← 홈</a>
     </span>
@@ -2558,6 +2839,109 @@
         <path d="M13.5 25.5 L8.5 30.5" stroke="#7A4E34" stroke-width="3" stroke-linecap="round" fill="none"/>
         <circle cx="7.5" cy="31.5" r="2.4" fill="#F4D07C" stroke="#7A4E34" stroke-width="2"/>
       </symbol>
+    <symbol id="v26-house" viewBox="0 0 40 40">
+        <path d="M4 18 Q20 6 36 18 L33 20 H7 Z" fill="#7F93A8" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M5.5 17.6 Q20 7.5 34.5 17.6" fill="none" stroke="#5A6C80" stroke-width="2"/>
+        <rect x="9" y="20" width="22" height="13" rx="1.5" fill="#F1DFC0" stroke="#7A4E34" stroke-width="2.2"/>
+        <rect x="17" y="25" width="6" height="8" fill="#B98A55" stroke="#7A4E34" stroke-width="1.8"/>
+        <path d="M12 23 v10 M28 23 v10 M9 33 h22" stroke="#7A4E34" stroke-width="1.8" fill="none"/>
+    </symbol>
+    <symbol id="v26-tree" viewBox="0 0 40 40">
+        <path d="M20 35 V23" stroke="#7A4E34" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M20 29 L13.5 22.5 M20 30 L26.5 23.5" stroke="#7A4E34" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <circle cx="20" cy="13.5" r="9.5" fill="#9CCB6E" stroke="#7A4E34" stroke-width="2.2"/>
+        <circle cx="11.5" cy="18" r="6" fill="#B4D983" stroke="#7A4E34" stroke-width="2.2"/>
+        <circle cx="28.5" cy="18" r="6" fill="#8DC063" stroke="#7A4E34" stroke-width="2.2"/>
+        <circle cx="20" cy="11.5" r="2.1" fill="#E8B95A" stroke="#7A4E34" stroke-width="1.4"/>
+        <path d="M15.5 20.5 Q20 23 24.5 20.5" fill="none" stroke="#F4D07C" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="v26-well" viewBox="0 0 40 40">
+        <ellipse cx="20" cy="29" rx="12" ry="5.5" fill="#B9B2A4" stroke="#7A4E34" stroke-width="2.2"/>
+        <ellipse cx="20" cy="28" rx="8" ry="3.2" fill="#7FB9D6" stroke="#7A4E34" stroke-width="1.8"/>
+        <path d="M10 28 V19 M30 28 V19 M8 19 H32" stroke="#7A4E34" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <path d="M14 19 L20 11 L26 19 Z" fill="#C9905A" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M20 19 V24" stroke="#7A4E34" stroke-width="1.8" fill="none"/>
+    </symbol>
+    <symbol id="v26-rest" viewBox="0 0 40 40">
+        <path d="M4 20 Q20 4 36 20 L33 22 H7 Z" fill="#E8C77E" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M8 22 V34 H32 V22" fill="#F3E3C3" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="17" y="25" width="6" height="9" fill="#B98A55" stroke="#7A4E34" stroke-width="1.8"/>
+        <path d="M12 20 L16 15 M20 19 L20 12 M28 20 L24 15" stroke="#B98A3A" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="v26-craft" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="12.5" fill="none" stroke="#7A4E34" stroke-width="2.6"/>
+        <circle cx="20" cy="20" r="3" fill="#F4D07C" stroke="#7A4E34" stroke-width="1.8"/>
+        <path d="M20 7.5 V32.5 M7.5 20 H32.5 M11.2 11.2 L28.8 28.8 M28.8 11.2 L11.2 28.8" stroke="#B38758" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="v26-bridge" viewBox="0 0 40 40">
+        <path d="M4 26 Q20 12 36 26" fill="none" stroke="#B38758" stroke-width="5" stroke-linecap="round"/>
+        <path d="M4 26 Q20 12 36 26" fill="none" stroke="#7A4E34" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 26 V29 M15 21 V24 M20 19 V22 M25 21 V24 M32 26 V29" stroke="#7A4E34" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M4 33 Q10 30 16 33 T28 33 T36 33" fill="none" stroke="#6EB8DE" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="v26-pick" viewBox="0 0 40 40">
+        <path d="M11 32 L28 14" stroke="#B38758" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+        <path d="M10 16 Q22 6 34 12 Q26 12 18 18 Q14 16 10 16 Z" fill="#CFD6DC" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M15 19 L19 23" stroke="#7A4E34" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="v26-gate" viewBox="0 0 40 40">
+        <path d="M7 34 V18 Q7 6 20 6 Q33 6 33 18 V34 H26 V19 Q26 13 20 13 Q14 13 14 19 V34 Z" fill="#D8CFB8" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M11 12 Q16 8 20 10 M24 9 Q29 11 30 16" stroke="#6FA24C" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <circle cx="20" cy="9.5" r="1.6" fill="#E8B95A" stroke="#7A4E34" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="v26-stele" viewBox="0 0 40 40">
+        <ellipse cx="20" cy="34" rx="13" ry="3.5" fill="#B9B2A4" stroke="#7A4E34" stroke-width="2"/>
+        <path d="M12 33 V13 Q12 7 20 6 Q28 7 28 13 V33 Z" fill="#D9D5C8" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M22 12 A4.5 4.5 0 1 0 24.5 19.5 A3.5 3.5 0 1 1 22 12 Z" fill="#F4D07C" stroke="#7A4E34" stroke-width="1.3"/>
+        <path d="M20 22 l1.2 2.6 2.8 .3 -2.1 1.9 .6 2.7 -2.5 -1.4 -2.5 1.4 .6 -2.7 -2.1 -1.9 2.8 -.3 z" fill="#FFF3CF" stroke="#7A4E34" stroke-width="1.1"/>
+    </symbol>
+    <symbol id="v26-lantern" viewBox="0 0 40 40">
+        <path d="M10 36 H30 M13 32 H27" stroke="#7A4E34" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M16 32 V22 H24 V32" fill="#D9D5C8" stroke="#7A4E34" stroke-width="2"/>
+        <path d="M12 22 H28 L25 15 H15 Z" fill="#F4D07C" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M10 15 H30 L20 7 Z" fill="#B9B2A4" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="20" cy="18.5" r="2" fill="#FFF3CF"/>
+    </symbol>
+    <symbol id="v26-boat" viewBox="0 0 40 40">
+        <path d="M4 24 Q20 34 36 24 L32 30 Q20 37 8 30 Z" fill="#C9905A" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M20 22 V8 M20 9 Q29 13 20 22" fill="#FFF3CF" stroke="#7A4E34" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M4 34 Q12 31 20 34 T36 34" fill="none" stroke="#6EB8DE" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="v26-blossom" viewBox="0 0 40 40">
+        <g fill="#F7B8CC" stroke="#7A4E34" stroke-width="1.8" stroke-linejoin="round">
+            <circle cx="20" cy="10" r="5"/><circle cx="29.5" cy="16.5" r="5"/><circle cx="26" cy="27.5" r="5"/><circle cx="14" cy="27.5" r="5"/><circle cx="10.5" cy="16.5" r="5"/>
+        </g>
+        <circle cx="20" cy="19.5" r="4" fill="#F4D07C" stroke="#7A4E34" stroke-width="1.8"/>
+        <circle cx="20" cy="19.5" r="1.3" fill="#7A4E34"/>
+    </symbol>
+    <symbol id="v26-sign" viewBox="0 0 40 40">
+        <path d="M20 36 V12" stroke="#7A4E34" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M8 12 H28 L33 16 L28 20 H8 Z" fill="#E8C77E" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M8 21 H24 L28 24.5 L24 28 H8 Z" fill="#D9B36F" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="v26-mine" viewBox="0 0 40 40">
+        <path d="M6 34 V18 Q20 4 34 18 V34 Z" fill="#8E7F6C" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M13 34 V22 Q20 15 27 22 V34 Z" fill="#4A3B2E" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M10 35 H30" stroke="#7A4E34" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <circle cx="20" cy="14" r="2" fill="#F4D07C" stroke="#7A4E34" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="v26-tower" viewBox="0 0 40 40">
+        <ellipse cx="20" cy="33" rx="12" ry="3.5" fill="#C9D3DB" stroke="#7A4E34" stroke-width="2"/>
+        <ellipse cx="20" cy="27" rx="9.5" ry="3.5" fill="#DCE5EC" stroke="#7A4E34" stroke-width="2"/>
+        <ellipse cx="20" cy="21" rx="7.5" ry="3.2" fill="#E9F0F5" stroke="#7A4E34" stroke-width="2"/>
+        <ellipse cx="20" cy="15" rx="5.5" ry="2.8" fill="#F4F8FB" stroke="#7A4E34" stroke-width="2"/>
+        <ellipse cx="20" cy="10" rx="3.5" ry="2.4" fill="#FFFFFF" stroke="#7A4E34" stroke-width="2"/>
+    </symbol>
+    <symbol id="v26-sun" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="7.5" fill="#F4D07C" stroke="#7A4E34" stroke-width="2.2"/>
+        <path d="M20 4 V10 M20 30 V36 M4 20 H10 M30 20 H36 M8.7 8.7 L12.9 12.9 M27.1 27.1 L31.3 31.3 M31.3 8.7 L27.1 12.9 M12.9 27.1 L8.7 31.3" stroke="#E8B95A" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <circle cx="20" cy="20" r="2.4" fill="#FFF3CF" stroke="#7A4E34" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="v26-mushroom" viewBox="0 0 40 40">
+        <path d="M14 22 Q14 32 16 34 H24 Q26 32 26 22 Z" fill="#F3E3C3" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M6 22 Q20 5 34 22 Z" fill="#EE9274" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="15" cy="16" r="2" fill="#FFF3CF"/><circle cx="24" cy="14" r="2.4" fill="#FFF3CF"/><circle cx="20" cy="19" r="1.5" fill="#FFF3CF"/>
+    </symbol>
     <symbol id="hs-ic-chev-left" viewBox="0 0 20 20">
         <path d="M12.5 3.5 L6 10 L12.5 16.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
       </symbol>
@@ -2671,6 +3055,59 @@
         </div>
       </div>
 
+      <!-- v2.6.0 버드 8구역 통짜 배경 월드 뷰 (#v26Stage) — 기본 메인 화면 -->
+      <div id="v26Stage" hidden aria-label="새벽골 월드">
+        <div class="v26-top">
+          <div class="v26-plaque" id="v26Plaque"><span id="v26ZoneName">새벽골 마을</span></div>
+          <div class="v26-stats">
+            <span id="v26Hp">HP 34/34</span>
+            <span id="v26Gold">0G</span>
+          </div>
+          <div class="v26-acts">
+            <button id="v26BagBtn" class="v26-abtn" type="button" aria-label="가방">가방</button>
+            <button id="v26MenuBtn" class="v26-abtn" type="button" aria-label="메뉴">메뉴</button>
+            <button id="v26DotBtn" class="v26-abtn" type="button" aria-label="도트 필드로">도트</button>
+          </div>
+        </div>
+        <div class="v26-tools">
+          <span class="v26-time" id="v26Time" role="status">🌅 아침</span>
+          <nav class="v26-chips" id="v26Chips" aria-label="구역 전환"></nav>
+        </div>
+        <div class="v26-body" id="v26Body">
+          <div class="v26-frame" id="v26Frame" data-time="morning" data-real="0">
+            <img class="v26-bg" id="v26Img" src="assets/v26/map_village.webp" alt="새벽골 마을 구역 지도" draggable="false" />
+            <div class="v26-tint" id="v26Tint" data-time="morning" aria-hidden="true"></div>
+            <div class="v26-trail" id="v26Trail"></div>
+            <div class="v26-spots" id="v26Spots"></div>
+            <div class="v26-marker" id="v26Marker" aria-hidden="true"><img src="assets/v26/ring_gold.webp" alt="" draggable="false"><i></i></div>
+          </div>
+        </div>
+        <div class="v26-foot" id="v26Tip" role="status">금빛 원 안의 장소를 누르면 바로 이용할 수 있어요 · 징검다리를 누르면 길을 따라 걸어요</div>
+
+        <!-- 운명의 룰렛 (버드 수채화 · 거리 단계별 함정 확률) -->
+        <section id="v26Wheel" hidden aria-label="운명의 룰렛">
+          <div class="v26-wcard" id="v26WheelCard" data-state="idle">
+            <div class="v26-whead"><h3>운명의 룰렛</h3></div>
+            <div class="v26-wplace" id="v26WheelPlace">새벽골 · 운명의 룰렛</div>
+            <div class="v26-wrow">
+              <div class="v26-wbox"><svg id="v26WheelSvg" viewBox="0 0 200 200" role="img" aria-label="이벤트 룰렛"></svg></div>
+              <ul class="v26-legend" id="v26Legend" aria-label="이 룰렛의 칸 확률"></ul>
+            </div>
+            <div class="v26-resultslot" id="v26Result" hidden aria-live="polite"></div>
+            <div class="v26-actions" id="v26Actions"></div>
+            <p class="v26-wfoot" id="v26WheelFoot">버튼을 누르면 룰렛이 돌아가요</p>
+          </div>
+        </section>
+
+        <!-- 갈림길 선택 시트 (이정표 · 나무다리 · 던전 · 사당 등) -->
+        <div id="v26Sheet" hidden role="dialog" aria-label="갈 곳 고르기">
+          <div class="v26-sheetcard">
+            <div class="v26-sheethead"><b id="v26SheetTitle">어디로 갈까요?</b><button id="v26SheetClose" type="button">닫기 ✕</button></div>
+            <div class="v26-sheetlist" id="v26SheetList"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- 대화 -->
       <div class="overlay" id="ovDialog" hidden>
         <div class="dwrap">
@@ -2770,7 +3207,7 @@
       <div class="overlay" id="ovTitle" hidden>
         <div class="titlebg"></div>
         <button id="tBtnMusic" class="tmusic" type="button" aria-label="음악 켜기">🔊 음악 켜기</button>
-        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span id="titleLogoSub">도트 RPG · v2.5.0</span></div>
+        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span id="titleLogoSub">도트 RPG · v2.6.0</span></div>
         <div class="titlemenu">
           <button id="tBtnNew" class="tbtn">처음부터</button>
           <button id="tBtnLoad" class="tbtn">불러오기</button>
@@ -2858,7 +3295,7 @@ window.addEventListener('unhandledrejection', function (e) {
 
 /* ======================== game_meta.js ======================== */
 /* =========================================================
-   v2.3.9 — 게임 메타 단일 상수 (GAME_META) · v2.4.0 한지 두루마리 지도 · v2.4.1 던전 5종·채집 전후·말풍선 · v2.4.2 마을 대정비·새 버드 에셋·투명 절벽 0칸 · v2.5.0 탐색 지도·버드 룰렛·남은 랜드마크 3종
+   v2.3.9 — 게임 메타 단일 상수 (GAME_META) · v2.4.0 한지 두루마리 지도 · v2.4.1 던전 5종·채집 전후·말풍선 · v2.4.2 마을 대정비·새 버드 에셋·투명 절벽 0칸 · v2.5.0 탐색 지도·버드 룰렛·남은 랜드마크 3종 · v2.6.0 버드 8구역 통짜 배경 월드 뷰
    ---------------------------------------------------------
    게임 이름 · 부제 · 프레임 라벨 · 배포 버전 · 저장 스키마가
    여기 한 곳에서만 정의된다.
@@ -2873,12 +3310,12 @@ const GAME_META = Object.freeze({
   name: '새벽골',
   subtitle: '도트 RPG',
   frameLabel: 'PIXEL TALE',
-  version: 'v2.5.0',
+  version: 'v2.6.0',
   edition: '사운드 · HD 한옥 에디션',
   /* 저장 JSON 구조 버전 — saveGame 의 v / layout 필드 */
   schema: 13,
   layout: 13,
-  desc: '모바일에서 가볍게 즐기는 도트 RPG — 새벽골 {v}. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. v2.5.0에서는 Y 지도와 HUD에서 한 번에 여는 탐색 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다.'
+  desc: '모바일에서 가볍게 즐기는 도트 RPG — 새벽골 {v}. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. 탐색 지도에는 Y 지도 안의 버튼으로 여는 한 장 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다. v2.6.0에서는 게임을 시작하면 버드가 그린 여덟 구역(마을·초원·숲·호수·사당·당산나무·설원·유적지)의 수채화 통짜 배경이 기본 메인 화면으로 펼쳐진다. 흙길을 따라 넉넉한 징검다리 노드가 이어지고, 모험 구역에는 지형에 어울리는 자리(물가엔 물고기, 풀숲엔 약초, 나무 곁엔 목재)에만 랜덤 이벤트 아이콘이 2~4개 떠오른다. 그 아이콘을 누르면 그 길로 걸어가 그 아이콘을 가장 큰 칸에 놓은 버드 수채화 룰렛이 열리는데, 멀리 갈수록 함정 칸이 30도에서 60도, 90도로 커진다. 주요 장소는 금빛 원 테두리와 아이콘으로 강조해 촌장 대화, 만물상, 당산나무와 우물, 쉼터, 룰렛, 던전 입구까지 그대로 이어진다. 마을 밖에서 탐험을 마치고 떠나면 아침·낮·노을·밤 시간대가 한 칸씩 흐르고, 초원 노을과 네 구역의 밤은 전용 그림으로, 나머지는 부드러운 시간 틴트로 바뀐다. 상단의 도트 버튼으로 언제든 기존 도트 필드와 오갈 수 있다.'
 });
 
 /* 저장 스키마 버전 (구조) — 화면에 보이는 배포 버전과 별개 */
@@ -3470,7 +3907,7 @@ function uiIsPopupMode(m) { return UI_POPUP_MODES.indexOf(m) >= 0; }
 function uiReconcile() {
   if (!uiIsPopupMode(mode)) {
     if (UI_STACK.length) UI_STACK.length = 0;
-    if (mode === 'title' || mode === 'battle' || mode === 'dungeon' || mode === 'field') uiBaseMode = mode;
+    if (mode === 'title' || mode === 'battle' || mode === 'dungeon' || mode === 'field' || mode === 'stage') uiBaseMode = mode;
     return;
   }
   if (!UI_STACK.length) {
@@ -3537,6 +3974,8 @@ function uiCancelTop() {
   if (top === 'mapview') { closeMapView(); return 'mapview'; }
   /* v2.5.0 : 탐색 지도 — 룰렛·마을에서는 한 단계 뒤로(지도), 지도에서는 닫기 */
   if (top === 'hotspot') { if (typeof hsBack === 'function') hsBack(); return 'hotspot'; }
+  /* v2.6.0 : 월드 뷰 — 룰렛·선택 시트를 한 단계씩 닫는다 */
+  if (typeof v26Back === 'function' && uiBaseMode === 'stage') { const r26 = v26Back(); if (r26) return r26; }
   if (mode === 'battle') { battleBack(); return 'battle'; }
   if (mode === 'dungeon') { dungeonEscapeDialog(); return 'dungeon'; }
   if (mode === 'field' && typeof gatherGame !== 'undefined' && gatherGame.active) { gatherTimingCancel(); return 'gather'; }
@@ -18160,6 +18599,7 @@ function updateHud() {
     ft.textContent = (ht === 2 ? '🍖 0!' : '🍖 ' + Math.round(hunger));
     ft.classList.toggle('low', ht >= 1);
   }
+  if (typeof v26UpdateHud === 'function') v26UpdateHud();
 }
 
 function showConfirm(text, cb) {
@@ -19572,6 +20012,9 @@ function updateCtxLine() {
     enabled = true;
   } else if (mode === 'hotspot') {
     text = 'B · 탐색 지도 닫기 (룰렛·마을에선 한 단계 뒤로)';
+    enabled = false;
+  } else if (mode === 'stage') {
+    text = '금빛 원=장소 · 아이콘 징검다리=룰렛 · ←→ 구역 이동 · 도트=도트 필드';
     enabled = false;
   } else if (mode === 'storage') {
     text = bagUI.pane === 'box' ? 'A · 가방으로 꺼내기 · ←↑↓→ 고르기 · B 닫기' : 'A · 창고에 맡기기 · ←↑↓→ 고르기 · B 닫기';
@@ -22283,6 +22726,7 @@ function titleSlotTap(i) {
   }
   if (!d) { showToast('빈 슬롯이에요', 1400); return; }
   startGame({ slot: i });
+  if (typeof v26EnterStage === 'function') v26EnterStage();
 }
 function titleStartNew() {
   const e = firstEmptySlot();
@@ -22338,6 +22782,8 @@ function titleCharConfirm() {
   const slot = pendingNewSlot || firstEmptySlot() || clamp(activeSlot || 1, 1, 3);
   try { AudioSys.unlock(); AudioSys.sfx('bless'); } catch (e) {}
   startGame({ slot, fresh: true });
+  /* v2.6.0 : 시작하면 버드 8구역 통짜 배경 월드 뷰가 기본 메인 화면 */
+  if (typeof v26EnterStage === 'function') v26EnterStage();
   return true;
 }
 function charSelInfo() {
@@ -23549,7 +23995,13 @@ function hsBindHotspotUI() {
   const mhs = $('mapHotspotBtn');
   if (mhs) mhs.addEventListener('click', function () { AudioSys.sfx('ui'); hsOpenFromMap(); });
   const hhs = $('hudHotspot');
-  if (hhs) hhs.addEventListener('click', function (e) { if (e && e.preventDefault) e.preventDefault(); AudioSys.unlock(); openHotspot(); });
+  if (hhs) hhs.addEventListener('click', function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    AudioSys.unlock();
+    /* v2.6.0 : 도트 필드의 '🧭 탐색' 칩은 버드 8구역 월드 뷰를 연다 (v2.5.0 탐색 지도는 Y 지도 안의 버튼으로 남아 있다) */
+    if (typeof v26OpenStage === 'function' && v26OpenStage()) return;
+    openHotspot();
+  });
   hsBindSwipe();
   if (typeof window !== 'undefined' && window.addEventListener) {
     window.addEventListener('keydown', function (e) {
@@ -23614,6 +24066,1181 @@ window.__HS = {
   wheelMarkup: function (i) { return hsWheelSlicesHTML(hsSlicesOf(HS_SPOTS[i])); },
   landmarkTriggers: v250LandmarkTriggerInfo,
   checkLandmarks: v250CheckLandmarkTriggers
+};
+
+
+/* ======================== v260_stage.js ======================== */
+/* =========================================================
+   v2.6.0 — 버드 7구역 통짜 배경 월드 뷰 (#v26Stage) · 기본 메인 화면
+   ---------------------------------------------------------
+   · 마을 · 초원 · 숲 · 호수 · 사당 · 설원 · 유적지 7구역의
+     버드 수채화 통짜 배경(assets/v26/map_<key>.webp)을 화면에 채운다.
+   · 흙길을 따라 넉넉한 징검다리 노드(trail)를 깔고,
+     모험 구역에는 지형 태그(water/grass/tree/open/ruin)에 맞는 노드에만
+     랜덤 이벤트 아이콘 2~4개가 스폰된다(들어올 때 · 룰렛을 마칠 때마다 리롤).
+   · 아이콘 노드를 누르면 그 칸으로 이동 → 그 아이콘을 가장 큰 칸(90°/75°/60°)으로
+     놓은 버드 수채화 룰렛이 열린다. 먼 길일수록 trap(함정) 칸이 커진다(30°→60°→90°).
+     한 바퀴에 같은 아이콘 중복 0 · 각도 합 360° · 전부 15° 배수.
+   · 주요 목적지(금빛 원 ring_gold.webp + 아이콘)는 기존 기능에 그대로 연결:
+     촌장 대화 · 만물상 · 당산나무 · 우물 · 쉼터 · 게시판 · 룰렛 · 던전 입구.
+   · 토글: 상단 '도트' 버튼 → 기존 도트 필드(mode 'field'), HUD '탐색' → 다시 월드 뷰.
+   · 저장 schema 13 · layout 13 그대로. 기존 v2.5.0 탐색 지도(#ovHotspot)와
+     룰렛 자산(assets/v25/wheel/)은 손대지 않고 그대로 재사용한다.
+   ========================================================= */
+
+const V26_BG_DIR = 'assets/v26/';
+const V26_RING_SRC = 'assets/v26/ring_gold.webp';
+const V26_PLAQUE_SRC = 'assets/v26/plaque_banner.webp';
+
+/* 이벤트 아이콘 → 어울리는 지형 태그 (랜덤 스폰은 이 태그의 노드에만 뜬다) */
+const V26_SPAWN_RULE = {
+  fish: ['water'],
+  herb: ['grass'],
+  wood: ['tree'],
+  treasure: ['open', 'ruin', 'tree', 'grass'],
+  spirit: ['open', 'grass', 'tree', 'ruin'],
+  food: ['open', 'grass'],
+  potion: ['open', 'grass', 'tree', 'ruin'],
+  scroll: ['ruin', 'open'],
+  compass: ['open', 'ruin']
+};
+/* 랜덤 스폰에 쓰는 이벤트(위험 · 이동 계열은 제외) */
+const V26_SPAWN_POOL = ['treasure', 'spirit', 'herb', 'fish', 'wood', 'food', 'potion'];
+
+/* 구역 데이터 — 좌표는 배경(1536×1024) 기준 % (0~100).
+   trail 항목: [x, y, biome, junction?]  biome: water | grass | tree | open | ruin
+   segments: 이어진 노드 번호 사슬(여러 사슬이 같은 줄기점을 공유할 수 있다) */
+const V26_ZONES = [
+  {"key": "village", "chip": "마을", "title": "새벽골 마을", "src": "assets/v26/map_village.webp", "safe": true, "sub": "안전 구역 · 룰렛 없음", "start": 0, "spawnPool": [], "spots": [{"id": "chief", "name": "촌장댁", "x": 57, "y": 23, "icon": "v26-house", "act": "chief"}, {"id": "market", "name": "만물상", "x": 77, "y": 50, "icon": "hs-ic-bag", "act": "market"}, {"id": "tree", "name": "당산나무", "x": 45, "y": 46, "icon": "v26-tree", "act": "tree"}, {"id": "well", "name": "우물", "x": 55, "y": 66, "icon": "v26-well", "act": "well"}, {"id": "rest", "name": "쉼터", "x": 38, "y": 83, "icon": "v26-rest", "act": "rest"}, {"id": "mill", "name": "물레방아", "x": 15, "y": 15, "icon": "v26-craft", "act": "board"}, {"id": "tomeadow", "name": "초원으로", "x": 68, "y": 90, "icon": "v26-bridge", "act": "travel", "to": "meadow"}, {"id": "tosnow", "name": "설원으로", "x": 87, "y": 17, "icon": "v26-bridge", "act": "travel", "to": "snowfield"}], "trail": [[15, 27, "open"], [24, 35, "grass"], [32, 45, "grass"], [35, 57, "open"], [42, 68, "open"], [47, 74, "open"], [52, 88, "water"], [60, 80, "water"], [72, 66, "open"], [84, 59, "grass"], [81, 38, "open"], [70, 33, "open"], [79, 22, "tree"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]},
+  {"key": "meadow", "chip": "초원", "title": "초원 들판", "src": "assets/v26/map_meadow.webp", "sunsetSrc": "assets/v26/map_meadow_sunset.webp", "nightSrc": "assets/v26/map_meadow_night.webp", "safe": false, "sub": "흙길을 따라 징검다리 · 랜덤 이벤트", "start": 0, "spawnPool": ["treasure", "spirit", "herb", "fish", "wood", "food", "potion"], "spots": [{"id": "lumber", "name": "벌목", "x": 36, "y": 24, "icon": "hs-ic-wood", "act": "roulette", "mult": 1, "slices": [{"key": "wood", "deg": 90}, {"key": "spirit", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "potion", "deg": 30}, {"key": "wind", "deg": 45}, {"key": "food", "deg": 30}]}, {"id": "spirit", "name": "정령", "x": 27, "y": 46, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "mine", "name": "채광", "x": 71, "y": 18, "icon": "v26-pick", "act": "roulette", "mult": 1, "give": {"treasure": ["ore", 2], "scroll": ["gem", 1]}, "slices": [{"key": "treasure", "deg": 90}, {"key": "scroll", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "spirit", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "herb", "deg": 45}]}, {"id": "fish", "name": "낚시", "x": 6, "y": 40, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "treasure", "name": "보물", "x": 82, "y": 86, "icon": "hs-ic-treasure", "act": "roulette", "mult": 1, "slices": [{"key": "treasure", "deg": 90}, {"key": "scroll", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "tovillage", "name": "마을로", "x": 94, "y": 71, "icon": "v26-bridge", "act": "travel", "to": "village"}, {"id": "toforest", "name": "숲으로", "x": 13, "y": 26, "icon": "v26-bridge", "act": "travel", "to": "forest"}], "trail": [[17, 34, "water"], [27, 35, "grass", 1], [36, 38, "open"], [47, 33, "open"], [58, 30, "grass"], [68, 29, "grass"], [76, 36, "tree"], [82, 47, "water"], [86, 59, "water"], [81, 68, "grass"], [72, 76, "grass", 1], [60, 79, "grass"], [49, 77, "open"], [40, 70, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]]},
+  {"key": "forest", "chip": "숲", "title": "새벽숲", "src": "assets/v26/map_forest.webp", "nightSrc": "assets/v26/map_forest_night.webp", "safe": false, "sub": "이끼와 고목의 숲길 · 랜덤 이벤트", "start": 0, "spawnPool": ["herb", "wood", "spirit", "treasure", "food", "fish", "potion"], "spots": [{"id": "valleyfish", "name": "계곡 낚시", "x": 33, "y": 28, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "mosslog", "name": "버섯·약초", "x": 10, "y": 55, "icon": "v26-mushroom", "act": "roulette", "mult": 1, "slices": [{"key": "herb", "deg": 90}, {"key": "potion", "deg": 60}, {"key": "food", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "lumber", "name": "벌목", "x": 50, "y": 17, "icon": "hs-ic-wood", "act": "roulette", "mult": 1, "slices": [{"key": "wood", "deg": 90}, {"key": "spirit", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "potion", "deg": 30}, {"key": "wind", "deg": 45}, {"key": "food", "deg": 30}]}, {"id": "spirit", "name": "정령·모험", "x": 44, "y": 63, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "hollow", "name": "고목 동굴", "x": 62, "y": 23, "icon": "v26-gate", "act": "choice", "choice": "hollow"}, {"id": "tomeadow", "name": "초원으로", "x": 25, "y": 20, "icon": "v26-bridge", "act": "travel", "to": "meadow"}, {"id": "tolake", "name": "호수로", "x": 88, "y": 68, "icon": "v26-bridge", "act": "travel", "to": "lake"}], "trail": [[24, 30, "water"], [37, 38, "grass", 1], [41, 47, "grass"], [45, 54, "ruin"], [50, 44, "open"], [55, 35, "tree", 1], [68, 27, "tree"], [76, 32, "tree"], [81, 44, "grass"], [86, 54, "water"], [82, 60, "water"], [24, 40, "grass"], [15, 48, "tree"], [17, 61, "open"], [29, 69, "open"], [39, 73, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [1, 11, 12, 13, 14, 15, 3]]},
+  {"key": "lake", "chip": "호수", "title": "은빛 호수", "src": "assets/v26/map_lake.webp", "nightSrc": "assets/v26/map_lake_night.webp", "safe": false, "sub": "벚나무 섬과 나루터 · 랜덤 이벤트", "start": 0, "spawnPool": ["fish", "treasure", "spirit", "herb", "potion", "food"], "spots": [{"id": "dock", "name": "나루터 낚시", "x": 19, "y": 26, "icon": "v26-boat", "act": "roulette", "mult": 1, "extra": ["pearl", 1], "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "blossom", "name": "벚나무 제단", "x": 52, "y": 45, "icon": "v26-blossom", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "potion", "deg": 60}, {"key": "treasure", "deg": 60}, {"key": "herb", "deg": 45}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}]}, {"id": "pebble", "name": "조약돌·약초", "x": 7, "y": 44, "icon": "hs-ic-herb", "act": "roulette", "mult": 1, "slices": [{"key": "herb", "deg": 90}, {"key": "potion", "deg": 60}, {"key": "food", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "adventure", "name": "호수 모험", "x": 86, "y": 50, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "bridge", "name": "나무다리", "x": 80, "y": 82, "icon": "v26-bridge", "act": "travel", "to": ["village", "meadow", "forest"]}], "trail": [[12, 63, "open"], [19, 53, "water"], [23, 42, "water", 1], [28, 31, "water"], [36, 22, "grass"], [46, 18, "grass"], [57, 18, "grass"], [67, 21, "tree"], [75, 27, "tree"], [83, 33, "grass", 1], [88, 40, "water"], [84, 60, "water"], [75, 69, "grass"], [67, 76, "grass"], [58, 76, "open"], [48, 71, "open"], [38, 68, "grass"], [28, 66, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 0]]},
+  {"key": "shrine", "chip": "사당", "title": "새벽 사당", "src": "assets/v26/map_shrine.webp", "safe": false, "sub": "굽이치는 산길 · 랜덤 이벤트", "start": 0, "spawnPool": ["spirit", "herb", "treasure", "fish", "wood", "food", "potion"], "spots": [{"id": "shrine", "name": "사당", "x": 72, "y": 10, "icon": "v26-house", "act": "choice", "choice": "shrine"}, {"id": "stele", "name": "옛 비석", "x": 68, "y": 23, "icon": "v26-stele", "act": "stele", "story": ["길가에 선 오래된 비석이다. 달과 별이 나란히 새겨져 있고, 바람에 이끼 냄새가 스친다.", "“새벽이 오기 전, 달이 길을 비추고 별이 문을 연다.” 비석 아래에 누군가가 조용히 고대 조각 하나를 놓아 두었다."]}, {"id": "valleyfish", "name": "계곡 낚시", "x": 8, "y": 57, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "sign", "name": "이정표", "x": 35, "y": 57, "icon": "v26-sign", "act": "travel", "to": ["village", "ruins", "forest"]}, {"id": "trailadv", "name": "산길 모험", "x": 85, "y": 58, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}], "trail": [[10, 96, "open"], [17, 90, "open"], [24, 85, "grass"], [31, 79, "grass"], [37, 72, "water"], [43, 67, "open", 1], [47, 60, "open"], [52, 54, "grass"], [57, 48, "grass", 1], [61, 42, "open"], [65, 34, "open"], [28, 67, "grass"], [23, 60, "water"], [16, 50, "water"], [11, 42, "water"], [10, 31, "grass"], [18, 23, "tree"], [28, 14, "tree"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [5, 11, 12, 13, 14, 15, 16, 17]]},
+  {"key": "tree", "chip": "당산나무", "title": "당산나무 숲", "src": "assets/v26/map_tree.webp", "nightSrc": "assets/v26/map_tree_night.webp", "safe": false, "sub": "금줄 감은 당산나무 · 랜덤 이벤트", "start": 0, "spawnPool": ["spirit", "herb", "treasure", "fish", "wood", "food", "potion"], "spots": [{"id": "dangsan", "name": "당산나무", "x": 81, "y": 31, "icon": "v26-tree", "act": "tree"}, {"id": "stele", "name": "비석", "x": 89, "y": 52, "icon": "v26-stele", "act": "stele", "story": ["금줄을 두른 당산나무 곁에 오래된 비석이 서 있다. 마을의 오랜 약속이 빼곡히 새겨져 있다.", "“나무가 뿌리내린 땅, 그 그늘 아래 사람이 산다.” 비석을 쓰다듬자 마음이 차분해지고 고대 조각 하나가 손에 쥐어진다."]}, {"id": "pavilion", "name": "초가 정자", "x": 9, "y": 46, "icon": "v26-rest", "act": "restSmall"}, {"id": "falls", "name": "폭포 낚시", "x": 24, "y": 84, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "rock", "name": "바위 정령", "x": 46, "y": 51, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "bridge", "name": "나무다리", "x": 82, "y": 72, "icon": "v26-bridge", "act": "travel", "to": ["village", "forest", "shrine"]}], "trail": [[26, 34, "water"], [36, 38, "open"], [47, 40, "open"], [58, 40, "open"], [66, 36, "open"], [73, 33, "open", 1], [72, 45, "open"], [79, 47, "open"], [85, 60, "grass"], [76, 66, "water"], [66, 72, "water"], [54, 70, "open"], [40, 66, "grass"], [31, 56, "open"], [21, 48, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]},
+  {"key": "snowfield", "chip": "설원", "title": "서리바람 설원", "src": "assets/v26/map_snowfield.webp", "safe": false, "sub": "눈길과 얼음 호수 · 랜덤 이벤트", "start": 0, "spawnPool": ["treasure", "spirit", "herb", "wood", "fish", "food", "potion"], "spots": [{"id": "mine", "name": "폐광 입구", "x": 16, "y": 21, "icon": "v26-mine", "act": "choice", "choice": "mine"}, {"id": "tower", "name": "눈속 돌탑", "x": 27, "y": 44, "icon": "v26-tower", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "scroll", "deg": 45}, {"key": "compass", "deg": 30}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 30}]}, {"id": "shelter", "name": "눈속 쉼터", "x": 61, "y": 43, "icon": "v26-rest", "act": "restSmall"}, {"id": "icefish", "name": "얼음 낚시", "x": 58, "y": 16, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "icetreasure", "name": "빙결 보물", "x": 82, "y": 28, "icon": "hs-ic-treasure", "act": "roulette", "mult": 1.5, "slices": [{"key": "treasure", "deg": 90}, {"key": "scroll", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "adv", "name": "설원 모험", "x": 39, "y": 59, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "rockherb", "name": "바위 약초", "x": 72, "y": 56, "icon": "hs-ic-herb", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "herb", "deg": 90}, {"key": "potion", "deg": 60}, {"key": "food", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "pillar", "name": "석주", "x": 89, "y": 70, "icon": "v26-stele", "act": "roulette", "mult": 1.2, "extra": ["ice_shard", 1], "slices": [{"key": "scroll", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "spirit", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}]}], "trail": [[19, 29, "open"], [24, 35, "grass"], [33, 38, "grass"], [43, 41, "open", 1], [52, 45, "open"], [57, 52, "open"], [65, 50, "open", 1], [73, 46, "tree"], [79, 40, "water"], [72, 25, "water"], [68, 18, "water"], [36, 48, "grass"], [31, 61, "open"], [28, 68, "grass"], [20, 73, "water"], [15, 62, "water"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [3, 11, 12, 13, 14, 15]]},
+  {"key": "ruins", "chip": "유적지", "title": "고대 유적지", "src": "assets/v26/map_ruins.webp", "safe": false, "sub": "태양과 별의 석판 · 랜덤 이벤트", "start": 0, "spawnPool": ["treasure", "spirit", "scroll", "potion", "food", "herb"], "spots": [{"id": "altar", "name": "유적 제단", "x": 48, "y": 53, "icon": "v26-sun", "act": "roulette", "mult": 1.3, "slices": [{"key": "scroll", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "spirit", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}]}, {"id": "moonstele", "name": "달의 비석", "x": 32, "y": 35, "icon": "hs-ic-moon", "act": "stele", "story": ["달과 별이 새겨진 비석이 유적 한가운데를 지키고 있다. 오래전 이곳에서 별을 읽던 사람들이 세운 것이라 한다.", "“별이 기운 자리에서 고대의 조각은 스스로 빛난다.” 비석에 손을 얹자 머릿속이 맑아지고 고대 조각 하나가 손에 쥐어진다."]}, {"id": "arch", "name": "던전 입구", "x": 65, "y": 28, "icon": "v26-gate", "act": "choice", "choice": "arch"}, {"id": "lantern", "name": "등불 상자", "x": 28, "y": 75, "icon": "v26-lantern", "act": "roulette", "mult": 1, "slices": [{"key": "treasure", "deg": 90}, {"key": "scroll", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}]}, {"id": "eastlantern", "name": "동쪽 석등", "x": 86, "y": 53, "icon": "v26-lantern", "act": "roulette", "mult": 1.2, "slices": [{"key": "treasure", "deg": 90}, {"key": "scroll", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}]}, {"id": "pillar", "name": "빛바랜 기둥", "x": 95, "y": 76, "icon": "hs-ic-treasure", "act": "roulette", "mult": 1.2, "give": {"treasure": ["relic", 1]}, "slices": [{"key": "scroll", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "spirit", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}]}, {"id": "tovillage", "name": "마을로", "x": 7, "y": 22, "icon": "v26-bridge", "act": "travel", "to": "village"}], "trail": [[12, 30, "open"], [20, 34, "open"], [25, 39, "ruin"], [34, 44, "ruin"], [44, 44, "ruin", 1], [55, 41, "ruin"], [70, 43, "ruin"], [77, 47, "ruin"], [72, 60, "ruin"], [58, 68, "ruin", 1], [44, 70, "ruin"], [38, 63, "grass"], [24, 61, "ruin"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]}
+];
+const V26_ZONE_KEYS = V26_ZONES.map(function (z) { return z.key; });
+function v26ZoneByKey(k) {
+  for (let i = 0; i < V26_ZONES.length; i++) if (V26_ZONES[i].key === k) return V26_ZONES[i];
+  return null;
+}
+function v26ZoneIndex(k) { return V26_ZONE_KEYS.indexOf(k); }
+
+/* ---------- 시간대 사이클 (아침 → 낮 → 노을 → 밤 → 아침) ---------- */
+const V26_TIMES = [
+  { key: 'morning', icon: '🌅', name: '아침' },
+  { key: 'day', icon: '☀️', name: '낮' },
+  { key: 'sunset', icon: '🌇', name: '노을' },
+  { key: 'night', icon: '🌙', name: '밤' }
+];
+let v26Time = 0;                 /* 0 아침 · 1 낮 · 2 노을 · 3 밤 */
+let v26Explored = {};            /* 구역별 — 이번 방문에서 룰렛/탐험을 마쳤는지 */
+function v26TimeInfo(idx) {
+  const i = ((idx == null ? v26Time : idx) % 4 + 4) % 4;
+  return V26_TIMES[i];
+}
+function v26TimeKey() { return v26TimeInfo().key; }
+/* 그 구역·그 시간대에 실제로 띄울 배경 — 초원 노을 · 4개 구역 밤은 전용 그림, 나머지는 CSS 틴트 */
+function v26ZoneSrc(z, timeKey) {
+  const tk = timeKey || v26TimeKey();
+  if (!z) return '';
+  if (tk === 'night' && z.nightSrc) return z.nightSrc;
+  if (tk === 'sunset' && z.sunsetSrc) return z.sunsetSrc;
+  return z.src;
+}
+function v26ZoneHasRealTime(z, timeKey) {
+  const tk = timeKey || v26TimeKey();
+  if (!z) return false;
+  if (tk === 'night') return !!z.nightSrc;
+  if (tk === 'sunset') return !!z.sunsetSrc;
+  return false;
+}
+function v26AdvanceTime(reason) {
+  v26Time = (v26Time + 1) % 4;
+  v26RenderTime();
+  const t = v26TimeInfo();
+  try { showToast(t.icon + ' 시간이 흘러 ' + t.name + '이 되었어요', 1600); } catch (e) {}
+  return v26Time;
+}
+function v26SetTime(idx, opts) {
+  v26Time = ((idx | 0) % 4 + 4) % 4;
+  v26RenderTime();
+  if (!opts || !opts.silent) v26RenderZone();
+  return v26Time;
+}
+function v26RenderTime() {
+  const t = v26TimeInfo();
+  if (v26TimeEl) v26TimeEl.textContent = t.icon + ' ' + t.name;
+  const z = v26ZoneByKey(v26Zone);
+  if (!z) return;
+  const src = v26ZoneSrc(z);
+  if (v26ImgEl && v26ImgEl.src !== src) v26ImgEl.src = src;
+  if (v26FrameEl && v26FrameEl.dataset) {
+    v26FrameEl.dataset.time = t.key;
+    v26FrameEl.dataset.real = v26ZoneHasRealTime(z) ? '1' : '0';
+  }
+  if (v26TintEl && v26TintEl.dataset) v26TintEl.dataset.time = t.key;
+  return t;
+}
+
+/* ---------- 상태 ---------- */
+let v26Zone = 'village';
+let v26MarkerPos = {};        /* zoneKey -> 현재 징검다리 노드 번호 */
+let v26Spawns = {};           /* zoneKey -> [{ node, event }] 랜덤 스폰 */
+let v26WheelOpen = false;
+let v26WheelMode = 'spot';    /* 'spot' | 'event' */
+let v26WheelSlices = [];
+let v26WheelCtx = {};
+let v26WheelNode = -1;
+let v26Spinning = false;
+let v26Rotation = 0;
+let v26RotorEl = null;
+let v26SpinToken = 0;
+let v26SpinTimer = 0;
+let v26LastResult = null;
+let v26Moving = false;
+let v26MoveToken = 0;
+let v26MoveTimer = 0;
+let v26SheetItems = null;
+let v26SheetOn = false;
+let v26Shown = false;
+let v26LastTapDist = 0;
+let v26WheelEverBuilt = false;
+
+/* ---------- DOM ---------- */
+const v26El = $('v26Stage'), v26ImgEl = $('v26Img'), v26SpotsEl = $('v26Spots'), v26TrailEl = $('v26Trail'),
+  v26MarkerEl = $('v26Marker'), v26ZoneNameEl = $('v26ZoneName'), v26HpEl = $('v26Hp'), v26GoldEl = $('v26Gold'),
+  v26ChipsEl = $('v26Chips'), v26TipEl = $('v26Tip'), v26WheelEl = $('v26Wheel'), v26WheelSvg = $('v26WheelSvg'),
+  v26LegendEl = $('v26Legend'), v26WheelPlaceEl = $('v26WheelPlace'), v26ResultEl = $('v26Result'),
+  v26ActionsEl = $('v26Actions'), v26CardEl = $('v26WheelCard'), v26CardFoot = $('v26WheelFoot'),
+  v26SheetEl = $('v26Sheet'), v26SheetTitleEl = $('v26SheetTitle'), v26SheetListEl = $('v26SheetList'),
+  v26DotBtn = $('v26DotBtn'), v26BagBtn = $('v26BagBtn'), v26MenuBtn = $('v26MenuBtn'),
+  v26TimeEl = $('v26Time'), v26FrameEl = $('v26Frame'), v26TintEl = $('v26Tint');
+const v26ChipEls = [];
+const v26LegendRows = [];
+
+/* ════════════ 거리 · 위험 단계 ════════════ */
+/* 두 노드 사이 거리 — 구역 대각선(100 × 66.67 = 3:2) 대비 0~1 */
+function v26NormDist(ax, ay, bx, by) {
+  const dx = bx - ax, dy = (by - ay) * (1024 / 1536);
+  return Math.sqrt(dx * dx + dy * dy) / Math.sqrt(100 * 100 + 66.667 * 66.667);
+}
+function v26DistTier(dist) {
+  if (dist < 0.35) return { tier: 0, key: 'near', label: '가까운 길 · 안심', trap: 30 };
+  if (dist < 0.65) return { tier: 1, key: 'mid', label: '중간 거리 · 함정 조심', trap: 60 };
+  return { tier: 2, key: 'far', label: '먼 길 · 함정 위험', trap: 90 };
+}
+
+/* ════════════ 동적 이벤트 룰렛 구성 ════════════
+   선택한 아이콘을 가장 큰 칸에 두고, 거리 단계가 멀수록 trap(함정)을 키운다.
+   한 바퀴 9칸 · 아이콘 중복 0 · 각도 합 360° · 전부 15° 배수.
+     가까움: 선택 90° · trap 30° · 바람 30° · 나머지 [45,45,30,30,30,30,30]
+     중간  : 선택 75° · trap 60° · 바람 30° · 나머지 [45,30,30,30,30,30,30]
+     멂    : 선택 60° · trap 90° · 바람 30° · 나머지 [30,30,30,30,30,30,30] */
+function v26BuildEventWheel(sel, dist) {
+  const tierInfo = v26DistTier(typeof dist === 'number' ? dist : 0);
+  const selDeg = [90, 75, 60][tierInfo.tier];
+  const trapDeg = [30, 60, 90][tierInfo.tier];
+  const order = ['spirit', 'herb', 'potion', 'treasure', 'food', 'compass', 'wood', 'fish', 'scroll'];
+  const others = [];
+  if (sel !== 'trap') others.push('trap');
+  if (sel !== 'wind') others.push('wind');
+  for (let i = 0; i < order.length && others.length < 8; i++) {
+    const k = order[i];
+    if (k !== sel && others.indexOf(k) < 0) others.push(k);
+  }
+  while (others.length < 8) others.push('trap');
+  const slices = [{ key: sel, deg: selDeg }];
+  const rest = others.filter(function (k) { return k !== 'trap'; });
+  let restSum;
+  if (sel !== 'trap') {
+    slices.push({ key: 'trap', deg: trapDeg });
+    restSum = 360 - selDeg - trapDeg;
+  } else {
+    restSum = 360 - selDeg;
+  }
+  /* 나머지 칸에 30°씩 깔고 남는 각을 15°씩 얹는다 */
+  const n = rest.length;
+  const degs = rest.map(function () { return 30; });
+  let extra = restSum - 30 * n;
+  let idx = 0;
+  while (extra > 0) { degs[idx % n] += 15; extra -= 15; idx++; }
+  for (let j = 0; j < n; j++) slices.push({ key: rest[j], deg: degs[j] });
+  return slices;
+}
+
+/* ════════════ 랜덤 스폰 · 리롤 ════════════ */
+function v26SpawnRule(ev) { return V26_SPAWN_RULE[ev] || null; }
+function v26BiomeFits(ev, biome) {
+  const rule = v26SpawnRule(ev);
+  if (!rule) return false;
+  return rule.indexOf(biome) >= 0;
+}
+function v26RerollZone(zoneKey, opts) {
+  opts = opts || {};
+  const z = v26ZoneByKey(zoneKey);
+  if (!z) return [];
+  if (z.safe || !z.spawnPool || !z.spawnPool.length) { v26Spawns[zoneKey] = []; return []; }
+  const excl = (opts.exclude != null) ? opts.exclude : -1;
+  let count = 2 + Math.floor(Math.random() * 3);           /* 2~4곳 */
+  const picked = [];
+  const usedNodes = {};
+  const pool = z.spawnPool;
+  for (let t = 0; t < 60 && picked.length < count; t++) {
+    const ev = pool[Math.floor(Math.random() * pool.length)];
+    const cand = [];
+    for (let i = 0; i < z.trail.length; i++) {
+      if (usedNodes[i] || i === excl) continue;
+      if (v26BiomeFits(ev, z.trail[i][2])) cand.push(i);
+    }
+    if (!cand.length) continue;
+    const node = cand[Math.floor(Math.random() * cand.length)];
+    usedNodes[node] = 1;
+    picked.push({ node: node, event: ev });
+  }
+  v26Spawns[zoneKey] = picked;
+  return picked;
+}
+function v26ConsumeNode(zoneKey, nodeIdx) {
+  const before = v26Spawns[zoneKey] || [];
+  v26Spawns[zoneKey] = before.filter(function (e) { return e.node !== nodeIdx; });
+  v26RerollZone(zoneKey, { exclude: nodeIdx });
+  if (v26Zone === zoneKey) v26RenderTrail();
+  return v26Spawns[zoneKey].length;
+}
+function v26SpawnAt(zoneKey, nodeIdx) {
+  const list = v26Spawns[zoneKey] || [];
+  for (let i = 0; i < list.length; i++) if (list[i].node === nodeIdx) return list[i];
+  return null;
+}
+
+/* ════════════ 그리기 ════════════ */
+function v26SpotsHTML(z) {
+  let h = '';
+  z.spots.forEach(function (s, i) {
+    h += '<button type="button" class="v26-spot" data-i="' + i + '" style="--x:' + s.x + '%;--y:' + s.y + '%" aria-label="' + hsEsc(s.name) + '">' +
+      '<img class="v26-ring" src="' + V26_RING_SRC + '" alt="" draggable="false">' +
+      '<span class="v26-badge"><svg><use href="#' + s.icon + '"/></svg></span>' +
+      '<span class="v26-tag">' + hsEsc(s.name) + '</span></button>';
+  });
+  return h;
+}
+function v26TrailHTML(z) {
+  const sp = v26Spawns[z.key] || [];
+  const evAt = {};
+  sp.forEach(function (e) { evAt[e.node] = e.event; });
+  let h = '';
+  z.trail.forEach(function (n, i) {
+    const ev = evAt[i];
+    const evInfo = ev ? hsEventByKey(ev) : null;
+    h += '<button type="button" class="v26-node' + (ev ? ' ev' : '') + (n[3] ? ' junc' : '') + '" data-i="' + i + '" style="--x:' + n[0] + '%;--y:' + n[1] + '%" aria-label="' +
+      (evInfo ? evInfo.name + ' 징검다리' : '징검다리 ' + (i + 1)) + '">' +
+      '<span class="v26-dot"></span>' +
+      (evInfo ? '<span class="v26-evi"><svg><use href="#' + evInfo.icon + '"/></svg></span>' : '') +
+      '</button>';
+  });
+  return h;
+}
+function v26RenderSpots() {
+  const z = v26ZoneByKey(v26Zone);
+  if (!v26SpotsEl || !z) return;
+  v26SpotsEl.innerHTML = v26SpotsHTML(z);
+}
+function v26RenderTrail() {
+  const z = v26ZoneByKey(v26Zone);
+  if (!v26TrailEl || !z) return;
+  v26TrailEl.innerHTML = v26TrailHTML(z);
+}
+function v26PlaceMarker(nodeIdx, instant) {
+  if (!v26MarkerEl) return;
+  const z = v26ZoneByKey(v26Zone);
+  if (!z || !z.trail[nodeIdx]) return;
+  const n = z.trail[nodeIdx];
+  if (instant && v26MarkerEl.style) v26MarkerEl.style.transition = 'none';
+  v26MarkerEl.style.left = n[0] + '%';
+  v26MarkerEl.style.top = n[1] + '%';
+  if (instant && v26MarkerEl.style) setTimeout(function () { if (v26MarkerEl && v26MarkerEl.style) v26MarkerEl.style.transition = ''; }, 30);
+}
+function v26RenderMarker() {
+  const z = v26ZoneByKey(v26Zone);
+  if (!z) return;
+  if (v26MarkerPos[v26Zone] == null) v26MarkerPos[v26Zone] = (z.start != null ? z.start : 0);
+  v26PlaceMarker(v26MarkerPos[v26Zone], true);
+}
+function v26RenderZone() {
+  const z = v26ZoneByKey(v26Zone);
+  if (!z) return;
+  if (v26ImgEl) { v26ImgEl.src = v26ZoneSrc(z); v26ImgEl.alt = z.title + ' — ' + z.chip + ' 구역 지도'; }
+  if (v26ZoneNameEl) v26ZoneNameEl.textContent = z.title;
+  v26RenderTime();
+  v26ChipEls.forEach(function (c) { if (c && c.classList) c.classList.toggle('on', c.dataset && c.dataset.zone === z.key); });
+  v26RenderSpots();
+  v26RenderTrail();
+  v26RenderMarker();
+  if (v26TipEl) v26TipEl.textContent = z.safe
+    ? '금빛 원 안의 장소를 누르면 바로 이용할 수 있어요 · 징검다리를 누르면 길을 따라 걸어요'
+    : '징검다리 아이콘을 누르면 그 길로 걸어가 룰렛이 열려요 · 금빛 원은 장소';
+  v26UpdateHud();
+}
+function v26UpdateHud() {
+  if (typeof partner === 'undefined') return;
+  const t = (typeof totals === 'function') ? totals() : { maxHp: partner.maxHp };
+  const hp = Math.ceil(partner.hp);
+  const maxHp = t.maxHp;
+  if (v26HpEl) {
+    v26HpEl.textContent = 'HP ' + hp + '/' + maxHp;
+    if (v26HpEl.style) v26HpEl.style.color = (hp / maxHp < 0.3) ? '#b3482e' : '';
+  }
+  if (v26GoldEl) v26GoldEl.textContent = (typeof won === 'function') ? won(gold) : (gold + 'G');
+  if (v26DotBtn) v26DotBtn.classList.toggle('on', mode !== 'stage');
+}
+
+/* ════════════ 통합 상태 동기화 ════════════ */
+function v26IsStageBase() {
+  if (typeof uiStackSnapshot === 'function') return uiStackSnapshot().base === 'stage';
+  return mode === 'stage';
+}
+function v26Sync() {
+  if (!v26El) return;
+  const titleOn = (typeof titleActive !== 'undefined' && titleActive);
+  const show = !titleOn && (mode === 'stage' || v26IsStageBase());
+  if (show !== v26Shown) {
+    v26Shown = show;
+    v26El.hidden = !show;
+    if (document && document.body && document.body.classList) document.body.classList.toggle('v26-on', show);
+    if (show) v26UpdateHud();
+  } else if (show) {
+    if (v26HpEl) { const t = (typeof totals === 'function') ? totals() : { maxHp: partner.maxHp }; const txt = 'HP ' + Math.ceil(partner.hp) + '/' + t.maxHp; if (v26HpEl.textContent !== txt) v26HpEl.textContent = txt; }
+    if (v26GoldEl) { const gt = (typeof won === 'function') ? won(gold) : (gold + 'G'); if (v26GoldEl.textContent !== gt) v26GoldEl.textContent = gt; }
+    if (v26TimeEl) { const tt = v26TimeInfo().icon + ' ' + v26TimeInfo().name; if (v26TimeEl.textContent !== tt) v26TimeEl.textContent = tt; }
+  }
+}
+
+/* ════════════ 구역 전환 · 진입 · 도트 필드 토글 ════════════ */
+function v26SetZone(key, opts) {
+  opts = opts || {};
+  const z = v26ZoneByKey(key);
+  if (!z) return false;
+  if (v26Spinning) return false;
+  const prev = v26Zone;
+  const prevZ = v26ZoneByKey(prev);
+  v26Zone = key;
+  /* 마을 밖에서 룰렛/탐험을 마치고 다른 구역으로 빠져나오면 시간이 한 칸 흐른다 */
+  if (prev !== key && prevZ && !prevZ.safe && v26Explored[prev]) {
+    v26Explored[prev] = false;
+    v26AdvanceTime('leave');
+  }
+  if (v26MarkerPos[key] == null) v26MarkerPos[key] = (z.start != null ? z.start : 0);
+  v26Moving = false; v26MoveToken++;
+  clearTimeout(v26MoveTimer);
+  if (opts.reroll !== false) v26RerollZone(key);
+  if (v26WheelEverBuilt) v26CloseWheel(true);
+  v26RenderZone();
+  if (prev !== key) {
+    try { AudioSys.sfx('map'); } catch (e) {}
+    if (!opts.silent) showToast('🗺 ' + z.title + '에 왔어요 (' + v26TimeInfo().icon + ' ' + v26TimeInfo().name + ')', 1700);
+  }
+  return true;
+}
+function v26ZoneStep(delta) {
+  const i = v26ZoneIndex(v26Zone);
+  const ni = ((i + delta) % V26_ZONES.length + V26_ZONES.length) % V26_ZONES.length;
+  return v26SetZone(V26_ZONES[ni].key);
+}
+/* 타이틀에서 게임을 시작하면 바로 이 화면이 기본 화면이 된다 */
+function v26EnterStage(opts) {
+  opts = opts || {};
+  if (typeof titleActive !== 'undefined' && titleActive) return false;
+  if (typeof uiStackReset === 'function') {
+    /* 시작 직후 도입 안내(#ovIntro)처럼 이미 팝업이 떠 있으면 그 팝업은 그대로 두고
+       아래 기본 모드만 stage 로 바꾼다 (안내를 닫으면 월드 뷰로 돌아온다) */
+    const topNow = (typeof uiStackTop === 'function') ? uiStackTop() : null;
+    if (topNow) { uiBaseMode = 'stage'; prevMode = 'stage'; }
+    else uiStackReset('stage');
+  } else mode = 'stage';
+  prevMode = 'stage';
+  v26SetZone(opts.zone || v26Zone || 'village', { silent: true });
+  v26Sync();
+  return true;
+}
+/* 도트 필드로 나가기 (기존 도트 타일 화면 유지) */
+function v26ExitToField() {
+  if (v26Spinning) return false;
+  v26CloseWheel(true); v26CloseSheet();
+  v26MoveToken++; v26Moving = false; clearTimeout(v26MoveTimer);
+  if (typeof uiStackReset === 'function') uiStackReset('field'); else mode = 'field';
+  v26Sync();
+  try { AudioSys.sfx('ui'); } catch (e) {}
+  updateCtxLine();
+  return true;
+}
+/* 도트 필드의 HUD '탐색' 칩 / 검증 훅에서 월드 뷰로 돌아오기 */
+function v26OpenStage(opts) {
+  opts = opts || {};
+  if (typeof titleActive !== 'undefined' && titleActive) return false;
+  if (typeof trans !== 'undefined' && trans.active) return false;
+  if (typeof gatherGame !== 'undefined' && gatherGame.active) return false;
+  if (typeof battle !== 'undefined' && battle.active) return false;
+  if (typeof dungeon !== 'undefined' && dungeon.active) { showToast('던전 밖에서만 열 수 있어요', 1700); return false; }
+  if (mode === 'stage') return true;
+  if (mode === 'mapview' && typeof closeMapView === 'function') closeMapView();
+  if (mode !== 'field') return false;
+  if (typeof uiStackReset === 'function') uiStackReset('stage'); else mode = 'stage';
+  prevMode = 'stage';
+  v26SetZone(opts.zone || v26Zone || 'village', { silent: true });
+  v26Sync();
+  try { AudioSys.sfx('map'); } catch (e) {}
+  return true;
+}
+/* B / ESC — 룰렛 · 선택 시트를 한 단계씩 닫는다 */
+function v26Back() {
+  if (v26WheelOpen) {
+    if (v26Spinning) return 'spinning';
+    v26CloseWheel();
+    return 'wheel';
+  }
+  if (v26SheetOn) { v26CloseSheet(); return 'sheet'; }
+  return null;
+}
+
+/* ════════════ 이동 (징검다리 BFS) ════════════ */
+function v26TrailGraph(z) {
+  const adj = {};
+  (z.segments || []).forEach(function (seg) {
+    for (let k = 0; k + 1 < seg.length; k++) {
+      const a = seg[k], b = seg[k + 1];
+      (adj[a] = adj[a] || []).push(b);
+      (adj[b] = adj[b] || []).push(a);
+    }
+  });
+  return adj;
+}
+function v26TrailPath(z, from, to) {
+  if (from === to) return [from];
+  const adj = v26TrailGraph(z);
+  const prev = {}; prev[from] = null;
+  const q = [from];
+  while (q.length) {
+    const cur = q.shift();
+    if (cur === to) break;
+    (adj[cur] || []).forEach(function (nb) { if (prev[nb] === undefined) { prev[nb] = cur; q.push(nb); } });
+  }
+  if (prev[to] === undefined) return null;
+  const path = []; let c = to;
+  while (c !== null && c !== undefined) { path.unshift(c); c = prev[c]; }
+  return path;
+}
+function v26MoveTo(nodeIdx, onArrive) {
+  const z = v26ZoneByKey(v26Zone);
+  if (!z || nodeIdx < 0 || nodeIdx >= z.trail.length) return false;
+  const cur = (v26MarkerPos[v26Zone] == null) ? (z.start != null ? z.start : 0) : v26MarkerPos[v26Zone];
+  const path = v26TrailPath(z, cur, nodeIdx);
+  if (!path) return false;
+  if (path.length <= 1) { v26MarkerPos[v26Zone] = nodeIdx; v26PlaceMarker(nodeIdx, true); if (onArrive) onArrive(); return true; }
+  if (v26Moving) return false;
+  v26Moving = true;
+  const token = ++v26MoveToken;
+  const steps = path.length - 1;
+  const per = 150;
+  const dur = steps * per;
+  const t0 = hsNow();
+  let arrived = false;
+  function arrive() {
+    if (arrived) return;
+    arrived = true;
+    clearTimeout(v26MoveTimer);
+    if (token !== v26MoveToken) return;
+    v26Moving = false;
+    v26MarkerPos[v26Zone] = nodeIdx;
+    v26PlaceMarker(nodeIdx, true);
+    if (onArrive) onArrive();
+  }
+  (function frame(now) {
+    if (token !== v26MoveToken) return;
+    const t = Math.min(1, (now - t0) / dur);
+    const f = t * steps;
+    const k = Math.min(steps - 1, Math.floor(f));
+    const u = f - k;
+    const a = z.trail[path[k]], b = z.trail[path[k + 1]];
+    if (v26MarkerEl && v26MarkerEl.style) {
+      v26MarkerEl.style.left = (a[0] + (b[0] - a[0]) * u) + '%';
+      v26MarkerEl.style.top = (a[1] + (b[1] - a[1]) * u) + '%';
+    }
+    if ((now - t0) < dur) requestAnimationFrame(frame); else arrive();
+  })(t0);
+  clearTimeout(v26MoveTimer);
+  v26MoveTimer = setTimeout(arrive, dur + 120);
+  return true;
+}
+function v26TapNode(i) {
+  if (v26WheelOpen || v26Spinning || v26Moving) return false;
+  const z = v26ZoneByKey(v26Zone);
+  if (!z || i < 0 || i >= z.trail.length) return false;
+  const cur = (v26MarkerPos[v26Zone] == null) ? (z.start != null ? z.start : 0) : v26MarkerPos[v26Zone];
+  const a = z.trail[cur], b = z.trail[i];
+  v26LastTapDist = (cur === i) ? 0 : v26NormDist(a[0], a[1], b[0], b[1]);
+  if (cur === i) { return v26ArriveNode(i, 0); }
+  try { AudioSys.sfx('ui'); } catch (e) {}
+  return v26MoveTo(i, function () { v26ArriveNode(i, v26LastTapDist); });
+}
+function v26ArriveNode(i, dist) {
+  const z = v26ZoneByKey(v26Zone);
+  if (!z) return false;
+  dist = (typeof dist === 'number') ? dist : 0;
+  const spawn = v26SpawnAt(v26Zone, i);
+  if (spawn && !z.safe) {
+    const ev = hsEventByKey(spawn.event) || HS_EVENTS[0];
+    const tier = v26DistTier(dist);
+    const slices = v26BuildEventWheel(spawn.event, dist);
+    v26TapHopTeleport(i, dist);
+    v26OpenWheel({
+      mode: 'event', node: i, slices: slices, forceKey: spawn.event, autoSpin: true,
+      place: z.title + ' · ' + ev.name + ' · ' + tier.label,
+      ctx: { spot: ev.name, mult: 1, extra: z.bonusItem || null }
+    });
+    return true;
+  }
+  const n = z.trail[i];
+  if (n && n[3] && !z.safe) {
+    /* 갈림길 — 거리 단계에 맞춘 랜덤 룰렛 */
+    const pool = (z.spawnPool && z.spawnPool.length) ? z.spawnPool : V26_SPAWN_POOL;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const tier = v26DistTier(dist);
+    v26OpenWheel({
+      mode: 'spot', slices: v26BuildEventWheel(pick, dist),
+      place: z.title + ' · 갈림길 · ' + tier.label,
+      ctx: { spot: z.title + ' 갈림길', mult: 1 }
+    });
+    return true;
+  }
+  return false;
+}
+function v26TapHopTeleport(i, dist) { /* 이동 표시용 — 도착 좌표는 이미 마커가 서 있다 */ return i; }
+
+/* ════════════ 룰렛 팝업 ════════════ */
+function v26SetRotor(deg) {
+  if (!v26RotorEl) {
+    try { v26RotorEl = (v26WheelSvg && v26WheelSvg.querySelector) ? v26WheelSvg.querySelector('#hsWheelRotor') : null; } catch (e) {}
+  }
+  if (v26RotorEl && v26RotorEl.setAttribute) v26RotorEl.setAttribute('transform', 'rotate(' + deg.toFixed(3) + ' 100 100)');
+}
+function v26RenderLegend(slices) {
+  if (!v26LegendEl) return;
+  v26LegendEl.innerHTML = '';
+  v26LegendRows.length = 0;
+  const sum = {};
+  slices.forEach(function (sl) { sum[sl.key] = (sum[sl.key] || 0) + sl.deg; });
+  HS_EVENTS.forEach(function (e) {
+    const w = sum[e.key] || 0;
+    if (!w) { v26LegendRows.push(null); return; }
+    const li = document.createElement('li');
+    li.className = 'v26-lgrow';
+    if (li.dataset) li.dataset.key = e.key;
+    li.innerHTML = '<span class="v26-lgicon" style="--c:' + e.color + '"><svg><use href="#' + e.icon + '"/></svg></span>' +
+      '<span class="v26-lgname">' + hsEsc(e.name) + '</span>' +
+      '<span class="v26-lgpct" style="--cd:' + e.dark + '">' + hsFmtPct(w) + '%</span>';
+    v26LegendEl.appendChild(li);
+    v26LegendRows.push(li);
+  });
+}
+function v26SetLegendActive(key) {
+  v26LegendRows.forEach(function (li) { if (li && li.classList) li.classList.toggle('active', li.dataset && li.dataset.key === key); });
+}
+function v26SetWheelState(state) {
+  if (v26CardEl) v26CardEl.dataset.state = state;
+  if (!v26ActionsEl) return;
+  if (state === 'idle') {
+    v26ActionsEl.innerHTML = '<button class="v26-btn primary" id="v26SpinBtn" type="button">룰렛 돌리기</button>';
+    if (v26CardFoot) v26CardFoot.textContent = '버튼을 누르면 룰렛이 돌아가요';
+  } else if (state === 'spinning') {
+    v26ActionsEl.innerHTML = '<button class="v26-btn primary" type="button" disabled>운명을 고르는 중…</button>';
+    if (v26CardFoot) v26CardFoot.textContent = '룰렛이 감속하며 멈추고 있어요…';
+  } else if (state === 'result') {
+    const again = (v26WheelMode === 'spot') ? '<button class="v26-btn primary" id="v26AgainBtn" type="button">다시 돌리기</button>' : '';
+    v26ActionsEl.innerHTML = '<div class="v26-btnrow">' + again + '<button class="v26-btn ghost" id="v26CloseWheel2" type="button">구역으로</button></div>';
+    if (v26CardFoot) v26CardFoot.textContent = (v26WheelMode === 'event')
+      ? '결과는 바로 저장돼요 — 새 아이콘이 다른 징검다리에 떴어요'
+      : '결과는 바로 저장돼요';
+  }
+}
+function v26OpenWheel(opts) {
+  opts = opts || {};
+  const slices = opts.slices || [];
+  if (!slices.length) return false;
+  v26WheelOpen = true;
+  v26WheelEverBuilt = true;
+  v26WheelMode = opts.mode || 'spot';
+  v26WheelSlices = slices;
+  v26WheelCtx = opts.ctx || {};
+  v26WheelNode = (opts.node == null) ? -1 : opts.node;
+  v26Rotation = 360 - slices[0].deg / 2;
+  hsRotation = v26Rotation;
+  if (v26WheelSvg) v26WheelSvg.innerHTML = hsWheelSlicesHTML(slices);
+  v26RotorEl = null;
+  v26SetRotor(v26Rotation);
+  if (v26WheelPlaceEl) v26WheelPlaceEl.textContent = opts.place || '';
+  v26RenderLegend(slices);
+  v26SetLegendActive(null);
+  if (v26ResultEl) { v26ResultEl.hidden = true; v26ResultEl.innerHTML = ''; }
+  v26LastResult = null;
+  v26Spinning = false;
+  v26SpinToken++;
+  clearTimeout(v26SpinTimer);
+  v26SetWheelState('idle');
+  if (v26WheelEl) v26WheelEl.hidden = false;
+  try { AudioSys.sfx('ui'); } catch (e) {}
+  if (opts.autoSpin) {
+    const fk = opts.forceKey || null;
+    setTimeout(function () { if (v26WheelOpen && !v26Spinning) v26Spin(fk); }, 380);
+  }
+  return true;
+}
+function v26CloseWheel(silent) {
+  if (!v26WheelOpen && (!v26WheelEl || v26WheelEl.hidden)) return false;
+  v26SpinToken++;
+  v26Spinning = false;
+  clearTimeout(v26SpinTimer);
+  v26WheelOpen = false;
+  if (v26WheelEl) v26WheelEl.hidden = true;
+  if (!silent) { try { AudioSys.sfx('ui'); } catch (e) {} }
+  return true;
+}
+function v26Spin(forceKey) {
+  if (v26Spinning || !v26WheelOpen) return false;
+  const slices = v26WheelSlices;
+  const degs = slices.map(function (s) { return s.deg; });
+  let evIdx = -1;
+  if (forceKey) {
+    for (let q = 0; q < slices.length; q++) if (slices[q].key === forceKey) evIdx = q;
+    if (evIdx < 0) return false;
+  }
+  if (evIdx < 0) evIdx = hsPickWeighted(degs);
+  v26Spinning = true;
+  v26LastResult = null;
+  if (v26ResultEl) { v26ResultEl.hidden = true; v26ResultEl.innerHTML = ''; }
+  const r0 = ((v26Rotation % 360) + 360) % 360;
+  const target = hsComputeTargetRotation(slices, evIdx, r0);
+  const delta = target - r0;
+  v26SetWheelState('spinning');
+  const token = ++v26SpinToken;
+  const t0 = hsNow(), dur = 2100;
+  let finished = false;
+  function finishOnce() {
+    if (finished) return;
+    finished = true;
+    if (token !== v26SpinToken) return;
+    v26FinishSpin(evIdx, target);
+  }
+  (function frame(now) {
+    if (token !== v26SpinToken) return;
+    const t = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - t, 3);
+    v26Rotation = r0 + delta * e;
+    v26SetRotor(v26Rotation);
+    const hit = slices[hsEventAtRotation(slices, v26Rotation)];
+    v26SetLegendActive(hit ? hit.key : null);
+    if (t < 1) requestAnimationFrame(frame); else finishOnce();
+  })(t0);
+  clearTimeout(v26SpinTimer);
+  v26SpinTimer = setTimeout(finishOnce, dur + 120);
+  return true;
+}
+function v26FinishSpin(evIdx, target) {
+  clearTimeout(v26SpinTimer);
+  v26Spinning = false;
+  v26Rotation = target;
+  v26SetRotor(v26Rotation);
+  const slices = v26WheelSlices;
+  const key = slices[evIdx].key;
+  v26SetLegendActive(key);
+  const res = v26ApplyEvent(key, v26WheelCtx);
+  v26LastResult = res;
+  v26RenderResult(key, res);
+  v26SetWheelState('result');
+  if (v26WheelMode === 'event' && v26WheelNode >= 0) v26ConsumeNode(v26Zone, v26WheelNode);
+  return res;
+}
+function v26RenderResult(key, res) {
+  const ev = hsEventByKey(key) || HS_EVENTS[0];
+  if (!v26ResultEl) return;
+  let chips = '';
+  (res.chips || []).forEach(function (c) {
+    chips += '<span class="v26-rchip ' + (c.tone || '') + '"><svg><use href="#' + c.icon + '"/></svg>' + hsEsc(c.text) + '</span>';
+  });
+  let body = '<div class="v26-rchips">' + chips + '</div>';
+  if (res.hpLine) body += '<div class="v26-reshp">' + hsEsc(res.hpLine) + '</div>';
+  if (res.note) body += '<div class="v26-resnote">' + hsEsc(res.note) + '</div>';
+  v26ResultEl.innerHTML = '<div class="v26-reshead" style="--c:' + ev.color + ';--cd:' + ev.dark + '">' +
+    '<span class="v26-resicon"><svg><use href="#' + ev.icon + '"/></svg></span>' +
+    '<div><div class="v26-reskicker">' + hsEsc(ev.name + ' · ' + res.spot) + '</div><h4 class="v26-restitle">' + hsEsc(res.title) + '</h4></div></div>' +
+    '<div class="v26-resbody"><p class="v26-resdesc">' + hsEsc(res.desc) + '</p>' + body + '</div>';
+  v26ResultEl.hidden = false;
+  if (v26ResultEl.dataset) v26ResultEl.dataset.event = key;
+  return true;
+}
+
+/* ════════════ 실제 보상/이벤트 연동 ════════════ */
+function v26ApplyEvent(key, ctx) {
+  ctx = ctx || {};
+  const z = v26ZoneByKey(v26Zone);
+  const spotName = ctx.spot || (z ? z.title : '새벽골');
+  const mult = ctx.mult || 1;
+  const maxHp = (typeof totals === 'function') ? totals().maxHp : partner.maxHp;
+  const res = { key: key, spot: spotName, title: '', desc: '', chips: [], healed: 0, hurt: 0, gold: 0, exp: 0, levels: 0, item: null, itemN: 0, note: '', hpLine: '' };
+  const give = (ctx.give && ctx.give[key]) ? ctx.give[key] : null;
+  function grantGiven(g) {
+    const gr = hsGrantItem(g[0], g[1]);
+    const nm = ITEMS[g[0]] ? ITEMS[g[0]].name : g[0];
+    res.title = nm + '을 얻었어요!';
+    res.desc = spotName + '에서 ' + nm + ' ' + g[1] + '개를 챙겼어요.';
+    if (gr.ok) { res.item = g[0]; res.itemN = g[1]; res.chips.push({ text: nm + ' x' + g[1], icon: 'hs-ic-' + (g[0] === 'relic' || g[0] === 'scroll' ? 'scroll' : (g[0] === 'wood' ? 'wood' : (g[0] === 'fish' ? 'fish' : (g[0] === 'herb' ? 'herb' : (g[0] === 'ore' || g[0] === 'gem' ? 'compass' : 'treasure'))))), tone: 'good' }); }
+    else { res.gold = gr.gold; res.chips.push({ text: '가방 가득 → ' + gr.gold + 'G', icon: 'hs-ic-coin' }); }
+  }
+  if (key === 'treasure') {
+    if (give) { grantGiven(give); }
+    else {
+      const g = Math.round(20 * mult);
+      gold += g; res.gold = g;
+      res.title = '보물상자를 발견했어요!';
+      res.desc = spotName + '에서 낡은 나무 상자를 열었어요. 안에서 반짝이는 금화가 나왔어요.';
+      res.chips.push({ text: '금화 ' + g + 'G', icon: 'hs-ic-coin', tone: 'good' });
+    }
+  } else if (key === 'trap') {
+    const before = partner.hp;
+    partner.hp = Math.min(maxHp, Math.max(1, partner.hp - Math.round(4 * mult)));
+    res.hurt = Math.round((before - partner.hp) * 10) / 10;
+    res.title = '함정에 빠졌어요!';
+    res.desc = spotName + '의 흙바닥이 꺼지며 가시 구덩이가 드러났어요. (HP는 최소 1은 남아요)';
+    res.chips.push({ text: res.hurt > 0 ? 'HP -' + res.hurt : 'HP 변화 없음', icon: 'hs-ic-heart', tone: 'hurt' });
+    res.hpLine = '남은 HP ' + Math.ceil(partner.hp) + ' / ' + maxHp + (partner.hp <= 4 ? ' — 쉼터에서 쉬어 가세요' : '');
+  } else if (key === 'spirit') {
+    res.exp = Math.round(6 * mult);
+    res.levels = gainExp(res.exp);
+    res.title = '새싹 정령과 마주쳤어요!';
+    res.desc = spotName + '의 풀숲에서 새싹 정령이 통통 튀어 나와 응원해 줘요. “힘내! 함께 가자!”';
+    res.chips.push({ text: 'EXP +' + res.exp, icon: 'hs-ic-spirit', tone: 'good' });
+    if (res.levels > 0) res.chips.push({ text: 'Lv.' + partner.lv + ' 달성!', icon: 'hs-ic-heart', tone: 'good' });
+  } else if (key === 'herb') {
+    if (give) grantGiven(give);
+    else {
+      const gr = hsGrantItem('herb', 2);
+      res.title = '약초를 캤어요!';
+      res.desc = spotName + '에서 향긋한 들약초 두 뿌리를 캤어요.';
+      if (gr.ok) { res.item = 'herb'; res.itemN = 2; res.chips.push({ text: '들약초 x2', icon: 'hs-ic-herb', tone: 'good' }); }
+      else { res.gold = gr.gold; res.chips.push({ text: '가방 가득 → ' + gr.gold + 'G', icon: 'hs-ic-coin' }); }
+    }
+  } else if (key === 'compass') {
+    res.exp = Math.round(4 * mult);
+    res.levels = gainExp(res.exp);
+    res.title = '나침반이 길을 가리켰어요!';
+    res.desc = spotName + '에서 낡은 나침반을 주웠어요. 바늘이 다음에 갈 구역 쪽으로 살랑 돌아갑니다.';
+    res.chips.push({ text: 'EXP +' + res.exp, icon: 'hs-ic-compass', tone: 'good' });
+  } else if (key === 'potion') {
+    const before = partner.hp;
+    partner.hp = Math.min(maxHp, partner.hp + Math.round(3 * mult));
+    res.healed = Math.round((partner.hp - before) * 10) / 10;
+    res.title = '회복 포션을 얻었어요!';
+    res.desc = spotName + '에서 꽃잎이 떠 있는 빨간 포션을 주웠어요.';
+    res.chips.push(res.healed > 0 ? { text: 'HP +' + res.healed, icon: 'hs-ic-heart', tone: 'good' } : { text: 'HP 가득', icon: 'hs-ic-heart', tone: 'good' });
+    res.chips.push({ text: '회복 포션', icon: 'hs-ic-potion' });
+    res.hpLine = '남은 HP ' + Math.ceil(partner.hp) + ' / ' + maxHp;
+  } else if (key === 'food') {
+    const before = partner.hp;
+    partner.hp = Math.min(maxHp, partner.hp + Math.round(2 * mult));
+    res.healed = Math.round((partner.hp - before) * 10) / 10;
+    res.title = '고기 요리를 먹었어요!';
+    res.desc = spotName + '에서 노릇하게 구운 고기를 발견해 맛있게 먹었어요.';
+    res.chips.push(res.healed > 0 ? { text: 'HP +' + res.healed, icon: 'hs-ic-heart', tone: 'good' } : { text: 'HP 가득 — 든든해요', icon: 'hs-ic-heart', tone: 'good' });
+    res.chips.push({ text: '고기 음식', icon: 'hs-ic-food' });
+    res.hpLine = '남은 HP ' + Math.ceil(partner.hp) + ' / ' + maxHp;
+  } else if (key === 'wood') {
+    if (give) grantGiven(give);
+    else {
+      const gr = hsGrantItem('wood', 3);
+      res.title = '목재를 주웠어요!';
+      res.desc = spotName + ' 근처에 쌓인 통나무에서 쓸 만한 목재를 골랐어요.';
+      if (gr.ok) { res.item = 'wood'; res.itemN = 3; res.chips.push({ text: '목재 x3', icon: 'hs-ic-wood', tone: 'good' }); }
+      else { res.gold = gr.gold; res.chips.push({ text: '가방 가득 → ' + gr.gold + 'G', icon: 'hs-ic-coin' }); }
+    }
+  } else if (key === 'fish') {
+    if (give) grantGiven(give);
+    else {
+      const gr = hsGrantItem('fish', 2);
+      res.title = '물고기를 잡았어요!';
+      res.desc = spotName + '의 맑은 물에서 은빛 물고기가 펄떡 뛰어올랐어요.';
+      if (gr.ok) { res.item = 'fish'; res.itemN = 2; res.chips.push({ text: '생선 x2', icon: 'hs-ic-fish', tone: 'good' }); }
+      else { res.gold = gr.gold; res.chips.push({ text: '가방 가득 → ' + gr.gold + 'G', icon: 'hs-ic-coin' }); }
+    }
+  } else if (key === 'wind') {
+    res.title = '산들바람이 불어왔어요!';
+    res.desc = spotName + '의 나뭇잎이 사르르 흔들렸어요. 잠시 숨을 고르고 다시 길을 나서요.';
+    res.chips.push({ text: '변화 없음', icon: 'hs-ic-wind' });
+  } else if (key === 'scroll') {
+    if (give) grantGiven(give);
+    else {
+      const gr = hsGrantItem('relic', 1);
+      res.title = '낡은 두루마리를 찾았어요!';
+      res.desc = spotName + '에서 붉은 띠로 묶인 두루마리를 주웠어요. 안에는 지도 조각이 그려져 있어요.';
+      if (gr.ok) { res.item = 'relic'; res.itemN = 1; res.chips.push({ text: '고대 조각 x1', icon: 'hs-ic-scroll', tone: 'good' }); }
+      else { res.gold = gr.gold; res.chips.push({ text: '가방 가득 → ' + gr.gold + 'G', icon: 'hs-ic-coin' }); }
+      res.note = '두루마리 전용 아이템 대신 재료인 고대 조각으로 바꿨어요.';
+    }
+  } else {
+    res.title = '알 수 없는 기운이 스쳐 지나갔어요.';
+    res.desc = spotName + '의 공기가 잠시 일렁였어요.';
+    res.chips.push({ text: '변화 없음', icon: 'hs-ic-wind' });
+  }
+  /* 구역 보너스 재료 (설원 얼음 결정 · 호수 진주 등) */
+  if (ctx.extra && key !== 'trap' && key !== 'wind' && ITEMS[ctx.extra[0]]) {
+    const ex = ctx.extra;
+    const gr2 = hsGrantItem(ex[0], ex[1]);
+    if (gr2.ok) { res.chips.push({ text: ITEMS[ex[0]].name + ' x' + ex[1], icon: 'hs-ic-herb', tone: 'good' }); if (!res.item) { res.item = ex[0]; res.itemN = ex[1]; } }
+  }
+  /* 마을 밖에서 룰렛/이벤트를 마치면 탐험 완료 표시 — 다음 구역으로 떠날 때 시간이 한 칸 흐른다 */
+  if (z && !z.safe) v26Explored[v26Zone] = true;
+  updateHud();
+  const toastMsg = (function () {
+    if (key === 'trap') return res.hurt > 0 ? '함정! HP -' + res.hurt : '함정을 피했다';
+    if (key === 'potion') return res.healed > 0 ? '회복 포션 — HP +' + res.healed : '회복 포션 — 이미 HP 가득';
+    if (key === 'food') return res.healed > 0 ? '고기 음식 — HP +' + res.healed : '고기 음식 — 이미 HP 가득';
+    if (key === 'treasure') return res.item ? (ITEMS[res.item].name + ' x' + res.itemN + ' 획득') : ('보물상자 — 금화 ' + res.gold + 'G');
+    if (key === 'herb') return res.item ? '들약초 x2 획득' : '가방 가득 — ' + res.gold + 'G';
+    if (key === 'wood') return res.item ? '목재 x3 획득' : '가방 가득 — ' + res.gold + 'G';
+    if (key === 'fish') return res.item ? '생선 x2 획득' : '가방 가득 — ' + res.gold + 'G';
+    if (key === 'scroll') return res.item ? '고대 조각 x1 획득' : '가방 가득 — ' + res.gold + 'G';
+    if (key === 'spirit') return '새싹 정령의 응원 — EXP +' + res.exp;
+    if (key === 'compass') return '나침반 — 다음 갈 구역을 가리켰다 (EXP +' + res.exp + ')';
+    return '산들바람이 불어왔다';
+  })();
+  showToast(toastMsg, 1800);
+  saveGame();
+  return res;
+}
+
+/* ════════════ 선택 시트 ════════════ */
+function v26OpenSheet(title, items) {
+  v26SheetItems = items || [];
+  if (v26SheetTitleEl) v26SheetTitleEl.textContent = title || '';
+  if (v26SheetListEl) {
+    let h = '';
+    v26SheetItems.forEach(function (it, i) {
+      h += '<button type="button" class="v26-sheetbtn" data-i="' + i + '">' +
+        '<span class="v26-sheetico"><svg><use href="#' + (it.icon || 'hs-ic-compass') + '"/></svg></span>' +
+        '<span class="v26-sheettx"><b>' + hsEsc(it.label) + '</b>' + (it.sub ? '<small>' + hsEsc(it.sub) + '</small>' : '') + '</span></button>';
+    });
+    v26SheetListEl.innerHTML = h;
+  }
+  if (v26SheetEl) v26SheetEl.hidden = false;
+  v26SheetOn = true;
+  try { AudioSys.sfx('ui'); } catch (e) {}
+  return true;
+}
+function v26CloseSheet() {
+  if (v26SheetEl) v26SheetEl.hidden = true;
+  v26SheetOn = false;
+  v26SheetItems = null;
+  return true;
+}
+function v26SheetPick(i) {
+  const it = v26SheetItems && v26SheetItems[i];
+  if (!it) return false;
+  const fn = it.fn;
+  v26CloseSheet();
+  if (fn) fn();
+  return true;
+}
+
+/* ════════════ 장소 동작 ════════════ */
+function v26TravelItem(zoneKey) {
+  const tz = v26ZoneByKey(zoneKey);
+  if (!tz) return null;
+  return { label: tz.title + '으로', sub: '구역 이동 · 징검다리와 랜덤 이벤트', icon: 'v26-bridge', fn: function () { v26SetZone(zoneKey); } };
+}
+function v26DungeonItems() {
+  const ids = (typeof DUNGEON_ORDER !== 'undefined') ? DUNGEON_ORDER : ['forest', 'coast', 'frost', 'volcano'];
+  return ids.map(function (id) {
+    const d = (typeof DUNGEONS !== 'undefined') ? DUNGEONS[id] : null;
+    if (!d) return null;
+    return { label: d.name, sub: '주사위 길 · ' + d.boss.name, icon: 'v26-gate', fn: function () { if (typeof dungeonEnterDialog === 'function') dungeonEnterDialog(id); } };
+  }).filter(function (x) { return !!x; });
+}
+function v26WheelCtxFor(z, spot, extra) {
+  const o = { spot: spot.name, mult: spot.mult || 1 };
+  if (spot.give) o.give = spot.give;
+  if (spot.extra) o.extra = spot.extra;
+  else if (z && z.bonusItem) o.extra = z.bonusItem;
+  if (extra) for (const k in extra) o[k] = extra[k];
+  return o;
+}
+function v26SpotChoices(z, s) {
+  if (s.choice === 'mine') {
+    return [
+      { label: '폐광 채굴', sub: '광석이 쏟아지는 룰렛 — 함정 조심', icon: 'v26-pick', fn: function () {
+        v26OpenWheel({ mode: 'spot', slices: v26WheelSlicesOf(s, 'mine'), place: z.title + ' · 폐광 채굴', ctx: v26WheelCtxFor(z, s, { spot: '폐광', give: { treasure: ['ore', 3], scroll: ['gem', 1] }, extra: ['ice_shard', 1] }) });
+      } },
+      { label: '얼음 던전에 들어간다', sub: '주사위 16칸 · 서리 수호자', icon: 'v26-gate', fn: function () { if (typeof dungeonEnterDialog === 'function') dungeonEnterDialog('frost'); } }
+    ];
+  }
+  if (s.choice === 'hollow') {
+    return [
+      { label: '비밀 상자 열기', sub: '보물이 많은 룰렛 — 보상 1.4배', icon: 'hs-ic-treasure', fn: function () {
+        v26OpenWheel({ mode: 'spot', slices: v26WheelSlicesOf(s, 'treasure'), place: z.title + ' · 고목 동굴 비밀 상자', ctx: { spot: '고목 동굴', mult: 1.4 } });
+      } },
+      { label: '새벽숲 던전에 들어간다', sub: '주사위 16칸 · 이끼뿌리 수호자', icon: 'v26-gate', fn: function () { if (typeof dungeonEnterDialog === 'function') dungeonEnterDialog('forest'); } }
+    ];
+  }
+  if (s.choice === 'shrine') {
+    return [
+      { label: '사당 기도', sub: 'HP·MP 회복 + 고대 조각 x1 + 저장', icon: 'v26-house', fn: function () { v26ShrinePray(); } },
+      { label: '새벽 게이트', sub: (typeof gateLabel === 'function') ? gateLabel() : '3일마다 열리는 균열', icon: 'v26-gate', fn: function () { if (typeof gateDialog === 'function') gateDialog(true); } }
+    ];
+  }
+  if (s.choice === 'arch') return v26DungeonItems();
+  return [];
+}
+function v26WheelSlicesOf(s, which) {
+  /* 선택 시트에서 쓰는 고정 슬라이스 (모두 중복 0 · 합 360° · 15° 배수) */
+  const W = {
+    mine: [{ key: 'treasure', deg: 90 }, { key: 'scroll', deg: 60 }, { key: 'potion', deg: 45 }, { key: 'trap', deg: 30 }, { key: 'spirit', deg: 45 }, { key: 'compass', deg: 45 }, { key: 'herb', deg: 45 }],
+    treasure: [{ key: 'treasure', deg: 90 }, { key: 'scroll', deg: 60 }, { key: 'spirit', deg: 45 }, { key: 'potion', deg: 45 }, { key: 'trap', deg: 30 }, { key: 'compass', deg: 45 }, { key: 'food', deg: 45 }]
+  };
+  return W[which] || W.mine;
+}
+function v26ShrinePray() {
+  const t = (typeof totals === 'function') ? totals() : { maxHp: partner.maxHp, maxMp: partner.maxMp };
+  const hpB = partner.hp, mpB = partner.mp;
+  partner.hp = t.maxHp;
+  partner.mp = Math.min(t.maxMp, partner.mp + Math.ceil(t.maxMp * 0.5));
+  const gr = hsGrantItem('relic', 1);
+  updateHud(); saveGame();
+  try { AudioSys.sfx('bless'); } catch (e) {}
+  showToast('사당에 기도했어요 — HP 가득' + (partner.mp > mpB ? ' · MP 회복' : '') + (gr.ok ? ' · 고대 조각 x1' : ' · 가방 가득'), 2400);
+  return { healed: Math.round(partner.hp - hpB), mp: Math.round(partner.mp - mpB), relic: gr.ok };
+}
+function v26BlessTree() {
+  const t = (typeof totals === 'function') ? totals() : { maxHp: partner.maxHp };
+  const before = partner.hp;
+  partner.hp = Math.min(t.maxHp, partner.hp + Math.ceil(t.maxHp * 0.35));
+  const gained = Math.round(partner.hp - before);
+  try { AudioSys.sfx('bless'); } catch (e) {}
+  updateHud(); saveGame();
+  showToast('당산나무에 기도했어요 — ' + (gained > 0 ? 'HP +' + gained + ' · ' : '') + '여정을 저장했어요', 2200);
+  return gained;
+}
+function v26Well() {
+  const t = (typeof totals === 'function') ? totals() : { maxHp: partner.maxHp, maxSt: partner.maxSt };
+  const before = partner.hp;
+  partner.hp = Math.min(t.maxHp, partner.hp + Math.ceil(t.maxHp * 0.5));
+  partner.st = t.maxSt;
+  const gained = Math.round(partner.hp - before);
+  try { AudioSys.sfx('bless'); } catch (e) {}
+  updateHud(); saveGame();
+  showToast('우물물을 마셨어요 — ' + (gained > 0 ? 'HP +' + gained + ' · ' : '') + '기력 가득! (저장)', 2200);
+  return gained;
+}
+function v26Rest(full) {
+  const t = (typeof totals === 'function') ? totals() : { maxHp: partner.maxHp, maxSt: partner.maxSt, maxMp: partner.maxMp };
+  if (full) {
+    if (partner.hp >= t.maxHp && partner.st >= t.maxSt && partner.mp >= t.maxMp) {
+      showToast('이미 기운이 가득해요 (HP ' + Math.ceil(partner.hp) + ' / ' + t.maxHp + ')', 1700);
+      return false;
+    }
+    partner.hp = t.maxHp; partner.st = t.maxSt; partner.mp = t.maxMp;
+    hunger = Math.max(hunger, 60);
+    if (typeof partyHealAll === 'function') partyHealAll(1);
+    try { AudioSys.sfx('bless'); } catch (e) {}
+    updateHud(); saveGame();
+    showToast('푹 쉬었어요! HP·ST·MP 가 가득 찼어요', 2200);
+    return true;
+  }
+  const before = partner.hp;
+  partner.hp = Math.min(t.maxHp, partner.hp + Math.ceil(t.maxHp * 0.5));
+  partner.st = Math.min(t.maxSt, partner.st + Math.ceil(t.maxSt * 0.6));
+  partner.mp = Math.min(t.maxMp, partner.mp + Math.ceil(t.maxMp * 0.6));
+  hunger = Math.max(hunger, 40);
+  try { AudioSys.sfx('bless'); } catch (e) {}
+  updateHud(); saveGame();
+  showToast('눈속 쉼터에서 숨을 돌렸어요 — HP +' + Math.round(partner.hp - before) + ' · 저장', 2200);
+  return true;
+}
+function v26Stele(z, s) {
+  const flag = 'v26Stele_' + z.key;
+  const doneToday = (flags[flag] === clock.day);
+  const pages = (s.story || ['오래된 비석이다.']).slice();
+  openDialog({
+    name: s.name, pages: pages,
+    choices: [{ label: doneToday ? '조용히 돌아선다' : '가르침을 새긴다', fn: function () { closeDialog(); } }],
+    onEnd: function () {
+      if (doneToday) { showToast('오늘은 이미 비석의 가르침을 새겼어요', 1600); return; }
+      flags[flag] = clock.day;
+      const exp = 10;
+      const lv = gainExp(exp);
+      const gr = hsGrantItem('relic', 1);
+      updateHud(); saveGame();
+      try { AudioSys.sfx('bless'); } catch (e) {}
+      showToast('비석의 가르침 — EXP +' + exp + (lv > 0 ? ' · Lv.' + partner.lv + '!' : '') + (gr.ok ? ' · 고대 조각 x1' : ' · 가방 가득 → ' + gr.gold + 'G'), 2400);
+    }
+  });
+  return true;
+}
+function v26RunSpot(z, s) {
+  switch (s.act) {
+    case 'chief': {
+      const chief = (typeof NPCS !== 'undefined') ? NPCS.find(function (n) { return n.id === 'chief'; }) : null;
+      if (chief && typeof chiefDialog === 'function') chiefDialog(chief); else showToast('촌장을 찾을 수 없어요');
+      return true;
+    }
+    case 'market': if (typeof marketDialog === 'function') marketDialog(); return true;
+    case 'board': if (typeof questBoard === 'function') questBoard(); return true;
+    case 'tree': return v26BlessTree();
+    case 'well': return v26Well();
+    case 'rest': return v26Rest(true);
+    case 'restSmall': return v26Rest(false);
+    case 'stele': return v26Stele(z, s);
+    case 'travel': {
+      const to = s.to;
+      if (Array.isArray(to)) {
+        v26OpenSheet(s.name + ' — 어디로 갈까요?', to.map(v26TravelItem).filter(function (x) { return !!x; }));
+      } else v26SetZone(to);
+      return true;
+    }
+    case 'roulette':
+      return v26OpenWheel({ mode: 'spot', slices: s.slices, place: z.title + ' · ' + s.name, ctx: v26WheelCtxFor(z, s) });
+    case 'choice':
+      return v26OpenSheet(s.name, v26SpotChoices(z, s));
+    default: return false;
+  }
+}
+function v26TapSpot(i) {
+  if (v26WheelOpen || v26Spinning || v26Moving) return false;
+  const z = v26ZoneByKey(v26Zone);
+  const s = z && z.spots[i];
+  if (!s) return false;
+  try { AudioSys.sfx('ui'); } catch (e) {}
+  v26RunSpot(z, s);
+  return true;
+}
+
+/* ════════════ 크기 맞춤 (#v26Stage .v26-frame = 3:2 정확 비율) ════════════ */
+function v26Fit() {
+  const body = $('v26Body'), fr = $('v26Frame');
+  if (!body || !fr || !body.getBoundingClientRect) return;
+  try {
+    const r = body.getBoundingClientRect();
+    if (!r || !r.width || !r.height) return;
+    const w = Math.max(160, Math.min(r.width, r.height * 1.5));
+    fr.style.width = Math.floor(w) + 'px';
+    fr.style.height = Math.floor(w * 2 / 3) + 'px';
+  } catch (e) { /* 테스트 환경 */ }
+}
+
+/* ════════════ 이벤트 연결 ════════════ */
+function v26BuildChips() {
+  if (!v26ChipsEl || !v26ChipsEl.appendChild) return;
+  v26ChipsEl.innerHTML = '';
+  V26_ZONES.forEach(function (z) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'v26-chip';
+    if (b.dataset) b.dataset.zone = z.key;
+    b.innerHTML = '<i class="v26-chipdot"></i>' + hsEsc(z.chip);
+    b.addEventListener('click', function () { v26SetZone(z.key); });
+    v26ChipsEl.appendChild(b);
+    v26ChipEls.push(b);
+  });
+}
+function v26Closest(e, sel) {
+  try { return (e && e.target && e.target.closest) ? e.target.closest(sel) : null; } catch (err) { return null; }
+}
+function v26BindUI() {
+  if (v26SpotsEl) v26SpotsEl.addEventListener('click', function (e) {
+    const b = v26Closest(e, '.v26-spot');
+    if (b && b.dataset) v26TapSpot(parseInt(b.dataset.i, 10));
+  });
+  if (v26TrailEl) v26TrailEl.addEventListener('click', function (e) {
+    const b = v26Closest(e, '.v26-node');
+    if (b && b.dataset) v26TapNode(parseInt(b.dataset.i, 10));
+  });
+  if (v26DotBtn) v26DotBtn.addEventListener('click', function () { v26ExitToField(); });
+  if (v26BagBtn) v26BagBtn.addEventListener('click', function () { try { AudioSys.unlock(); } catch (e) {} if (typeof openBag === 'function') openBag(); });
+  if (v26MenuBtn) v26MenuBtn.addEventListener('click', function () { try { AudioSys.unlock(); } catch (e) {} if (typeof openMenu === 'function') openMenu(); });
+  if (v26ActionsEl) v26ActionsEl.addEventListener('click', function (e) {
+    const t = v26Closest(e, 'button');
+    if (!t) return;
+    if (t.id === 'v26SpinBtn') v26Spin();
+    else if (t.id === 'v26AgainBtn') v26Spin();
+    else if (t.id === 'v26CloseWheel2') v26CloseWheel();
+  });
+  if (v26SheetListEl) v26SheetListEl.addEventListener('click', function (e) {
+    const b = v26Closest(e, '.v26-sheetbtn');
+    if (b && b.dataset) v26SheetPick(parseInt(b.dataset.i, 10));
+  });
+  const sheetBack = $('v26SheetClose');
+  if (sheetBack) sheetBack.addEventListener('click', function () { v26CloseSheet(); });
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('resize', function () { if (v26Shown) v26Fit(); });
+    window.addEventListener('orientationchange', function () { setTimeout(function () { if (v26Shown) v26Fit(); }, 140); });
+  }
+}
+
+/* ════════════ 초기화 · 검증용 핸들 ════════════ */
+v26BuildChips();
+v26BindUI();
+
+window.__V26 = {
+  bgDir: V26_BG_DIR,
+  ringSrc: V26_RING_SRC,
+  plaqueSrc: V26_PLAQUE_SRC,
+  zoneKeys: V26_ZONE_KEYS.slice(),
+  zones: V26_ZONES.map(function (z) {
+    return { key: z.key, chip: z.chip, title: z.title, src: z.src, nightSrc: z.nightSrc || null, sunsetSrc: z.sunsetSrc || null, safe: !!z.safe, sub: z.sub, spots: z.spots.length, trail: z.trail.length, spawnPool: (z.spawnPool || []).slice() };
+  }),
+  spotsOf: function (key) { const z = v26ZoneByKey(key || v26Zone); return z ? z.spots.map(function (s, i) { return { i: i, id: s.id, name: s.name, x: s.x, y: s.y, icon: s.icon, act: s.act, slices: s.slices || null }; }) : []; },
+  trailOf: function (key) { const z = v26ZoneByKey(key || v26Zone); return z ? z.trail.map(function (n, i) { return { i: i, x: n[0], y: n[1], biome: n[2], junc: !!n[3] }; }) : []; },
+  segmentsOf: function (key) { const z = v26ZoneByKey(key || v26Zone); return z ? z.segments.map(function (s) { return s.slice(); }) : []; },
+  zone: function () { return v26Zone; },
+  time: function () { return v26Time; },
+  timeKey: v26TimeKey, timeInfo: function () { return v26TimeInfo(); }, times: V26_TIMES.map(function (t) { return t.key; }),
+  setTime: v26SetTime, advanceTime: v26AdvanceTime, zoneSrc: function (key) { return v26ZoneSrc(v26ZoneByKey(key || v26Zone)); },
+  zoneRealTime: function (key) { return v26ZoneHasRealTime(v26ZoneByKey(key || v26Zone)); },
+  explored: function (key) { return !!v26Explored[key || v26Zone]; },
+  state: function () {
+    return {
+      shown: v26Shown, mode: mode, zone: v26Zone, time: v26TimeKey(), base: (typeof uiStackSnapshot === 'function') ? uiStackSnapshot().base : null,
+      imgSrc: (v26ImgEl && v26ImgEl.src) || '', timeBadge: (v26TimeEl && v26TimeEl.textContent) || '', zoneName: (v26ZoneNameEl && v26ZoneNameEl.textContent) || '',
+      marker: v26MarkerPos[v26Zone] || 0, moving: v26Moving,
+      wheelOpen: v26WheelOpen, wheelMode: v26WheelMode, wheelNode: v26WheelNode, spinning: v26Spinning,
+      rotation: v26Rotation, wheelSlices: v26WheelSlices.slice(), lastResult: v26LastResult,
+      sheetOpen: v26SheetOn, spawns: (v26Spawns[v26Zone] || []).map(function (e) { return { node: e.node, event: e.event }; })
+    };
+  },
+  enterStage: v26EnterStage, exitToField: v26ExitToField, openStage: v26OpenStage, sync: v26Sync, back: v26Back,
+  setZone: v26SetZone, zoneStep: v26ZoneStep,
+  spawnsOf: function (key) { return (v26Spawns[key || v26Zone] || []).map(function (e) { return { node: e.node, event: e.event }; }); },
+  reroll: v26RerollZone, consumeNode: v26ConsumeNode,
+  biomeFits: v26BiomeFits,
+  normDist: v26NormDist, distTier: v26DistTier, buildEventWheel: v26BuildEventWheel,
+  tapNode: v26TapNode, tapSpot: v26TapSpot, moveTo: v26MoveTo, arriveNode: v26ArriveNode, trailPath: function (key, a, b) { const z = v26ZoneByKey(key || v26Zone); return z ? v26TrailPath(z, a, b) : null; },
+  openWheel: v26OpenWheel, closeWheel: v26CloseWheel, spin: v26Spin, spinTo: function (key) { return v26Spin(key); }, finishSpin: v26FinishSpin,
+  applyEvent: v26ApplyEvent, renderResult: v26RenderResult,
+  wheelSlices: function () { return v26WheelSlices.slice(); },
+  wheelMarkup: function (slices) { hsRotation = 360 - slices[0].deg / 2; return hsWheelSlicesHTML(slices); },
+  geometryCheck: function (slices, trials) {
+    trials = trials || 300;
+    const degs = slices.map(function (s) { return s.deg; });
+    let bad = 0;
+    for (let t = 0; t < trials; t++) {
+      const ev = hsPickWeighted(degs), r0 = Math.random() * 360;
+      const target = hsComputeTargetRotation(slices, ev, r0);
+      if (hsEventAtRotation(slices, target) !== ev) bad++;
+    }
+    return { trials: trials, bad: bad };
+  },
+  openSheet: v26OpenSheet, closeSheet: v26CloseSheet, sheetPick: v26SheetPick, sheetItems: function () { return v26SheetItems ? v26SheetItems.length : 0; },
+  wheelCtx: v26WheelCtxFor, wheelSlicesFor: v26WheelSlicesOf,
+  spotChoices: function (key, i) { const z = v26ZoneByKey(key); return z && z.spots[i] ? v26SpotChoices(z, z.spots[i]).map(function (x) { return x.label; }) : []; },
+  rest: v26Rest, blessTree: v26BlessTree, well: v26Well, shrinePray: v26ShrinePray,
+  fit: v26Fit
 };
 
 
@@ -23862,6 +25489,8 @@ function keyDirOf(k) {
 function pressDir(d) {
   if (trans.active) return;
   if (gatherGame.active) return;          /* 채집 타이밍 중에는 이동하지 않는다 */
+  /* v2.6.0 : 월드 뷰에서는 좌우로 구역을 넘겨 본다 */
+  if (mode === 'stage') { if (d === 'left') return v26ZoneStep(-1); if (d === 'right') return v26ZoneStep(1); return; }
   if (mode === 'field') { tryMove(d); return; }
   if (mode === 'onboard') { if (d === 'left' || d === 'up') return onboardPrev(); return onboardNext(); }
   if (mode === 'bag' || mode === 'storage') { bagMove(d); return; }
@@ -23935,7 +25564,7 @@ function pressX() {
   if (gatherGame.active) return;
   if (mode === 'bag') { closeBag(); return; }
   if (mode === 'menu') { setMenuTab('bag'); return; }
-  if (mode === 'field' || mode === 'dungeon') {
+  if (mode === 'field' || mode === 'dungeon' || mode === 'stage') {
     openBag();
   }
 }
@@ -23945,7 +25574,7 @@ function pressY() {
   AudioSys.unlock();
   if (gatherGame.active) return;
   if (mode === 'mapview') { closeMapView(); return; }
-  if (mode === 'field' || mode === 'dungeon') {
+  if (mode === 'field' || mode === 'dungeon' || mode === 'stage') {
     openMapView();
   }
 }
@@ -23955,7 +25584,7 @@ function pressSelect() {
   AudioSys.unlock();
   if (gatherGame.active) return;
   if (mode === 'menu') { AudioSys.sfx('ui'); setMenuTab('log'); return; }
-  if (mode === 'field' || mode === 'dungeon') {
+  if (mode === 'field' || mode === 'dungeon' || mode === 'stage') {
     openMenu();
     if (mode === 'menu') { AudioSys.sfx('ui'); setMenuTab('log'); }
   }
@@ -23965,7 +25594,7 @@ function pressStart() {
   if (titleActive) return;
   AudioSys.unlock();
   if (mode === 'menu') { closeMenu(); return; }
-  if (mode === 'field' || mode === 'dungeon') {
+  if (mode === 'field' || mode === 'dungeon' || mode === 'stage') {
     if (gatherGame.active) return;
     openMenu();
   } else if (mode === 'dialog') advanceDialog();
@@ -24323,6 +25952,7 @@ function update(dt, t) {
   const zsig = (titleActive ? 't' : mode) + '|' + viewZoom + '|' + (battle.active ? 'b' : '');
   if (zsig !== lastZoomSig) { lastZoomSig = zsig; syncZoomBtn(); }
   updateCtxLine();
+  if (typeof v26Sync === 'function') v26Sync();
   if (mode !== 'dialog' && !dlg.open && $('ovDialog') && !$('ovDialog').hidden) $('ovDialog').hidden = true;
 }
 
@@ -24366,6 +25996,7 @@ function fit() {
   if (typeof applyRenderScale === 'function') applyRenderScale();
   if (typeof fitMapBox === 'function') fitMapBox();
   syncPadVars();
+  if (typeof v26Fit === 'function') v26Fit();
 }
 /* v2.2.8 : 조작부가 모달 위에 뜨므로, 모달 패널이 조작부를 가리지 않도록
    조작부 윗변(--padTop)과 그 아래 여백(--padReserve)을 CSS 에 알려 준다. */
