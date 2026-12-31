@@ -16723,7 +16723,7 @@ function drawDungeonRow(t) {
 
   if (bgImg) {
     /* 가로 배경 띠 — 가로를 꽉 채우고(덮개) 바닥을 캔버스 밑변에 맞춘다 */
-    const bl = dgBlurBg(bgImg, 9, 'dgbg/' + theme);
+    const bl = dgBlurBg(bgImg, 4, 'dgbg/' + theme);
     const srcBg = bl ? bl.cv : bgImg;
     const padN = bl ? bl.pad : 0;
     const k = Math.max(W / bgImg.width, H / bgImg.height);
