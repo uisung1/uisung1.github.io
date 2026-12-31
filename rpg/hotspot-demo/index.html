@@ -218,20 +218,16 @@ body.modal-open .map-screen{filter:blur(6px) saturate(.88);pointer-events:none;u
 /* 룰렛 */
 .wheel-row{display:flex;align-items:center;gap:11px;margin-top:18px}
 .wheel-box{position:relative;width:162px;height:162px;flex:0 0 auto}
-#wheelSvg{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 8px rgba(74,49,35,.18))}
-.wheel-pointer{position:absolute;left:50%;top:-9px;width:26px;height:25px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 2px 2px rgba(74,49,35,.35));transform-origin:50% 15%}
-.wheel-pointer svg{width:100%;height:100%;display:block}
-.wheel-pointer.spin{animation:wob .16s ease-in-out infinite alternate}
-@keyframes wob{from{transform:translateX(-50%) rotate(-5deg)}to{transform:translateX(-50%) rotate(5deg)}}
+#wheelSvg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 5px 8px rgba(74,49,35,.18))}
 
-.legend{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.legend-row{display:flex;align-items:center;gap:7px;padding:3px 6px 3px 4px;border-radius:10px;transition:background .15s,box-shadow .15s}
+.legend{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.legend-row{display:flex;align-items:center;gap:6px;padding:2px 5px 2px 3px;border-radius:10px;transition:background .15s,box-shadow .15s}
 .legend-row .lg-icon{
-  width:26px;height:26px;border-radius:8px;background:var(--c);flex:0 0 auto;
+  width:24px;height:24px;border-radius:8px;background:var(--c);flex:0 0 auto;
   display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(122,78,52,.35);
 }
-.legend-row .lg-icon svg{width:21px;height:21px;display:block}
-.lg-name{font:700 12.5px/1.2 var(--sans);color:var(--ink);white-space:nowrap}
+.legend-row .lg-icon svg{width:19px;height:19px;display:block}
+.lg-name{font:700 12.5px/1.2 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lg-pct{margin-left:auto;font:800 13px/1 var(--sans);color:var(--cd);font-variant-numeric:tabular-nums}
 .legend-row.active{background:#FFF1CE;box-shadow:inset 0 0 0 1.5px #E9BF66}
 
@@ -414,6 +410,56 @@ body.modal-open .map-screen{filter:blur(6px) saturate(.88);pointer-events:none;u
     <path d="M8 20.5 Q9.5 14.5 13.5 12" fill="none" stroke="#8CC06A" stroke-width="2.6" stroke-linecap="round"/>
     <path d="M6.5 28.5 H3.8 M33.5 28.5 H36.2" stroke="#7A4E34" stroke-width="2" stroke-linecap="round"/>
   </symbol>
+  <symbol id="ic-potion" viewBox="0 0 40 40">
+    <circle cx="20" cy="24.5" r="11.5" fill="#F7B3AC" stroke="#7A4E34" stroke-width="2.2"/>
+    <path d="M16.2 13.8 V10 H23.8 V13.8" fill="#FFF6E6" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect x="15.2" y="6.4" width="9.6" height="3.8" rx="1.7" fill="#C99A6A" stroke="#7A4E34" stroke-width="2"/>
+    <path d="M11.8 25.6 Q20 22 28.2 25.6" fill="none" stroke="#FFEDE2" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="16.6" cy="28" r="1.5" fill="#FFEDE2"/><circle cx="22.8" cy="30.4" r="1.1" fill="#FFEDE2"/>
+  </symbol>
+  <symbol id="ic-wood" viewBox="0 0 40 40">
+    <rect x="9" y="8.5" width="26" height="9" rx="4.5" fill="#E7B074" stroke="#7A4E34" stroke-width="2.2"/>
+    <rect x="5" y="18.5" width="26" height="9" rx="4.5" fill="#F0C286" stroke="#7A4E34" stroke-width="2.2"/>
+    <rect x="10" y="28.5" width="24" height="8" rx="4" fill="#DBA468" stroke="#7A4E34" stroke-width="2.2"/>
+    <ellipse cx="11.5" cy="13" rx="2.7" ry="3.7" fill="#FBE3BC" stroke="#7A4E34" stroke-width="1.9"/>
+    <ellipse cx="7.5" cy="23" rx="2.7" ry="3.7" fill="#FBE3BC" stroke="#7A4E34" stroke-width="1.9"/>
+    <ellipse cx="12.5" cy="32.5" rx="2.4" ry="3.3" fill="#FBE3BC" stroke="#7A4E34" stroke-width="1.9"/>
+    <circle cx="11.5" cy="13" r="1" fill="#B98A55"/>
+    <circle cx="7.5" cy="23" r="1" fill="#B98A55"/>
+    <circle cx="12.5" cy="32.5" r=".9" fill="#B98A55"/>
+  </symbol>
+  <symbol id="ic-fish" viewBox="0 0 40 40">
+    <path d="M14.5 12 Q17.5 7.5 21.5 8.5 L19.5 13 Z" fill="#7FB9D6" stroke="#7A4E34" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M5.5 21.5 C10 13 20 11 26.5 15.5 C29.5 17.5 31.5 19.8 33 21.5 C31.5 23.2 29.5 25.5 26.5 27.5 C20 32 10 30 5.5 21.5 Z" fill="#9FD2E8" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M33 21.5 L37.5 16 Q36.2 21.5 37.5 27 Z" fill="#7FB9D6" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M16.5 15.8 Q19.5 21.5 16.5 27.2" fill="none" stroke="#5E93B0" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="11" cy="20" r="1.7" fill="#4A3123"/>
+    <circle cx="10.3" cy="19.3" r=".55" fill="#FFF6E6"/>
+  </symbol>
+  <symbol id="ic-wind" viewBox="0 0 40 40">
+    <path d="M4.5 15.5 H23.5 Q29.5 15.5 29.5 10.8 Q29.5 6.8 25.3 6.8 Q22.2 6.8 21.6 10" fill="none" stroke="#7A4E34" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M4.5 21.5 H29.5 Q35.5 21.5 35.5 26.2 Q35.5 30.2 31.3 30.2 Q28.2 30.2 27.6 27" fill="none" stroke="#7A4E34" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M7.5 27.5 H18.5 Q22.5 27.5 22.5 31.1 Q22.5 34.2 19.6 34.2 Q17.4 34.2 16.9 31.6" fill="none" stroke="#7A4E34" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M8 10.5 Q12 7.5 16 10.5" fill="none" stroke="#6FB8A8" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-food" viewBox="0 0 40 40">
+    <path d="M6 21 C6 13.5 12 8.5 20 8.5 C28.5 8.5 34 13.5 34 20.5 C34 27.5 28.5 32 20.5 32 C12.5 32 6 28 6 21 Z" fill="#E7A068" stroke="#7A4E34" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M11.5 15.5 Q17.5 19.5 13.5 26.5 M18.5 13.5 Q25 18.5 21 27.5 M25.5 14.5 Q30.5 18 27.5 24.5" fill="none" stroke="#95521F" stroke-width="2" stroke-linecap="round"/>
+    <path d="M9.5 14.5 Q11 11.5 14 10.5" fill="none" stroke="#F8D3A6" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-compass" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="14.8" fill="#C9B5EE" stroke="#7A4E34" stroke-width="2.2"/>
+    <circle cx="20" cy="20" r="10.4" fill="#F8F1FF" stroke="#7A4E34" stroke-width="1.6"/>
+    <path d="M20 7.6 L22.5 17.5 L32.4 20 L22.5 22.5 L20 32.4 L17.5 22.5 L7.6 20 L17.5 17.5 Z" fill="#F4D07C" stroke="#7A4E34" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="20" cy="20" r="1.9" fill="#7A4E34"/>
+  </symbol>
+  <symbol id="ic-scroll" viewBox="0 0 40 40">
+    <rect x="10" y="9" width="20" height="22" fill="#F8E7BC" stroke="#7A4E34" stroke-width="2.2"/>
+    <rect x="6.5" y="5.5" width="27" height="5.5" rx="2.7" fill="#EDD49B" stroke="#7A4E34" stroke-width="2"/>
+    <rect x="6.5" y="29" width="27" height="5.5" rx="2.7" fill="#EDD49B" stroke="#7A4E34" stroke-width="2"/>
+    <rect x="10" y="17.5" width="20" height="4.5" fill="#D2553F" stroke="#7A4E34" stroke-width="1.6"/>
+    <path d="M30 19.7 Q35.5 15.5 36.5 19.7 Q35 23 30 19.7 Z" fill="#E8745E" stroke="#7A4E34" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
   <symbol id="ic-coin" viewBox="0 0 40 40">
     <circle cx="20" cy="20" r="14" fill="#F4D07C" stroke="#7A4E34" stroke-width="2.4"/>
     <circle cx="20" cy="20" r="9.5" fill="none" stroke="#B98A3A" stroke-width="2"/>
@@ -534,9 +580,6 @@ body.modal-open .map-screen{filter:blur(6px) saturate(.88);pointer-events:none;u
 
         <div class="wheel-row">
           <div class="wheel-box">
-            <div class="wheel-pointer" id="wheelPointer" aria-hidden="true">
-              <svg viewBox="0 0 26 25"><path d="M13 23 L2.4 4.2 Q1.2 2 3.4 2 H22.6 Q24.8 2 23.6 4.2 Z" fill="#8A5A35" stroke="#FFF6E2" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            </div>
             <svg id="wheelSvg" viewBox="0 0 200 200" role="img" aria-label="이벤트 룰렛"></svg>
           </div>
           <ul class="legend" id="legend" aria-label="이 장소의 이벤트 확률"></ul>
@@ -610,22 +653,45 @@ body.modal-open .map-screen{filter:blur(6px) saturate(.88);pointer-events:none;u
 'use strict';
 
 /* ════════════ 데이터 ════════════ */
+/* 칸 종류 11종. 칸 색은 버드 수채화 조각의 배경색에서 뽑았다. */
 var EVENTS = [
-  { key:'treasure', name:'보물상자', color:'#F4D07C', dark:'#96670F', icon:'ic-treasure' },
-  { key:'trap',     name:'함정',     color:'#E9A38D', dark:'#AE5137', icon:'ic-trap' },
-  { key:'spirit',   name:'정령',     color:'#A9D6E5', dark:'#2B738F', icon:'ic-spirit' },
-  { key:'herb',     name:'약초 채집', color:'#B7D89B', dark:'#477C35', icon:'ic-herb' },
-  { key:'dungeon',  name:'던전 입구', color:'#CDBFB0', dark:'#74604D', icon:'ic-dungeon' }
+  { key:'treasure', name:'보물상자', color:'#CCEBFD', dark:'#1F6E8C', icon:'ic-treasure' },
+  { key:'trap',     name:'함정',     color:'#FDBCB1', dark:'#AE5137', icon:'ic-trap' },
+  { key:'spirit',   name:'새싹 정령', color:'#CFEAA0', dark:'#477C35', icon:'ic-spirit' },
+  { key:'herb',     name:'약초',     color:'#F6DD9B', dark:'#8A6A1A', icon:'ic-herb' },
+  { key:'compass',  name:'나침반',   color:'#EDDFF7', dark:'#6B4E9B', icon:'ic-compass' },
+  { key:'potion',   name:'회복 포션', color:'#FCC8C4', dark:'#A84558', icon:'ic-potion' },
+  { key:'wood',     name:'목재',     color:'#FCD797', dark:'#8A5A22', icon:'ic-wood' },
+  { key:'fish',     name:'물고기',   color:'#B2DCF3', dark:'#2B738F', icon:'ic-fish' },
+  { key:'wind',     name:'바람',     color:'#C7E4DA', dark:'#2F7A6B', icon:'ic-wind' },
+  { key:'food',     name:'고기 음식', color:'#FCCF9D', dark:'#9A5A1E', icon:'ic-food' },
+  { key:'scroll',   name:'두루마리', color:'#FDE5B3', dark:'#8A6A1A', icon:'ic-scroll' }
 ];
+function eventByKey(key){
+  for (var i = 0; i < EVENTS.length; i++){ if (EVENTS[i].key === key) return EVENTS[i]; }
+  return null;
+}
 
-/* hotspots: 좌표는 지도 기준 비율(0~1). 1번 마을 광장은 안전지대(룰렛 없음). */
+/* hotspots: 좌표는 지도 기준 비율(0~1). 1번 마을 광장은 안전지대(룰렛 없음).
+   slices: 12시부터 시계방향으로 놓이는 칸 목록. deg는 칸 각도(도)이며 15의 배수, 각 지점 합은 정확히 360.
+   같은 종류를 두 칸 넣을 때는 서로 다른 각도(다른 그림)를 골라야 한다. */
 var SPOTS = [
-  { id:1, name:'마을 광장', x:0.285, y:0.722, tag:'bottom', kind:'village',  weights:null, desc:'우물과 장독대가 있는 마을 한가운데' },
-  { id:2, name:'사당',      x:0.631, y:0.246, tag:'top',    kind:'roulette', weights:{ treasure:25, trap:15, spirit:35, herb:15, dungeon:10 }, desc:'벚꽃과 석등이 있는 기와 사당' },
-  { id:3, name:'당산나무',  x:0.321, y:0.274, tag:'top',    kind:'roulette', weights:{ treasure:20, trap:15, spirit:30, herb:30, dungeon:5 }, desc:'색 띠를 두른 마을의 큰 당산나무' },
-  { id:4, name:'약초밭',    x:0.789, y:0.538, tag:'top',    kind:'roulette', weights:{ treasure:15, trap:10, spirit:15, herb:55, dungeon:5 }, desc:'울타리 안 약초 이랑과 작은 창고' },
-  { id:5, name:'폭포·연못', x:0.795, y:0.829, tag:'top',    kind:'roulette', weights:{ treasure:20, trap:15, spirit:35, herb:25, dungeon:5 }, desc:'작은 폭포 아래 맑은 연못' },
-  { id:6, name:'던전 입구', x:0.861, y:0.196, tag:'left',   kind:'roulette', weights:{ treasure:15, trap:20, spirit:10, herb:5, dungeon:50 }, desc:'바위 절벽의 덩굴 덮인 돌문' }
+  { id:1, name:'마을 광장', x:0.285, y:0.722, tag:'bottom', kind:'village',  slices:null, desc:'우물과 장독대가 있는 마을 한가운데' },
+  { id:2, name:'사당',      x:0.631, y:0.246, tag:'top',    kind:'roulette', slices:[
+      { key:'spirit', deg:75 }, { key:'compass', deg:75 }, { key:'treasure', deg:60 }, { key:'scroll', deg:45 },
+      { key:'potion', deg:30 }, { key:'herb', deg:45 }, { key:'trap', deg:30 } ], desc:'벚꽃과 석등이 있는 기와 사당' },
+  { id:3, name:'당산나무',  x:0.321, y:0.274, tag:'top',    kind:'roulette', slices:[
+      { key:'spirit', deg:75 }, { key:'herb', deg:75 }, { key:'treasure', deg:60 }, { key:'wind', deg:45 },
+      { key:'trap', deg:45 }, { key:'food', deg:30 }, { key:'scroll', deg:30 } ], desc:'색 띠를 두른 마을의 큰 당산나무' },
+  { id:4, name:'약초밭',    x:0.789, y:0.538, tag:'top',    kind:'roulette', slices:[
+      { key:'herb', deg:90 }, { key:'potion', deg:75 }, { key:'herb', deg:45 }, { key:'treasure', deg:45 },
+      { key:'trap', deg:30 }, { key:'wind', deg:30 }, { key:'wood', deg:45 } ], desc:'울타리 안 약초 이랑과 작은 창고' },
+  { id:5, name:'폭포·연못', x:0.795, y:0.829, tag:'top',    kind:'roulette', slices:[
+      { key:'fish', deg:90 }, { key:'potion', deg:75 }, { key:'fish', deg:45 }, { key:'herb', deg:30 },
+      { key:'treasure', deg:45 }, { key:'spirit', deg:45 }, { key:'trap', deg:30 } ], desc:'작은 폭포 아래 맑은 연못' },
+  { id:6, name:'던전 입구', x:0.861, y:0.196, tag:'left',   kind:'roulette', slices:[
+      { key:'trap', deg:90 }, { key:'treasure', deg:75 }, { key:'compass', deg:60 }, { key:'trap', deg:45 },
+      { key:'spirit', deg:45 }, { key:'scroll', deg:45 } ], desc:'바위 절벽의 덩굴 덮인 돌문' }
 ];
 var ORD = ['첫','두','세','네','다섯','여섯'];
 var HP_MAX = 10;
@@ -652,7 +718,7 @@ var mapCard = $('mapCard'), markersEl = $('markers'), dot = $('playerDot'),
     pickName = $('pickName'), pickSub = $('pickSub'), pickDesc = $('pickDesc'), dotsEl = $('dots'), guide = $('guide'),
     prevBtn = $('prevBtn'), nextBtn = $('nextBtn'), goBtn = $('goBtn'),
     rouletteScreen = $('rouletteScreen'), rouletteCard = $('rouletteCard'),
-    rPlacePill = $('rPlacePill'), wheelSvg = $('wheelSvg'), wheelPointer = $('wheelPointer'),
+    rPlacePill = $('rPlacePill'), wheelSvg = $('wheelSvg'),
     legendEl = $('legend'), resultSlot = $('resultSlot'), rouletteActions = $('rouletteActions'),
     cardFoot = $('cardFoot'), rouletteBack = $('rouletteBack'),
     villageScreen = $('villageScreen'), villageBack = $('villageBack'), vToMap = $('vToMap'),
@@ -823,36 +889,36 @@ function go(){
 }
 
 /* ════════════ 룰렛 기하 ════════════ */
-function spotWeights(s){
-  return EVENTS.map(function(e){ return s.weights && s.weights[e.key] ? s.weights[e.key] : 0; });
-}
-function sliceBounds(weights){
+/* 각 지점의 칸 목록. deg는 칸 각도(도) 배열이며 합은 정확히 360. */
+function spotSlices(s){ return (s && s.slices) ? s.slices : []; }
+function sliceDegs(slices){ return slices.map(function(sl){ return sl.deg; }); }
+function sliceBounds(slices){
   var acc = 0;
-  return weights.map(function(w){
-    var a0 = acc * 3.6; acc += w; return [a0, acc * 3.6];
+  return slices.map(function(sl){
+    var a0 = acc; acc += sl.deg; return [a0, acc];
   });
 }
-function pickWeighted(weights, rnd){
+function pickWeighted(degs, rnd){
   rnd = rnd || Math.random;
-  var total = weights.reduce(function(a, b){ return a + b; }, 0);
+  var total = degs.reduce(function(a, b){ return a + b; }, 0);
   var r = rnd() * total;
-  for (var k = 0; k < weights.length; k++){
-    r -= weights[k];
+  for (var k = 0; k < degs.length; k++){
+    r -= degs[k];
     if (r < 0) return k;
   }
-  return weights.length - 1;
+  return degs.length - 1;
 }
-function eventAtRotation(weights, rot){
-  var b = sliceBounds(weights);
+function eventAtRotation(slices, rot){
+  var b = sliceBounds(slices);
   var ang = ((-rot % 360) + 360) % 360;
   for (var k = 0; k < b.length; k++){
     if (ang >= b[k][0] && ang < b[k][1]) return k;
   }
   return b.length - 1;
 }
-function computeTargetRotation(weights, evIdx, r0, rnd){
+function computeTargetRotation(slices, evIdx, r0, rnd){
   rnd = rnd || Math.random;
-  var b = sliceBounds(weights), a0 = b[evIdx][0], a1 = b[evIdx][1], span = a1 - a0;
+  var b = sliceBounds(slices), a0 = b[evIdx][0], a1 = b[evIdx][1], span = a1 - a0;
   var pad = Math.min(span * 0.2, 4.5);
   var L = a0 + pad + rnd() * Math.max(0.001, span - 2 * pad);
   var rTarget = (((360 - L) % 360) + 360) % 360;
@@ -861,73 +927,98 @@ function computeTargetRotation(weights, evIdx, r0, rnd){
   return r0 + d + turns * 360;
 }
 
-/* ════════════ 룰렛 그리기 ════════════ */
-function polar(r, aDeg){
-  var rad = aDeg * Math.PI / 180;
-  return [100 + r * Math.sin(rad), 100 - r * Math.cos(rad)];
+/* ════════════ 룰렛 그리기 (버드 수채화 자산) ════════════ */
+/* 자산 좌표계: 칸 그림 512×512 캔버스, 룰렛 중심은 캔버스 한가운데 (256, 255.5),
+   부채꼴 반지름 234.5px, 12시 방향이 0도. viewBox 200×200 안에서 반지름 WHEEL_GEO.R로 그린다. */
+var WHEEL_GEO = {
+  cx:100, cy:100, R:82,
+  sliceSrc:512, fanR:234.5, fanCy:255.5,
+  ringW:600, ringH:598, ringInner:266,
+  hubW:399, hubH:600, hubCy:191, hubD:0.115,
+  arrowW:600, arrowH:566, arrowFrac:0.15
+};
+function n2(v){ return (Math.round(v * 100) / 100).toFixed(2); }
+function wheelSlicesHTML(slices){
+  var g = WHEEL_GEO, b = sliceBounds(slices), s = '';
+  var S = g.R * g.sliceSrc / g.fanR;              /* 칸 그림 한 장을 그리는 정사각형 크기 */
+  var x0 = g.cx - S / 2;
+  var y0 = g.cy - (g.fanCy / g.sliceSrc) * S;     /* 부채꼴 꼭짓점이 룰렛 중심에 오게 */
+  /* 칸 그림은 모두 꼭짓점이 중심에 오게 두고, 75°·90° 칸은 바깥 모서리가 둥글게 깎여 있어
+     이웃 칸과의 사이에 부채꼴 틈이 생긴다. 같은 그림을 살짝 키워 뒤에 한 장 더 깔아 그 틈을
+     자기 색으로 채운다(클립 원 밖은 테두리 아래로 숨는다). */
+  function sliceImg(sl){
+    return '<image href="assets/wheel/w_' + sl.key + '_' + sl.deg + '.webp" x="' + n2(x0) + '" y="' + n2(y0) +
+           '" width="' + n2(S) + '" height="' + n2(S) + '" preserveAspectRatio="xMidYMid meet" draggable="false"/>';
+  }
+  s += '<defs><clipPath id="wheelClip"><circle cx="' + g.cx + '" cy="' + g.cy + '" r="' + g.R + '"/></clipPath></defs>';
+  s += '<g id="wheelRotor" clip-path="url(#wheelClip)" transform="rotate(' + rotation.toFixed(2) + ' ' + g.cx + ' ' + g.cy + ')">';
+  for (var i = 0; i < slices.length; i++){
+    var sl = slices[i], mid = (b[i][0] + b[i][1]) / 2;
+    var k = sl.deg >= 90 ? 1.34 : (sl.deg >= 75 ? 1.18 : 0);
+    s += '<g transform="rotate(' + n2(mid) + ' ' + g.cx + ' ' + g.cy + ')">';
+    if (k > 0){
+      s += '<g transform="translate(' + g.cx + ' ' + g.cy + ') scale(' + k + ') translate(' + (-g.cx) + ' ' + (-g.cy) + ')">' + sliceImg(sl) + '</g>';
+    }
+    s += sliceImg(sl) + '</g>';
+  }
+  s += '</g>';
+  /* 나무 테두리: 안쪽 지름이 칸 원보다 살짝 안으로 들어와 칸 끝 이음매를 덮는다. */
+  var Rw = g.R * (g.ringW / g.ringInner) * 0.958, Rh = Rw * g.ringH / g.ringW;
+  s += '<image href="assets/wheel/ring.webp" x="' + n2(g.cx - Rw / 2) + '" y="' + n2(g.cy - Rh / 2) +
+       '" width="' + n2(Rw) + '" height="' + n2(Rh) + '" preserveAspectRatio="none" draggable="false"/>';
+  /* 가운데 꽃 문양 배지 + 매듭 장식 */
+  var Hw = g.hubD * 2 * g.R, Hh = Hw * g.hubH / g.hubW;
+  var hx = g.cx - Hw / 2, hy = g.cy - Hh * (g.hubCy / g.hubH);
+  s += '<image href="assets/wheel/hub.webp" x="' + n2(hx) + '" y="' + n2(hy) +
+       '" width="' + n2(Hw) + '" height="' + n2(Hh) + '" preserveAspectRatio="none" draggable="false"/>';
+  /* 12시에 고정된 나무 화살표: 꼭대기를 칸 원 상단에 물린다. */
+  var Aw = g.arrowFrac * 2 * g.R, Ah = Aw * g.arrowH / g.arrowW;
+  s += '<image href="assets/wheel/arrow.webp" x="' + n2(g.cx - Aw / 2) + '" y="' + n2(g.cy - g.R) +
+       '" width="' + n2(Aw) + '" height="' + n2(Ah) + '" preserveAspectRatio="none" draggable="false"/>';
+  return s;
 }
-function buildWheel(weights){
-  var b = sliceBounds(weights), R = 92;
-  var s = '';
-  s += '<circle cx="100" cy="100" r="95" fill="#FFF7E6"/>';
-  s += '<g id="wheelRotor" transform="rotate(' + rotation.toFixed(2) + ' 100 100)">';
-  for (var i = 0; i < EVENTS.length; i++){
-    if (weights[i] <= 0) continue;
-    var a0 = b[i][0], a1 = b[i][1];
-    var p0 = polar(R, a0), p1 = polar(R, a1);
-    var large = (a1 - a0) > 180 ? 1 : 0;
-    s += '<path d="M 100 100 L ' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) +
-         ' A ' + R + ' ' + R + ' 0 ' + large + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + ' Z" fill="' + EVENTS[i].color + '"/>';
-  }
-  /* 칸 구분선 */
-  for (var j = 0; j < EVENTS.length; j++){
-    if (weights[j] <= 0) continue;
-    var e0 = polar(28, b[j][0]), e1 = polar(94, b[j][0]);
-    s += '<line x1="' + e0[0].toFixed(2) + '" y1="' + e0[1].toFixed(2) + '" x2="' + e1[0].toFixed(2) + '" y2="' + e1[1].toFixed(2) + '" stroke="#FFF8EA" stroke-width="2.4"/>';
-  }
-  /* 아이콘 */
-  for (var k = 0; k < EVENTS.length; k++){
-    if (weights[k] <= 0) continue;
-    var span = b[k][1] - b[k][0], mid = (b[k][0] + b[k][1]) / 2;
-    var arcAt = span * Math.PI / 180 * 57;
-    var size = Math.min(36, Math.max(15, arcAt * 0.86));
-    s += '<g transform="rotate(' + mid.toFixed(2) + ' 100 100)">' +
-         '<use href="#' + EVENTS[k].icon + '" x="' + (100 - size/2).toFixed(2) + '" y="' + (43 - size/2).toFixed(2) + '" width="' + size.toFixed(2) + '" height="' + size.toFixed(2) + '"/>' +
-         '</g>';
-  }
-  s += '</g>'; /* /wheelRotor */
-  /* 바깥 고리 */
-  s += '<circle cx="100" cy="100" r="94.5" fill="none" stroke="#7A4E34" stroke-width="5"/>';
-  /* 가운데 주사위 허브 */
-  s += '<circle cx="100" cy="100" r="27" fill="#FFFBF0" stroke="#7A4E34" stroke-width="3"/>';
-  s += '<g transform="rotate(8 100 100)">' +
-       '<rect x="86.5" y="86.5" width="27" height="27" rx="7" fill="#FFFDF7" stroke="#7A4E34" stroke-width="2.6"/>' +
-       '<circle cx="94" cy="94" r="2.3" fill="#7A4E34"/><circle cx="106" cy="94" r="2.3" fill="#7A4E34"/>' +
-       '<circle cx="100" cy="100" r="2.3" fill="#7A4E34"/>' +
-       '<circle cx="94" cy="106" r="2.3" fill="#7A4E34"/><circle cx="106" cy="106" r="2.3" fill="#7A4E34"/>' +
-       '</g>';
-  wheelSvg.innerHTML = s;
+var wheelPreloaded = false;
+function preloadWheelAssets(){
+  if (wheelPreloaded) return;
+  wheelPreloaded = true;
+  ['ring', 'hub', 'arrow'].forEach(function(n){ var im = new Image(); im.src = 'assets/wheel/' + n + '.webp'; });
+  var degs = [30, 45, 60, 75, 90];
+  EVENTS.forEach(function(e){
+    degs.forEach(function(d){ var im = new Image(); im.src = 'assets/wheel/w_' + e.key + '_' + d + '.webp'; });
+  });
+}
+function buildWheel(slices){
+  wheelSvg.innerHTML = wheelSlicesHTML(slices);
   rotorEl = document.getElementById('wheelRotor');
 }
 function setRotor(deg){
   if (rotorEl) rotorEl.setAttribute('transform', 'rotate(' + deg.toFixed(3) + ' 100 100)');
 }
+function fmtPct(deg){
+  var p = Math.round(deg / 3.6 * 10) / 10;
+  return (Math.abs(p - Math.round(p)) < 0.05) ? String(Math.round(p)) : p.toFixed(1);
+}
 function renderLegend(s){
   legendEl.innerHTML = '';
   legendRows = [];
+  var slices = spotSlices(s), sum = {};
+  slices.forEach(function(sl){ sum[sl.key] = (sum[sl.key] || 0) + sl.deg; });
   EVENTS.forEach(function(e){
-    var w = (s.weights && s.weights[e.key]) ? s.weights[e.key] : 0;
+    var w = sum[e.key] || 0;
+    if (!w){ legendRows.push(null); return; }
     var li = document.createElement('li');
     li.className = 'legend-row'; li.dataset.key = e.key;
     li.innerHTML = '<span class="lg-icon" style="--c:' + e.color + '"><svg><use href="#' + e.icon + '"/></svg></span>' +
                    '<span class="lg-name">' + esc(e.name) + '</span>' +
-                   '<span class="lg-pct" style="--cd:' + e.dark + '">' + w + '%</span>';
+                   '<span class="lg-pct" style="--cd:' + e.dark + '">' + fmtPct(w) + '%</span>';
     legendEl.appendChild(li);
     legendRows.push(li);
   });
 }
-function setLegendActive(idx){
-  legendRows.forEach(function(li, k){ li.classList.toggle('active', k === idx); });
+function setLegendActive(key){
+  legendRows.forEach(function(li){
+    if (li) li.classList.toggle('active', li.dataset.key === key);
+  });
 }
 
 /* ════════════ 룰렛 진행 ════════════ */
@@ -936,39 +1027,33 @@ function setCardState(state){
   if (state === 'idle'){
     rouletteActions.innerHTML = '<button class="btn primary" id="spinBtn" type="button">룰렛 돌리기</button>';
     cardFoot.textContent = '버튼을 누르면 룰렛이 돌아가요';
-    wheelPointer.classList.remove('spin');
   } else if (state === 'spinning'){
     rouletteActions.innerHTML = '<button class="btn primary" id="spinBtn" type="button" disabled>운명을 고르는 중…</button>';
     cardFoot.textContent = '룰렛이 감속하며 멈추고 있어요…';
-    wheelPointer.classList.add('spin');
   } else if (state === 'result'){
     rouletteActions.innerHTML = '<div class="btn-row">' +
       '<button class="btn primary" id="againBtn" type="button">다시 돌리기</button>' +
       '<button class="btn ghost" id="toMapBtn" type="button">지도로</button></div>';
     cardFoot.textContent = '결과는 목업이에요 — 다른 곳에서도 돌려 보세요';
-    wheelPointer.classList.remove('spin');
   }
 }
 
 function startSpin(forceKey){
   if (spinning || rSpot < 0) return;
-  var s = SPOTS[rSpot];
-  var weights = spotWeights(s);
+  var slices = spotSlices(SPOTS[rSpot]);
+  var degs = sliceDegs(slices);
   var fk = forceKey || forcedKey; forcedKey = null;
-  var evIdx;
+  var evIdx = -1;
   if (fk){
-    evIdx = -1;
-    for (var q = 0; q < EVENTS.length; q++){ if (EVENTS[q].key === fk && weights[q] > 0) evIdx = q; }
-    if (evIdx < 0) evIdx = pickWeighted(weights);
-  } else {
-    evIdx = pickWeighted(weights);
+    for (var q = 0; q < slices.length; q++){ if (slices[q].key === fk) evIdx = q; }
   }
+  if (evIdx < 0) evIdx = pickWeighted(degs);
 
   spinning = true;
   lastResult = null;
   resultSlot.hidden = true; resultSlot.innerHTML = '';
   var r0 = ((rotation % 360) + 360) % 360;
-  var target = computeTargetRotation(weights, evIdx, r0);
+  var target = computeTargetRotation(slices, evIdx, r0);
   var delta = target - r0;
   setCardState('spinning');
   var token = ++rafToken;
@@ -980,25 +1065,28 @@ function startSpin(forceKey){
     var e = 1 - Math.pow(1 - t, 3);           /* 감속 (easeOutCubic) */
     rotation = r0 + delta * e;
     setRotor(rotation);
-    setLegendActive(eventAtRotation(weights, rotation));
+    setLegendActive(slices[eventAtRotation(slices, rotation)].key);
     if (t < 1) spinRAF = requestAnimationFrame(frame);
-    else finishSpin(evIdx, target, weights);
+    else finishSpin(evIdx, target, slices);
   })(t0);
 }
 
-function finishSpin(evIdx, target, weights){
+function finishSpin(evIdx, target, slices){
   spinning = false;
   rotation = target;
   setRotor(rotation);
-  setLegendActive(evIdx);
-  wheelPointer.classList.remove('spin');
-  var key = EVENTS[evIdx].key;
+  var key = slices[evIdx].key;
+  setLegendActive(key);
   lastResult = { spot: rSpot, key: key };
+  var healed = 0;
   if (key === 'trap'){ hp = Math.max(0, hp - 4); }
+  else if (key === 'potion'){ var h0 = hp; hp = Math.min(HP_MAX, hp + 3); healed = hp - h0; }
+  else if (key === 'food'){ var h1 = hp; hp = Math.min(HP_MAX, hp + 2); healed = hp - h1; }
+  lastResult.healed = healed;
   var token = rafToken;
   setTimeout(function(){
     if (token !== rafToken) return;
-    renderResult(SPOTS[rSpot], evIdx);
+    renderResult(SPOTS[rSpot], key, healed);
     resultSlot.hidden = false;
     setCardState('result');
     try { resultSlot.scrollIntoView({ block:'nearest', behavior:'smooth' }); } catch (err) {}
@@ -1011,8 +1099,8 @@ function hpBarHTML(h, extraClass){
   return '<div class="hpbar ' + (extraClass || '') + (h <= 4 ? ' low' : '') + '"><i style="width:' + pct + '%"></i></div>';
 }
 
-function renderResult(spot, evIdx){
-  var ev = EVENTS[evIdx], key = ev.key, html = '';
+function renderResult(spot, key, healed){
+  var ev = eventByKey(key), html = '';
   var kicker = ev.name === spot.name ? ev.name : ev.name + ' · ' + spot.name;
   var title = '', desc = '', body = '';
 
@@ -1028,14 +1116,14 @@ function renderResult(spot, evIdx){
     body = '<div class="res-chips"><span class="chip hurt"><svg><use href="#ic-heart"/></svg>HP -4</span></div>' +
       '<div class="res-hp">남은 HP ' + hp + ' / ' + HP_MAX + (hp <= 4 ? ' — 마을에서 쉬어 가세요' : '') + '</div>';
   } else if (key === 'spirit'){
-    title = '정령과 조우했어요!';
-    desc = spot.name + '에서 도깨비불이 눈앞에 불쑥 나타났어요.';
+    title = '새싹 정령과 마주쳤어요!';
+    desc = spot.name + '의 풀숲에서 새싹 정령이 통통 튀어 나왔어요.';
     body = '<div class="mock">' +
       '<div class="mock-top"><span class="mock-tag">전투 화면 목업</span></div>' +
       '<div class="battle">' +
         '<div class="combatant enemy">' +
           '<span class="avatar"><svg><use href="#ic-spirit"/></svg></span>' +
-          '<span class="cname">정령</span>' + hpBarHTML(12, 'enemy') + '<span class="hptext">HP 12 / 12</span>' +
+          '<span class="cname">새싹 정령</span>' + hpBarHTML(12, 'enemy') + '<span class="hptext">HP 12 / 12</span>' +
         '</div>' +
         '<span class="vs">VS</span>' +
         '<div class="combatant">' +
@@ -1049,21 +1137,55 @@ function renderResult(spot, evIdx){
     title = '약초를 캤어요!';
     desc = spot.name + '에서 향긋한 약초 두 뿌리를 캤어요.';
     body = '<div class="res-chips"><span class="chip good"><svg><use href="#ic-herb"/></svg>약초 x2</span></div>';
-  } else {
-    title = '던전 1층에 입장했어요!';
-    desc = spot.name + '의 돌문이 열리고 어두운 계단이 이어졌어요.';
-    body = '<div class="mock dungeon-mock">' +
-      '<div class="mock-top dhead"><b>던전 1층</b><span class="mock-tag">던전 화면 목업</span></div>' +
+  } else if (key === 'compass'){
+    title = '나침반이 길을 가리켰어요!';
+    desc = spot.name + '에서 낡은 나침반을 주웠어요. 바늘이 숨은 지름길을 가리켜요.';
+    body = '<div class="res-chips"><span class="chip good"><svg><use href="#ic-compass"/></svg>지름길 발견</span></div>' +
+      '<div class="mock dungeon-mock">' +
+      '<div class="mock-top dhead"><b>지름길 안내</b><span class="mock-tag">길 안내 목업</span></div>' +
       '<div class="dgrid">' +
-        '<div class="dtile now"><svg><use href="#ic-dungeon"/></svg><span>입구</span></div>' +
+        '<div class="dtile now"><svg><use href="#ic-hero"/></svg><span>현재 위치</span></div>' +
         '<span class="darrow">›</span>' +
-        '<div class="dtile"><svg><use href="#ic-sword"/></svg><span>전투</span></div>' +
+        '<div class="dtile"><svg><use href="#ic-compass"/></svg><span>지름길</span></div>' +
         '<span class="darrow">›</span>' +
         '<div class="dtile"><svg><use href="#ic-treasure"/></svg><span>보물</span></div>' +
-        '<span class="darrow">›</span>' +
-        '<div class="dtile"><svg><use href="#ic-dungeon"/></svg><span>계단</span></div>' +
       '</div>' +
     '</div>';
+  } else if (key === 'potion'){
+    title = '회복 포션을 얻었어요!';
+    desc = spot.name + '에서 꽃잎이 떠 있는 빨간 포션을 주웠어요.';
+    body = '<div class="res-chips">' +
+      (healed > 0
+        ? '<span class="chip good"><svg><use href="#ic-heart"/></svg>HP +' + healed + '</span>' +
+          '<span class="chip"><svg><use href="#ic-potion"/></svg>회복 포션 x1</span>'
+        : '<span class="chip"><svg><use href="#ic-potion"/></svg>회복 포션 x1 — HP 가득</span>') +
+      '</div>' +
+      '<div class="res-hp">남은 HP ' + hp + ' / ' + HP_MAX + (healed > 0 ? '' : ' — 지금은 기운이 가득해요') + '</div>';
+  } else if (key === 'food'){
+    title = '고기 요리를 먹었어요!';
+    desc = spot.name + '에서 노릇하게 구운 고기를 발견해 맛있게 먹었어요.';
+    body = '<div class="res-chips">' +
+      (healed > 0
+        ? '<span class="chip good"><svg><use href="#ic-heart"/></svg>HP +' + healed + '</span>'
+        : '<span class="chip good"><svg><use href="#ic-heart"/></svg>HP 가득 — 든든해요</span>') +
+      '<span class="chip"><svg><use href="#ic-food"/></svg>고기 음식 x1</span></div>' +
+      '<div class="res-hp">남은 HP ' + hp + ' / ' + HP_MAX + '</div>';
+  } else if (key === 'wood'){
+    title = '목재를 주웠어요!';
+    desc = spot.name + ' 근처에 쌓인 통나무에서 쓸 만한 목재를 골랐어요.';
+    body = '<div class="res-chips"><span class="chip good"><svg><use href="#ic-wood"/></svg>목재 x3</span></div>';
+  } else if (key === 'fish'){
+    title = '물고기를 잡았어요!';
+    desc = spot.name + '의 맑은 물에서 은빛 물고기가 펄떡 뛰어올랐어요.';
+    body = '<div class="res-chips"><span class="chip good"><svg><use href="#ic-fish"/></svg>물고기 x2</span></div>';
+  } else if (key === 'wind'){
+    title = '산들바람이 불어왔어요!';
+    desc = spot.name + '의 나뭇잎이 사르르 흔들렸어요. 잠시 숨을 고르고 다시 길을 나서요.';
+    body = '<div class="res-chips"><span class="chip"><svg><use href="#ic-wind"/></svg>변화 없음</span></div>';
+  } else if (key === 'scroll'){
+    title = '낡은 두루마리를 찾았어요!';
+    desc = spot.name + '에서 붉은 띠로 묶인 두루마리를 주웠어요. 안에는 지도 조각이 그려져 있어요.';
+    body = '<div class="res-chips"><span class="chip good"><svg><use href="#ic-scroll"/></svg>두루마리 x1</span></div>';
   }
 
   html = '<div class="res-head" style="--c:' + ev.color + ';--cd:' + ev.dark + '">' +
@@ -1080,10 +1202,10 @@ function openRoulette(idx){
   rSpot = idx;
   var s = SPOTS[idx];
   rPlacePill.textContent = s.id + ' · ' + s.name;
-  rotation = 346;
-  buildWheel(spotWeights(s));
+  rotation = 360 - spotSlices(s)[0].deg / 2;   /* 대기 상태: 12시 화살표가 첫 칸 가운데를 가리킨다 */
+  buildWheel(spotSlices(s));
   renderLegend(s);
-  setLegendActive(-1);
+  setLegendActive(null);
   resultSlot.hidden = true; resultSlot.innerHTML = '';
   lastResult = null;
   rouletteCard.classList.remove('in');
@@ -1092,6 +1214,7 @@ function openRoulette(idx){
   document.body.classList.add('modal-open');
   rouletteScreen.scrollTop = 0;
   requestAnimationFrame(function(){ rouletteScreen.classList.add('show'); });
+  setTimeout(preloadWheelAssets, 350);   /* 첫 룰렛을 띄운 뒤 나머지 칸 그림을 미리 받아 둔다 */
 }
 
 function openVillage(){
@@ -1204,8 +1327,9 @@ setDotAtSpot(SPOTS[curPos]);
 /* 검증용 핸들: 가중치 분포·각도 정합성 확인에 쓴다. UI 없이도 동작. */
 window.__demo = {
   eventKeys: EVENTS.map(function(e){ return e.key; }),
-  spots: SPOTS.map(function(s){ return { id:s.id, name:s.name, kind:s.kind, weights:s.weights }; }),
+  spots: SPOTS.map(function(s){ return { id:s.id, name:s.name, kind:s.kind, slices:s.slices }; }),
   hpMax: HP_MAX,
+  wheelGeo: WHEEL_GEO,
   state: function(){
     return {
       screen: !rouletteScreen.hidden ? 'roulette' : (!villageScreen.hidden ? 'village' : 'map'),
@@ -1221,25 +1345,26 @@ window.__demo = {
   spinTo: function(key){ if (!spinning) startSpin(key); },
   forceNext: function(key){ forcedKey = key; },
   setSpinDuration: function(ms){ spinDuration = Math.max(40, ms | 0); },
-  pickEvent: function(spotIdx, rnd){ return pickWeighted(spotWeights(SPOTS[spotIdx]), rnd); },
+  pickEvent: function(spotIdx, rnd){ return pickWeighted(sliceDegs(spotSlices(SPOTS[spotIdx])), rnd); },
   simulate: function(spotIdx, n){
-    var w = spotWeights(SPOTS[spotIdx]);
-    var counts = EVENTS.map(function(){ return 0; });
-    for (var t = 0; t < n; t++) counts[pickWeighted(w)]++;
+    var sl = spotSlices(SPOTS[spotIdx]), degs = sliceDegs(sl);
+    var counts = {}; EVENTS.forEach(function(e){ counts[e.key] = 0; });
+    for (var t = 0; t < n; t++) counts[sl[pickWeighted(degs)].key]++;
     return { total:n, counts:counts, keys:EVENTS.map(function(e){ return e.key; }) };
   },
-  eventAtRotation: function(spotIdx, rot){ return eventAtRotation(spotWeights(SPOTS[spotIdx]), rot); },
+  eventAtRotation: function(spotIdx, rot){ return eventAtRotation(spotSlices(SPOTS[spotIdx]), rot); },
   geometryCheck: function(spotIdx, trials){
     trials = trials || 500;
-    var w = spotWeights(SPOTS[spotIdx]), bad = 0;
+    var sl = spotSlices(SPOTS[spotIdx]), degs = sliceDegs(sl), bad = 0;
     for (var t = 0; t < trials; t++){
-      var ev = pickWeighted(w), r0 = Math.random() * 360;
-      var target = computeTargetRotation(w, ev, r0);
-      if (eventAtRotation(w, target) !== ev) bad++;
+      var ev = pickWeighted(degs), r0 = Math.random() * 360;
+      var target = computeTargetRotation(sl, ev, r0);
+      if (eventAtRotation(sl, target) !== ev) bad++;
     }
     return { spot: spotIdx, trials: trials, bad: bad };
   },
-  weightsOf: function(spotIdx){ return spotWeights(SPOTS[spotIdx]); }
+  slicesOf: function(spotIdx){ return spotSlices(SPOTS[spotIdx]); },
+  angleSum: function(spotIdx){ return sliceDegs(spotSlices(SPOTS[spotIdx])).reduce(function(a, b){ return a + b; }, 0); }
 };
 
 })();
