@@ -2390,16 +2390,16 @@
     display: grid; place-items: center; cursor: pointer; pointer-events: auto;
   }
   #v26Stage .v26-node .v26-stone {
-    display: block; width: calc(15px * var(--vs, 1)); height: calc(15px * var(--vs, 1));
+    display: block; width: calc(14px * var(--vs, 1)); height: calc(14px * var(--vs, 1));
     transform: scaleY(.68); border-radius: 50%;
     background:
-      radial-gradient(ellipse at 38% 26%, rgba(255, 251, 238, .95) 0%, rgba(240, 228, 202, .78) 46%, rgba(226, 210, 178, .70) 74%, rgba(205, 186, 152, .62) 100%);
-    border: calc(1.1px * var(--vs, 1)) solid rgba(139, 111, 74, .55);
-    box-shadow: 0 calc(2px * var(--vs, 1)) calc(3px * var(--vs, 1)) rgba(58, 40, 20, .30), inset 0 1px 0 rgba(255, 255, 255, .62);
-    opacity: .92;
+      radial-gradient(ellipse at 40% 30%, rgba(244, 231, 200, .80) 0%, rgba(226, 210, 176, .66) 44%, rgba(198, 178, 142, .56) 76%, rgba(172, 150, 116, .50) 100%);
+    border: calc(1px * var(--vs, 1)) solid rgba(122, 96, 62, .45);
+    box-shadow: 0 calc(2px * var(--vs, 1)) calc(3px * var(--vs, 1)) rgba(52, 36, 18, .26), inset 0 calc(-1px * var(--vs, 1)) calc(2px * var(--vs, 1)) rgba(120, 96, 62, .32), inset 0 1px 0 rgba(255, 252, 240, .38);
+    opacity: .84;
   }
   #v26Stage .v26-node.junc .v26-stone {
-    width: calc(17px * var(--vs, 1)); height: calc(17px * var(--vs, 1)); border-color: rgba(169, 121, 58, .8);
+    width: calc(16px * var(--vs, 1)); height: calc(16px * var(--vs, 1)); border-color: rgba(169, 121, 58, .65); opacity: .9;
     box-shadow: 0 0 0 calc(1.6px * var(--vs, 1)) rgba(244, 208, 124, .42), 0 calc(2px * var(--vs, 1)) calc(3px * var(--vs, 1)) rgba(58, 40, 20, .30), inset 0 1px 0 rgba(255, 255, 255, .62);
   }
   #v26Stage .v26-node .v26-stone.is-here { opacity: .55; border-color: rgba(169, 121, 58, .85); }
@@ -2644,7 +2644,7 @@
     #v26Stage .v26-badge { width: 25px; height: 25px; top: -20px; }
     #v26Stage .v26-badge svg { width: 17px; height: 17px; }
     #v26Stage .v26-badge.is-q { width: auto; height: 24px; top: -19px; }
-    #v26Stage .v26-node .v26-stone { width: 13px; height: 13px; }
+    #v26Stage .v26-node .v26-stone { width: 12px; height: 12px; }
     #v26Stage .v26-home { height: 28px; padding: 0 9px; font-size: 10.5px; }
     #v26Wheel .v26-wbox { width: 130px; height: 130px; }
   }
@@ -20100,7 +20100,8 @@ function updateCtxLine() {
     text = 'B · 탐색 지도 닫기 (룰렛·마을에선 한 단계 뒤로)';
     enabled = false;
   } else if (mode === 'stage') {
-    text = '금빛 원=장소 · ? 배지=룰렛 · 빈 땅=거리 룰렛 · ←→ 구역 이동 · 도트=도트 필드';
+    /* v2.6.5 : 현장 지도에서는 좌우 방향키로 구역을 넘기지 않는다 — 복귀는 '🏘 마을로 돌아가기' 버튼 */
+    text = '장소·발판 누르기 · ? = 룰렛 · 빈 땅 = 거리 룰렛 · 마을로 돌아가기 = 복귀 · 도트 = 도트 필드';
     enabled = false;
   } else if (mode === 'storage') {
     text = bagUI.pane === 'box' ? 'A · 가방으로 꺼내기 · ←↑↓→ 고르기 · B 닫기' : 'A · 창고에 맡기기 · ←↑↓→ 고르기 · B 닫기';
