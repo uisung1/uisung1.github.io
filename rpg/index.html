@@ -20079,7 +20079,7 @@ function updateCtxLine() {
     text = 'B · 탐색 지도 닫기 (룰렛·마을에선 한 단계 뒤로)';
     enabled = false;
   } else if (mode === 'stage') {
-    text = '금빛 원=장소 · 아이콘 징검다리=룰렛 · ←→ 구역 이동 · 도트=도트 필드';
+    text = '금빛 원=장소 · ? 배지=룰렛 · 빈 땅=거리 룰렛 · ←→ 구역 이동 · 도트=도트 필드';
     enabled = false;
   } else if (mode === 'storage') {
     text = bagUI.pane === 'box' ? 'A · 가방으로 꺼내기 · ←↑↓→ 고르기 · B 닫기' : 'A · 창고에 맡기기 · ←↑↓→ 고르기 · B 닫기';
@@ -24920,7 +24920,7 @@ function v26SetWheelState(state) {
     const again = (v26WheelMode === 'spot') ? '<button class="v26-btn primary" id="v26AgainBtn" type="button">다시 돌리기</button>' : '';
     v26ActionsEl.innerHTML = '<div class="v26-btnrow">' + again + '<button class="v26-btn ghost" id="v26CloseWheel2" type="button">구역으로</button></div>';
     if (v26CardFoot) v26CardFoot.textContent = (v26WheelMode === 'event')
-      ? '결과는 바로 저장돼요 — 새 아이콘이 다른 징검다리에 떴어요'
+      ? '결과는 바로 저장돼요'
       : '결과는 바로 저장돼요';
   }
 }
@@ -25234,7 +25234,7 @@ function v26VillageExitItems() {
 function v26TravelItem(zoneKey) {
   const tz = v26ZoneByKey(zoneKey);
   if (!tz) return null;
-  return { label: tz.title + '으로', sub: '구역 이동 · 징검다리와 랜덤 이벤트', icon: 'v26-bridge', fn: function () { v26SetZone(zoneKey); } };
+  return { label: tz.title + '으로', sub: '구역 이동 · 물음표 룰렛과 빈 땅 탐색', icon: 'v26-bridge', fn: function () { v26SetZone(zoneKey); } };
 }
 function v26DungeonItems() {
   const ids = (typeof DUNGEON_ORDER !== 'undefined') ? DUNGEON_ORDER : ['forest', 'coast', 'frost', 'volcano'];
