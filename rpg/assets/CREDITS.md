@@ -146,3 +146,16 @@ v0.4에서 쓰던 외부 CC0 스프라이트(Kenney Tiny Town · Tiny Ski · Tin
 - **마을 화면 정리** — 마을(안전 구역)에서는 현재 위치 도넛 원(`#v26Marker`) · 장소 금빛 원(`.v26-ring`) · 징검다리 동그라미(`#v26Trail`)를 숨긴다(`data-safe="1"` CSS + HTML 미출력). 대신 방향키(▲▼◀▶)로 장소를 고르는 `.is-focus` 하이라이트(밝은 금빛 테두리·그림자·1.18배)를 쓰고, A(Enter/Space)로 포커스된 장소를 실행한다. 마을 출구는 `마을 밖으로` 한 곳으로 정리해 초원·설원·숲·호수 4방향 선택창으로 나간다.
 - **저장** — `saveGame` 에 `stage:{zone,time}` 을 적고 `applySave` 에서 `v26RestoreStage` 로 복원(옛 저장은 마을·새벽 그대로 · schema 13/layout 13 불변).
 - 검증 `build_v21/tests/t_v260.js` · `work_tmp/v261/run_tests_par.py` · 미리보기 `previews/v261/`.
+
+## v2.6.2 (2027-01-01) — 전 8구역 시간대 13장(빈 칸 전부) · 아침·점심·저녁·밤 32장 완성
+- **원본**: 백의성 님이 버드로 받아 전달한 1536×1024 JPG 13장(`attachments/2027-01-01/1000032598~611`). 마을(아침·저녁·밤) · 초원(아침) · 설원(밤) · 당산나무(아침·저녁) · 사당(아침·저녁·밤) · 유적지(아침·저녁·밤) — v2.6.1 까지 비어 있던 시간대 칸을 전부 채웠다.
+- **배지 제거**: v2.6.0·v2.6.1 과 같은 방식 — 우하단 'AI 생성' 알약(1238,884)-(1504,984) 마스크 ∪ 글자 검출 마스크 → Criminisi exemplar 인페인팅(patch 11, `map_meadow_morning`·`map_tree_sunset` 은 patch 9 로 가장자리 이음매 최소 · `work_tmp/v262/criminisi.py` · `work_tmp/v262/clean13.py`) → 잔여 백색/고스트 0 확인 → WebP q87.
+- **에셋 13장 (`assets/v26/` · 신규 · 합계 6,904,432B)**
+  - 마을: `map_village_morning.webp` (598,946B · `1000032605`) · `map_village_sunset.webp` (551,226B · `1000032600`) · `map_village_night.webp` (445,690B · `1000032601`)
+  - 초원: `map_meadow_morning.webp` (531,280B · `1000032598`)
+  - 설원: `map_snowfield_night.webp` (435,308B · `1000032599`)
+  - 당산나무: `map_tree_morning.webp` (569,354B · `1000032603`) · `map_tree_sunset.webp` (581,050B · `1000032602`) — 기존 `map_tree.webp` 와 구도가 조금 다르다(큰 당산나무가 화면 가운데, 마을 한옥·우물 곁 풍경).
+  - 사당: `map_shrine_morning.webp` (610,848B · `1000032604`) · `map_shrine_sunset.webp` (593,204B · `1000032608`) · `map_shrine_night.webp` (459,164B · `1000032609`)
+  - 유적지: `map_ruins_morning.webp` (593,618B · `1000032607`) · `map_ruins_sunset.webp` (512,800B · `1000032606`) · `map_ruins_night.webp` (421,944B · `1000032611`)
+- **연결** — `V26_ZONES` 8구역 모두 `morningSrc`(아침) · `src`(점심) · `sunsetSrc`(저녁) · `nightSrc`(밤) 보유(8×4=32장). 새벽은 그대로 아침 그림 + 여명 틴트. `game_meta.js` v2.6.2.
+- 검증 `build_v21/tests/t_v260.js`(구역×시간대 40케이스) · `work_tmp/v262/run_tests_par.py` · 미리보기 `previews/v262/`.
