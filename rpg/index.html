@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v2.6.0</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG — 새벽골 v2.6.0. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. 탐색 지도에는 Y 지도 안의 버튼으로 여는 한 장 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다. v2.6.0에서는 게임을 시작하면 버드가 그린 여덟 구역(마을·초원·숲·호수·사당·당산나무·설원·유적지)의 수채화 통짜 배경이 기본 메인 화면으로 펼쳐진다. 흙길을 따라 넉넉한 징검다리 노드가 이어지고, 모험 구역에는 지형에 어울리는 자리(물가엔 물고기, 풀숲엔 약초, 나무 곁엔 목재)에만 랜덤 이벤트 아이콘이 2~4개 떠오른다. 그 아이콘을 누르면 그 길로 걸어가 그 아이콘을 가장 큰 칸에 놓은 버드 수채화 룰렛이 열리는데, 멀리 갈수록 함정 칸이 30도에서 60도, 90도로 커진다. 주요 장소는 금빛 원 테두리와 아이콘으로 강조해 촌장 대화, 만물상, 당산나무와 우물, 쉼터, 룰렛, 던전 입구까지 그대로 이어진다. 마을 밖에서 탐험을 마치고 떠나면 아침·낮·노을·밤 시간대가 한 칸씩 흐르고, 초원 노을과 네 구역의 밤은 전용 그림으로, 나머지는 부드러운 시간 틴트로 바뀐다. 상단의 도트 버튼으로 언제든 기존 도트 필드와 오갈 수 있다." />
+<title>도트 RPG · 새벽골 v2.6.1</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG — 새벽골 v2.6.1. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. 탐색 지도에는 Y 지도 안의 버튼으로 여는 한 장 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다. v2.6.1에서는 게임을 시작하면 버드가 그린 여덟 구역(마을·초원·숲·호수·사당·당산나무·설원·유적지)의 수채화 통짜 배경이 기본 메인 화면으로 펼쳐진다. 흙길을 따라 넉넉한 징검다리 노드가 이어지고, 모험 구역에는 지형에 어울리는 자리(물가엔 물고기, 풀숲엔 약초, 나무 곁엔 목재)에만 랜덤 이벤트 아이콘이 2~4개 떠오른다. 그 아이콘을 누르면 그 길로 걸어가 그 아이콘을 가장 큰 칸에 놓은 버드 수채화 룰렛이 열리는데, 멀리 갈수록 함정 칸이 30도에서 60도, 90도로 커진다. 주요 장소는 금빛 원 테두리와 아이콘으로 강조해 촌장 대화, 만물상, 당산나무와 우물, 쉼터, 룰렛, 던전 입구까지 그대로 이어진다. 시간대는 새벽·아침·점심·저녁·밤 다섯 단계로 흐르며, 마을(또는 이전 구역)에서 다른 구역으로 새로 나갈 때와 모험을 마치고 마을로 돌아올 때 한 칸씩 넘어간다. 숲·호수·설원에는 아침·점심·저녁 전용 그림이 더해지고(설원 밤은 달빛 틴트), 초원 저녁과 네 구역의 밤은 전용 그림으로, 나머지는 부드러운 시간 틴트로 바뀐다. 상단의 도트 버튼으로 언제든 기존 도트 필드와 오갈 수 있다." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v2.6.0" />
+<meta property="og:title" content="도트 RPG · 새벽골 v2.6.1" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b2922" />
@@ -2371,6 +2371,7 @@
   }
   /* 시간대 틴트 (전용 그림이 없는 구역·시간대에만 보인다) */
   #v26Stage .v26-tint { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+  #v26Stage .v26-frame[data-time="dawn"][data-real="0"] .v26-tint { opacity: .55; background: linear-gradient(180deg, #7f9fe0 0%, #e9b7c9 58%, #ffd8b0 100%); mix-blend-mode: soft-light; }
   #v26Stage .v26-frame[data-time="morning"][data-real="0"] .v26-tint { opacity: .30; background: linear-gradient(180deg, #fff4c6 0%, #ffeab6 100%); mix-blend-mode: soft-light; }
   #v26Stage .v26-frame[data-time="day"] .v26-tint { opacity: 0; }
   #v26Stage .v26-frame[data-time="sunset"][data-real="0"] .v26-tint { opacity: .62; background: linear-gradient(180deg, #ffc266 0%, #ff8a45 100%); mix-blend-mode: multiply; }
@@ -2463,6 +2464,23 @@
     position: absolute; left: 50%; top: 50%; width: calc(13px * var(--vs, 1)); height: calc(13px * var(--vs, 1)); transform: translate(-50%, -50%);
     border-radius: 50%; background: #fff3cf; border: 2px solid #7a4e34;
     box-shadow: 0 0 9px rgba(255, 220, 120, 1);
+  }
+
+  /* v2.6.1 : 마을(안전 구역) — 도넛 원(마커·장소 금빛 원)과 사이사이 징검다리 동그라미를 숨긴다 */
+  #v26Stage .v26-frame[data-safe="1"] .v26-marker,
+  #v26Stage .v26-frame[data-safe="1"] .v26-trail,
+  #v26Stage .v26-frame[data-safe="1"] .v26-spot .v26-ring { display: none; }
+  /* 방향키로 고른 장소 하이라이트 — 밝은 금빛 테두리·그림자·약간 확대 */
+  #v26Stage .v26-spot.is-focus { z-index: 6; }
+  #v26Stage .v26-spot.is-focus .v26-badge {
+    border-color: #e29a1c;
+    background: radial-gradient(circle at 35% 28%, #fffdf0, #ffe7a3 65%, #f3c363);
+    box-shadow: 0 0 0 3px rgba(255, 214, 110, .95), 0 0 16px rgba(255, 190, 70, 1), 0 2px 0 rgba(74, 49, 35, .45);
+    animation: none; transform: translateX(-50%) scale(1.18);
+  }
+  #v26Stage .v26-spot.is-focus .v26-tag {
+    background: #fff1c2; border-color: #c07f14; color: #2b1906;
+    box-shadow: 0 0 0 2px rgba(255, 214, 110, .9), 0 2px 6px rgba(60, 40, 20, .38);
   }
 
   #v26Stage .v26-foot {
@@ -2571,7 +2589,7 @@
 
 <div class="device">
   <div class="brand">
-    <span class="logo" id="frameLogo">PIXEL TALE · v2.6.0</span>
+    <span class="logo" id="frameLogo">PIXEL TALE · v2.6.1</span>
     <span class="brandr">
       <a class="home" href="../">← 홈</a>
     </span>
@@ -3070,13 +3088,13 @@
           </div>
         </div>
         <div class="v26-tools">
-          <span class="v26-time" id="v26Time" role="status">🌅 아침</span>
+          <span class="v26-time" id="v26Time" role="status">🌄 새벽</span>
           <nav class="v26-chips" id="v26Chips" aria-label="구역 전환"></nav>
         </div>
         <div class="v26-body" id="v26Body">
-          <div class="v26-frame" id="v26Frame" data-time="morning" data-real="0">
+          <div class="v26-frame" id="v26Frame" data-time="dawn" data-real="0">
             <img class="v26-bg" id="v26Img" src="assets/v26/map_village.webp" alt="새벽골 마을 구역 지도" draggable="false" />
-            <div class="v26-tint" id="v26Tint" data-time="morning" aria-hidden="true"></div>
+            <div class="v26-tint" id="v26Tint" data-time="dawn" aria-hidden="true"></div>
             <div class="v26-trail" id="v26Trail"></div>
             <div class="v26-spots" id="v26Spots"></div>
             <div class="v26-marker" id="v26Marker" aria-hidden="true"><img src="assets/v26/ring_gold.webp" alt="" draggable="false"><i></i></div>
@@ -3207,7 +3225,7 @@
       <div class="overlay" id="ovTitle" hidden>
         <div class="titlebg"></div>
         <button id="tBtnMusic" class="tmusic" type="button" aria-label="음악 켜기">🔊 음악 켜기</button>
-        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span id="titleLogoSub">도트 RPG · v2.6.0</span></div>
+        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span id="titleLogoSub">도트 RPG · v2.6.1</span></div>
         <div class="titlemenu">
           <button id="tBtnNew" class="tbtn">처음부터</button>
           <button id="tBtnLoad" class="tbtn">불러오기</button>
@@ -3295,7 +3313,7 @@ window.addEventListener('unhandledrejection', function (e) {
 
 /* ======================== game_meta.js ======================== */
 /* =========================================================
-   v2.3.9 — 게임 메타 단일 상수 (GAME_META) · v2.4.0 한지 두루마리 지도 · v2.4.1 던전 5종·채집 전후·말풍선 · v2.4.2 마을 대정비·새 버드 에셋·투명 절벽 0칸 · v2.5.0 탐색 지도·버드 룰렛·남은 랜드마크 3종 · v2.6.0 버드 8구역 통짜 배경 월드 뷰
+   v2.3.9 — 게임 메타 단일 상수 (GAME_META) · v2.4.0 한지 두루마리 지도 · v2.4.1 던전 5종·채집 전후·말풍선 · v2.4.2 마을 대정비·새 버드 에셋·투명 절벽 0칸 · v2.5.0 탐색 지도·버드 룰렛·남은 랜드마크 3종 · v2.6.0 버드 8구역 통짜 배경 월드 뷰 · v2.6.1 숲·호수·설원 시간대 9장 + 5단계 시간 순환
    ---------------------------------------------------------
    게임 이름 · 부제 · 프레임 라벨 · 배포 버전 · 저장 스키마가
    여기 한 곳에서만 정의된다.
@@ -3310,12 +3328,12 @@ const GAME_META = Object.freeze({
   name: '새벽골',
   subtitle: '도트 RPG',
   frameLabel: 'PIXEL TALE',
-  version: 'v2.6.0',
+  version: 'v2.6.1',
   edition: '사운드 · HD 한옥 에디션',
   /* 저장 JSON 구조 버전 — saveGame 의 v / layout 필드 */
   schema: 13,
   layout: 13,
-  desc: '모바일에서 가볍게 즐기는 도트 RPG — 새벽골 {v}. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. 탐색 지도에는 Y 지도 안의 버튼으로 여는 한 장 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다. v2.6.0에서는 게임을 시작하면 버드가 그린 여덟 구역(마을·초원·숲·호수·사당·당산나무·설원·유적지)의 수채화 통짜 배경이 기본 메인 화면으로 펼쳐진다. 흙길을 따라 넉넉한 징검다리 노드가 이어지고, 모험 구역에는 지형에 어울리는 자리(물가엔 물고기, 풀숲엔 약초, 나무 곁엔 목재)에만 랜덤 이벤트 아이콘이 2~4개 떠오른다. 그 아이콘을 누르면 그 길로 걸어가 그 아이콘을 가장 큰 칸에 놓은 버드 수채화 룰렛이 열리는데, 멀리 갈수록 함정 칸이 30도에서 60도, 90도로 커진다. 주요 장소는 금빛 원 테두리와 아이콘으로 강조해 촌장 대화, 만물상, 당산나무와 우물, 쉼터, 룰렛, 던전 입구까지 그대로 이어진다. 마을 밖에서 탐험을 마치고 떠나면 아침·낮·노을·밤 시간대가 한 칸씩 흐르고, 초원 노을과 네 구역의 밤은 전용 그림으로, 나머지는 부드러운 시간 틴트로 바뀐다. 상단의 도트 버튼으로 언제든 기존 도트 필드와 오갈 수 있다.'
+  desc: '모바일에서 가볍게 즐기는 도트 RPG — 새벽골 {v}. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. 탐색 지도에는 Y 지도 안의 버튼으로 여는 한 장 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다. {v}에서는 게임을 시작하면 버드가 그린 여덟 구역(마을·초원·숲·호수·사당·당산나무·설원·유적지)의 수채화 통짜 배경이 기본 메인 화면으로 펼쳐진다. 흙길을 따라 넉넉한 징검다리 노드가 이어지고, 모험 구역에는 지형에 어울리는 자리(물가엔 물고기, 풀숲엔 약초, 나무 곁엔 목재)에만 랜덤 이벤트 아이콘이 2~4개 떠오른다. 그 아이콘을 누르면 그 길로 걸어가 그 아이콘을 가장 큰 칸에 놓은 버드 수채화 룰렛이 열리는데, 멀리 갈수록 함정 칸이 30도에서 60도, 90도로 커진다. 주요 장소는 금빛 원 테두리와 아이콘으로 강조해 촌장 대화, 만물상, 당산나무와 우물, 쉼터, 룰렛, 던전 입구까지 그대로 이어진다. 시간대는 새벽·아침·점심·저녁·밤 다섯 단계로 흐르며, 마을(또는 이전 구역)에서 다른 구역으로 새로 나갈 때와 모험을 마치고 마을로 돌아올 때 한 칸씩 넘어간다. 숲·호수·설원에는 아침·점심·저녁 전용 그림이 더해지고(설원 밤은 달빛 틴트), 초원 저녁과 네 구역의 밤은 전용 그림으로, 나머지는 부드러운 시간 틴트로 바뀐다. 상단의 도트 버튼으로 언제든 기존 도트 필드와 오갈 수 있다.'
 });
 
 /* 저장 스키마 버전 (구조) — 화면에 보이는 배포 버전과 별개 */
@@ -22782,8 +22800,8 @@ function titleCharConfirm() {
   const slot = pendingNewSlot || firstEmptySlot() || clamp(activeSlot || 1, 1, 3);
   try { AudioSys.unlock(); AudioSys.sfx('bless'); } catch (e) {}
   startGame({ slot, fresh: true });
-  /* v2.6.0 : 시작하면 버드 8구역 통짜 배경 월드 뷰가 기본 메인 화면 */
-  if (typeof v26EnterStage === 'function') v26EnterStage();
+  /* v2.6.0 : 시작하면 버드 8구역 통짜 배경 월드 뷰가 기본 메인 화면 (v2.6.1 새 게임은 새벽·마을에서) */
+  if (typeof v26EnterStage === 'function') v26EnterStage({ fresh: true });
   return true;
 }
 function charSelInfo() {
@@ -24071,7 +24089,7 @@ window.__HS = {
 
 /* ======================== v260_stage.js ======================== */
 /* =========================================================
-   v2.6.0 — 버드 7구역 통짜 배경 월드 뷰 (#v26Stage) · 기본 메인 화면
+   v2.6.0 — 버드 8구역 통짜 배경 월드 뷰 (#v26Stage) · 기본 메인 화면 · v2.6.1 시간대 5단계(새벽·아침·점심·저녁·밤) + 숲·호수·설원 시간대 9장
    ---------------------------------------------------------
    · 마을 · 초원 · 숲 · 호수 · 사당 · 설원 · 유적지 7구역의
      버드 수채화 통짜 배경(assets/v26/map_<key>.webp)을 화면에 채운다.
@@ -24111,13 +24129,13 @@ const V26_SPAWN_POOL = ['treasure', 'spirit', 'herb', 'fish', 'wood', 'food', 'p
    trail 항목: [x, y, biome, junction?]  biome: water | grass | tree | open | ruin
    segments: 이어진 노드 번호 사슬(여러 사슬이 같은 줄기점을 공유할 수 있다) */
 const V26_ZONES = [
-  {"key": "village", "chip": "마을", "title": "새벽골 마을", "src": "assets/v26/map_village.webp", "safe": true, "sub": "안전 구역 · 룰렛 없음", "start": 0, "spawnPool": [], "spots": [{"id": "chief", "name": "촌장댁", "x": 57, "y": 23, "icon": "v26-house", "act": "chief"}, {"id": "market", "name": "만물상", "x": 77, "y": 50, "icon": "hs-ic-bag", "act": "market"}, {"id": "tree", "name": "당산나무", "x": 45, "y": 46, "icon": "v26-tree", "act": "tree"}, {"id": "well", "name": "우물", "x": 55, "y": 66, "icon": "v26-well", "act": "well"}, {"id": "rest", "name": "쉼터", "x": 38, "y": 83, "icon": "v26-rest", "act": "rest"}, {"id": "mill", "name": "물레방아", "x": 15, "y": 15, "icon": "v26-craft", "act": "board"}, {"id": "tomeadow", "name": "초원으로", "x": 68, "y": 90, "icon": "v26-bridge", "act": "travel", "to": "meadow"}, {"id": "tosnow", "name": "설원으로", "x": 87, "y": 17, "icon": "v26-bridge", "act": "travel", "to": "snowfield"}], "trail": [[15, 27, "open"], [24, 35, "grass"], [32, 45, "grass"], [35, 57, "open"], [42, 68, "open"], [47, 74, "open"], [52, 88, "water"], [60, 80, "water"], [72, 66, "open"], [84, 59, "grass"], [81, 38, "open"], [70, 33, "open"], [79, 22, "tree"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]},
+  {"key": "village", "chip": "마을", "title": "새벽골 마을", "src": "assets/v26/map_village.webp", "safe": true, "sub": "안전 구역 · 룰렛 없음", "start": 0, "spawnPool": [], "spots": [{"id": "chief", "name": "촌장댁", "x": 57, "y": 23, "icon": "v26-house", "act": "chief"}, {"id": "market", "name": "만물상", "x": 77, "y": 50, "icon": "hs-ic-bag", "act": "market"}, {"id": "tree", "name": "당산나무", "x": 45, "y": 46, "icon": "v26-tree", "act": "tree"}, {"id": "well", "name": "우물", "x": 55, "y": 66, "icon": "v26-well", "act": "well"}, {"id": "rest", "name": "쉼터", "x": 38, "y": 83, "icon": "v26-rest", "act": "rest"}, {"id": "mill", "name": "물레방아", "x": 15, "y": 15, "icon": "v26-craft", "act": "board"}, {"id": "gofield", "name": "마을 밖으로", "x": 68, "y": 90, "icon": "v26-bridge", "act": "travel", "to": ["meadow", "snowfield", "forest", "lake"]}], "trail": [[15, 27, "open"], [24, 35, "grass"], [32, 45, "grass"], [35, 57, "open"], [42, 68, "open"], [47, 74, "open"], [52, 88, "water"], [60, 80, "water"], [72, 66, "open"], [84, 59, "grass"], [81, 38, "open"], [70, 33, "open"], [79, 22, "tree"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]},
   {"key": "meadow", "chip": "초원", "title": "초원 들판", "src": "assets/v26/map_meadow.webp", "sunsetSrc": "assets/v26/map_meadow_sunset.webp", "nightSrc": "assets/v26/map_meadow_night.webp", "safe": false, "sub": "흙길을 따라 징검다리 · 랜덤 이벤트", "start": 0, "spawnPool": ["treasure", "spirit", "herb", "fish", "wood", "food", "potion"], "spots": [{"id": "lumber", "name": "벌목", "x": 36, "y": 24, "icon": "hs-ic-wood", "act": "roulette", "mult": 1, "slices": [{"key": "wood", "deg": 90}, {"key": "spirit", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "potion", "deg": 30}, {"key": "wind", "deg": 45}, {"key": "food", "deg": 30}]}, {"id": "spirit", "name": "정령", "x": 27, "y": 46, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "mine", "name": "채광", "x": 71, "y": 18, "icon": "v26-pick", "act": "roulette", "mult": 1, "give": {"treasure": ["ore", 2], "scroll": ["gem", 1]}, "slices": [{"key": "treasure", "deg": 90}, {"key": "scroll", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "spirit", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "herb", "deg": 45}]}, {"id": "fish", "name": "낚시", "x": 6, "y": 40, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "treasure", "name": "보물", "x": 82, "y": 86, "icon": "hs-ic-treasure", "act": "roulette", "mult": 1, "slices": [{"key": "treasure", "deg": 90}, {"key": "scroll", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "tovillage", "name": "마을로", "x": 94, "y": 71, "icon": "v26-bridge", "act": "travel", "to": "village"}, {"id": "toforest", "name": "숲으로", "x": 13, "y": 26, "icon": "v26-bridge", "act": "travel", "to": "forest"}], "trail": [[17, 34, "water"], [27, 35, "grass", 1], [36, 38, "open"], [47, 33, "open"], [58, 30, "grass"], [68, 29, "grass"], [76, 36, "tree"], [82, 47, "water"], [86, 59, "water"], [81, 68, "grass"], [72, 76, "grass", 1], [60, 79, "grass"], [49, 77, "open"], [40, 70, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]]},
-  {"key": "forest", "chip": "숲", "title": "새벽숲", "src": "assets/v26/map_forest.webp", "nightSrc": "assets/v26/map_forest_night.webp", "safe": false, "sub": "이끼와 고목의 숲길 · 랜덤 이벤트", "start": 0, "spawnPool": ["herb", "wood", "spirit", "treasure", "food", "fish", "potion"], "spots": [{"id": "valleyfish", "name": "계곡 낚시", "x": 33, "y": 28, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "mosslog", "name": "버섯·약초", "x": 10, "y": 55, "icon": "v26-mushroom", "act": "roulette", "mult": 1, "slices": [{"key": "herb", "deg": 90}, {"key": "potion", "deg": 60}, {"key": "food", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "lumber", "name": "벌목", "x": 50, "y": 17, "icon": "hs-ic-wood", "act": "roulette", "mult": 1, "slices": [{"key": "wood", "deg": 90}, {"key": "spirit", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "potion", "deg": 30}, {"key": "wind", "deg": 45}, {"key": "food", "deg": 30}]}, {"id": "spirit", "name": "정령·모험", "x": 44, "y": 63, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "hollow", "name": "고목 동굴", "x": 62, "y": 23, "icon": "v26-gate", "act": "choice", "choice": "hollow"}, {"id": "tomeadow", "name": "초원으로", "x": 25, "y": 20, "icon": "v26-bridge", "act": "travel", "to": "meadow"}, {"id": "tolake", "name": "호수로", "x": 88, "y": 68, "icon": "v26-bridge", "act": "travel", "to": "lake"}], "trail": [[24, 30, "water"], [37, 38, "grass", 1], [41, 47, "grass"], [45, 54, "ruin"], [50, 44, "open"], [55, 35, "tree", 1], [68, 27, "tree"], [76, 32, "tree"], [81, 44, "grass"], [86, 54, "water"], [82, 60, "water"], [24, 40, "grass"], [15, 48, "tree"], [17, 61, "open"], [29, 69, "open"], [39, 73, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [1, 11, 12, 13, 14, 15, 3]]},
-  {"key": "lake", "chip": "호수", "title": "은빛 호수", "src": "assets/v26/map_lake.webp", "nightSrc": "assets/v26/map_lake_night.webp", "safe": false, "sub": "벚나무 섬과 나루터 · 랜덤 이벤트", "start": 0, "spawnPool": ["fish", "treasure", "spirit", "herb", "potion", "food"], "spots": [{"id": "dock", "name": "나루터 낚시", "x": 19, "y": 26, "icon": "v26-boat", "act": "roulette", "mult": 1, "extra": ["pearl", 1], "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "blossom", "name": "벚나무 제단", "x": 52, "y": 45, "icon": "v26-blossom", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "potion", "deg": 60}, {"key": "treasure", "deg": 60}, {"key": "herb", "deg": 45}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}]}, {"id": "pebble", "name": "조약돌·약초", "x": 7, "y": 44, "icon": "hs-ic-herb", "act": "roulette", "mult": 1, "slices": [{"key": "herb", "deg": 90}, {"key": "potion", "deg": 60}, {"key": "food", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "adventure", "name": "호수 모험", "x": 86, "y": 50, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "bridge", "name": "나무다리", "x": 80, "y": 82, "icon": "v26-bridge", "act": "travel", "to": ["village", "meadow", "forest"]}], "trail": [[12, 63, "open"], [19, 53, "water"], [23, 42, "water", 1], [28, 31, "water"], [36, 22, "grass"], [46, 18, "grass"], [57, 18, "grass"], [67, 21, "tree"], [75, 27, "tree"], [83, 33, "grass", 1], [88, 40, "water"], [84, 60, "water"], [75, 69, "grass"], [67, 76, "grass"], [58, 76, "open"], [48, 71, "open"], [38, 68, "grass"], [28, 66, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 0]]},
+  {"key": "forest", "chip": "숲", "title": "새벽숲", "src": "assets/v26/map_forest.webp", "morningSrc": "assets/v26/map_forest_morning.webp", "sunsetSrc": "assets/v26/map_forest_sunset.webp", "nightSrc": "assets/v26/map_forest_night.webp", "safe": false, "sub": "이끼와 고목의 숲길 · 랜덤 이벤트", "start": 0, "spawnPool": ["herb", "wood", "spirit", "treasure", "food", "fish", "potion"], "spots": [{"id": "valleyfish", "name": "계곡 낚시", "x": 33, "y": 28, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "mosslog", "name": "버섯·약초", "x": 10, "y": 55, "icon": "v26-mushroom", "act": "roulette", "mult": 1, "slices": [{"key": "herb", "deg": 90}, {"key": "potion", "deg": 60}, {"key": "food", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "lumber", "name": "벌목", "x": 50, "y": 17, "icon": "hs-ic-wood", "act": "roulette", "mult": 1, "slices": [{"key": "wood", "deg": 90}, {"key": "spirit", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "potion", "deg": 30}, {"key": "wind", "deg": 45}, {"key": "food", "deg": 30}]}, {"id": "spirit", "name": "정령·모험", "x": 44, "y": 63, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "hollow", "name": "고목 동굴", "x": 62, "y": 23, "icon": "v26-gate", "act": "choice", "choice": "hollow"}, {"id": "tomeadow", "name": "초원으로", "x": 25, "y": 20, "icon": "v26-bridge", "act": "travel", "to": "meadow"}, {"id": "tolake", "name": "호수로", "x": 88, "y": 68, "icon": "v26-bridge", "act": "travel", "to": "lake"}], "trail": [[24, 30, "water"], [37, 38, "grass", 1], [41, 47, "grass"], [45, 54, "ruin"], [50, 44, "open"], [55, 35, "tree", 1], [68, 27, "tree"], [76, 32, "tree"], [81, 44, "grass"], [86, 54, "water"], [82, 60, "water"], [24, 40, "grass"], [15, 48, "tree"], [17, 61, "open"], [29, 69, "open"], [39, 73, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [1, 11, 12, 13, 14, 15, 3]]},
+  {"key": "lake", "chip": "호수", "title": "은빛 호수", "src": "assets/v26/map_lake.webp", "morningSrc": "assets/v26/map_lake_morning.webp", "sunsetSrc": "assets/v26/map_lake_sunset.webp", "nightSrc": "assets/v26/map_lake_night.webp", "safe": false, "sub": "벚나무 섬과 나루터 · 랜덤 이벤트", "start": 0, "spawnPool": ["fish", "treasure", "spirit", "herb", "potion", "food"], "spots": [{"id": "dock", "name": "나루터 낚시", "x": 19, "y": 26, "icon": "v26-boat", "act": "roulette", "mult": 1, "extra": ["pearl", 1], "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "blossom", "name": "벚나무 제단", "x": 52, "y": 45, "icon": "v26-blossom", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "potion", "deg": 60}, {"key": "treasure", "deg": 60}, {"key": "herb", "deg": 45}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}]}, {"id": "pebble", "name": "조약돌·약초", "x": 7, "y": 44, "icon": "hs-ic-herb", "act": "roulette", "mult": 1, "slices": [{"key": "herb", "deg": 90}, {"key": "potion", "deg": 60}, {"key": "food", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "adventure", "name": "호수 모험", "x": 86, "y": 50, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "bridge", "name": "나무다리", "x": 80, "y": 82, "icon": "v26-bridge", "act": "travel", "to": ["village", "meadow", "forest"]}], "trail": [[12, 63, "open"], [19, 53, "water"], [23, 42, "water", 1], [28, 31, "water"], [36, 22, "grass"], [46, 18, "grass"], [57, 18, "grass"], [67, 21, "tree"], [75, 27, "tree"], [83, 33, "grass", 1], [88, 40, "water"], [84, 60, "water"], [75, 69, "grass"], [67, 76, "grass"], [58, 76, "open"], [48, 71, "open"], [38, 68, "grass"], [28, 66, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 0]]},
   {"key": "shrine", "chip": "사당", "title": "새벽 사당", "src": "assets/v26/map_shrine.webp", "safe": false, "sub": "굽이치는 산길 · 랜덤 이벤트", "start": 0, "spawnPool": ["spirit", "herb", "treasure", "fish", "wood", "food", "potion"], "spots": [{"id": "shrine", "name": "사당", "x": 72, "y": 10, "icon": "v26-house", "act": "choice", "choice": "shrine"}, {"id": "stele", "name": "옛 비석", "x": 68, "y": 23, "icon": "v26-stele", "act": "stele", "story": ["길가에 선 오래된 비석이다. 달과 별이 나란히 새겨져 있고, 바람에 이끼 냄새가 스친다.", "“새벽이 오기 전, 달이 길을 비추고 별이 문을 연다.” 비석 아래에 누군가가 조용히 고대 조각 하나를 놓아 두었다."]}, {"id": "valleyfish", "name": "계곡 낚시", "x": 8, "y": 57, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "sign", "name": "이정표", "x": 35, "y": 57, "icon": "v26-sign", "act": "travel", "to": ["village", "ruins", "forest"]}, {"id": "trailadv", "name": "산길 모험", "x": 85, "y": 58, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}], "trail": [[10, 96, "open"], [17, 90, "open"], [24, 85, "grass"], [31, 79, "grass"], [37, 72, "water"], [43, 67, "open", 1], [47, 60, "open"], [52, 54, "grass"], [57, 48, "grass", 1], [61, 42, "open"], [65, 34, "open"], [28, 67, "grass"], [23, 60, "water"], [16, 50, "water"], [11, 42, "water"], [10, 31, "grass"], [18, 23, "tree"], [28, 14, "tree"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [5, 11, 12, 13, 14, 15, 16, 17]]},
   {"key": "tree", "chip": "당산나무", "title": "당산나무 숲", "src": "assets/v26/map_tree.webp", "nightSrc": "assets/v26/map_tree_night.webp", "safe": false, "sub": "금줄 감은 당산나무 · 랜덤 이벤트", "start": 0, "spawnPool": ["spirit", "herb", "treasure", "fish", "wood", "food", "potion"], "spots": [{"id": "dangsan", "name": "당산나무", "x": 81, "y": 31, "icon": "v26-tree", "act": "tree"}, {"id": "stele", "name": "비석", "x": 89, "y": 52, "icon": "v26-stele", "act": "stele", "story": ["금줄을 두른 당산나무 곁에 오래된 비석이 서 있다. 마을의 오랜 약속이 빼곡히 새겨져 있다.", "“나무가 뿌리내린 땅, 그 그늘 아래 사람이 산다.” 비석을 쓰다듬자 마음이 차분해지고 고대 조각 하나가 손에 쥐어진다."]}, {"id": "pavilion", "name": "초가 정자", "x": 9, "y": 46, "icon": "v26-rest", "act": "restSmall"}, {"id": "falls", "name": "폭포 낚시", "x": 24, "y": 84, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "rock", "name": "바위 정령", "x": 46, "y": 51, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "bridge", "name": "나무다리", "x": 82, "y": 72, "icon": "v26-bridge", "act": "travel", "to": ["village", "forest", "shrine"]}], "trail": [[26, 34, "water"], [36, 38, "open"], [47, 40, "open"], [58, 40, "open"], [66, 36, "open"], [73, 33, "open", 1], [72, 45, "open"], [79, 47, "open"], [85, 60, "grass"], [76, 66, "water"], [66, 72, "water"], [54, 70, "open"], [40, 66, "grass"], [31, 56, "open"], [21, 48, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]},
-  {"key": "snowfield", "chip": "설원", "title": "서리바람 설원", "src": "assets/v26/map_snowfield.webp", "safe": false, "sub": "눈길과 얼음 호수 · 랜덤 이벤트", "start": 0, "spawnPool": ["treasure", "spirit", "herb", "wood", "fish", "food", "potion"], "spots": [{"id": "mine", "name": "폐광 입구", "x": 16, "y": 21, "icon": "v26-mine", "act": "choice", "choice": "mine"}, {"id": "tower", "name": "눈속 돌탑", "x": 27, "y": 44, "icon": "v26-tower", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "scroll", "deg": 45}, {"key": "compass", "deg": 30}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 30}]}, {"id": "shelter", "name": "눈속 쉼터", "x": 61, "y": 43, "icon": "v26-rest", "act": "restSmall"}, {"id": "icefish", "name": "얼음 낚시", "x": 58, "y": 16, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "icetreasure", "name": "빙결 보물", "x": 82, "y": 28, "icon": "hs-ic-treasure", "act": "roulette", "mult": 1.5, "slices": [{"key": "treasure", "deg": 90}, {"key": "scroll", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "adv", "name": "설원 모험", "x": 39, "y": 59, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "rockherb", "name": "바위 약초", "x": 72, "y": 56, "icon": "hs-ic-herb", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "herb", "deg": 90}, {"key": "potion", "deg": 60}, {"key": "food", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "pillar", "name": "석주", "x": 89, "y": 70, "icon": "v26-stele", "act": "roulette", "mult": 1.2, "extra": ["ice_shard", 1], "slices": [{"key": "scroll", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "spirit", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}]}], "trail": [[19, 29, "open"], [24, 35, "grass"], [33, 38, "grass"], [43, 41, "open", 1], [52, 45, "open"], [57, 52, "open"], [65, 50, "open", 1], [73, 46, "tree"], [79, 40, "water"], [72, 25, "water"], [68, 18, "water"], [36, 48, "grass"], [31, 61, "open"], [28, 68, "grass"], [20, 73, "water"], [15, 62, "water"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [3, 11, 12, 13, 14, 15]]},
+  {"key": "snowfield", "chip": "설원", "title": "서리바람 설원", "src": "assets/v26/map_snowfield.webp", "morningSrc": "assets/v26/map_snowfield_morning.webp", "sunsetSrc": "assets/v26/map_snowfield_sunset.webp", "safe": false, "sub": "눈길과 얼음 호수 · 랜덤 이벤트", "start": 0, "spawnPool": ["treasure", "spirit", "herb", "wood", "fish", "food", "potion"], "spots": [{"id": "mine", "name": "폐광 입구", "x": 16, "y": 21, "icon": "v26-mine", "act": "choice", "choice": "mine"}, {"id": "tower", "name": "눈속 돌탑", "x": 27, "y": 44, "icon": "v26-tower", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "scroll", "deg": 45}, {"key": "compass", "deg": 30}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 30}]}, {"id": "shelter", "name": "눈속 쉼터", "x": 61, "y": 43, "icon": "v26-rest", "act": "restSmall"}, {"id": "icefish", "name": "얼음 낚시", "x": 58, "y": 16, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "fish", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "herb", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "icetreasure", "name": "빙결 보물", "x": 82, "y": 28, "icon": "hs-ic-treasure", "act": "roulette", "mult": 1.5, "slices": [{"key": "treasure", "deg": 90}, {"key": "scroll", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "compass", "deg": 45}]}, {"id": "adv", "name": "설원 모험", "x": 39, "y": 59, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 75}, {"key": "herb", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "treasure", "deg": 60}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "rockherb", "name": "바위 약초", "x": 72, "y": 56, "icon": "hs-ic-herb", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "herb", "deg": 90}, {"key": "potion", "deg": 60}, {"key": "food", "deg": 45}, {"key": "treasure", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "wind", "deg": 45}]}, {"id": "pillar", "name": "석주", "x": 89, "y": 70, "icon": "v26-stele", "act": "roulette", "mult": 1.2, "extra": ["ice_shard", 1], "slices": [{"key": "scroll", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "spirit", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}]}], "trail": [[19, 29, "open"], [24, 35, "grass"], [33, 38, "grass"], [43, 41, "open", 1], [52, 45, "open"], [57, 52, "open"], [65, 50, "open", 1], [73, 46, "tree"], [79, 40, "water"], [72, 25, "water"], [68, 18, "water"], [36, 48, "grass"], [31, 61, "open"], [28, 68, "grass"], [20, 73, "water"], [15, 62, "water"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [3, 11, 12, 13, 14, 15]]},
   {"key": "ruins", "chip": "유적지", "title": "고대 유적지", "src": "assets/v26/map_ruins.webp", "safe": false, "sub": "태양과 별의 석판 · 랜덤 이벤트", "start": 0, "spawnPool": ["treasure", "spirit", "scroll", "potion", "food", "herb"], "spots": [{"id": "altar", "name": "유적 제단", "x": 48, "y": 53, "icon": "v26-sun", "act": "roulette", "mult": 1.3, "slices": [{"key": "scroll", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "spirit", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}]}, {"id": "moonstele", "name": "달의 비석", "x": 32, "y": 35, "icon": "hs-ic-moon", "act": "stele", "story": ["달과 별이 새겨진 비석이 유적 한가운데를 지키고 있다. 오래전 이곳에서 별을 읽던 사람들이 세운 것이라 한다.", "“별이 기운 자리에서 고대의 조각은 스스로 빛난다.” 비석에 손을 얹자 머릿속이 맑아지고 고대 조각 하나가 손에 쥐어진다."]}, {"id": "arch", "name": "던전 입구", "x": 65, "y": 28, "icon": "v26-gate", "act": "choice", "choice": "arch"}, {"id": "lantern", "name": "등불 상자", "x": 28, "y": 75, "icon": "v26-lantern", "act": "roulette", "mult": 1, "slices": [{"key": "treasure", "deg": 90}, {"key": "scroll", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}]}, {"id": "eastlantern", "name": "동쪽 석등", "x": 86, "y": 53, "icon": "v26-lantern", "act": "roulette", "mult": 1.2, "slices": [{"key": "treasure", "deg": 90}, {"key": "scroll", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}, {"key": "spirit", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}]}, {"id": "pillar", "name": "빛바랜 기둥", "x": 95, "y": 76, "icon": "hs-ic-treasure", "act": "roulette", "mult": 1.2, "give": {"treasure": ["relic", 1]}, "slices": [{"key": "scroll", "deg": 90}, {"key": "treasure", "deg": 60}, {"key": "spirit", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "trap", "deg": 30}, {"key": "food", "deg": 45}]}, {"id": "tovillage", "name": "마을로", "x": 7, "y": 22, "icon": "v26-bridge", "act": "travel", "to": "village"}], "trail": [[12, 30, "open"], [20, 34, "open"], [25, 39, "ruin"], [34, 44, "ruin"], [44, 44, "ruin", 1], [55, 41, "ruin"], [70, 43, "ruin"], [77, 47, "ruin"], [72, 60, "ruin"], [58, 68, "ruin", 1], [44, 70, "ruin"], [38, 63, "grass"], [24, 61, "ruin"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]}
 ];
 const V26_ZONE_KEYS = V26_ZONES.map(function (z) { return z.key; });
@@ -24127,26 +24145,34 @@ function v26ZoneByKey(k) {
 }
 function v26ZoneIndex(k) { return V26_ZONE_KEYS.indexOf(k); }
 
-/* ---------- 시간대 사이클 (아침 → 낮 → 노을 → 밤 → 아침) ---------- */
+/* ---------- 시간대 사이클 (새벽 → 아침 → 점심 → 저녁 → 밤 → 새벽) ---------- */
 const V26_TIMES = [
+  { key: 'dawn', icon: '🌄', name: '새벽' },
   { key: 'morning', icon: '🌅', name: '아침' },
-  { key: 'day', icon: '☀️', name: '낮' },
-  { key: 'sunset', icon: '🌇', name: '노을' },
+  { key: 'day', icon: '☀️', name: '점심' },
+  { key: 'sunset', icon: '🌇', name: '저녁' },
   { key: 'night', icon: '🌙', name: '밤' }
 ];
-let v26Time = 0;                 /* 0 아침 · 1 낮 · 2 노을 · 3 밤 */
+const V26_TIME_N = V26_TIMES.length;
+let v26Time = 0;                 /* 0 새벽 · 1 아침 · 2 점심 · 3 저녁 · 4 밤 */
 let v26Explored = {};            /* 구역별 — 이번 방문에서 룰렛/탐험을 마쳤는지 */
 function v26TimeInfo(idx) {
-  const i = ((idx == null ? v26Time : idx) % 4 + 4) % 4;
+  const i = (((idx == null ? v26Time : idx) % V26_TIME_N) + V26_TIME_N) % V26_TIME_N;
   return V26_TIMES[i];
 }
 function v26TimeKey() { return v26TimeInfo().key; }
-/* 그 구역·그 시간대에 실제로 띄울 배경 — 초원 노을 · 4개 구역 밤은 전용 그림, 나머지는 CSS 틴트 */
+/* 그 구역·그 시간대에 실제로 띄울 배경
+   · 아침(morningSrc) · 저녁(sunsetSrc) · 밤(nightSrc) 은 전용 그림이 있으면 그대로 (data-real=1 · 틴트 없음)
+   · 새벽은 아침 그림(없으면 기본 그림) 위에 여명 틴트 (data-real=0)
+   · 점심은 기본 그림 (data-real=0 · 틴트 opacity 0)
+   · 전용 그림이 없는 시간대는 기본 그림 + CSS 틴트 */
 function v26ZoneSrc(z, timeKey) {
   const tk = timeKey || v26TimeKey();
   if (!z) return '';
   if (tk === 'night' && z.nightSrc) return z.nightSrc;
   if (tk === 'sunset' && z.sunsetSrc) return z.sunsetSrc;
+  if (tk === 'morning' && z.morningSrc) return z.morningSrc;
+  if (tk === 'dawn') return z.morningSrc || z.src;
   return z.src;
 }
 function v26ZoneHasRealTime(z, timeKey) {
@@ -24154,17 +24180,18 @@ function v26ZoneHasRealTime(z, timeKey) {
   if (!z) return false;
   if (tk === 'night') return !!z.nightSrc;
   if (tk === 'sunset') return !!z.sunsetSrc;
+  if (tk === 'morning') return !!z.morningSrc;
   return false;
 }
 function v26AdvanceTime(reason) {
-  v26Time = (v26Time + 1) % 4;
+  v26Time = (v26Time + 1) % V26_TIME_N;
   v26RenderTime();
   const t = v26TimeInfo();
   try { showToast(t.icon + ' 시간이 흘러 ' + t.name + '이 되었어요', 1600); } catch (e) {}
   return v26Time;
 }
 function v26SetTime(idx, opts) {
-  v26Time = ((idx | 0) % 4 + 4) % 4;
+  v26Time = (((idx | 0) % V26_TIME_N) + V26_TIME_N) % V26_TIME_N;
   v26RenderTime();
   if (!opts || !opts.silent) v26RenderZone();
   return v26Time;
@@ -24187,6 +24214,7 @@ function v26RenderTime() {
 /* ---------- 상태 ---------- */
 let v26Zone = 'village';
 let v26MarkerPos = {};        /* zoneKey -> 현재 징검다리 노드 번호 */
+let v26SpotFocus = {};       /* zoneKey -> 방향키로 고른 장소 인덱스 (마을 .is-focus 하이라이트) */
 let v26Spawns = {};           /* zoneKey -> [{ node, event }] 랜덤 스폰 */
 let v26WheelOpen = false;
 let v26WheelMode = 'spot';    /* 'spot' | 'event' */
@@ -24318,9 +24346,12 @@ function v26SpawnAt(zoneKey, nodeIdx) {
 /* ════════════ 그리기 ════════════ */
 function v26SpotsHTML(z) {
   let h = '';
+  const safe = !!z.safe;
+  const fIdx = v26SpotFocusIdx(z.key);
   z.spots.forEach(function (s, i) {
-    h += '<button type="button" class="v26-spot" data-i="' + i + '" style="--x:' + s.x + '%;--y:' + s.y + '%" aria-label="' + hsEsc(s.name) + '">' +
-      '<img class="v26-ring" src="' + V26_RING_SRC + '" alt="" draggable="false">' +
+    /* v2.6.1 : 마을(안전 구역)은 도넛 금빛 원(v26-ring) 없이 — 방향키로 고른 장소에만 .is-focus 하이라이트 */
+    h += '<button type="button" class="v26-spot' + (safe ? ' no-ring' : '') + (safe && i === fIdx ? ' is-focus' : '') + '" data-i="' + i + '" style="--x:' + s.x + '%;--y:' + s.y + '%" aria-label="' + hsEsc(s.name) + '">' +
+      (safe ? '' : '<img class="v26-ring" src="' + V26_RING_SRC + '" alt="" draggable="false">') +
       '<span class="v26-badge"><svg><use href="#' + s.icon + '"/></svg></span>' +
       '<span class="v26-tag">' + hsEsc(s.name) + '</span></button>';
   });
@@ -24350,6 +24381,15 @@ function v26RenderSpots() {
 function v26RenderTrail() {
   const z = v26ZoneByKey(v26Zone);
   if (!v26TrailEl || !z) return;
+  /* v2.6.1 : 마을(안전 구역)에서는 사이사이 징검다리 동그라미를 숨긴다 */
+  if (z.safe) {
+    v26TrailEl.innerHTML = '';
+    v26TrailEl.hidden = true;
+    if (v26TrailEl.style) v26TrailEl.style.display = 'none';
+    return;
+  }
+  v26TrailEl.hidden = false;
+  if (v26TrailEl.style) v26TrailEl.style.display = '';
   v26TrailEl.innerHTML = v26TrailHTML(z);
 }
 function v26PlaceMarker(nodeIdx, instant) {
@@ -24365,21 +24405,106 @@ function v26PlaceMarker(nodeIdx, instant) {
 function v26RenderMarker() {
   const z = v26ZoneByKey(v26Zone);
   if (!z) return;
+  /* v2.6.1 : 마을(안전 구역)에서는 현재 위치 도넛 원(#v26Marker)을 표시하지 않는다 */
+  if (v26MarkerEl) {
+    if (v26MarkerEl.style) v26MarkerEl.style.display = z.safe ? 'none' : '';
+    v26MarkerEl.hidden = !!z.safe;
+  }
+  if (z.safe) return;
   if (v26MarkerPos[v26Zone] == null) v26MarkerPos[v26Zone] = (z.start != null ? z.start : 0);
   v26PlaceMarker(v26MarkerPos[v26Zone], true);
+}
+/* ════════════ 마을 장소 선택 (.is-focus) · 방향키 이동 · A 실행 ════════════ */
+function v26SpotFocusIdx(zoneKey) {
+  const z = v26ZoneByKey(zoneKey || v26Zone);
+  if (!z || !z.spots.length) return -1;
+  const f = v26SpotFocus[z.key];
+  if (f == null || f < 0 || f >= z.spots.length) return 0;
+  return f;
+}
+function v26ApplyFocusClasses() {
+  if (!v26SpotsEl) return;
+  const z = v26ZoneByKey(v26Zone);
+  if (!z || !z.safe) return;
+  const f = v26SpotFocusIdx(v26Zone);
+  try {
+    const els = (v26SpotsEl.querySelectorAll ? v26SpotsEl.querySelectorAll('.v26-spot') : []) || [];
+    for (let i = 0; i < els.length; i++) {
+      if (els[i] && els[i].classList) els[i].classList.toggle('is-focus', i === f);
+    }
+  } catch (e) {}
+}
+function v26SetSpotFocus(i, opts) {
+  const z = v26ZoneByKey(v26Zone);
+  if (!z || !z.spots[i]) return false;
+  v26SpotFocus[z.key] = i;
+  if (v26SpotsEl && v26SpotsEl.innerHTML) {
+    /* 다시 그려서 is-focus 클래스를 확실히 맞춘다 (DOM 목록이 없는 환경에서도 동작) */
+    v26RenderSpots();
+  } else {
+    v26ApplyFocusClasses();
+  }
+  if (!opts || !opts.silent) { try { AudioSys.sfx('ui'); } catch (e) {} }
+  return true;
+}
+function v26SpotFocusId(zoneKey) {
+  const z = v26ZoneByKey(zoneKey || v26Zone);
+  if (!z) return '';
+  const f = v26SpotFocusIdx(z.key);
+  return (f >= 0 && z.spots[f]) ? z.spots[f].id : '';
+}
+/* 현재 포커스 장소의 좌표 기준으로 그 방향(up/down/left/right)에 있는 가장 가까운 다른 장소로 이동 */
+function v26SpotMove(dir) {
+  const z = v26ZoneByKey(v26Zone);
+  if (!z || !z.spots || z.spots.length < 2) return false;
+  const cur = v26SpotFocusIdx(v26Zone);
+  const a = z.spots[cur];
+  let best = -1, bestScore = 1e9;
+  z.spots.forEach(function (s, i) {
+    if (i === cur) return;
+    const dx = (s.x - a.x) * 15.36;      /* 1536×1024 기준 실제 픽셀 거리 */
+    const dy = (s.y - a.y) * 10.24;
+    let along, across;
+    if (dir === 'left') { along = -dx; across = Math.abs(dy); }
+    else if (dir === 'right') { along = dx; across = Math.abs(dy); }
+    else if (dir === 'up') { along = -dy; across = Math.abs(dx); }
+    else if (dir === 'down') { along = dy; across = Math.abs(dx); }
+    else return;
+    if (along <= 4) return;              /* 그 방향에 있는 장소만 */
+    const score = along + across * 1.6;  /* 방향이 정면에서 벗어날수록 멀게 */
+    if (score < bestScore) { bestScore = score; best = i; }
+  });
+  if (best < 0) return false;
+  return v26SetSpotFocus(best);
+}
+/* boot.js pressDir 에서 호출 — 마을에서는 방향키로 장소 선택 (구역 전환·시간 전진 없음) */
+function v26StageDir(d) {
+  const z = v26ZoneByKey(v26Zone);
+  if (!z || !z.safe) return false;
+  if (v26SheetOn || v26WheelOpen || v26Spinning || v26Moving) return true;   /* 열린 시트·룰렛·이동 중에는 무시 */
+  v26SpotMove(d);
+  return true;                           /* 마을에서는 좌우 방향키로 구역을 넘기지 않는다 */
+}
+/* boot.js pressA(Enter/Space 포함)에서 호출 — 마을에서 포커스된 장소 바로 실행 */
+function v26StageActivate() {
+  const z = v26ZoneByKey(v26Zone);
+  if (!z || !z.safe) return false;
+  if (!v26IsStageBase() || v26SheetOn || v26WheelOpen || v26Spinning || v26Moving) return false;
+  return v26TapSpot(v26SpotFocusIdx(v26Zone));
 }
 function v26RenderZone() {
   const z = v26ZoneByKey(v26Zone);
   if (!z) return;
   if (v26ImgEl) { v26ImgEl.src = v26ZoneSrc(z); v26ImgEl.alt = z.title + ' — ' + z.chip + ' 구역 지도'; }
   if (v26ZoneNameEl) v26ZoneNameEl.textContent = z.title;
+  if (v26FrameEl && v26FrameEl.dataset) v26FrameEl.dataset.safe = z.safe ? '1' : '0';
   v26RenderTime();
   v26ChipEls.forEach(function (c) { if (c && c.classList) c.classList.toggle('on', c.dataset && c.dataset.zone === z.key); });
   v26RenderSpots();
   v26RenderTrail();
   v26RenderMarker();
   if (v26TipEl) v26TipEl.textContent = z.safe
-    ? '금빛 원 안의 장소를 누르면 바로 이용할 수 있어요 · 징검다리를 누르면 길을 따라 걸어요'
+    ? '방향키(▲▼◀▶)로 장소를 고르고 A(실행)로 이용해요 · 장소를 눌러도 바로 돼요'
     : '징검다리 아이콘을 누르면 그 길로 걸어가 룰렛이 열려요 · 금빛 원은 장소';
   v26UpdateHud();
 }
@@ -24427,10 +24552,19 @@ function v26SetZone(key, opts) {
   const prev = v26Zone;
   const prevZ = v26ZoneByKey(prev);
   v26Zone = key;
-  /* 마을 밖에서 룰렛/탐험을 마치고 다른 구역으로 빠져나오면 시간이 한 칸 흐른다 */
-  if (prev !== key && prevZ && !prevZ.safe && v26Explored[prev]) {
+  /* 시간대 5단계 전환 — 한 번의 구역 전환으로는 딱 한 칸만 흐른다 (중복 전진 금지)
+     · 마을(또는 이전 구역)에서 다른 구역으로 새로 나갈 때: 한 칸
+     · 모험(룰렛/탐험)을 마치고 마을로 복귀할 때: 한 칸
+     · 같은 구역(prev === key)에 머무는 동안 · 탐험 없이 발길을 돌릴 때: 그대로 */
+  if (prev !== key && prevZ) {
+    const leavingSafe = !!prevZ.safe;           /* 마을 → 다른 구역 */
+    const toSafe = !!z.safe;                    /* 모험 구역 → 마을 복귀 */
+    const didExplore = !!v26Explored[prev];
+    if (leavingSafe || !toSafe || didExplore) {
+      v26AdvanceTime(toSafe ? 'return' : 'depart');
+    }
     v26Explored[prev] = false;
-    v26AdvanceTime('leave');
+    v26Explored[key] = false;                   /* 새로 들어온 구역은 다시 탐험해야 한다 */
   }
   if (v26MarkerPos[key] == null) v26MarkerPos[key] = (z.start != null ? z.start : 0);
   v26Moving = false; v26MoveToken++;
@@ -24453,6 +24587,8 @@ function v26ZoneStep(delta) {
 function v26EnterStage(opts) {
   opts = opts || {};
   if (typeof titleActive !== 'undefined' && titleActive) return false;
+  /* 새 게임은 새벽(0) · 마을에서 시작한다 */
+  if (opts.fresh) { v26Time = 0; v26Explored = {}; v26Zone = 'village'; v26MarkerPos = {}; v26Spawns = {}; v26SpotFocus = {}; }
   if (typeof uiStackReset === 'function') {
     /* 시작 직후 도입 안내(#ovIntro)처럼 이미 팝업이 떠 있으면 그 팝업은 그대로 두고
        아래 기본 모드만 stage 로 바꾼다 (안내를 닫으면 월드 뷰로 돌아온다) */
@@ -24953,6 +25089,20 @@ function v26SheetPick(i) {
 }
 
 /* ════════════ 장소 동작 ════════════ */
+/* 마을 '마을 밖으로' 4방향 출발지 — 초원 · 설원 · 숲 · 호수 */
+function v26VillageExitItems() {
+  const opts = [
+    ['meadow', '초원으로', '초원 들판 · 흙길과 룰렛'],
+    ['snowfield', '설원으로', '서리바람 설원 · 눈길과 얼음 호수'],
+    ['forest', '숲으로', '새벽숲 · 이끼와 고목의 숲길'],
+    ['lake', '호수로', '은빛 호수 · 벚나무 섬과 나루터']
+  ];
+  return opts.map(function (o) {
+    const tz = v26ZoneByKey(o[0]);
+    if (!tz) return null;
+    return { label: o[1], sub: o[2], icon: 'v26-bridge', fn: function () { v26SetZone(o[0]); } };
+  }).filter(function (x) { return !!x; });
+}
 function v26TravelItem(zoneKey) {
   const tz = v26ZoneByKey(zoneKey);
   if (!tz) return null;
@@ -25101,7 +25251,10 @@ function v26RunSpot(z, s) {
     case 'stele': return v26Stele(z, s);
     case 'travel': {
       const to = s.to;
-      if (Array.isArray(to)) {
+      if (s.id === 'gofield') {
+        /* v2.6.1 : '마을 밖으로' — 초원·설원·숲·호수 4방향 출발 선택 */
+        v26OpenSheet(s.name + ' — 어디로 갈까요?', v26VillageExitItems());
+      } else if (Array.isArray(to)) {
         v26OpenSheet(s.name + ' — 어디로 갈까요?', to.map(v26TravelItem).filter(function (x) { return !!x; }));
       } else v26SetZone(to);
       return true;
@@ -25118,6 +25271,7 @@ function v26TapSpot(i) {
   const z = v26ZoneByKey(v26Zone);
   const s = z && z.spots[i];
   if (!s) return false;
+  if (z.safe) v26SetSpotFocus(i, { silent: true });   /* 탭한 장소로 포커스도 옮겨 둔다 */
   try { AudioSys.sfx('ui'); } catch (e) {}
   v26RunSpot(z, s);
   return true;
@@ -25192,13 +25346,25 @@ function v26BindUI() {
 v26BuildChips();
 v26BindUI();
 
+/* 저장 슬롯에서 월드 뷰의 구역·시간대를 되살린다 (v2.6.1 · 적용은 applySave 끝) */
+function v26RestoreStage(st) {
+  if (!st || typeof st !== 'object') return false;
+  const z = (typeof st.zone === 'string') ? v26ZoneByKey(st.zone) : null;
+  if (z) v26Zone = z.key;
+  if (typeof st.time === 'number' && isFinite(st.time)) {
+    v26Time = (((st.time | 0) % V26_TIME_N) + V26_TIME_N) % V26_TIME_N;
+  }
+  v26Explored = {};
+  return !!z;
+}
+
 window.__V26 = {
   bgDir: V26_BG_DIR,
   ringSrc: V26_RING_SRC,
   plaqueSrc: V26_PLAQUE_SRC,
   zoneKeys: V26_ZONE_KEYS.slice(),
   zones: V26_ZONES.map(function (z) {
-    return { key: z.key, chip: z.chip, title: z.title, src: z.src, nightSrc: z.nightSrc || null, sunsetSrc: z.sunsetSrc || null, safe: !!z.safe, sub: z.sub, spots: z.spots.length, trail: z.trail.length, spawnPool: (z.spawnPool || []).slice() };
+    return { key: z.key, chip: z.chip, title: z.title, src: z.src, morningSrc: z.morningSrc || null, sunsetSrc: z.sunsetSrc || null, nightSrc: z.nightSrc || null, safe: !!z.safe, sub: z.sub, spots: z.spots.length, trail: z.trail.length, spawnPool: (z.spawnPool || []).slice() };
   }),
   spotsOf: function (key) { const z = v26ZoneByKey(key || v26Zone); return z ? z.spots.map(function (s, i) { return { i: i, id: s.id, name: s.name, x: s.x, y: s.y, icon: s.icon, act: s.act, slices: s.slices || null }; }) : []; },
   trailOf: function (key) { const z = v26ZoneByKey(key || v26Zone); return z ? z.trail.map(function (n, i) { return { i: i, x: n[0], y: n[1], biome: n[2], junc: !!n[3] }; }) : []; },
@@ -25214,6 +25380,13 @@ window.__V26 = {
       shown: v26Shown, mode: mode, zone: v26Zone, time: v26TimeKey(), base: (typeof uiStackSnapshot === 'function') ? uiStackSnapshot().base : null,
       imgSrc: (v26ImgEl && v26ImgEl.src) || '', timeBadge: (v26TimeEl && v26TimeEl.textContent) || '', zoneName: (v26ZoneNameEl && v26ZoneNameEl.textContent) || '',
       marker: v26MarkerPos[v26Zone] || 0, moving: v26Moving,
+      safe: !!(v26ZoneByKey(v26Zone) && v26ZoneByKey(v26Zone).safe),
+      markerShown: !(v26MarkerEl && (v26MarkerEl.hidden || (v26MarkerEl.style && v26MarkerEl.style.display === 'none'))),
+      trailShown: !(v26TrailEl && (v26TrailEl.hidden || (v26TrailEl.style && v26TrailEl.style.display === 'none'))),
+      trailNodes: (v26TrailEl && v26TrailEl.innerHTML) ? (v26TrailEl.innerHTML.match(/v26-node/g) || []).length : 0,
+      ringNodes: (v26SpotsEl && v26SpotsEl.innerHTML) ? (v26SpotsEl.innerHTML.match(/class="v26-ring"/g) || []).length : 0,
+      spotNodes: (v26SpotsEl && v26SpotsEl.innerHTML) ? (v26SpotsEl.innerHTML.match(/class="v26-spot/g) || []).length : 0,
+      focus: v26SpotFocusIdx(v26Zone), focusId: v26SpotFocusId(), focusHtml: (v26SpotsEl && v26SpotsEl.innerHTML) ? (v26SpotsEl.innerHTML.match(/is-focus/g) || []).length : 0,
       wheelOpen: v26WheelOpen, wheelMode: v26WheelMode, wheelNode: v26WheelNode, spinning: v26Spinning,
       rotation: v26Rotation, wheelSlices: v26WheelSlices.slice(), lastResult: v26LastResult,
       sheetOpen: v26SheetOn, spawns: (v26Spawns[v26Zone] || []).map(function (e) { return { node: e.node, event: e.event }; })
@@ -25221,6 +25394,11 @@ window.__V26 = {
   },
   enterStage: v26EnterStage, exitToField: v26ExitToField, openStage: v26OpenStage, sync: v26Sync, back: v26Back,
   setZone: v26SetZone, zoneStep: v26ZoneStep,
+  focusIndex: function (key) { return v26SpotFocusIdx(key); }, focusId: v26SpotFocusId,
+  focusMove: v26SpotMove, focusActivate: v26StageActivate, stageDir: v26StageDir,
+  setFocus: function (i, opts) { return v26SetSpotFocus(i, opts); },
+  villageExitItems: function () { return v26VillageExitItems().map(function (x) { return x.label; }); },
+  restoreStage: v26RestoreStage,
   spawnsOf: function (key) { return (v26Spawns[key || v26Zone] || []).map(function (e) { return { node: e.node, event: e.event }; }); },
   reroll: v26RerollZone, consumeNode: v26ConsumeNode,
   biomeFits: v26BiomeFits,
@@ -25276,6 +25454,9 @@ function saveGame() {
     const spos = isDungeon ? (rt || surfacePos)
       : { map: safeMap, tx: player.tx, ty: player.ty, dir: player.dir };
     const slot = clamp(activeSlot || 1, 1, 3);
+    /* v2.6.1 : 월드 뷰의 구역·시간대도 슬롯에 함께 적는다 (불러오면 그 구역·그 시간대로 돌아온다) */
+    let stageSave = null;
+    try { if (typeof v26Zone === 'string' && typeof v26Time === 'number') stageSave = { zone: v26Zone, time: v26Time }; } catch (e) {}
     /* v2.3.6 : 저장 시점의 실제 지역명도 함께 적어 둔다 (목록 표시는 좌표로 다시 계산하므로 예전 저장도 그대로 동작) */
     const saveZone = safeMap === 'cabin' ? '오두막'
       : (safeMap === 'town' ? worldZone(spos.tx, spos.ty) : (MAPS[safeMap] && MAPS[safeMap].name) || '들판');
@@ -25311,6 +25492,7 @@ function saveGame() {
       rescued: rescued.slice(),
       party: party.map(c => ({ ...c })),
       night: { fatigued: !!night.fatigued },
+      stage: stageSave,
       hero: heroGender,
       muted: AudioSys.isMuted(),
       musicOn: AudioSys.isMusicOn(),
@@ -25426,6 +25608,8 @@ function applySave(d, legacy) {
   clampVitals();
   /* v2.5.0 : 예전 저장에서 이미 던전을 정화했다면 남은 랜드마크(다리·낚시터·금고)도 같이 열어 준다 */
   if (typeof v250CheckLandmarkTriggers === 'function') v250CheckLandmarkTriggers(true);
+  /* v2.6.1 : 저장된 월드 뷰 구역·시간대 복원 (옛 저장에는 stage 가 없어 마을·새벽 그대로) */
+  if (d.stage && typeof v26RestoreStage === 'function') v26RestoreStage(d.stage);
 }
 function loadGame(slot) {
   const sn = clamp(slot || activeSlot || 1, 1, 3);
@@ -25494,8 +25678,14 @@ function keyDirOf(k) {
 function pressDir(d) {
   if (trans.active) return;
   if (gatherGame.active) return;          /* 채집 타이밍 중에는 이동하지 않는다 */
-  /* v2.6.0 : 월드 뷰에서는 좌우로 구역을 넘겨 본다 */
-  if (mode === 'stage') { if (d === 'left') return v26ZoneStep(-1); if (d === 'right') return v26ZoneStep(1); return; }
+  /* v2.6.0 : 월드 뷰에서는 좌우로 구역을 넘겨 본다
+     v2.6.1 : 마을에서는 방향키(▲▼◀▶)로 장소를 고른다 (v26StageDir) */
+  if (mode === 'stage') {
+    if (typeof v26StageDir === 'function' && v26StageDir(d)) return;
+    if (d === 'left') return v26ZoneStep(-1);
+    if (d === 'right') return v26ZoneStep(1);
+    return;
+  }
   if (mode === 'field') { tryMove(d); return; }
   if (mode === 'onboard') { if (d === 'left' || d === 'up') return onboardPrev(); return onboardNext(); }
   if (mode === 'bag' || mode === 'storage') { bagMove(d); return; }
@@ -25535,6 +25725,10 @@ function pressA() {
     case 'confirm': confirmYes(); break;
     case 'mapview': closeMapView(); break;
     case 'menu': break;
+    case 'stage':
+      /* v2.6.1 : 마을에서 A(Enter/Space) = 포커스된 장소 실행 */
+      if (typeof v26StageActivate === 'function') v26StageActivate();
+      break;
   }
 }
 function pressB() {

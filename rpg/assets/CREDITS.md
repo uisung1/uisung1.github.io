@@ -137,3 +137,12 @@ v0.4에서 쓰던 외부 CC0 스프라이트(Kenney Tiny Town · Tiny Ski · Tin
 - **시간대 사이클** — 아침→낮→노을→밤. 마을 밖에서 룰렛/탐험을 마치고 다른 구역으로 떠날 때 한 칸 흐른다. 초원은 노을에 `map_meadow_sunset.webp`, 초원·숲·호수·당산나무는 밤에 `_night.webp` 를 띄우고, 나머지(마을·사당·설원·유적지)는 CSS 틴트 폴백.
 - **기존 유지** — 도트 필드 토글(상단 '도트' 버튼 ↔ HUD '🧭 탐색' 칩), 저장 schema 13 · layout 13 불변, v2.5.0 탐색 지도(`#ovHotspot`, Y 지도 버튼) · 룰렛 자산(`assets/v25/wheel/`) 그대로 재사용, 던전 보드 원본 선명 렌더 유지.
 - 검증 `build_v21/tests/t_v260.js` · `work_tmp/v260/run_tests_par.py` · 미리보기 `previews/v260/`.
+
+## v2.6.1 (2027-01-01) — 숲·호수·설원 시간대 9장(아침·점심·저녁) · 시간대 5단계(새벽·아침·점심·저녁·밤) · 마을 화면 정리
+- **원본**: 백의성 님이 버드로 받아 전달한 1536×1024 JPG 9장(`attachments/2027-01-01/1000032586~94`). 숲(아침·점심·저녁) · 호수(아침·점심·저녁) · 설원(아침·점심·저녁).
+- **배지 제거**: v2.6.0 과 같은 방식 — 우하단 'AI 생성' 알약(1238,884)-(1504,984) 마스크 + 글자 검출 마스크 ∪ → Criminisi exemplar 인페인팅(patch 11 · `work_tmp/v261/criminisi.py` · `work_tmp/v261/clean9.py`) → 잔여 백색/고스트 0 확인 → WebP q87.
+- **에셋 9장 (`assets/v26/`)** — 새 파일 6: `map_forest_morning.webp`(648KB) · `map_forest_sunset.webp`(582KB) · `map_lake_morning.webp`(500KB) · `map_lake_sunset.webp`(483KB) · `map_snowfield_morning.webp`(555KB) · `map_snowfield_sunset.webp`(497KB) / 교체 3: `map_forest.webp`(점심) · `map_lake.webp`(점심) · `map_snowfield.webp`(점심). 설원 밤 그림은 없어 기존 달빛 틴트 유지.
+- **시간대 5단계** — `V26_TIMES` `새벽(🌄) → 아침(🌅) → 점심(☀️) → 저녁(🌇) → 밤(🌙)` · `v26ZoneSrc`/`v26ZoneHasRealTime`: 아침 `morningSrc` · 저녁 `sunsetSrc` · 밤 `nightSrc` 는 전용 그림(data-real=1), 새벽은 아침 그림(없으면 기본) + 새 푸른빛·연분홍 여명 틴트(data-real=0), 점심은 기본 그림(틴트 opacity 0). 전환은 마을/이전 구역에서 다른 구역으로 새로 나갈 때 +1, 모험을 마치고 마을로 복귀할 때 +1(중복 전진 없음, `v26Explored` 정리).
+- **마을 화면 정리** — 마을(안전 구역)에서는 현재 위치 도넛 원(`#v26Marker`) · 장소 금빛 원(`.v26-ring`) · 징검다리 동그라미(`#v26Trail`)를 숨긴다(`data-safe="1"` CSS + HTML 미출력). 대신 방향키(▲▼◀▶)로 장소를 고르는 `.is-focus` 하이라이트(밝은 금빛 테두리·그림자·1.18배)를 쓰고, A(Enter/Space)로 포커스된 장소를 실행한다. 마을 출구는 `마을 밖으로` 한 곳으로 정리해 초원·설원·숲·호수 4방향 선택창으로 나간다.
+- **저장** — `saveGame` 에 `stage:{zone,time}` 을 적고 `applySave` 에서 `v26RestoreStage` 로 복원(옛 저장은 마을·새벽 그대로 · schema 13/layout 13 불변).
+- 검증 `build_v21/tests/t_v260.js` · `work_tmp/v261/run_tests_par.py` · 미리보기 `previews/v261/`.
