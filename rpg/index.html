@@ -2409,9 +2409,10 @@
     border-color: rgba(108, 84, 56, .55); opacity: .86;
   }
   #v26Stage .v26-frame[data-time="night"] .v26-node .v26-stone {
-    background: radial-gradient(ellipse at 38% 26%, rgba(206, 212, 231, .62) 0%, rgba(158, 166, 190, .5) 48%, rgba(110, 118, 142, .45) 78%, rgba(72, 80, 104, .42) 100%);
-    border-color: rgba(52, 60, 82, .7); opacity: .8;
-    box-shadow: 0 calc(2px * var(--vs, 1)) calc(3px * var(--vs, 1)) rgba(8, 12, 26, .45), inset 0 1px 0 rgba(226, 236, 255, .35);
+    width: calc(15px * var(--vs, 1)); height: calc(15px * var(--vs, 1));
+    background: radial-gradient(ellipse at 40% 28%, rgba(232, 238, 252, .86) 0%, rgba(184, 194, 218, .74) 46%, rgba(132, 142, 172, .62) 78%, rgba(96, 106, 134, .56) 100%);
+    border-color: rgba(74, 84, 112, .62); opacity: .88;
+    box-shadow: 0 calc(2px * var(--vs, 1)) calc(3px * var(--vs, 1)) rgba(8, 12, 26, .5), inset 0 calc(-1px * var(--vs, 1)) calc(2px * var(--vs, 1)) rgba(60, 70, 96, .5), inset 0 1px 0 rgba(240, 246, 255, .5);
   }
 
   /* 주요 장소 — 금빛 원(납작하게 눕힌 타원) + 아이콘 배지 + 이름표 */
@@ -25312,10 +25313,19 @@ function v26VillageExitItems() {
     return { label: o[1], sub: o[2], icon: 'v26-bridge', fn: function () { v26SetZone(o[0]); } };
   }).filter(function (x) { return !!x; });
 }
+/* 받침에 맞는 조사 — '새벽골 마을로' / '고대 유적지로' / '새벽숲으로' */
+function v26Ro(word) {
+  const s = String(word || '');
+  if (!s.length) return '으로';
+  const ch = s.charCodeAt(s.length - 1);
+  if (ch < 0xac00 || ch > 0xd7a3) return '으로';
+  const jong = (ch - 0xac00) % 28;
+  return (jong === 0 || jong === 8) ? '로' : '으로';
+}
 function v26TravelItem(zoneKey) {
   const tz = v26ZoneByKey(zoneKey);
   if (!tz) return null;
-  return { label: tz.title + '으로', sub: '구역 이동 · 물음표 룰렛과 빈 땅 탐색', icon: 'v26-bridge', fn: function () { v26SetZone(zoneKey); } };
+  return { label: tz.title + v26Ro(tz.title), sub: '구역 이동 · 물음표 룰렛과 빈 땅 탐색', icon: 'v26-bridge', fn: function () { v26SetZone(zoneKey); } };
 }
 function v26DungeonItems() {
   const ids = (typeof DUNGEON_ORDER !== 'undefined') ? DUNGEON_ORDER : ['forest', 'coast', 'frost', 'volcano'];
