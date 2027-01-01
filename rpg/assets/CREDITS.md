@@ -159,3 +159,15 @@ v0.4에서 쓰던 외부 CC0 스프라이트(Kenney Tiny Town · Tiny Ski · Tin
   - 유적지: `map_ruins_morning.webp` (593,618B · `1000032607`) · `map_ruins_sunset.webp` (512,800B · `1000032606`) · `map_ruins_night.webp` (421,944B · `1000032611`)
 - **연결** — `V26_ZONES` 8구역 모두 `morningSrc`(아침) · `src`(점심) · `sunsetSrc`(저녁) · `nightSrc`(밤) 보유(8×4=32장). 새벽은 그대로 아침 그림 + 여명 틴트. `game_meta.js` v2.6.2.
 - 검증 `build_v21/tests/t_v260.js`(구역×시간대 40케이스) · `work_tmp/v262/run_tests_par.py` · 미리보기 `previews/v262/`.
+
+## v2.6.3 (2027-01-01) — 새 마을 5시간대(새벽·아침·점심·저녁·밤) · 마을 시설 15곳 연결 · 한옥 현판 이름표
+- **원본**: 백의성 님이 버드로 받아 전달한 1536×1024 JPG 5장(새 마을 5시간대, 라벨 없는 그림) + 한옥 창살 현판 1장.
+  - 새벽 `map_village_dawn.webp` ← `attachments/2027-01-01/1000032615` (보라·분홍 여명 + 불빛)
+  - 아침 `map_village_morning.webp` ← `1000032617` (밝은 아침 해)
+  - 점심 `map_village.webp` ← `1000032619` (맑은 한낮)
+  - 저녁 `map_village_sunset.webp` ← `1000032622` (짙은 황금 노을 · 같은 날 더 진한 노을로 교체분)
+  - 밤 `map_village_night.webp` ← `1000032618` (보름달 + 등불)
+- **배지 제거**: 우하단 'AI 생성' 알약(1238,884)-(1504,984) ∪ 글자 검출 마스크 → Criminisi exemplar 인페인팅(patch 9 · `work_tmp/v263/crim_restricted.py` · `work_tmp/v263/clean5r.py`). 마당 허수아비가 도로에 복제되지 않도록 소스 후보를 담벽 아래 흙·풀·덤불로 제한했고, 잔여 백색/고스트 0 확인 → WebP q87.
+- **에셋 6장 (`assets/v26/`)** — `map_village_dawn.webp` (394,542B) · `map_village_morning.webp` (499,306B · 교체) · `map_village.webp` (523,374B · 교체) · `map_village_sunset.webp` (497,530B · 교체) · `map_village_night.webp` (340,378B · 교체) · `sign_plate.webp` (1503×485 RGBA · 113,620B · `1000032624` 의 흰 배경을 알파로 떼고 'AI 생성' 마크를 잘라낸 한옥 창살 현판).
+- 미리보기 `previews/v263/badge_before_after_5.jpg` · `previews/v263/contact_sheet_5.jpg` · `previews/v263/sign_plate_preview.jpg`.
+- 검증 `build_v21/tests/t_v260.js` (21항목) · `work_tmp/v263/run_tests_par.py` · 미리보기 `previews/v263/`.
