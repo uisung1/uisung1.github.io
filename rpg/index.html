@@ -3003,11 +3003,26 @@
   #ovTitle .titlelogo { top: 4.5%; left: 50%; transform: translateX(-50%); width: auto; text-align: center; }
   #ovTitle .titlelogo::before { content: none; display: none; }   /* v2.7.1 : 글자 로고 외곽선 대신 붓글씨 그림 로고 */
   #ovTitle .titlelogo .t27-logo { display: block; width: clamp(150px, 24vw, 240px); height: auto; margin: 0 auto; filter: drop-shadow(0 3px 6px rgba(40, 16, 4, .55)) drop-shadow(0 0 14px rgba(255, 226, 170, .35)); }
+  /* v2.7.1 : 새 타이틀은 화면 전체를 덮는 풀스크린(fixed) — 휴대폰에서도 일러스트가 화면 가득 */
+  body.title-on { padding: 0; overflow: hidden; }
+  body.title-on #ovTitle { position: fixed; inset: 0; z-index: 40; }
+  body.title-on #ovTitle .titlebg { inset: 0; }
   #ovTitle .titlemenu.t27menu {
-    position: absolute; left: 50%; top: auto; bottom: 5.5%; transform: translateX(-50%); width: auto; display: block;
+    position: absolute; left: 50%; top: auto; bottom: 4.5%; transform: translateX(-50%); width: auto;
+    display: grid; grid-template-columns: auto auto; gap: clamp(4px, 1.4vw, 12px) clamp(6px, 2vw, 16px); justify-items: center; align-items: center;
   }
-  #ovTitle .t27menu-grid, #ovTitle .t27menu { display: grid; }
-  #ovTitle .titlemenu.t27menu { grid-template-columns: auto auto; gap: clamp(4px, 1.4vw, 12px) clamp(6px, 2vw, 16px); justify-items: center; align-items: center; }
+  @media (orientation: portrait) and (max-width: 600px) {
+    #ovTitle .titlelogo { top: 7%; }
+    #ovTitle .titlelogo .t27-logo { width: clamp(160px, 46vw, 240px); }
+    #ovTitle .titlemenu.t27menu { bottom: 7%; gap: 10px 12px; }
+    .t27btn img { width: clamp(118px, 34vw, 156px); }
+  }
+  @media (orientation: landscape) and (max-height: 520px) {
+    #ovTitle .titlelogo { top: 3%; }
+    #ovTitle .titlelogo .t27-logo { width: clamp(110px, 20vh, 170px); }
+    #ovTitle .titlemenu.t27menu { bottom: 4%; }
+    .t27btn img { width: clamp(86px, 22vh, 132px); }
+  }
   .t27btn { margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; display: block; line-height: 0; touch-action: manipulation; filter: drop-shadow(0 3px 5px rgba(20, 10, 4, .5)); transition: transform .1s ease, filter .12s ease; }
   .t27btn img { display: block; width: clamp(96px, 21vw, 148px); height: auto; -webkit-user-drag: none; }
   .t27btn:active { transform: translateY(2px) scale(.97); }
