@@ -3146,11 +3146,12 @@
   }
 
   /* ⑧ v2.7.1 하단 HUD — 좌하단 플립 시계(실제 날짜 + 시간대 시각) · 가운데 안내 · 우하단 메뉴 버튼 */
+  #v26Stage #v26MenuBtn { display: none !important; }   /* v2.7.1 : 상단 메뉴 버튼은 우하단 메뉴 버튼으로 이동 */
   #v26Stage .v271-hud { flex: 0 0 auto; display: flex; align-items: center; gap: 5px; padding: 0 1px; min-width: 0; }
   #v26Stage .v271-clock { position: relative; flex: 0 0 auto; width: clamp(126px, 44vw, 200px); aspect-ratio: 1525 / 402; filter: drop-shadow(0 2px 3px rgba(40, 26, 12, .35)); }
   #v26Stage .v271-clockbg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
   #v26Stage .v271-digits { position: absolute; inset: 0; pointer-events: none; }
-  #v26Stage .v271-d { position: absolute; height: 20.5%; width: auto; transform: translate(-50%, -50%); display: block; }
+  #v26Stage .v271-d { position: absolute; height: 18.4%; width: auto; transform: translate(-50%, -50%); display: block; }
   #v26Stage .v271-hud .v26-foot { flex: 1 1 auto; min-width: 0; padding: 0 2px; font-size: 9.5px; line-height: 1.25; align-self: center; }
   #v26Stage .v271-menubtn { flex: 0 0 auto; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; line-height: 0; filter: drop-shadow(0 2px 3px rgba(40, 26, 12, .4)); }
   #v26Stage .v271-menubtn img { display: block; width: clamp(58px, 18vw, 84px); height: auto; -webkit-user-drag: none; }
@@ -3689,7 +3690,7 @@
           <!-- v2.7.1 : 구역 바로가기 칩은 감추고(맵 안에서만 이동) 가방·메뉴·지도만 상단 바에 — 도트 버튼은 숨김(내부 API·코드는 v2.7.0-dot-backup 태그로 보존) -->
           <div class="v26-acts">
             <button id="v26BagBtn" class="v26-abtn" type="button" aria-label="가방">가방</button>
-            <button id="v26MenuBtn" class="v26-abtn" type="button" aria-label="메뉴">메뉴</button>
+            <button id="v26MenuBtn" class="v26-abtn" type="button" aria-label="메뉴" hidden>메뉴</button>
             <button id="v26MapBtn" class="v26-abtn" type="button" aria-label="지도">지도</button>
             <button id="v26DotBtn" class="v26-abtn v271-hidden" type="button" aria-label="도트 필드로" hidden tabindex="-1">도트</button>
           </div>
