@@ -24865,7 +24865,11 @@ function hsFitMapCard() {
       const r2 = ch.getBoundingClientRect();
       if (r2 && r2.height) others += r2.height;
     }
-    const avail = Math.max(120, br.height - others - 16);
+    const topEl = document.querySelector('#ovHotspot .hs-top');
+    const topH = (topEl && topEl.getBoundingClientRect) ? (topEl.getBoundingClientRect().height || 40) : 40;
+    const vh = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 0;
+    const baseH = vh ? (vh - 16 - 40 - topH - others) : (br.height - others - 16);
+    const avail = Math.max(108, baseH);
     const w = Math.floor(Math.min(br.width, avail * 1.5));
     hsMapCard.style.width = w + 'px';
     hsMapCard.style.height = Math.floor(w / 1.5) + 'px';
