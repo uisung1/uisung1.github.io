@@ -1,0 +1,12 @@
+{
+  "name": "도트 RPG · 새벽골",
+  "short_name": "새벽골",
+  "description": "모바일에서 가볍게 즐기는 새벽골 RPG — 가로 화면에 맞춰진 수채화 마을과 모험.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#2b2922",
+  "theme_color": "#2b2922",
+  "icons": []
+}
