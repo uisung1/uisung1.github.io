@@ -2666,16 +2666,16 @@
   #v26Stage .v26-chips { flex: 1 1 auto; min-width: 0; }
 
   /* ③ 장면(실내·야외 이벤트) 전체 화면 전환 — 상단바·툴바·안내를 감추고 그림을 화면 가득 채운다 */
-  #v26Stage[data-scene], #v26Stage[data-dialog="1"] { padding: 0; gap: 0; background: #14100c; }
-  #v26Stage[data-scene] .v26-top, #v26Stage[data-scene] .v26-tools, #v26Stage[data-scene] .v26-foot,
+  #v26Stage[data-scene]:not([data-scene=""]), #v26Stage[data-dialog="1"] { padding: 0; gap: 0; background: #14100c; }
+  #v26Stage[data-scene]:not([data-scene=""]) .v26-top, #v26Stage[data-scene]:not([data-scene=""]) .v26-tools, #v26Stage[data-scene]:not([data-scene=""]) .v26-foot,
   #v26Stage[data-dialog="1"] .v26-top, #v26Stage[data-dialog="1"] .v26-tools, #v26Stage[data-dialog="1"] .v26-foot,
   #v26Stage[data-dialog="1"] .v27-scenebar { display: none !important; }
-  #v26Stage[data-scene] .v26-body, #v26Stage[data-dialog="1"] .v26-body { padding: 0; }
-  #v26Stage[data-scene] .v26-frame, #v26Stage[data-dialog="1"] .v26-frame {
+  #v26Stage[data-scene]:not([data-scene=""]) .v26-body, #v26Stage[data-dialog="1"] .v26-body { padding: 0; }
+  #v26Stage[data-scene]:not([data-scene=""]) .v26-frame, #v26Stage[data-dialog="1"] .v26-frame {
     width: 100% !important; height: 100% !important; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none;
   }
-  #v26Stage[data-scene] .v26-frame > img.v26-bg, #v26Stage[data-dialog="1"] .v26-frame > img.v26-bg { object-fit: cover; }
-  #v26Stage[data-scene] .v26-spots, #v26Stage[data-scene] .v26-trail, #v26Stage[data-scene] .v26-marker, #v26Stage[data-scene] .v26-tint,
+  #v26Stage[data-scene]:not([data-scene=""]) .v26-frame > img.v26-bg, #v26Stage[data-dialog="1"] .v26-frame > img.v26-bg { object-fit: cover; }
+  #v26Stage[data-scene]:not([data-scene=""]) .v26-spots, #v26Stage[data-scene]:not([data-scene=""]) .v26-trail, #v26Stage[data-scene]:not([data-scene=""]) .v26-marker, #v26Stage[data-scene]:not([data-scene=""]) .v26-tint,
   #v26Stage[data-dialog="1"] .v26-spots, #v26Stage[data-dialog="1"] .v26-trail, #v26Stage[data-dialog="1"] .v26-marker,
   #v26Stage[data-dialog="1"] .v26-tint { display: none !important; }
 
@@ -26236,7 +26236,10 @@ function v27RenderSceneTime() {
   if (v27Scene && V27_EL.name) V27_EL.name.textContent = v27SceneTitle();
 }
 function v27RenderScene() {
-  if (V27_EL.stage && V27_EL.stage.dataset) V27_EL.stage.dataset.scene = v27Scene ? v27Scene.kind : '';
+  if (V27_EL.stage && V27_EL.stage.dataset) {
+    if (v27Scene) V27_EL.stage.dataset.scene = v27Scene.kind;
+    else { V27_EL.stage.dataset.scene = ''; if (V27_EL.stage.removeAttribute) V27_EL.stage.removeAttribute('data-scene'); }
+  }
   if (V27_EL.bar) V27_EL.bar.hidden = !v27Scene;
   if (v27Scene) {
     if (V27_EL.name) V27_EL.name.textContent = v27SceneTitle();
@@ -26312,7 +26315,7 @@ function v27SpotTap(z, s) {
 function v27ExitScene(silent) {
   if (!v27Scene) return false;
   v27Scene = null;
-  if (V27_EL.stage && V27_EL.stage.dataset) V27_EL.stage.dataset.scene = '';
+  if (V27_EL.stage && V27_EL.stage.dataset) { V27_EL.stage.dataset.scene = ''; if (V27_EL.stage.removeAttribute) V27_EL.stage.removeAttribute('data-scene'); }
   if (V27_EL.bar) V27_EL.bar.hidden = true;
   if (typeof v26RenderTime === 'function') v26RenderTime();
   return true;
@@ -26410,9 +26413,13 @@ function v27LayoutShop() {
   const box = (typeof document !== 'undefined' && document.querySelector) ? document.querySelector('#ovDialog .dbox') : null;
   if (!box || !box.getBoundingClientRect) return;
   const r = box.getBoundingClientRect();
-  if (!r || !r.height || !r.top) return;
-  const H = window.innerHeight || 800;
-  const bottom = Math.max(96, Math.round(H - r.top + 8));
+  if (!r || !r.height) return;
+  /* #ovDialog 기준 상대 좌표 — 화면이 창 크기와 달라도(넓은 화면·안내 틀) 상점 창이 대사창 바로 위에 선다 */
+  const ov = $('ovDialog');
+  const oy = (ov && ov.getBoundingClientRect) ? (ov.getBoundingClientRect().top || 0) : 0;
+  const H = (ov && ov.clientHeight) ? ov.clientHeight : ((typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 800);
+  const topRel = r.top - oy;
+  const bottom = Math.max(96, Math.round(H - topRel + 8));
   win.style.bottom = bottom + 'px';
 }
 function v27ShopMaxQty(sel) {
@@ -26559,7 +26566,7 @@ function v27ShopSync() {
 function v27MarketOpen(tab) {
   v27Shop = { kind: 'market', tab: (tab === 'sell') ? 'sell' : 'buy', sel: null, qty: 1 };
   openDialog({
-    name: '만물상 거래', shopTitle: '만물상 거래', pages: [''], choices: [],
+    name: '만물상 윤나래', shopTitle: '만물상 거래', pages: [''], choices: [],
     trade: true, shop: 'market', shopBack: function () { if (typeof marketDialog === 'function') marketDialog(); }
   });
   return true;
@@ -27652,7 +27659,7 @@ window.__PT = {
   bagMove, bagStoreMove, closeBag,
   jarDialog, bankJarDialog, merchantDialog, smithDialog, apothecaryDialog, weaverDialog, millerDialog, tavernDialog, mageDialog, chiefDialog, villagerDialog, kidTalk, crierDialog,
   talkToNpc: (id) => talkToNpcId(id),
-  dialogState: () => ({ open: !!dlg.open, name: dlg.name, pages: (dlg.pages || []).slice(), page: dlg.page, sel: dlg.sel, choices: (dlg.choices || []).map(c => ({ label: c.label, cost: c.cost || '', disabled: !!c.disabled })) }),
+  dialogState: () => ({ open: !!dlg.open, name: dlg.name, pages: (dlg.pages || []).slice(), page: dlg.page, sel: dlg.sel, trade: !!dlg.trade, shop: dlg.shop || '', shopTitle: dlg.shopTitle || '', facing: dlg.facing || 'right', choices: (dlg.choices || []).map(c => ({ label: c.label, cost: c.cost || '', disabled: !!c.disabled })) }),
   choose: (idx) => { const c = (dlg.choices || [])[idx]; if (!c || c.disabled) return false; c.fn(); return true; },
   advance: () => advanceDialog(), closeDialog,
   startTutorial, tutorialStep, skipTutorial, completeTutorial,
