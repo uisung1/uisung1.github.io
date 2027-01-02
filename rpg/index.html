@@ -2700,7 +2700,8 @@
   /* ④ 대화 전체 화면 스킨 — 무대 위 대화에서만 (도트 필드 대화는 기존 스킨 그대로) */
   #ovDialog[data-v27="1"] { position: fixed; inset: 0; z-index: 5; padding: 0; align-items: stretch; }
   #ovDialog[data-v27="1"] .dwrap {
-    width: 100%; height: 100%; max-height: 100%; padding: 0 9px calc(10px + env(safe-area-inset-bottom, 0px));
+    position: relative; width: 100%; max-width: 560px; height: 100%; max-height: 100%;
+    margin: 0 auto; padding: 0 9px calc(10px + env(safe-area-inset-bottom, 0px));
     justify-content: flex-end;
   }
   #ovDialog[data-v27="1"] .dportrait,
@@ -2735,7 +2736,7 @@
   #ovDialog[data-v27="1"] .dnext { right: 22px; bottom: 12px; color: #8a5a2c; font-size: 12px; }
   /* A안 — 오른쪽 세로 선택지 (새 선택지 버튼 틀: 기본/강조) */
   #ovDialog[data-v27="1"] .dchoices {
-    position: fixed; right: 8px; left: auto; top: 21%; width: min(47vw, 190px); max-height: 52vh;
+    position: fixed; right: max(8px, calc(50vw - 272px)); left: auto; top: 21%; width: min(47vw, 190px); max-height: 52vh;
     margin: 0; padding: 2px; display: flex; flex-direction: column; gap: 7px;
     overflow-y: auto; z-index: 6; pointer-events: auto;
     background: transparent; scrollbar-width: none;
@@ -2764,23 +2765,23 @@
     left: 0; right: auto; transform: translateX(0); height: 60vh; justify-content: flex-start;
     animation: v27SlideLeft .42s cubic-bezier(.22, .75, .3, 1);
   }
-  #ovDialog[data-v27="1"][data-trade="1"] .dportrait img { margin-left: -17vw; }
+  #ovDialog[data-v27="1"][data-trade="1"] .dportrait img { margin-left: calc(-1 * min(17vw, 62px)); }
   #ovDialog[data-v27="1"][data-trade="1"][data-facing="left"] .dportrait {
     left: auto; right: 0; transform: translateX(0); justify-content: flex-end;
     animation: v27SlideRight .42s cubic-bezier(.22, .75, .3, 1);
   }
-  #ovDialog[data-v27="1"][data-trade="1"][data-facing="left"] .dportrait img { margin-left: 0; margin-right: -17vw; }
+  #ovDialog[data-v27="1"][data-trade="1"][data-facing="left"] .dportrait img { margin-left: 0; margin-right: calc(-1 * min(17vw, 62px)); }
   @keyframes v27SlideLeft { from { left: 50%; right: auto; transform: translateX(-50%); } to { left: 0; right: auto; transform: translateX(0); } }
   @keyframes v27SlideRight { from { left: 50%; right: auto; transform: translateX(-50%); } to { left: auto; right: 0; transform: translateX(0); } }
   #ovDialog[data-v27="1"][data-trade="1"] .dchoices { display: none !important; }
 
   /* ⑥ 한지 상점 창 (상점 세로 한지 프레임 · 품목 행 · 사기/팔기 탭 · 수량 바 · 구매 버튼 · 닫기) */
   #v27Shop {
-    position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); bottom: 140px; right: 6px;
+    position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); bottom: 140px; right: max(6px, calc(50vw - 274px));
     width: min(60vw, 250px); z-index: 6; pointer-events: auto;
   }
   #v27Shop[hidden] { display: none; }
-  #ovDialog[data-v27="1"][data-facing="left"] #v27Shop { right: auto; left: 6px; }
+  #ovDialog[data-v27="1"][data-facing="left"] #v27Shop { right: auto; left: max(6px, calc(50vw - 274px)); }
   #v27Shop .v27shop-frame {
     position: relative; width: 100%; height: 100%; padding: 15px 13px 14px; display: flex; flex-direction: column; gap: 5px;
     background: url("assets/v27/ui/shop_frame.webp") center / 100% 100% no-repeat;
