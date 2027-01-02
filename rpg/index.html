@@ -24827,6 +24827,8 @@ function openHotspot() {
   if (hsGoBtn) hsGoBtn.disabled = false;
   hsUpdateVillage();
   updateCtxLine();
+  hsFitMapCard();
+  setTimeout(hsFitMapCard, 60);
   return true;
 }
 function hsOpenFromMap() {
@@ -24848,6 +24850,29 @@ function closeHotspot() {
   updateCtxLine();
   return true;
 }
+/* v2.7.2 : 수채화 월드맵(3:2)을 카드 안에 자르지 않고 꼭 맞춘다 — 남는 높이에 맞춰 카드 폭을 정하고 비율 3:2 유지 */
+function hsFitMapCard() {
+  try {
+    if (!hsMapCard || !hsMapCard.style || typeof document.querySelector !== 'function') return;
+    const body = document.querySelector('#ovHotspot .hs-mapbody');
+    if (!body || !body.children || !body.getBoundingClientRect) return;
+    const br = body.getBoundingClientRect();
+    if (!br || !br.width || !br.height) return;
+    let others = 0;
+    for (let i = 0; i < body.children.length; i++) {
+      const ch = body.children[i];
+      if (ch === hsMapCard || !ch.getBoundingClientRect) continue;
+      const r2 = ch.getBoundingClientRect();
+      if (r2 && r2.height) others += r2.height;
+    }
+    const avail = Math.max(120, br.height - others - 16);
+    const w = Math.floor(Math.min(br.width, avail * 1.5));
+    hsMapCard.style.width = w + 'px';
+    hsMapCard.style.height = Math.floor(w / 1.5) + 'px';
+    hsMapCard.style.flex = '0 0 auto';
+    hsMapCard.style.alignSelf = 'center';
+  } catch (e) {}
+}
 function hsShowMap() {
   if (mode !== 'hotspot') return false;
   hsRafToken++;
@@ -24860,6 +24885,7 @@ function hsShowMap() {
   if (hsGoBtn) hsGoBtn.disabled = false;
   hsSelect(hsCurPos, { silent: true });
   hsSetDotAtSpot(HS_SPOTS[hsCurPos]);
+  hsFitMapCard();
   AudioSys.sfx('ui');
   return true;
 }
