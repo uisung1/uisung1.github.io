@@ -198,3 +198,8 @@ v0.4에서 쓰던 외부 CC0 스프라이트(Kenney Tiny Town · Tiny Ski · Tin
 - **상점 전용 파츠 6종 (`assets/v27/ui/`)**: 품목 행 기본/선택(`row_item.webp` / `row_item_on.webp` ← 1000032764) · 세로 한지 프레임(`shop_frame.webp` ← 1000032763) · 비활성/활성 탭(`tab_off.webp` / `tab_on.webp`) · 수량 바(`qty_bar.webp`) · 구매 버튼(`btn_brown.webp`) · 닫기 버튼(`btn_close.webp`) ← 1000032765.
 - 코드 `build_v21/v27_scene.js`(신규) · `v260_stage.js` · `reuse_dialog.js` · `v233.js` · `ui.js` · `gate.js` · `reuse_bag.js` · `title.js` · `boot.js` · `shell_head.html` · `game_meta.js`.
 - 검증 `build_v21/tests/t_v270.js`(42항목) · `work_tmp/v270/run_tests_par.py` · 미리보기 `previews/v270/`.
+
+## v2.7.1 (2027-01-02) — 촌장댁 의뢰 게시판 · 새 수채화 타이틀 · 인게임 테두리/시계/메뉴
+- **원본**: `attachments/2027-01-02/` 의뢰 아이콘 5(`1000032802·2803·2804·2807·2808`) · 난이도 한지 3(`1000032801·2799·2800`) · 나무 게시판/한옥 프레임/배너 6(`2812·2814·2809·2813·2810·2811`) · 기와 상세 창(`2791`) · 타이틀 세트 16(`2835~2849·2854·2855`) · 인게임 나무 테두리(`2858`) · 시계 프레임(`2871`) · 메뉴 버튼(`2872`) · 숫자 0~9(`2873`) · 한지 메뉴 6버튼(`2863` — '불러오지' 오타를 '돌아가기'의 '기' 글자로 패치해 '불러오기'로 교정).
+- **에셋**: `assets/v27/quest/` 15 · `assets/v27/title/` 22(타이틀 16 + `menu_*` 6) · `assets/v27/ui/` 13(`game_border` · `clock_frame` · `btn_menu` · `digit_0~9`). 모두 배경/크로마키 제거 + 'AI 생성' 마크 제거 + WebP 변환 (`work_tmp/v271/extract.py` · `extract_title.py` · `fix_menu.py` · `extract_hud.py`).
+- 검증 `build_v21/tests/t_v271.js`(62항목) · `work_tmp/v271/run_tests_par.py` · 미리보기 `previews/v271/` 14장 · `rpg/manifest.json` · `rpg/preview-frame.html`.
