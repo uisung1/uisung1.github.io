@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>도트 RPG · 새벽골 v2.6.5</title>
-<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG — 새벽골 v2.6.5. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. 탐색 지도에는 Y 지도 안의 버튼으로 여는 한 장 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다. v2.6.5에서는 게임을 시작하면 버드가 그린 여덟 구역(마을·초원·숲·호수·사당·당산나무·설원·유적지)의 수채화 통짜 배경이 기본 메인 화면으로 펼쳐진다. 흙길을 따라 넉넉한 징검다리 노드가 이어지고, 모험 구역에는 지형에 어울리는 자리(물가엔 물고기, 풀숲엔 약초, 나무 곁엔 목재)에만 랜덤 이벤트 아이콘이 2~4개 떠오른다. 그 아이콘을 누르면 그 길로 걸어가 그 아이콘을 가장 큰 칸에 놓은 버드 수채화 룰렛이 열리는데, 멀리 갈수록 함정 칸이 30도에서 60도, 90도로 커진다. 주요 장소는 금빛 원 테두리와 아이콘으로 강조해 촌장 대화, 만물상, 당산나무와 우물, 쉼터, 룰렛, 던전 입구까지 그대로 이어진다. 시간대는 새벽·아침·점심·저녁·밤 다섯 단계로 흐르며, 마을(또는 이전 구역)에서 다른 구역으로 새로 나갈 때와 모험을 마치고 마을로 돌아올 때 한 칸씩 넘어간다. 이제 여덟 구역 모두 아침·점심·저녁·밤 전용 그림 32장이 갖춰져 시간대마다 풍경이 온전히 바뀌고, 새벽만 아침 그림 위에 여명 틴트를 얹는다. 상단의 도트 버튼으로 언제든 기존 도트 필드와 오갈 수 있다. 마을에도 새벽 전용 그림이 생겨 여덟 구역 모두 새벽·아침·점심·저녁·밤 다섯 시간대가 저마다의 그림으로 바뀌고, 새로 그린 마을 그림 위에 방앗간·주막·서당·만물상·대장간·촌장댁·당산나무·우물·쉼터·약방·약초밭·옷방·병영·수련장·마을 밖으로 열다섯 곳을 차곡차곡 배치해 각 시설의 실제 대화와 기능(곡물 가공·요리와 휴식·도감과 기록·구매와 판매·제작과 강화·촌장·당산나무 기도와 황동 놋단지 저금·우물·쉼터·약방·하루 한 번 약초밭·옷방·동료·수련장)에 바로 이어지게 했다. 시설 이름표는 전통 한옥 현판 모양으로 바꿔 마을과 이동 표지가 어디서든 같은 결로 읽힌다. v2.6.5에서는 길 위 징검다리 동그라미와 랜덤 이벤트 아이콘을 화면에서 걷어 내, 여덟 구역의 수채화 풍경 위에는 금빛 원과 이름표만 남는다. 마을 밖 룰렛 장소는 금빛 원 위의 물음표(?) 배지로 통일해, 빨강 ?는 함정과 큰 보상이 함께 큰 극단 확률, 노랑 ?는 보통 확률의 룰렛을 돌리고, 이동·선택·비석·쉼터 같은 길잡이 장소는 기존 아이콘과 현판을 그대로 지킨다. 길 위 빈 땅을 누르면 지금 선 자리에서 멀수록 위험이 커지는 3단계 룰렛(5칸 미만 가까운 빈땅 · 5~10칸 노랑 · 10칸 이상 빨강)이 열리고, 룰렛 결과를 마치면 터치한 자리로 금빛 마커가 부드럽게 옮겨 간다. 사당 아이콘도 화면 위쪽에서 잘리지 않게 자리를 내렸다. v2.6.5에서는 룰렛 창의 겹침 순서를 바로잡아 열려 있는 동안 뒤쪽 장소 배지·금빛 원·현재 위치 마커가 창 위로 뚫고 나오지 않고, 룰렛 결과 화면은 “확인 (구역으로)” 버튼 하나로 정리해 한 번 누를 때 한 번만 돌아간다. 현장 지도에서 좌우 방향키로 다른 구역으로 넘어가던 동작을 없애고 상단의 “마을로 돌아가기” 버튼 하나로 마을에 돌아오며, 길 위에는 실제 흙길을 따라 구역마다 여섯에서 열 개의 납작한 돌 발판이 적당한 간격으로 다시 놓여 눌러서 걸어 다닐 수 있다(마을은 숨김). 룰렛에서 약초·목재·물고기·광석이 나오면 곧바로 아이템을 주지 않고 타이밍 게이지가 열려 성공 1개·대성공 2개로 캐게 되며, 마을 밖 룰렛 장소의 물음표는 글자 대신 노랑·빨강 픽셀 그림으로 바뀌어 금빛 원 위에 작게 떠 있다." />
+<title>도트 RPG · 새벽골 v2.7.0</title>
+<meta name="description" content="모바일에서 가볍게 즐기는 도트 RPG — 새벽골 v2.7.0. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. 탐색 지도에는 Y 지도 안의 버튼으로 여는 한 장 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다. v2.7.0에서는 게임을 시작하면 버드가 그린 여덟 구역(마을·초원·숲·호수·사당·당산나무·설원·유적지)의 수채화 통짜 배경이 기본 메인 화면으로 펼쳐진다. 흙길을 따라 넉넉한 징검다리 노드가 이어지고, 모험 구역에는 지형에 어울리는 자리(물가엔 물고기, 풀숲엔 약초, 나무 곁엔 목재)에만 랜덤 이벤트 아이콘이 2~4개 떠오른다. 그 아이콘을 누르면 그 길로 걸어가 그 아이콘을 가장 큰 칸에 놓은 버드 수채화 룰렛이 열리는데, 멀리 갈수록 함정 칸이 30도에서 60도, 90도로 커진다. 주요 장소는 금빛 원 테두리와 아이콘으로 강조해 촌장 대화, 만물상, 당산나무와 우물, 쉼터, 룰렛, 던전 입구까지 그대로 이어진다. 시간대는 새벽·아침·점심·저녁·밤 다섯 단계로 흐르며, 마을(또는 이전 구역)에서 다른 구역으로 새로 나갈 때와 모험을 마치고 마을로 돌아올 때 한 칸씩 넘어간다. 이제 여덟 구역 모두 아침·점심·저녁·밤 전용 그림 32장이 갖춰져 시간대마다 풍경이 온전히 바뀌고, 새벽만 아침 그림 위에 여명 틴트를 얹는다. 상단의 도트 버튼으로 언제든 기존 도트 필드와 오갈 수 있다. 마을에도 새벽 전용 그림이 생겨 여덟 구역 모두 새벽·아침·점심·저녁·밤 다섯 시간대가 저마다의 그림으로 바뀌고, 새로 그린 마을 그림 위에 방앗간·주막·서당·만물상·대장간·촌장댁·당산나무·우물·쉼터·약방·약초밭·옷방·병영·수련장·마을 밖으로 열다섯 곳을 차곡차곡 배치해 각 시설의 실제 대화와 기능(곡물 가공·요리와 휴식·도감과 기록·구매와 판매·제작과 강화·촌장·당산나무 기도와 황동 놋단지 저금·우물·쉼터·약방·하루 한 번 약초밭·옷방·동료·수련장)에 바로 이어지게 했다. 시설 이름표는 전통 한옥 현판 모양으로 바꿔 마을과 이동 표지가 어디서든 같은 결로 읽힌다. v2.7.0에서는 길 위 징검다리 동그라미와 랜덤 이벤트 아이콘을 화면에서 걷어 내, 여덟 구역의 수채화 풍경 위에는 금빛 원과 이름표만 남는다. 마을 밖 룰렛 장소는 금빛 원 위의 물음표(?) 배지로 통일해, 빨강 ?는 함정과 큰 보상이 함께 큰 극단 확률, 노랑 ?는 보통 확률의 룰렛을 돌리고, 이동·선택·비석·쉼터 같은 길잡이 장소는 기존 아이콘과 현판을 그대로 지킨다. 길 위 빈 땅을 누르면 지금 선 자리에서 멀수록 위험이 커지는 3단계 룰렛(5칸 미만 가까운 빈땅 · 5~10칸 노랑 · 10칸 이상 빨강)이 열리고, 룰렛 결과를 마치면 터치한 자리로 금빛 마커가 부드럽게 옮겨 간다. 사당 아이콘도 화면 위쪽에서 잘리지 않게 자리를 내렸다. v2.7.0에서는 룰렛 창의 겹침 순서를 바로잡아 열려 있는 동안 뒤쪽 장소 배지·금빛 원·현재 위치 마커가 창 위로 뚫고 나오지 않고, 룰렛 결과 화면은 “확인 (구역으로)” 버튼 하나로 정리해 한 번 누를 때 한 번만 돌아간다. 현장 지도에서 좌우 방향키로 다른 구역으로 넘어가던 동작을 없애고 상단의 “마을로 돌아가기” 버튼 하나로 마을에 돌아오며, 길 위에는 실제 흙길을 따라 구역마다 여섯에서 열 개의 납작한 돌 발판이 적당한 간격으로 다시 놓여 눌러서 걸어 다닐 수 있다(마을은 숨김). 룰렛에서 약초·목재·물고기·광석이 나오면 곧바로 아이템을 주지 않고 타이밍 게이지가 열려 성공 1개·대성공 2개로 캐게 되며, 마을 밖 룰렛 장소의 물음표는 글자 대신 노랑·빨강 픽셀 그림으로 바뀌어 금빛 원 위에 작게 떠 있다. v2.7.0에서는 마을 시설 열한 곳(방앗간·만물상·대장간·약방·옷방·주막·수련장·촌장댁·서당·병영·약초밭)에 들어가면 뒤에 마을 지도가 비치지 않고 그 건물의 현재 시간대 실내 수채화 배경(11곳 × 새벽·아침·점심·저녁·밤 = 55장)으로 화면 전체가 바뀐다. 야외 이벤트 다섯 곳(숲 이정표 꽃길·숲 속 오솔길·초원 들꽃 흙길·산길·사당 오름길·사당 앞마당)도 시간대별 배경(25장)으로 룰렛·이동·사당 동작에 이어지고, 던전 다섯 종은 입구와 내부 배경(10장)을 확인 대화와 보드 뒤에 깐다. 대화는 캐릭터가 화면 정중앙에 서고 이름표 탭은 새 한지 명패, 대사창은 빈 한지틀, 선택지는 새 버튼 틀을 입은 오른쪽 세로 버튼(A안)으로 바뀌었으며, 이름표 탭·대화창·선택지 버튼까지 대화 UI 틀 4종과 상점 전용 파츠(세로 한지 프레임·품목 행·사기/팔기 탭·수량 바·구매 버튼·닫기 버튼)를 새로 입혔고, 핵심 주민 여덟 명(방아꾼 조남이·만물상 윤나래·대장장이 강돌쇠·약방 한이슬·주막지기 송가인·옷방 서실비·서당 훈장 백별하·수련장·병영 경비대장 최범수)은 초록 배경을 투명하게 딴 새 수채화 초상화로 그려진다. 상점·제작 거래를 열면 캐릭터가 바라보는 방향의 반대쪽으로 부드럽게 비켜 서고(오른쪽을 보면 왼쪽으로) 반대쪽에 사기·팔기 탭, 품목 행, 수량 −·+, 구매 버튼, 닫기 버튼을 갖춘 한지 상점 창이 열린다. 수채화 메인 화면에서는 아래 십자키·A·B·X·Y 조작 패드를 숨겨 그림이 시원하게 넓어지고 가방·메뉴·지도·도트 버튼만 위에 남으며, 맵 이름은 오른쪽 위 글자 상자에 놓인다. 밤 화면의 흙길 발판은 달빛에 잠긴 어두운 톤으로 낮추고, 마을 밖 이름표와 아이콘이 서로 닿지 않게 자리를 다듬었다. 저장 슬롯에는 실제로 불러올 수채화 화면의 구역과 시간대가 그대로 적힌다." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="도트 RPG · 새벽골 v2.6.5" />
+<meta property="og:title" content="도트 RPG · 새벽골 v2.7.0" />
 <meta property="og:description" content="마을 밖으로 그대로 이어지는 들판을 걷고, 16개 디딤돌 주사위 길에서 수호자를 물리치는 작은 도트 RPG." />
 <meta property="og:locale" content="ko_KR" />
 <meta name="theme-color" content="#2b2922" />
@@ -2408,12 +2408,15 @@
     background: radial-gradient(ellipse at 38% 26%, rgba(255, 233, 198, .78) 0%, rgba(226, 198, 158, .62) 48%, rgba(186, 158, 120, .55) 78%, rgba(150, 124, 92, .5) 100%);
     border-color: rgba(108, 84, 56, .55); opacity: .86;
   }
+  /* v2.7.0 : 밤 발판이 너무 밝게 떠 보이던 문제 — 달빛에 잠긴 어두운 돌로 낮춘다 (버드 피드백) */
   #v26Stage .v26-frame[data-time="night"] .v26-node .v26-stone {
     width: calc(15px * var(--vs, 1)); height: calc(15px * var(--vs, 1));
-    background: radial-gradient(ellipse at 40% 28%, rgba(232, 238, 252, .86) 0%, rgba(184, 194, 218, .74) 46%, rgba(132, 142, 172, .62) 78%, rgba(96, 106, 134, .56) 100%);
-    border-color: rgba(74, 84, 112, .62); opacity: .88;
-    box-shadow: 0 calc(2px * var(--vs, 1)) calc(3px * var(--vs, 1)) rgba(8, 12, 26, .5), inset 0 calc(-1px * var(--vs, 1)) calc(2px * var(--vs, 1)) rgba(60, 70, 96, .5), inset 0 1px 0 rgba(240, 246, 255, .5);
+    background: radial-gradient(ellipse at 40% 28%, rgba(128, 140, 174, .52) 0%, rgba(88, 100, 132, .42) 46%, rgba(56, 68, 98, .34) 78%, rgba(38, 48, 74, .30) 100%);
+    border-color: rgba(28, 36, 60, .55); opacity: .68;
+    box-shadow: 0 calc(2px * var(--vs, 1)) calc(3px * var(--vs, 1)) rgba(4, 8, 20, .55), inset 0 calc(-1px * var(--vs, 1)) calc(2px * var(--vs, 1)) rgba(20, 28, 50, .5), inset 0 1px 0 rgba(168, 186, 222, .20);
   }
+  #v26Stage .v26-frame[data-time="night"] .v26-node.junc .v26-stone { border-color: rgba(60, 70, 100, .55); box-shadow: 0 0 0 calc(1.4px * var(--vs, 1)) rgba(120, 140, 190, .22), 0 calc(2px * var(--vs, 1)) calc(3px * var(--vs, 1)) rgba(4, 8, 20, .55), inset 0 1px 0 rgba(168, 186, 222, .2); }
+  #v26Stage .v26-frame[data-time="night"] .v26-node .v26-stone.is-here { opacity: .45; }
 
   /* 주요 장소 — 금빛 원(납작하게 눕힌 타원) + 아이콘 배지 + 이름표 */
   #v26Stage .v26-spots { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
@@ -2639,6 +2642,193 @@
   #v26Sheet .v26-sheettx b { display: block; font: 900 12.5px/1.25 "Noto Sans KR", sans-serif; }
   #v26Sheet .v26-sheettx small { display: block; font-size: 10px; line-height: 1.25; color: #8a6a3c; margin-top: 1px; }
 
+  /* ================================================================
+     v2.7.0 : 수채화 메인 화면 정리 · 실내/야외 이벤트 장면 · 전체 화면 대화 스킨(A안) · 한지 상점 창 · 던전 배경
+     ================================================================ */
+  /* ① 하단 조작 패드 숨김 — 수채화 무대(body.v26-on)에서는 패드를 감추고, 도트 모드·패드가 필요한 화면에서는 그대로 보인다 */
+  body.v26-on .pad, body.v26-on .hint { display: none !important; }
+  body.v26-on #v26Stage { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ② 상단 바 — 왼쪽 시간 배지 · 가운데 HP/골드 · 오른쪽 위 맵 이름 글자 상자 · 둘째 줄 구역 칩 + 가방/메뉴/지도/도트 */
+  #v26Stage .v26-top { gap: 4px; }
+  #v26Stage .v26-time { height: 26px; padding: 0 8px; font-size: 10px; }
+  #v26Stage .v26-home { height: 26px; padding: 0 8px; font-size: 10px; }
+  #v26Stage .v26-stats { flex-direction: row; align-items: center; gap: 5px; font-size: 9.5px; }
+  #v26Stage .v26-plaque {
+    flex: 0 0 auto; margin-left: auto; min-width: 0; max-width: 48%; height: 30px; padding: 0 12px 2px;
+  }
+  #v26Stage #v26ZoneName { font-size: 12px; }
+  #v26Stage .v26-tools { gap: 4px; }
+  #v26Stage .v26-acts { flex: 0 0 auto; display: flex; gap: 3px; }
+  #v26Stage .v26-abtn { min-width: 36px; height: 30px; padding: 0 5px; font-size: 10px; border-radius: 8px; }
+  #v26Stage .v26-chips { flex: 1 1 auto; min-width: 0; }
+
+  /* ③ 장면(실내·야외 이벤트) 전체 화면 전환 — 상단바·툴바·안내를 감추고 그림을 화면 가득 채운다 */
+  #v26Stage[data-scene], #v26Stage[data-dialog="1"] { padding: 0; gap: 0; background: #14100c; }
+  #v26Stage[data-scene] .v26-top, #v26Stage[data-scene] .v26-tools, #v26Stage[data-scene] .v26-foot,
+  #v26Stage[data-dialog="1"] .v26-top, #v26Stage[data-dialog="1"] .v26-tools, #v26Stage[data-dialog="1"] .v26-foot,
+  #v26Stage[data-dialog="1"] .v27-scenebar { display: none !important; }
+  #v26Stage[data-scene] .v26-body, #v26Stage[data-dialog="1"] .v26-body { padding: 0; }
+  #v26Stage[data-scene] .v26-frame, #v26Stage[data-dialog="1"] .v26-frame {
+    width: 100% !important; height: 100% !important; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none;
+  }
+  #v26Stage[data-scene] .v26-frame > img.v26-bg, #v26Stage[data-dialog="1"] .v26-frame > img.v26-bg { object-fit: cover; }
+  #v26Stage[data-scene] .v26-spots, #v26Stage[data-scene] .v26-trail, #v26Stage[data-scene] .v26-marker, #v26Stage[data-scene] .v26-tint,
+  #v26Stage[data-dialog="1"] .v26-spots, #v26Stage[data-dialog="1"] .v26-trail, #v26Stage[data-dialog="1"] .v26-marker,
+  #v26Stage[data-dialog="1"] .v26-tint { display: none !important; }
+
+  /* 장면 위 좌상단 — 돌아가기 버튼 + 장면 이름 */
+  .v27-scenebar {
+    position: absolute; left: 8px; right: 8px; top: calc(8px + env(safe-area-inset-top, 0px));
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; z-index: 8; pointer-events: none;
+  }
+  .v27-scenebar[hidden] { display: none; }
+  .v27-scenebar .v27-back, .v27-scenebar #v27BackBtn {
+    pointer-events: auto; height: 34px; padding: 0 13px; border-radius: 999px;
+    border: 2px solid #6b4526; background: linear-gradient(#fbf2de, #eddab4); color: #4a2a12;
+    font: 900 12px/1 "Noto Sans KR", sans-serif; cursor: pointer;
+    box-shadow: 0 2px 0 rgba(74, 46, 22, .55), 0 3px 8px rgba(20, 12, 4, .35);
+  }
+  .v27-scenebar .v27-back:active { transform: translateY(1px); }
+  .v27-scenebar .v27-sname, .v27-scenebar #v27SceneName {
+    pointer-events: none; padding: 5px 11px; border-radius: 999px;
+    background: rgba(28, 18, 8, .58); color: #fff7e2;
+    font: 800 11px/1.2 "Noto Serif CJK KR", "Nanum Myeongjo", serif;
+    border: 1px solid rgba(255, 236, 196, .4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62vw;
+  }
+
+  /* ④ 대화 전체 화면 스킨 — 무대 위 대화에서만 (도트 필드 대화는 기존 스킨 그대로) */
+  #ovDialog[data-v27="1"] { position: fixed; inset: 0; z-index: 5; padding: 0; align-items: stretch; }
+  #ovDialog[data-v27="1"] .dwrap {
+    width: 100%; height: 100%; max-height: 100%; padding: 0 9px calc(10px + env(safe-area-inset-bottom, 0px));
+    justify-content: flex-end;
+  }
+  #ovDialog[data-v27="1"] .dportrait,
+  #ovDialog[data-v27="1"] .dportrait.left,
+  #ovDialog[data-v27="1"] .dportrait.right {
+    left: 50%; right: auto; transform: translateX(-50%); justify-content: center;
+    bottom: 0; height: 64vh; z-index: 0;
+    transition: left .4s cubic-bezier(.22, .75, .3, 1), right .4s cubic-bezier(.22, .75, .3, 1), transform .4s cubic-bezier(.22, .75, .3, 1);
+  }
+  #ovDialog[data-v27="1"] .dportrait img { height: 100%; width: auto; max-width: 96vw; object-fit: contain; object-position: center bottom; }
+  /* 이름표 탭 — NPC 이름표(새 한지 명패)를 대사창 왼쪽 위에 얹는다. 거래 중 시선 왼쪽이면 오른쪽(캐릭터 쪽)으로 */
+  #ovDialog[data-v27="1"] .dname {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 96px; height: 33px; padding: 0 22px 2px; margin: 0 0 3px 2px;
+    background: url("assets/v27/ui/nameplate.webp") center / 100% 100% no-repeat;
+    border: 0; border-radius: 0; box-shadow: none; color: #46260f;
+    font: 900 12.5px/1 "Noto Serif CJK KR", "Nanum Myeongjo", serif; letter-spacing: -.01em;
+    text-shadow: 0 1px 0 rgba(255, 250, 232, .6); align-self: flex-start;
+  }
+  #ovDialog[data-v27="1"][data-facing="left"] .dname { align-self: flex-end; margin: 0 2px 3px 0; }
+  /* 빈 한지 대사창 — 새 대사창 틀을 100% 100% 로 깔고 글자를 안쪽에 */
+  #ovDialog[data-v27="1"] .dbox {
+    padding: 15px 24px 16px; min-height: 96px; max-height: 36vh;
+    border: 0; border-radius: 0; box-shadow: none; background-color: transparent;
+    background: url("assets/v27/ui/box_dialog.webp") center / 100% 100% no-repeat;
+    color: #432a16;
+  }
+  #ovDialog[data-v27="1"] .dtext {
+    font-family: "Noto Serif CJK KR", "Nanum Myeongjo", serif;
+    font-size: clamp(12.5px, 3.5vw, 15px); line-height: 1.6; color: #432a16;
+  }
+  #ovDialog[data-v27="1"] .dnext { right: 22px; bottom: 12px; color: #8a5a2c; font-size: 12px; }
+  /* A안 — 오른쪽 세로 선택지 (새 선택지 버튼 틀: 기본/강조) */
+  #ovDialog[data-v27="1"] .dchoices {
+    position: fixed; right: 8px; left: auto; top: 21%; width: min(47vw, 190px); max-height: 52vh;
+    margin: 0; padding: 2px; display: flex; flex-direction: column; gap: 7px;
+    overflow-y: auto; z-index: 6; pointer-events: auto;
+    background: transparent; scrollbar-width: none;
+  }
+  #ovDialog[data-v27="1"] .dchoices::-webkit-scrollbar { width: 0; height: 0; }
+  #ovDialog[data-v27="1"] .choice {
+    position: relative; flex: 0 0 auto; min-height: 44px; padding: 6px 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1px 5px;
+    border: 0; border-radius: 0; box-shadow: none;
+    background: url("assets/v27/ui/choice_btn.webp") center / 100% 100% no-repeat;
+    color: #4a2c12; font: 800 clamp(11.5px, 3.15vw, 13.5px)/1.22 "Noto Serif CJK KR", "Nanum Myeongjo", serif;
+    text-align: center; cursor: pointer;
+  }
+  #ovDialog[data-v27="1"] .choice .lbl { margin: 0; text-align: center; }
+  #ovDialog[data-v27="1"] .choice .cost { flex: 0 0 100%; font: 700 .76em/1.15 "Noto Sans KR", sans-serif; color: #7d5a30; opacity: .95; text-align: center; white-space: normal; }
+  #ovDialog[data-v27="1"] .choice .cic { width: 20px; height: 20px; flex: 0 0 20px; }
+  #ovDialog[data-v27="1"] .choice.sel, #ovDialog[data-v27="1"] .choice:active {
+    background: url("assets/v27/ui/choice_btn_on.webp") center / 100% 100% no-repeat;
+    color: #3a2208; border: 0; box-shadow: none;
+  }
+  #ovDialog[data-v27="1"] .choice.sel::before, #ovDialog[data-v27="1"] .choice:active::before { content: none; }
+  #ovDialog[data-v27="1"] .choice.off { opacity: .5; }
+
+  /* ⑤ 거래 슬라이드 — 시선 오른쪽이면 캐릭터 왼쪽·상점 오른쪽(A안), 시선 왼쪽이면 캐릭터 오른쪽·상점 왼쪽(B안) */
+  #ovDialog[data-v27="1"][data-trade="1"] .dportrait {
+    left: 0; right: auto; transform: translateX(0); height: 60vh; justify-content: flex-start;
+    animation: v27SlideLeft .42s cubic-bezier(.22, .75, .3, 1);
+  }
+  #ovDialog[data-v27="1"][data-trade="1"] .dportrait img { margin-left: -17vw; }
+  #ovDialog[data-v27="1"][data-trade="1"][data-facing="left"] .dportrait {
+    left: auto; right: 0; transform: translateX(0); justify-content: flex-end;
+    animation: v27SlideRight .42s cubic-bezier(.22, .75, .3, 1);
+  }
+  #ovDialog[data-v27="1"][data-trade="1"][data-facing="left"] .dportrait img { margin-left: 0; margin-right: -17vw; }
+  @keyframes v27SlideLeft { from { left: 50%; right: auto; transform: translateX(-50%); } to { left: 0; right: auto; transform: translateX(0); } }
+  @keyframes v27SlideRight { from { left: 50%; right: auto; transform: translateX(-50%); } to { left: auto; right: 0; transform: translateX(0); } }
+  #ovDialog[data-v27="1"][data-trade="1"] .dchoices { display: none !important; }
+
+  /* ⑥ 한지 상점 창 (상점 세로 한지 프레임 · 품목 행 · 사기/팔기 탭 · 수량 바 · 구매 버튼 · 닫기) */
+  #v27Shop {
+    position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); bottom: 140px; right: 6px;
+    width: min(60vw, 250px); z-index: 6; pointer-events: auto;
+  }
+  #v27Shop[hidden] { display: none; }
+  #ovDialog[data-v27="1"][data-facing="left"] #v27Shop { right: auto; left: 6px; }
+  #v27Shop .v27shop-frame {
+    position: relative; width: 100%; height: 100%; padding: 15px 13px 14px; display: flex; flex-direction: column; gap: 5px;
+    background: url("assets/v27/ui/shop_frame.webp") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 4px 10px rgba(20, 12, 4, .45));
+    animation: v27ShopIn .34s cubic-bezier(.22, .75, .3, 1);
+  }
+  @keyframes v27ShopIn { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: translateX(0); } }
+  #ovDialog[data-v27="1"][data-facing="left"] #v27Shop .v27shop-frame { animation-name: v27ShopInL; }
+  @keyframes v27ShopInL { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: translateX(0); } }
+  #v27Shop .v27shop-head { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; padding: 0 2px; }
+  #v27Shop #v27ShopTitle { flex: 1 1 auto; min-width: 0; font: 900 13.5px/1.2 "Noto Serif CJK KR", "Nanum Myeongjo", serif; color: #3f2611; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #v27Shop .v27shop-gold { flex: 0 0 auto; padding: 4px 7px; border-radius: 7px; border: 1.5px solid #a9793a; background: #f7ead0; color: #6b3f14; font: 900 10px/1 "Noto Sans KR", sans-serif; white-space: nowrap; }
+  #v27Shop .v27shop-x { flex: 0 0 25px; width: 25px; height: 25px; padding: 0; border: 0; background: url("assets/v27/ui/btn_close.webp") center / 100% 100% no-repeat; color: #fff3e0; font: 900 11px/1 "Noto Sans KR", sans-serif; cursor: pointer; display: grid; place-items: center; }
+  #v27Shop .v27shop-tabs { flex: 0 0 auto; display: flex; gap: 4px; padding: 0 1px; }
+  #v27Shop .v27shop-tabs button { flex: 1 1 0; height: 30px; border: 0; padding: 0 4px; background: url("assets/v27/ui/tab_off.webp") center / 100% 100% no-repeat; color: #6b4a24; font: 800 12px/1 "Noto Serif CJK KR", serif; cursor: pointer; }
+  #v27Shop .v27shop-tabs button.on { background-image: url("assets/v27/ui/tab_on.webp"); color: #fff6e4; text-shadow: 0 1px 1px rgba(40, 20, 6, .5); }
+  #v27Shop .v27shop-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding: 1px 2px 2px; touch-action: pan-y; scrollbar-width: none; }
+  #v27Shop .v27shop-list::-webkit-scrollbar { width: 0; height: 0; }
+  #v27Shop .v27srow {
+    flex: 0 0 auto; width: 100%; min-height: 44px; padding: 5px 13px 5px 8px; display: flex; align-items: center; gap: 6px;
+    border: 0; background: url("assets/v27/ui/row_item.webp") center / 100% 100% no-repeat;
+    color: #43290f; font: inherit; text-align: left; cursor: pointer;
+  }
+  #v27Shop .v27srow.on, #v27Shop .v27srow:active { background-image: url("assets/v27/ui/row_item_on.webp"); }
+  #v27Shop .v27srow.off { opacity: .5; }
+  #v27Shop .v27sic { flex: 0 0 25px; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 5px; overflow: hidden; color: #5a3a1c; font: 900 12px/1 "Noto Serif CJK KR", serif; }
+  #v27Shop .v27sic img { width: 25px; height: 25px; object-fit: contain; display: block; }
+  #v27Shop .v27stx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  #v27Shop .v27stx b { font: 900 11.5px/1.15 "Noto Serif CJK KR", serif; color: #3f250e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #v27Shop .v27stx small { font: 700 8.6px/1.2 "Noto Sans KR", sans-serif; color: #7d5a30; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #v27Shop .v27spr { flex: 0 0 auto; padding: 3px 2px; min-width: 30px; text-align: right; font: 900 10.5px/1 "Noto Sans KR", sans-serif; color: #5a3413; white-space: nowrap; }
+  #v27Shop .v27shop-foot { flex: 0 0 auto; display: flex; align-items: center; gap: 5px; padding: 2px 1px 0; }
+  #v27Shop .v27shop-qty { flex: 0 0 37%; height: 34px; position: relative; background: url("assets/v27/ui/qty_bar.webp") center / 100% 100% no-repeat; display: flex; align-items: center; justify-content: center; }
+  #v27Shop .v27shop-qty button { position: absolute; top: 8%; bottom: 8%; width: 25%; border: 0; background: transparent; color: #4a2a12; font: 900 16px/1 "Noto Sans KR", sans-serif; cursor: pointer; }
+  #v27Shop #v27QtyMinus { left: 3%; }
+  #v27Shop #v27QtyPlus { right: 3%; }
+  #v27Shop #v27QtyNum { font: 900 13px/1 "Noto Sans KR", sans-serif; color: #3f250e; }
+  #v27Shop .v27shop-buy { flex: 1 1 auto; min-width: 0; height: 38px; border: 0; padding: 0 5px; background: url("assets/v27/ui/btn_brown.webp") center / 100% 100% no-repeat; color: #fff3df; font: 900 10.5px/1.15 "Noto Serif CJK KR", serif; cursor: pointer; text-shadow: 0 1px 1px rgba(30, 14, 4, .5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #v27Shop .v27shop-buy:disabled { opacity: .55; }
+  #v27Shop[data-mode="generic"] .v27shop-tabs, #v27Shop[data-mode="generic"] .v27shop-foot { display: none; }
+
+  /* ⑦ 던전 내부 배경 — 보드 뒤에 수채화 내부 그림(한지 패널은 살짝 비쳐 보이게) */
+  #ovDungeon .dg-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  #ovDungeon[data-dgbg="1"] { background: #14100c; padding: 9px; }
+  #ovDungeon[data-dgbg="1"]::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(18, 12, 6, .06), rgba(18, 12, 6, .30)); }
+  #ovDungeon[data-dgbg="1"] .dgbox.hwpanel { position: relative; z-index: 2; background: transparent; border-color: transparent; box-shadow: none; padding: 10px 11px 9px; }
+  #ovDungeon[data-dgbg="1"] .dgbox.hwpanel::before { inset: 4px; border-radius: 12px; background: linear-gradient(180deg, rgba(250, 242, 224, .93) 0%, rgba(245, 234, 210, .90) 55%, rgba(238, 222, 188, .92) 100%); box-shadow: 0 0 0 2px rgba(107, 69, 38, .7), inset 0 0 16px rgba(140, 100, 52, .22), 0 6px 16px rgba(0, 0, 0, .45); }
+
   @media (max-width: 380px) {
     #v26Stage .v26-abtn { min-width: 38px; height: 32px; font-size: 10px; padding: 0 4px; }
     #v26Stage .v26-spot .v26-ring { width: 54px; height: 54px; }
@@ -2655,7 +2845,7 @@
 
 <div class="device">
   <div class="brand">
-    <span class="logo" id="frameLogo">PIXEL TALE · v2.6.5</span>
+    <span class="logo" id="frameLogo">PIXEL TALE · v2.7.0</span>
     <span class="brandr">
       <a class="home" href="../">← 홈</a>
     </span>
@@ -2749,6 +2939,7 @@
 
       <!-- 한 줄 디딤돌 던전 (v2.4.1 한지·목재 .hwpanel · 가로 배경 띠 · 보드 칸 블록 + 아이콘) -->
       <div class="overlay" id="ovDungeon" hidden>
+        <img class="dg-bg" id="dgBg" alt="" hidden draggable="false" />
         <div class="dgbox panel hwpanel">
           <div class="ptitle">
             <span class="dgt"><img class="dgti" id="dgIcon" alt="" draggable="false" /><span id="dgName">새벽숲 던전</span></span>
@@ -3142,21 +3333,27 @@
       <!-- v2.6.0 버드 8구역 통짜 배경 월드 뷰 (#v26Stage) — 기본 메인 화면 -->
       <div id="v26Stage" hidden aria-label="새벽골 월드">
         <div class="v26-top">
-          <div class="v26-plaque" id="v26Plaque"><span id="v26ZoneName">새벽골 마을</span></div>
+          <span class="v26-time" id="v26Time" role="status">🌄 새벽</span>
+          <button id="v26HomeBtn" class="v26-home" type="button" hidden>🏘 마을로</button>
           <div class="v26-stats">
             <span id="v26Hp">HP 34/34</span>
             <span id="v26Gold">0G</span>
           </div>
+          <div class="v26-plaque" id="v26Plaque"><span id="v26ZoneName">새벽골 마을</span></div>
+        </div>
+        <div class="v26-tools">
+          <nav class="v26-chips" id="v26Chips" aria-label="구역 전환"></nav>
           <div class="v26-acts">
             <button id="v26BagBtn" class="v26-abtn" type="button" aria-label="가방">가방</button>
             <button id="v26MenuBtn" class="v26-abtn" type="button" aria-label="메뉴">메뉴</button>
+            <button id="v26MapBtn" class="v26-abtn" type="button" aria-label="지도">지도</button>
             <button id="v26DotBtn" class="v26-abtn" type="button" aria-label="도트 필드로">도트</button>
           </div>
         </div>
-        <div class="v26-tools">
-          <span class="v26-time" id="v26Time" role="status">🌄 새벽</span>
-          <nav class="v26-chips" id="v26Chips" aria-label="구역 전환"></nav>
-          <button id="v26HomeBtn" class="v26-home" type="button" hidden>🏘 마을로 돌아가기</button>
+        <!-- v2.7.0 : 실내·야외 이벤트 장면 위 좌상단 — 돌아가기 + 장면 이름 -->
+        <div class="v27-scenebar" id="v27SceneBar" hidden>
+          <button id="v27BackBtn" type="button">← 마을로</button>
+          <span id="v27SceneName">방앗간 · 🌄 새벽</span>
         </div>
         <div class="v26-body" id="v26Body">
           <div class="v26-frame" id="v26Frame" data-time="dawn" data-real="0">
@@ -3202,6 +3399,29 @@
             <div class="dtext" id="dText"></div>
             <div class="dchoices" id="dChoices" hidden></div>
             <span class="dnext" id="dNext">▼</span>
+          </div>
+        </div>
+        <!-- v2.7.0 한지 상점 창 — 거래 시 캐릭터가 시선 반대쪽으로 비켜 서고 이 창이 반대쪽에 열린다 -->
+        <div id="v27Shop" class="v27shop" hidden role="dialog" aria-label="상점">
+          <div class="v27shop-frame">
+            <div class="v27shop-head">
+              <b id="v27ShopTitle">만물상 거래</b>
+              <span class="v27shop-gold" id="v27ShopGold">0G</span>
+              <button type="button" id="v27ShopClose" class="v27shop-x" aria-label="닫기">✕</button>
+            </div>
+            <div class="v27shop-tabs" id="v27ShopTabs">
+              <button type="button" data-tab="buy" class="on">사기</button>
+              <button type="button" data-tab="sell">팔기</button>
+            </div>
+            <div class="v27shop-list" id="v27ShopList"></div>
+            <div class="v27shop-foot" id="v27ShopFoot">
+              <div class="v27shop-qty">
+                <button type="button" id="v27QtyMinus" aria-label="수량 줄이기">−</button>
+                <span id="v27QtyNum">1</span>
+                <button type="button" id="v27QtyPlus" aria-label="수량 늘리기">+</button>
+              </div>
+              <button type="button" class="v27shop-buy" id="v27ShopBuy">구매</button>
+            </div>
           </div>
         </div>
       </div>
@@ -3292,7 +3512,7 @@
       <div class="overlay" id="ovTitle" hidden>
         <div class="titlebg"></div>
         <button id="tBtnMusic" class="tmusic" type="button" aria-label="음악 켜기">🔊 음악 켜기</button>
-        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span id="titleLogoSub">도트 RPG · v2.6.5</span></div>
+        <div class="titlelogo" data-t="새벽골"><b>새벽골</b><span id="titleLogoSub">도트 RPG · v2.7.0</span></div>
         <div class="titlemenu">
           <button id="tBtnNew" class="tbtn">처음부터</button>
           <button id="tBtnLoad" class="tbtn">불러오기</button>
@@ -3380,7 +3600,7 @@ window.addEventListener('unhandledrejection', function (e) {
 
 /* ======================== game_meta.js ======================== */
 /* =========================================================
-   v2.3.9 — 게임 메타 단일 상수 (GAME_META) · v2.4.0 한지 두루마리 지도 · v2.4.1 던전 5종·채집 전후·말풍선 · v2.4.2 마을 대정비·새 버드 에셋·투명 절벽 0칸 · v2.5.0 탐색 지도·버드 룰렛·남은 랜드마크 3종 · v2.6.0 버드 8구역 통짜 배경 월드 뷰 · v2.6.1 숲·호수·설원 시간대 9장 + 5단계 시간 순환 · v2.6.2 전 8구역 시간대 13장(아침·점심·저녁·밤 32장 완성) · v2.6.3 새 마을 5시간대(새벽 전용 그림 dawnSrc) + 마을 시설 15곳 연결 + 한옥 현판 이름표 · v2.6.4 징검다리 동그라미·이벤트 아이콘 제거 + 마을 밖 룰렛 '?' 배지(빨강 극단·노랑 보통) + 빈 땅 거리 3단계 룰렛 + 결과 후 터치 자리로 마커 이동 · v2.6.5 룰렛 모달 z-index 정리 + 다시 돌리기 제거(확인 하나) + 현장 좌우키 구역 전환 제거·마을로 돌아가기 버튼 + 흙길 따라 발판 복원 + 채집·벌목·낚시·채광 타이밍 게이지 + 픽셀 물음표(q_yellow/q_red) 배지
+   v2.3.9 — 게임 메타 단일 상수 (GAME_META) · v2.4.0 한지 두루마리 지도 · v2.4.1 던전 5종·채집 전후·말풍선 · v2.4.2 마을 대정비·새 버드 에셋·투명 절벽 0칸 · v2.5.0 탐색 지도·버드 룰렛·남은 랜드마크 3종 · v2.6.0 버드 8구역 통짜 배경 월드 뷰 · v2.6.1 숲·호수·설원 시간대 9장 + 5단계 시간 순환 · v2.6.2 전 8구역 시간대 13장(아침·점심·저녁·밤 32장 완성) · v2.6.3 새 마을 5시간대(새벽 전용 그림 dawnSrc) + 마을 시설 15곳 연결 + 한옥 현판 이름표 · v2.6.4 징검다리 동그라미·이벤트 아이콘 제거 + 마을 밖 룰렛 '?' 배지(빨강 극단·노랑 보통) + 빈 땅 거리 3단계 룰렛 + 결과 후 터치 자리로 마커 이동 · v2.6.5 룰렛 모달 z-index 정리 + 다시 돌리기 제거(확인 하나) + 현장 좌우키 구역 전환 제거·마을로 돌아가기 버튼 + 흙길 따라 발판 복원 + 채집·벌목·낚시·채광 타이밍 게이지 + 픽셀 물음표(q_yellow/q_red) 배지 · v2.7.0 수채화 실내 11곳×5시간대 + 야외 이벤트 5곳×5시간대 + 던전 5종 입구/내부 90장 · 조남이·윤나래 수채화 초상화 · 전체 화면 대화 스킨(정중앙 초상화·A안 오른쪽 세로 선택지) · 한지 상점 창과 시선 방향 슬라이드 · 대화·선택지 UI 틀 4종 + 상점 전용 파츠 · 하단 조작 패드 숨김 · 맵 이름 우상단 · 밤 발판 톤 다운 · 저장 슬롯 stage 표기 일치
    ---------------------------------------------------------
    게임 이름 · 부제 · 프레임 라벨 · 배포 버전 · 저장 스키마가
    여기 한 곳에서만 정의된다.
@@ -3395,12 +3615,12 @@ const GAME_META = Object.freeze({
   name: '새벽골',
   subtitle: '도트 RPG',
   frameLabel: 'PIXEL TALE',
-  version: 'v2.6.5',
+  version: 'v2.7.0',
   edition: '사운드 · HD 한옥 에디션',
   /* 저장 JSON 구조 버전 — saveGame 의 v / layout 필드 */
   schema: 13,
   layout: 13,
-  desc: '모바일에서 가볍게 즐기는 도트 RPG — 새벽골 {v}. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. 탐색 지도에는 Y 지도 안의 버튼으로 여는 한 장 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다. {v}에서는 게임을 시작하면 버드가 그린 여덟 구역(마을·초원·숲·호수·사당·당산나무·설원·유적지)의 수채화 통짜 배경이 기본 메인 화면으로 펼쳐진다. 흙길을 따라 넉넉한 징검다리 노드가 이어지고, 모험 구역에는 지형에 어울리는 자리(물가엔 물고기, 풀숲엔 약초, 나무 곁엔 목재)에만 랜덤 이벤트 아이콘이 2~4개 떠오른다. 그 아이콘을 누르면 그 길로 걸어가 그 아이콘을 가장 큰 칸에 놓은 버드 수채화 룰렛이 열리는데, 멀리 갈수록 함정 칸이 30도에서 60도, 90도로 커진다. 주요 장소는 금빛 원 테두리와 아이콘으로 강조해 촌장 대화, 만물상, 당산나무와 우물, 쉼터, 룰렛, 던전 입구까지 그대로 이어진다. 시간대는 새벽·아침·점심·저녁·밤 다섯 단계로 흐르며, 마을(또는 이전 구역)에서 다른 구역으로 새로 나갈 때와 모험을 마치고 마을로 돌아올 때 한 칸씩 넘어간다. 이제 여덟 구역 모두 아침·점심·저녁·밤 전용 그림 32장이 갖춰져 시간대마다 풍경이 온전히 바뀌고, 새벽만 아침 그림 위에 여명 틴트를 얹는다. 상단의 도트 버튼으로 언제든 기존 도트 필드와 오갈 수 있다. 마을에도 새벽 전용 그림이 생겨 여덟 구역 모두 새벽·아침·점심·저녁·밤 다섯 시간대가 저마다의 그림으로 바뀌고, 새로 그린 마을 그림 위에 방앗간·주막·서당·만물상·대장간·촌장댁·당산나무·우물·쉼터·약방·약초밭·옷방·병영·수련장·마을 밖으로 열다섯 곳을 차곡차곡 배치해 각 시설의 실제 대화와 기능(곡물 가공·요리와 휴식·도감과 기록·구매와 판매·제작과 강화·촌장·당산나무 기도와 황동 놋단지 저금·우물·쉼터·약방·하루 한 번 약초밭·옷방·동료·수련장)에 바로 이어지게 했다. 시설 이름표는 전통 한옥 현판 모양으로 바꿔 마을과 이동 표지가 어디서든 같은 결로 읽힌다. {v}에서는 길 위 징검다리 동그라미와 랜덤 이벤트 아이콘을 화면에서 걷어 내, 여덟 구역의 수채화 풍경 위에는 금빛 원과 이름표만 남는다. 마을 밖 룰렛 장소는 금빛 원 위의 물음표(?) 배지로 통일해, 빨강 ?는 함정과 큰 보상이 함께 큰 극단 확률, 노랑 ?는 보통 확률의 룰렛을 돌리고, 이동·선택·비석·쉼터 같은 길잡이 장소는 기존 아이콘과 현판을 그대로 지킨다. 길 위 빈 땅을 누르면 지금 선 자리에서 멀수록 위험이 커지는 3단계 룰렛(5칸 미만 가까운 빈땅 · 5~10칸 노랑 · 10칸 이상 빨강)이 열리고, 룰렛 결과를 마치면 터치한 자리로 금빛 마커가 부드럽게 옮겨 간다. 사당 아이콘도 화면 위쪽에서 잘리지 않게 자리를 내렸다. {v}에서는 룰렛 창의 겹침 순서를 바로잡아 열려 있는 동안 뒤쪽 장소 배지·금빛 원·현재 위치 마커가 창 위로 뚫고 나오지 않고, 룰렛 결과 화면은 “확인 (구역으로)” 버튼 하나로 정리해 한 번 누를 때 한 번만 돌아간다. 현장 지도에서 좌우 방향키로 다른 구역으로 넘어가던 동작을 없애고 상단의 “마을로 돌아가기” 버튼 하나로 마을에 돌아오며, 길 위에는 실제 흙길을 따라 구역마다 여섯에서 열 개의 납작한 돌 발판이 적당한 간격으로 다시 놓여 눌러서 걸어 다닐 수 있다(마을은 숨김). 룰렛에서 약초·목재·물고기·광석이 나오면 곧바로 아이템을 주지 않고 타이밍 게이지가 열려 성공 1개·대성공 2개로 캐게 되며, 마을 밖 룰렛 장소의 물음표는 글자 대신 노랑·빨강 픽셀 그림으로 바뀌어 금빛 원 위에 작게 떠 있다.'
+  desc: '모바일에서 가볍게 즐기는 도트 RPG — 새벽골 {v}. 바닥은 봄 초원·따뜻한 황토길·맑은 물·포근한 설원의 네 가지 심리스 타일로 월드 전체가 한 장의 천처럼 이어지고, 그 위에 들꽃 무더기·길가 조약돌·벚꽃과 단풍잎 더미·이끼 주먹돌과 숲버섯이 작은 장식으로 포근하게 흩뿌려진다. 전투 배경도 들판 7종(초원·강가·돌산 협곡·모래 사막·설원·화산 협곡·고대 유적)과 던전 5종(새벽숲·얼음·해저·용암·새벽 게이트) 모두 일러스트로 바뀌어, 저마다 다른 풍경 위에서 싸운다. 마을을 통째로 정비해 정북 중앙에 촌장집, 광장 가운데 당산나무(앞 놋단지·양옆 불 켜진 돌등), 좌우 대칭으로 아홉 동 한옥을 고르게 앉히고 보조 초가 창고와 광장을 가로지르던 세로 돌담을 걷어 냈다. 마을 둘레와 집 앞 낮은 담은 기와 돌담으로 새로 두르고, 건물 둘레와 광장 모서리에는 초록 잔디와 들꽃 나무 화단이 어울린다. 표지판은 기와 팻말로, 수련장 허수아비는 새 짚 허수아비로 바뀌었고, 고대 유적은 이끼 낀 돌담·수호 해태 석상·원형 돌기둥·문양 비석으로, 새벽 게이트는 별과 달 문양 기와 비석으로 단장했다. 목화밭·짚단·짐수레·연꽃 부들, 남쪽 나루터의 생선 건조대·화물 더미·부두 기중기·나룻배, 설원의 눈 덮인 봉우리까지 버드 새 그림을 채웠다. 낚시터는 물고기(전)와 잔물결(후), 낚싯대 연출로 살아나고, 전 월드 160×160 어디서든 걸을 수 없는 절벽이 바닥처럼 보이던 투명 벽 293칸을 모두 없앴다. 얼음 폭포와 강물의 색 경계를 다듬고, 나무다리는 가운데 두 줄 높이로 날렵해지고 위에 겹치던 수양벚꽃을 걷었으며, 돌산·화산 구역의 초록 나무는 마른 고목과 단풍나무로 바꿨다. 가방은 아이콘을 키우고 이름을 12px 또렷한 글씨로 정리해 118종 아이템 이름이 시원하게 읽히며, 128px 아이콘 보간도 고품질로 맞췄다. 그림이 없거나 로드에 실패한 칸은 글자 타일이나 깨진 이미지 대신 한지·목재 톤의 통일된 빈 슬롯으로 바뀌고 초상은 조용히 숨는다. 가방·지도·기록·설정·확인창·도입 안내의 열기·닫기와 ESC·B 우선순위를 하나의 팝업 스택으로 묶어 입력 꼬임과 유령 클릭을 막았다. 저장 JSON 은 스키마(v 13 · layout 13)와 배포 버전(appVersion)을 분리해 적고, appVersion 이 없는 옛 슬롯도 호환 안내와 함께 오류 없이 이어받는다. 던전 5종(새벽숲·해저·얼음·화산·새벽 게이트)은 한지·목재 패널 안에 테마별 가로 배경 띠와 보드 칸 블록, 상자·모닥불·가시·쌍검·물음표·포탈·제단 칸 아이콘, 황금 주사위 굴리기 버튼을 두른 보드게임 화면으로 바뀌었다. 들판의 벌목 나무와 광맥은 새 나무·돌 그림으로 교체되고 베거나 캔 뒤의 그루터기·돌무더기까지 같은 자리·같은 크기로 이어진다. 약초 채집 말풍선은 안쪽을 크림색으로 꽉 채워 다른 채집 말풍선과 나란히 또렷하다. Suno BGM 7곡(타이틀·마을·오두막·숲과 유적·은빛 강·설원·화산)이 장면마다 0.6초 크로스페이드로 흐르고, HD 한옥 건물 9동과 붉은 단풍 당산나무, 나루터 부두와 나룻배, 화산 분화구와 숯검정 화산재 테, 핵심 주민 10명+주인공 2명의 대화창 초상, 당산나무 앞 황동 놋단지 저금과 촌장 김정웅의 마을 창고가 있다. 160×160 사방 네 권역(숲·물·바위와 불·바람과 서리)의 16종 정령, 마을에서 모집해 던전·새벽 게이트에서만 함께 싸우는 동료, 만물상과 대장간·방앗간·약방·주막 분업 제작, 촌장 튜토리얼, 별빛 게이트와 용 보스, 부드러운 4프레임 걷기. 지도는 꽃과 구름 문양 테두리의 한지 두루마리에 나무 막대를 양옆에 세운 모습으로, 열면 가운데에서 좌우로 1.1초 동안 스르르 펼쳐지고 펼침 중 화면을 한 번 탭하면 바로 다 펼쳐진다. 이야기 15장과 랜드마크가 되살아나고, 정령 레벨 표기가 지도 라벨·경고 표지·필드 오라·지도 범례 모두 실제 규칙(wildLevelAt) 하나로 맞춰지며, 도망에 연속 실패 보정과 방어 뒤 확정 도망이 붙었다. 탐색 지도에는 Y 지도 안의 버튼으로 여는 한 장 지도에 마을 광장·사당·당산나무·약초밭·폭포·연못·던전 입구 여섯 핫스팟을 올리고, 마을 광장은 상점·촌장 대화·숙박 회복·저장의 안전 메뉴로, 나머지 다섯 곳은 버드 수채화 룰렛으로 실제 HP·골드·아이템·경험치·빠른 이동이 이어지게 했다. 던전 정화로 남아 있던 랜드마크 세 곳(지름길 다리·비밀 낚시터·비밀 금고)도 열린다. {v}에서는 게임을 시작하면 버드가 그린 여덟 구역(마을·초원·숲·호수·사당·당산나무·설원·유적지)의 수채화 통짜 배경이 기본 메인 화면으로 펼쳐진다. 흙길을 따라 넉넉한 징검다리 노드가 이어지고, 모험 구역에는 지형에 어울리는 자리(물가엔 물고기, 풀숲엔 약초, 나무 곁엔 목재)에만 랜덤 이벤트 아이콘이 2~4개 떠오른다. 그 아이콘을 누르면 그 길로 걸어가 그 아이콘을 가장 큰 칸에 놓은 버드 수채화 룰렛이 열리는데, 멀리 갈수록 함정 칸이 30도에서 60도, 90도로 커진다. 주요 장소는 금빛 원 테두리와 아이콘으로 강조해 촌장 대화, 만물상, 당산나무와 우물, 쉼터, 룰렛, 던전 입구까지 그대로 이어진다. 시간대는 새벽·아침·점심·저녁·밤 다섯 단계로 흐르며, 마을(또는 이전 구역)에서 다른 구역으로 새로 나갈 때와 모험을 마치고 마을로 돌아올 때 한 칸씩 넘어간다. 이제 여덟 구역 모두 아침·점심·저녁·밤 전용 그림 32장이 갖춰져 시간대마다 풍경이 온전히 바뀌고, 새벽만 아침 그림 위에 여명 틴트를 얹는다. 상단의 도트 버튼으로 언제든 기존 도트 필드와 오갈 수 있다. 마을에도 새벽 전용 그림이 생겨 여덟 구역 모두 새벽·아침·점심·저녁·밤 다섯 시간대가 저마다의 그림으로 바뀌고, 새로 그린 마을 그림 위에 방앗간·주막·서당·만물상·대장간·촌장댁·당산나무·우물·쉼터·약방·약초밭·옷방·병영·수련장·마을 밖으로 열다섯 곳을 차곡차곡 배치해 각 시설의 실제 대화와 기능(곡물 가공·요리와 휴식·도감과 기록·구매와 판매·제작과 강화·촌장·당산나무 기도와 황동 놋단지 저금·우물·쉼터·약방·하루 한 번 약초밭·옷방·동료·수련장)에 바로 이어지게 했다. 시설 이름표는 전통 한옥 현판 모양으로 바꿔 마을과 이동 표지가 어디서든 같은 결로 읽힌다. {v}에서는 길 위 징검다리 동그라미와 랜덤 이벤트 아이콘을 화면에서 걷어 내, 여덟 구역의 수채화 풍경 위에는 금빛 원과 이름표만 남는다. 마을 밖 룰렛 장소는 금빛 원 위의 물음표(?) 배지로 통일해, 빨강 ?는 함정과 큰 보상이 함께 큰 극단 확률, 노랑 ?는 보통 확률의 룰렛을 돌리고, 이동·선택·비석·쉼터 같은 길잡이 장소는 기존 아이콘과 현판을 그대로 지킨다. 길 위 빈 땅을 누르면 지금 선 자리에서 멀수록 위험이 커지는 3단계 룰렛(5칸 미만 가까운 빈땅 · 5~10칸 노랑 · 10칸 이상 빨강)이 열리고, 룰렛 결과를 마치면 터치한 자리로 금빛 마커가 부드럽게 옮겨 간다. 사당 아이콘도 화면 위쪽에서 잘리지 않게 자리를 내렸다. {v}에서는 룰렛 창의 겹침 순서를 바로잡아 열려 있는 동안 뒤쪽 장소 배지·금빛 원·현재 위치 마커가 창 위로 뚫고 나오지 않고, 룰렛 결과 화면은 “확인 (구역으로)” 버튼 하나로 정리해 한 번 누를 때 한 번만 돌아간다. 현장 지도에서 좌우 방향키로 다른 구역으로 넘어가던 동작을 없애고 상단의 “마을로 돌아가기” 버튼 하나로 마을에 돌아오며, 길 위에는 실제 흙길을 따라 구역마다 여섯에서 열 개의 납작한 돌 발판이 적당한 간격으로 다시 놓여 눌러서 걸어 다닐 수 있다(마을은 숨김). 룰렛에서 약초·목재·물고기·광석이 나오면 곧바로 아이템을 주지 않고 타이밍 게이지가 열려 성공 1개·대성공 2개로 캐게 되며, 마을 밖 룰렛 장소의 물음표는 글자 대신 노랑·빨강 픽셀 그림으로 바뀌어 금빛 원 위에 작게 떠 있다. {v}에서는 마을 시설 열한 곳(방앗간·만물상·대장간·약방·옷방·주막·수련장·촌장댁·서당·병영·약초밭)에 들어가면 뒤에 마을 지도가 비치지 않고 그 건물의 현재 시간대 실내 수채화 배경(11곳 × 새벽·아침·점심·저녁·밤 = 55장)으로 화면 전체가 바뀐다. 야외 이벤트 다섯 곳(숲 이정표 꽃길·숲 속 오솔길·초원 들꽃 흙길·산길·사당 오름길·사당 앞마당)도 시간대별 배경(25장)으로 룰렛·이동·사당 동작에 이어지고, 던전 다섯 종은 입구와 내부 배경(10장)을 확인 대화와 보드 뒤에 깐다. 대화는 캐릭터가 화면 정중앙에 서고 이름표 탭은 새 한지 명패, 대사창은 빈 한지틀, 선택지는 새 버튼 틀을 입은 오른쪽 세로 버튼(A안)으로 바뀌었으며, 이름표 탭·대화창·선택지 버튼까지 대화 UI 틀 4종과 상점 전용 파츠(세로 한지 프레임·품목 행·사기/팔기 탭·수량 바·구매 버튼·닫기 버튼)를 새로 입혔고, 핵심 주민 여덟 명(방아꾼 조남이·만물상 윤나래·대장장이 강돌쇠·약방 한이슬·주막지기 송가인·옷방 서실비·서당 훈장 백별하·수련장·병영 경비대장 최범수)은 초록 배경을 투명하게 딴 새 수채화 초상화로 그려진다. 상점·제작 거래를 열면 캐릭터가 바라보는 방향의 반대쪽으로 부드럽게 비켜 서고(오른쪽을 보면 왼쪽으로) 반대쪽에 사기·팔기 탭, 품목 행, 수량 −·+, 구매 버튼, 닫기 버튼을 갖춘 한지 상점 창이 열린다. 수채화 메인 화면에서는 아래 십자키·A·B·X·Y 조작 패드를 숨겨 그림이 시원하게 넓어지고 가방·메뉴·지도·도트 버튼만 위에 남으며, 맵 이름은 오른쪽 위 글자 상자에 놓인다. 밤 화면의 흙길 발판은 달빛에 잠긴 어두운 톤으로 낮추고, 마을 밖 이름표와 아이콘이 서로 닿지 않게 자리를 다듬었다. 저장 슬롯에는 실제로 불러올 수채화 화면의 구역과 시간대가 그대로 적힌다.'
 });
 
 /* 저장 스키마 버전 (구조) — 화면에 보이는 배포 버전과 별개 */
@@ -6627,7 +6847,9 @@ const PORTRAIT_KEYS = [
 /* 역할 이름만 있는 대화 (예 : '만물상 · 구매', '대장간 · 강화', '주막 · 휴식') */
 const PORTRAIT_ROLE_KEYS = [
   ['촌장', 'kim_jeongung'], ['만물상', 'yun_narae'], ['대장간', 'gang_dolsoe'], ['주막', 'song_gain'],
-  ['수련장', 'baek_byulha'], ['약방', 'han_iseul'], ['옷방', 'seo_silbi'], ['방앗간', 'jo_nami']
+  /* v2.7.0 배역 정리 : 백별하 = 서당 훈장 · 최범수 = 수련장 · 병영 경비대장 */
+  ['서당', 'baek_byulha'], ['수련장', 'choi_bumsu'], ['병영', 'choi_bumsu'], ['경비대장', 'choi_bumsu'],
+  ['약방', 'han_iseul'], ['옷방', 'seo_silbi'], ['방앗간', 'jo_nami']
 ];
 /* 왼쪽/오른쪽 배치 — 한지 대화 상자의 왼쪽 · 오른쪽 위 모서리에 번갈아 선다 */
 const PORTRAIT_SIDE = {
@@ -6645,8 +6867,13 @@ function portraitIdForName(name) {
   for (let i = 0; i < PORTRAIT_ROLE_KEYS.length; i++) if (s.indexOf(PORTRAIT_ROLE_KEYS[i][0]) >= 0) return PORTRAIT_ROLE_KEYS[i][1];
   return null;
 }
+/* v2.7.0 : 새 수채화 초상화(v27)가 있으면 그 그림을 먼저 쓴다 (조남이·윤나래) */
+function portraitUrlFor(id) {
+  if (typeof V27_PORTRAIT_URL !== 'undefined' && V27_PORTRAIT_URL[id]) return V27_PORTRAIT_URL[id];
+  return PORTRAIT_URL[id];
+}
 function portraitEnsure(id) {
-  if (!id || !PORTRAIT_URL[id] || typeof Image === 'undefined') return;   /* quickjs 테스트 환경 */
+  if (!id || !portraitUrlFor(id) || typeof Image === 'undefined') return;   /* quickjs 테스트 환경 */
   if (PORTRAIT_IMG[id]) return;
   const rec = { img: new Image(), ready: false };
   rec.img.onload = () => {
@@ -6657,7 +6884,7 @@ function portraitEnsure(id) {
     }
   };
   rec.img.onerror = () => { rec.ready = false; if (portraitCur === id) v233SyncPortraitDom(); /* v2.3.9 : 그림이 없으면 초상은 조용히 숨긴다 */ };
-  rec.img.src = PORTRAIT_URL[id];
+  rec.img.src = portraitUrlFor(id);
   PORTRAIT_IMG[id] = rec;
 }
 function portraitReady(id) {
@@ -6686,7 +6913,7 @@ function v233SyncPortraitDom() {
     if (p.classList) p.classList.remove('on');
     return;
   }
-  const url = PORTRAIT_URL[portraitCur];
+  const url = portraitUrlFor(portraitCur);
   if (img._v233Src !== url) { img.src = url; img._v233Src = url; }
   const side = PORTRAIT_SIDE[portraitCur] || 'right';
   p.className = 'dportrait ' + side;
@@ -6698,6 +6925,8 @@ function v233SyncPortraitDom() {
    상자 위로 보이는 높이(avail)보다 초상이 크면, 아래쪽은 상자 뒤로 들어가게(bottom + tuck) 내려서
    머리·어깨는 위에 또렷이 보이고 글자·선택지 버튼은 상자가 덮는다 (겹침 0). */
 function v233LayoutPortrait() {
+  /* v2.7.0 : 무대 위 전체 화면 대화 스킨에서는 정중앙 초상화 배치(v27LayoutPortrait)를 쓴다 */
+  if (typeof v27LayoutPortrait === 'function' && v27LayoutPortrait()) return;
   if (typeof document === 'undefined' || !document.querySelector) return;
   const p = $('dPortrait');
   if (!p || p.hidden) return;
@@ -7526,7 +7755,7 @@ const NPCS = [
   { id: 'herbalist', map: 'town', name: '약방 한이슬', look: LOOK.iseul, role: 'herbalist', tx: 71, ty: 90 },
   { id: 'tavernkeeper', map: 'town', name: '주막지기 송가인', look: LOOK.tavernkeeper, role: 'tavern', tx: 85, ty: 90 },
   { id: 'weaver', map: 'town', name: '옷방 서실비', look: LOOK.silbi, role: 'weaver', tx: 92, ty: 90 },
-  { id: 'mage', map: 'town', name: '수련장 백별하', look: LOOK.mage, role: 'mage', tx: 92, ty: 83 },
+  { id: 'mage', map: 'town', name: '수련장 최범수', look: LOOK.mage, role: 'mage', tx: 92, ty: 83 },
   { id: 'crier', map: 'town', name: '게이트지기 최범수', look: LOOK.guard, role: 'crier', tx: 77, ty: 69 },
   /* v2.0.5 : 필수 주민(촌장·아이·게이트지기·장인)만 마을에 두고, 나머지 여덟은 제 지형지물 곁으로 나갔다
      — 나무꾼·약초꾼은 숲으로, 물길잡이는 물가로, 아이는 비석 길목으로, 광부는 화산 절벽으로,
@@ -16727,7 +16956,7 @@ function fieldTarget() {
     if (o.t === 'glowstone') return null;
     if (o.t === 'stonelantern' || o.t === 'planter') return null;   /* v2.4.2 : 돌등 · 화단은 장식 (살펴보기 없음) */
     if (o.t === 'forge') return { kind: 'forge', cue: 'forge', tx, ty, label: '대장간 · 강돌쇠에게 말 걸기', act: () => talkToNpcId('smith') };
-    if (o.t === 'hall') return { kind: 'hall', cue: 'magic', tx, ty, label: '수련장 · 백별하에게 말 걸기', act: () => talkToNpcId('mage') };
+    if (o.t === 'hall') return { kind: 'hall', cue: 'magic', tx, ty, label: '수련장 · 최범수에게 말 걸기', act: () => talkToNpcId('mage') };
     if (o.t === 'dangerpost') return { kind: 'danger', cue: 'talk', tx, ty, label: '위험도 표지판 읽기', act: () => showToast('⚠ ' + o.label, 2400) };
     if (o.t === 'fruitdrop') return o.gone ? null : { kind: 'gather', cue: 'gift', tx, ty, label: '나무 열매 줍기', act: () => gatherNodeKind('fruit', 'wild', o) };
     if (o.t === 'starterchest') return { kind: 'chest', cue: 'gift', tx, ty, label: '여행자의 상자 열기', act: openStarterChest };
@@ -17159,6 +17388,14 @@ function enterDungeon(id, opts) {
   dungeon.active = true;
   dungeon.id = id;
   dungeon.def = def;
+  /* v2.7.0 : 던전 내부 배경(dg_<id>_inside.webp) + 어디서 들어왔는지(무대/도트) 기억 */
+  dungeon.v27FromStage = (typeof v26Shown !== 'undefined' && v26Shown) || (typeof uiBaseMode !== 'undefined' && uiBaseMode === 'stage');
+  if (typeof v27DungeonSrc === 'function') {
+    const bgEl = $('dgBg'), ovEl = $('ovDungeon');
+    const bgSrc = v27DungeonSrc(id, 'inside');
+    if (bgEl) { if (bgSrc) { bgEl.src = bgSrc; bgEl.hidden = false; } else { bgEl.hidden = true; } }
+    if (ovEl && ovEl.dataset) ovEl.dataset.dgbg = bgSrc ? '1' : '';
+  }
   dungeon.region = def.region;
   dungeon.theme = def.theme || def.region;
   dungeon.pos = 0;
@@ -17210,15 +17447,30 @@ function enterDungeon(id, opts) {
 function leaveDungeonToSurface(reason) {
   if (!dungeon.active) return;
   const def = dungeon.def;
+  const fromStage = !!dungeon.v27FromStage;
   const back = (dungeon.returnTo && MAPS[dungeon.returnTo.map]) ? dungeon.returnTo.map : 'town';
   const rt = dungeon.returnTo || { map: 'town', tx: townSpawn().tx, ty: townSpawn().ty, dir: 'up' };
   dungeon.active = false;
   dungeon.busy = false;
   dungeon.track = [];
   dungeon.boss = null;
-  if (typeof uiStackReset === 'function') uiStackReset('field'); else mode = 'field';
-  syncDungeonUI();
-  setMap(back, rt.tx, rt.ty, rt.dir || 'up');
+  dungeon.v27FromStage = false;
+  const bgEl = $('dgBg'), ovEl = $('ovDungeon');
+  if (bgEl) bgEl.hidden = true;
+  if (ovEl && ovEl.dataset) ovEl.dataset.dgbg = '';
+  /* v2.7.0 : 수채화 무대에서 들어온 던전이면 나갈 때도 무대(구역 지도)로 돌아온다 */
+  if (typeof v27ExitScene === 'function') v27ExitScene(true);
+  if (fromStage) {
+    if (typeof uiStackReset === 'function') uiStackReset('stage'); else mode = 'stage';
+    prevMode = 'stage';
+    syncDungeonUI();
+    if (typeof v26Sync === 'function') v26Sync();
+    if (typeof v26RenderZone === 'function') v26RenderZone();
+  } else {
+    if (typeof uiStackReset === 'function') uiStackReset('field'); else mode = 'field';
+    syncDungeonUI();
+    setMap(back, rt.tx, rt.ty, rt.dir || 'up');
+  }
   if (reason === 'clear') {
     showToast(def.gate ? '새벽골을 지켰다! 게이트가 조용해졌다' : def.name + josa(def.name, '을', '를') + ' 정화했다!', 3000);
   } else if (reason === 'escape') {
@@ -17905,6 +18157,8 @@ function updateDungeon(dt) {
 function gateDialog(fromNotice) {
   if (mode === 'battle' || mode === 'confirm' || dlg.open) return;
   if (dungeon.active && dungeon.busy) { showToast('게이트 안에서는 잠시 기다리자', 1200); return; }
+  /* v2.7.0 : 새벽 게이트 입구 배경(dg_gate_entrance.webp)으로 전체 전환한 뒤 안내 */
+  if (!dungeon.active && typeof v27EnterDungeonEntrance === 'function') v27EnterDungeonEntrance('gate');
   const cleared = gateClearedToday();
   const open = gateOpenToday();
   const region = gateRegion();
@@ -18126,7 +18380,7 @@ const STORY_QUESTS = {
     ]
   },
   mage: {
-    npcName: '수련장 백별하', title: '별의 흔적',
+    npcName: '수련장 최범수', title: '별의 흔적',
     chapters: [
       {
         need: { gem: 2 }, pages: [
@@ -18716,6 +18970,12 @@ function openDialog(opts) {
   dlg.choices = opts.choices || null;
   dlg.onEnd = opts.onEnd || null;
   dlg.sel = 0;
+  /* v2.7.0 : 거래(한지 상점 창) 여부 · 상점 제목 · 닫을 때 돌아갈 곳 · 초상 시선 방향 */
+  dlg.trade = !!opts.trade;
+  dlg.shop = opts.shop || null;
+  dlg.shopTitle = opts.shopTitle || '';
+  dlg.shopBack = opts.shopBack || null;
+  dlg.facing = (typeof v27FacingForName === 'function') ? v27FacingForName(dlg.name) : 'right';
   if (mode !== 'dialog') prevMode = mode;
   /* v2.3.9 : 팝업 스택 — 대화는 늘 맨 위 */
   if (typeof uiStackPush === 'function') uiStackPush('dialog');
@@ -18729,6 +18989,8 @@ function openDialog(opts) {
 function fitDialog() {
   const ov = $('ovDialog');
   if (!ov || ov.hidden) return;
+  /* v2.7.0 : 무대 위 전체 화면 대화 스킨 — 초상이 뒤에 서므로 위쪽을 비우지 않는다 */
+  if (typeof v27FitDialog === 'function' && v27FitDialog()) return;
   const box = ov.querySelector ? ov.querySelector('.dbox') : null;
   const text = $('dText');
   const ch = $('dChoices');
@@ -18824,11 +19086,15 @@ function renderDialog() {
     ch.hidden = true;
     $('dNext').style.display = '';
   }
+  /* v2.7.0 : 무대 위 대화 스킨(전체 화면·정중앙 초상화·A안 선택지) + 한지 상점 창 */
+  if (typeof v27DecorateDialog === 'function') v27DecorateDialog();
   fitDialog();
   if (!ch.hidden) { highlightChoice(); }
 }
 function advanceDialog() {
   if (!dlg.open) return;
+  /* v2.7.0 : 거래 창(한지 상점)에서는 대사창을 눌러도 닫히지 않는다 */
+  if (dlg.trade || dlg.shop) return;
   if (dlg.page < dlg.pages.length - 1) {
     dlg.page++;
     AudioSys.sfx('ui');
@@ -18851,7 +19117,10 @@ function closeDialog() {
   if (typeof uiStackPop === 'function') uiStackPop('dialog');
   else mode = (prevMode && prevMode !== 'dialog' && prevMode !== 'confirm') ? prevMode : 'field';
   if ($('qbtns')) $('qbtns').hidden = false;
+  if (typeof v27DialogClosed === 'function') v27DialogClosed();
   if (dlg.onEnd) { const f = dlg.onEnd; dlg.onEnd = null; f(); }
+  /* v2.7.0 : 대화가 닫힌 뒤 다른 팝업이 이어서 열리지 않으면 실내·이벤트 장면을 닫는다 */
+  if (typeof v27AfterOverlay === 'function') setTimeout(v27AfterOverlay, 30);
 }
 
 /* ---------- 재료 · 제작 ---------- */
@@ -18900,7 +19169,7 @@ function craftDialog(npcName, intro, recipes, back) {
   openDialog({
     name: npcName,
     pages: [intro + (full ? '\n⚠ 가방이 가득 차 있다 — 지금은 만들 수 없으니 가방을 비우자.' : '')],
-    choices
+    choices, trade: true, shopBack: back || closeDialog
   });
 }
 
@@ -18922,7 +19191,7 @@ function shopDialog(npcName, intro, stock, back) {
     }
   }));
   choices.push({ label: '← 대화로 돌아가기', fn: back || closeDialog });
-  openDialog({ name: npcName, pages: [intro], choices });
+  openDialog({ name: npcName, pages: [intro], choices, trade: true, shopBack: back || closeDialog });
 }
 
 /* ---------- 스킬 배우기 ---------- */
@@ -18951,11 +19220,11 @@ function learnDialog(npcName, intro, list, kind, back) {
     });
   }
   if (!choices.length) {
-    openDialog({ name: npcName, pages: ['가르칠 것은 다 가르쳤네. 자네의 힘은 이미 충분하네.'], choices: [{ label: '← 대화로 돌아가기', fn: back || closeDialog }] });
+    openDialog({ name: npcName, pages: ['가르칠 것은 다 가르쳤네. 자네의 힘은 이미 충분하네.'], choices: [{ label: '← 대화로 돌아가기', fn: back || closeDialog }], trade: true, shopBack: back || closeDialog });
     return;
   }
   choices.push({ label: '← 대화로 돌아가기', fn: back || closeDialog });
-  openDialog({ name: npcName, pages: [intro], choices });
+  openDialog({ name: npcName, pages: [intro], choices, trade: true, shopBack: back || closeDialog });
 }
 
 
@@ -19391,8 +19660,8 @@ function merchantDialog(npc) {
     name: npc.name,
     pages: ['“어서 오게! 여긴 만물상이야. 도구도 약도 요리도, 제작 재료까지 없는 게 없지.”\n(가진 골드 ' + won(gold) + ')'],
     choices: [
-      { label: '🛒 구매한다', cost: '물건 · 제작 재료', fn: generalBuyMenu },
-      { label: '💰 판매한다', cost: '가진 물건 반값', fn: marketSell },
+      { label: '🛒 구매한다', cost: '물건 · 제작 재료', fn: () => { if (typeof v27MarketOpen === 'function') return v27MarketOpen('buy'); return generalBuyMenu(); } },
+      { label: '💰 판매한다', cost: '가진 물건 반값', fn: () => { if (typeof v27MarketOpen === 'function') return v27MarketOpen('sell'); return marketSell(); } },
       { label: '📖 이야기를 한다', cost: '만물상 이야기', fn: () => npcChat(npc, [
         '“장사는 신용이지. 안 쓰는 물건은 반값에 사 주네.”',
         '“정령석으로 만든 장비라면 대장장이 강돌쇠이에게, 요리는 주막 송가인에게 가 보게.”'
@@ -19478,6 +19747,7 @@ function smithDialog(npc) {
 function enhanceMenu() {
   const slots = EQUIP_SLOTS.filter(s => s[0] !== 'tool');
   openDialog({
+    trade: true, shopBack: forgeDialog,
     name: '대장간 · 강화',
     pages: ['어떤 장비를 강화할까? (실패 없음 · 최대 +' + enhanceMax() + ')\n골드 ' + won(gold) + ' · 광석 ' + bagCount('ore') + ' · 원석 ' + bagCount('gem')],
     choices: slots.map(([slot, label]) => {
@@ -19508,7 +19778,7 @@ function sharpen(kind) {
 /* ---------- v2.0 수련장 : 대화식 가르침 · 치유 · 이야기 · 종료 ---------- */
 function hallDialog() { return mageDialog(NPCS.find(n => n.id === 'mage')); }
 function mageDialog(npc) {
-  if (!npc) npc = NPCS.find(n => n.id === 'mage') || { name: '수련장 백별하' };
+  if (!npc) npc = NPCS.find(n => n.id === 'mage') || { name: '수련장 최범수' };
   AudioSys.sfx('ui');
   openDialog({
     name: npc.name,
@@ -19784,6 +20054,7 @@ function tavernDialog(npc) {
 }
 function tavernRestDialog() {
   openDialog({
+    trade: true, shopBack: tavernDialog,
     name: '주막 · 휴식',
     pages: ['어떻게 쉬어 갈까? (가진 골드 ' + won(gold) + ')'],
     choices: [
@@ -19936,7 +20207,7 @@ function chiefDialog(npc) {
     name: npc.name,
     pages: [
       '“어서 오게. 이 새벽골 한가운데 선 저 당산나무가 우리를 지켜 주지.”',
-      '“마을엔 만물상 윤나래, 대장장이 강돌쇠, 방앗간 조남이, 약방 한이슬, 주막 송가인, 옷방 서실비, 수련장 백별하가 저마다 살림을 맡고 있네. 말을 걸면 친절히 가르쳐 줄 걸세.”',
+      '“마을엔 만물상 윤나래, 대장장이 강돌쇠, 방앗간 조남이, 약방 한이슬, 주막 송가인, 옷방 서실비, 수련장 최범수, 서당 훈장 백별하가 저마다 살림을 맡고 있네. 말을 걸면 친절히 가르쳐 줄 걸세.”',
       '“북문 밖 숲길을 오르면 빛나는 돌길 끝에 새벽 게이트 사당이 있다. ' + gateLabel() + '.”'
     ],
     choices: [
@@ -20051,8 +20322,8 @@ function openStorage(force) {
   const cost = storageUpgradeCost();
   const nextMax = cost ? STORAGE_STEPS[STORAGE_STEPS.indexOf(storageMax) + 1] : storageMax;
   const choices = [
-    { label: '📦 맡기기 (내 가방 인벤토리)', cost: '가방 ' + inv.length + ' / ' + BAG_SLOTS + '칸', fn: () => { closeDialog(); setTimeout(() => openStorageDeposit(), 30); } },
-    { label: '📦 꺼내기 (창고 인벤토리)', cost: '보관함 ' + storage.length + ' / ' + storageMax + '칸', disabled: storage.length === 0, fn: () => { closeDialog(); setTimeout(() => openStorageWithdraw(), 30); } }
+    { label: '📦 맡기기 (내 가방 인벤토리)', cost: '가방 ' + inv.length + ' / ' + BAG_SLOTS + '칸', fn: () => { if (typeof v27ExitHold !== 'undefined') v27ExitHold = true; closeDialog(); setTimeout(() => { if (typeof v27ExitHold !== 'undefined') v27ExitHold = false; openStorageDeposit(); }, 30); } },
+    { label: '📦 꺼내기 (창고 인벤토리)', cost: '보관함 ' + storage.length + ' / ' + storageMax + '칸', disabled: storage.length === 0, fn: () => { if (typeof v27ExitHold !== 'undefined') v27ExitHold = true; closeDialog(); setTimeout(() => { if (typeof v27ExitHold !== 'undefined') v27ExitHold = false; openStorageWithdraw(); }, 30); } }
   ];
   if (cost) {
     choices.push({
@@ -20139,6 +20410,8 @@ function closeMenu() {
   else mode = prevMode === 'menu' ? 'field' : prevMode;
   AudioSys.sfx('ui');
   updateCtxLine();
+  /* v2.7.0 : 실내 장면 위에서 연 메뉴(서당·병영)를 닫으면 장면도 닫는다 */
+  if (typeof v27AfterOverlay === 'function') v27AfterOverlay();
 }
 function setMenuTab(tab) {
   if (tab === 'bag') { closeMenu(); openBag(); return; }
@@ -20358,6 +20631,8 @@ function renderMenuBody() {
 function dungeonEnterDialog(id) {
   const def = DUNGEONS[id];
   const cleared = !!flags['clear_' + id];
+  /* v2.7.0 : 던전 입구 배경(dg_<id>_entrance.webp)으로 전체 전환한 뒤 입장 확인 */
+  if (typeof v27EnterDungeonEntrance === 'function') v27EnterDungeonEntrance(id);
   openDialog({
     name: def.name,
     pages: [def.desc,
@@ -20620,6 +20895,8 @@ function closeBag() {
   updateHud();
   scheduleSave();
   updateCtxLine();
+  /* v2.7.0 : 실내 장면 위에서 연 가방·창고를 닫으면 장면도 닫는다 */
+  if (typeof v27AfterOverlay === 'function') v27AfterOverlay();
 }
 function closeStorage() { closeBag(); }
 
@@ -21168,7 +21445,7 @@ function doRootAct(act) {
   if (act === 'guard') { playerGuard(); return; }
   if (act === 'smash') {
     if (!learnedSkills.heavy) {
-      setBattleMsg('강타를 아직 익히지 않았다 — 수련장 백별하에게 기술을 배우자');
+      setBattleMsg('강타를 아직 익히지 않았다 — 수련장 최범수에게 기술을 배우자');
       AudioSys.sfx('ui');
       updateBattleUI();
       return;
@@ -22662,14 +22939,27 @@ function slotZoneName(d) {
   if (d.map === 'dungeon') return '던전';
   return d.zone || '들판';
 }
+/* v2.7.0 : 저장 슬롯에 stage:{zone,time} 이 있으면 — 불러왔을 때 실제로 열리는 수채화 화면의
+   구역·시간대를 그대로 보여 준다. (도트 필드의 좌표·clock.phase 로 계산하던 예전 표기와 어긋나지 않게) */
+function slotStageLabel(d) {
+  if (!d || !d.stage || typeof d.stage.zone !== 'string') return null;
+  const z = (typeof v26ZoneByKey === 'function') ? v26ZoneByKey(d.stage.zone) : null;
+  let timeTxt = '';
+  if (typeof V26_TIMES !== 'undefined' && typeof d.stage.time === 'number' && isFinite(d.stage.time)) {
+    const t = V26_TIMES[(((d.stage.time | 0) % V26_TIMES.length) + V26_TIMES.length) % V26_TIMES.length];
+    if (t) timeTxt = t.icon + ' ' + t.name;
+  }
+  return { zone: z ? z.title : d.stage.zone, chip: z ? z.chip : d.stage.zone, time: timeTxt };
+}
 function slotSummary(d) {
   if (!d) return '';
   const day = Math.max(1, (typeof d.day === 'number' ? d.day : 1));
   const idx = day - 1;
   const cal = (1 + Math.floor(idx / 360)) + '년 ' + (1 + Math.floor((idx % 360) / 30)) + '월 ' + (1 + (idx % 30)) + '일';
   const phases = ['아침', '낮', '저녁', '밤'];
-  const ph = phases[d.phase | 0] || '아침';
-  const where = slotZoneName(d);
+  const stg = slotStageLabel(d);
+  const ph = (stg && stg.time) ? stg.time : (phases[d.phase | 0] || '아침');
+  const where = stg ? stg.zone : slotZoneName(d);
   let tail = '';
   if (d.savedAt) {
     const dt = new Date(d.savedAt);
@@ -24246,7 +24536,7 @@ function v26BgTier(tiles) {
 /* 구역 데이터 — 좌표는 배경(1536×1024) 기준 % (0~100).
    trail 항목: [x, y, biome, junction?]  biome: water | grass | tree | open | ruin
    segments: 이어진 노드 번호 사슬(여러 사슬이 같은 줄기점을 공유할 수 있다) */
-const V26_ZONES = [{"key": "village", "chip": "마을", "title": "새벽골 마을", "src": "assets/v26/map_village.webp", "dawnSrc": "assets/v26/map_village_dawn.webp", "morningSrc": "assets/v26/map_village_morning.webp", "sunsetSrc": "assets/v26/map_village_sunset.webp", "nightSrc": "assets/v26/map_village_night.webp", "safe": true, "sub": "안전 구역 · 룰렛 없음", "start": 0, "spawnPool": [], "spots": [{"id": "mill", "name": "방앗간", "x": 15.6, "y": 16.0, "icon": "v26-craft", "act": "mill"}, {"id": "tavern", "name": "주막", "x": 29.7, "y": 30.0, "icon": "hs-ic-food", "act": "tavern"}, {"id": "seodang", "name": "서당", "x": 19.6, "y": 46.0, "icon": "hs-ic-book", "act": "seodang"}, {"id": "market", "name": "만물상", "x": 11.9, "y": 60.2, "icon": "hs-ic-bag", "act": "market"}, {"id": "forge", "name": "대장간", "x": 33.6, "y": 78.5, "icon": "hs-ic-sword", "act": "forge"}, {"id": "chief", "name": "촌장댁", "x": 56.0, "y": 20.2, "icon": "v26-house", "act": "chief"}, {"id": "tree", "name": "당산나무", "x": 44.1, "y": 45.2, "icon": "v26-tree", "act": "tree"}, {"id": "well", "name": "우물", "x": 49.1, "y": 57.0, "icon": "v26-well", "act": "well"}, {"id": "rest", "name": "쉼터", "x": 68.0, "y": 59.6, "icon": "v26-rest", "act": "rest"}, {"id": "apothecary", "name": "약방", "x": 77.2, "y": 34.4, "icon": "hs-ic-potion", "act": "apothecary"}, {"id": "herbpatch", "name": "약초밭", "x": 90.1, "y": 33.7, "icon": "hs-ic-herb", "act": "herbpatch"}, {"id": "weaver", "name": "옷방", "x": 77.7, "y": 46.3, "icon": "hs-ic-hero", "act": "weaver"}, {"id": "barracks", "name": "병영", "x": 89.6, "y": 64.0, "icon": "hs-ic-shield", "act": "barracks"}, {"id": "train", "name": "수련장", "x": 82.4, "y": 77.4, "icon": "v26-sun", "act": "train"}, {"id": "gofield", "name": "마을 밖으로", "x": 58.6, "y": 82.9, "icon": "v26-bridge", "act": "travel", "to": ["meadow", "snowfield", "forest", "lake"]}], "trail": [[15, 27, "open"], [24, 35, "grass"], [32, 45, "grass"], [35, 57, "open"], [42, 68, "open"], [47, 74, "open"], [52, 88, "water"], [60, 80, "water"], [72, 66, "open"], [84, 59, "grass"], [81, 38, "open"], [70, 33, "open"], [79, 22, "tree"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]}, {"key": "meadow", "chip": "초원", "title": "초원 들판", "src": "assets/v26/map_meadow.webp", "morningSrc": "assets/v26/map_meadow_morning.webp", "sunsetSrc": "assets/v26/map_meadow_sunset.webp", "nightSrc": "assets/v26/map_meadow_night.webp", "safe": false, "sub": "흙길을 따라 징검다리 · 랜덤 이벤트", "start": 0, "spawnPool": ["treasure", "spirit", "herb", "fish", "wood", "food", "potion"], "spots": [{"id": "lumber", "name": "벌목", "x": 36, "y": 24, "icon": "hs-ic-wood", "act": "roulette", "mult": 1, "slices": [{"key": "wood", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "spirit", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "spirit", "name": "정령", "x": 27, "y": 46, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "herb", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}], "risk": "normal"}, {"id": "mine", "name": "채광", "x": 71, "y": 18, "icon": "v26-pick", "act": "roulette", "mult": 1, "give": {"treasure": ["ore", 2], "scroll": ["gem", 1]}, "slices": [{"key": "treasure", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "scroll", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal", "mine": true}, {"id": "fish", "name": "낚시", "x": 7, "y": 45, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "treasure", "name": "보물", "x": 82, "y": 86, "icon": "hs-ic-treasure", "act": "roulette", "mult": 1.6, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "tovillage", "name": "마을로", "x": 94, "y": 71, "icon": "v26-bridge", "act": "travel", "to": "village"}, {"id": "toforest", "name": "숲으로", "x": 13, "y": 26, "icon": "v26-bridge", "act": "travel", "to": "forest"}], "trail": [[17, 30.5, "open"], [24.1, 34.1, "grass"], [32.1, 38.7, "grass"], [40.6, 41.4, "open", 1], [49.1, 43.7, "open"], [57.5, 46.1, "grass"], [64.5, 53.7, "open"], [71.6, 61.0, "grass"], [79.6, 65.8, "open"], [88.0, 69.0, "open"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]}, {"key": "forest", "chip": "숲", "title": "새벽숲", "src": "assets/v26/map_forest.webp", "morningSrc": "assets/v26/map_forest_morning.webp", "sunsetSrc": "assets/v26/map_forest_sunset.webp", "nightSrc": "assets/v26/map_forest_night.webp", "safe": false, "sub": "이끼와 고목의 숲길 · 랜덤 이벤트", "start": 0, "spawnPool": ["herb", "wood", "spirit", "treasure", "food", "fish", "potion"], "spots": [{"id": "valleyfish", "name": "계곡 낚시", "x": 33, "y": 28, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "mosslog", "name": "버섯·약초", "x": 10, "y": 55, "icon": "v26-mushroom", "act": "roulette", "mult": 1, "slices": [{"key": "herb", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "fish", "deg": 45}], "risk": "normal"}, {"id": "lumber", "name": "벌목", "x": 50, "y": 17, "icon": "hs-ic-wood", "act": "roulette", "mult": 1, "slices": [{"key": "wood", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "spirit", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "spirit", "name": "정령·모험", "x": 44, "y": 63, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1.6, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "hollow", "name": "고목 동굴", "x": 62, "y": 23, "icon": "v26-gate", "act": "choice", "choice": "hollow"}, {"id": "tomeadow", "name": "초원으로", "x": 25, "y": 20, "icon": "v26-bridge", "act": "travel", "to": "meadow"}, {"id": "tolake", "name": "호수로", "x": 88, "y": 68, "icon": "v26-bridge", "act": "travel", "to": "lake"}], "trail": [[22.0, 28.0, "tree"], [30.1, 20.8, "tree"], [39.1, 16.4, "open"], [51, 24, "tree", 1], [55.0, 29.1, "tree"], [53.1, 40.2, "grass"], [56.3, 48.6, "tree"], [65.2, 52.9, "tree"], [74.3, 56.6, "grass"], [83.0, 62.0, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]}, {"key": "lake", "chip": "호수", "title": "은빛 호수", "src": "assets/v26/map_lake.webp", "morningSrc": "assets/v26/map_lake_morning.webp", "sunsetSrc": "assets/v26/map_lake_sunset.webp", "nightSrc": "assets/v26/map_lake_night.webp", "safe": false, "sub": "벚나무 섬과 나루터 · 랜덤 이벤트", "start": 0, "spawnPool": ["fish", "treasure", "spirit", "herb", "potion", "food"], "spots": [{"id": "dock", "name": "나루터 낚시", "x": 19, "y": 26, "icon": "v26-boat", "act": "roulette", "mult": 1, "extra": ["pearl", 1], "slices": [{"key": "fish", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "blossom", "name": "벚나무 제단", "x": 52, "y": 45, "icon": "v26-blossom", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}], "risk": "normal"}, {"id": "pebble", "name": "조약돌·약초", "x": 7, "y": 44, "icon": "hs-ic-herb", "act": "roulette", "mult": 1, "slices": [{"key": "herb", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "fish", "deg": 45}], "risk": "normal"}, {"id": "adventure", "name": "호수 모험", "x": 86, "y": 50, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1.6, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "bridge", "name": "나무다리", "x": 80, "y": 82, "icon": "v26-bridge", "act": "travel", "to": ["village", "meadow", "forest"]}], "trail": [[7.0, 20.0, "grass"], [6.8, 36.8, "grass"], [10.6, 52.9, "water"], [19.4, 63.2, "water"], [30.0, 69.3, "water", 1], [41.2, 73.0, "grass"], [52.3, 76.3, "open"], [63.6, 79.1, "open"], [75.0, 80.0, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8]]}, {"key": "shrine", "chip": "사당", "title": "새벽 사당", "src": "assets/v26/map_shrine.webp", "morningSrc": "assets/v26/map_shrine_morning.webp", "sunsetSrc": "assets/v26/map_shrine_sunset.webp", "nightSrc": "assets/v26/map_shrine_night.webp", "safe": false, "sub": "굽이치는 산길 · 랜덤 이벤트", "start": 0, "spawnPool": ["spirit", "herb", "treasure", "fish", "wood", "food", "potion"], "spots": [{"id": "shrine", "name": "사당", "x": 80.5, "y": 20.5, "icon": "v26-house", "act": "choice", "choice": "shrine"}, {"id": "stele", "name": "옛 비석", "x": 67, "y": 24, "icon": "v26-stele", "act": "stele", "story": ["길가에 선 오래된 비석이다. 달과 별이 나란히 새겨져 있고, 바람에 이끼 냄새가 스친다.", "“새벽이 오기 전, 달이 길을 비추고 별이 문을 연다.” 비석 아래에 누군가가 조용히 고대 조각 하나를 놓아 두었다."]}, {"id": "valleyfish", "name": "계곡 낚시", "x": 8, "y": 57, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "sign", "name": "이정표", "x": 35, "y": 57, "icon": "v26-sign", "act": "travel", "to": ["village", "ruins", "forest"]}, {"id": "trailadv", "name": "산길 모험", "x": 85, "y": 58, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1.6, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}], "trail": [[13.0, 96.0, "open"], [22.3, 92.6, "open"], [31.6, 88.9, "grass"], [40.0, 82.0, "open"], [42.9, 69.3, "open", 1], [42.9, 54.9, "open"], [41.4, 40.7, "open"], [43.8, 30.0, "grass"], [52.5, 24.4, "open"], [62.0, 22.0, "open"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]}, {"key": "tree", "chip": "당산나무", "title": "당산나무 숲", "src": "assets/v26/map_tree.webp", "morningSrc": "assets/v26/map_tree_morning.webp", "sunsetSrc": "assets/v26/map_tree_sunset.webp", "nightSrc": "assets/v26/map_tree_night.webp", "safe": false, "sub": "금줄 감은 당산나무 · 랜덤 이벤트", "start": 0, "spawnPool": ["spirit", "herb", "treasure", "fish", "wood", "food", "potion"], "spots": [{"id": "dangsan", "name": "당산나무", "x": 81, "y": 31, "icon": "v26-tree", "act": "tree"}, {"id": "stele", "name": "비석", "x": 89, "y": 52, "icon": "v26-stele", "act": "stele", "story": ["금줄을 두른 당산나무 곁에 오래된 비석이 서 있다. 마을의 오랜 약속이 빼곡히 새겨져 있다.", "“나무가 뿌리내린 땅, 그 그늘 아래 사람이 산다.” 비석을 쓰다듬자 마음이 차분해지고 고대 조각 하나가 손에 쥐어진다."]}, {"id": "pavilion", "name": "초가 정자", "x": 9, "y": 46, "icon": "v26-rest", "act": "restSmall"}, {"id": "falls", "name": "폭포 낚시", "x": 24, "y": 84, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "rock", "name": "바위 정령", "x": 46, "y": 51, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1.6, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "bridge", "name": "나무다리", "x": 82, "y": 72, "icon": "v26-bridge", "act": "travel", "to": ["village", "forest", "shrine"]}], "trail": [[18.0, 44.0, "tree"], [27.1, 43.0, "tree"], [36.1, 42.0, "open"], [45.0, 43.9, "open", 1], [50.7, 52.2, "open"], [53.6, 63.2, "tree"], [61.9, 67.2, "open"], [70.8, 69.9, "open"], [79, 67, "water"], [86.0, 60.0, "water"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]}, {"key": "snowfield", "chip": "설원", "title": "서리바람 설원", "src": "assets/v26/map_snowfield.webp", "morningSrc": "assets/v26/map_snowfield_morning.webp", "sunsetSrc": "assets/v26/map_snowfield_sunset.webp", "nightSrc": "assets/v26/map_snowfield_night.webp", "safe": false, "sub": "눈길과 얼음 호수 · 랜덤 이벤트", "start": 0, "spawnPool": ["treasure", "spirit", "herb", "wood", "fish", "food", "potion"], "spots": [{"id": "mine", "name": "폐광 입구", "x": 16, "y": 21, "icon": "v26-mine", "act": "choice", "choice": "mine"}, {"id": "tower", "name": "눈속 돌탑", "x": 27, "y": 44, "icon": "v26-tower", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "spirit", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "herb", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}], "risk": "normal"}, {"id": "shelter", "name": "눈속 쉼터", "x": 61, "y": 43, "icon": "v26-rest", "act": "restSmall"}, {"id": "icefish", "name": "얼음 낚시", "x": 58, "y": 16, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "fish", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "icetreasure", "name": "빙결 보물", "x": 82, "y": 28, "icon": "hs-ic-treasure", "act": "roulette", "mult": 1.8, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "adv", "name": "설원 모험", "x": 39, "y": 59, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "rockherb", "name": "바위 약초", "x": 72, "y": 56, "icon": "hs-ic-herb", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "herb", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "fish", "deg": 45}], "risk": "normal"}, {"id": "pillar", "name": "석주", "x": 89, "y": 70, "icon": "v26-stele", "act": "roulette", "mult": 1.5, "extra": ["ice_shard", 1], "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}], "trail": [[20.0, 24.0, "open"], [24.8, 34.1, "open"], [31.3, 41.5, "grass"], [39.3, 44.3, "open", 1], [47.5, 45.9, "open"], [55.8, 46.0, "open"], [63.8, 48.6, "grass"], [72, 50, "open"], [79.2, 57.8, "open"], [84.0, 66.0, "water"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]}, {"key": "ruins", "chip": "유적지", "title": "고대 유적지", "src": "assets/v26/map_ruins.webp", "morningSrc": "assets/v26/map_ruins_morning.webp", "sunsetSrc": "assets/v26/map_ruins_sunset.webp", "nightSrc": "assets/v26/map_ruins_night.webp", "safe": false, "sub": "태양과 별의 석판 · 랜덤 이벤트", "start": 0, "spawnPool": ["treasure", "spirit", "scroll", "potion", "food", "herb"], "spots": [{"id": "altar", "name": "유적 제단", "x": 48, "y": 53, "icon": "v26-sun", "act": "roulette", "mult": 1.6, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "moonstele", "name": "달의 비석", "x": 32, "y": 35, "icon": "hs-ic-moon", "act": "stele", "story": ["달과 별이 새겨진 비석이 유적 한가운데를 지키고 있다. 오래전 이곳에서 별을 읽던 사람들이 세운 것이라 한다.", "“별이 기운 자리에서 고대의 조각은 스스로 빛난다.” 비석에 손을 얹자 머릿속이 맑아지고 고대 조각 하나가 손에 쥐어진다."]}, {"id": "arch", "name": "던전 입구", "x": 65, "y": 28, "icon": "v26-gate", "act": "choice", "choice": "arch"}, {"id": "lantern", "name": "등불 상자", "x": 28, "y": 75, "icon": "v26-lantern", "act": "roulette", "mult": 1, "slices": [{"key": "treasure", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "scroll", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "eastlantern", "name": "동쪽 석등", "x": 86, "y": 53, "icon": "v26-lantern", "act": "roulette", "mult": 1.2, "slices": [{"key": "treasure", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "food", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "compass", "deg": 45}], "risk": "normal"}, {"id": "pillar", "name": "빛바랜 기둥", "x": 95, "y": 76, "icon": "hs-ic-treasure", "act": "roulette", "mult": 1.5, "give": {"treasure": ["relic", 1]}, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "tovillage", "name": "마을로", "x": 7, "y": 22, "icon": "v26-bridge", "act": "travel", "to": "village"}], "trail": [[10.0, 30.0, "ruin"], [17.4, 38.3, "ruin"], [25.9, 43.4, "ruin"], [34.4, 48.9, "ruin", 1], [43.4, 48.4, "ruin"], [52.4, 45.5, "ruin"], [61.0, 40.4, "ruin"], [68.8, 33.2, "ruin"], [71.2, 23.6, "ruin"], [78.0, 33.0, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]}];
+const V26_ZONES = [{"key": "village", "chip": "마을", "title": "새벽골 마을", "src": "assets/v26/map_village.webp", "dawnSrc": "assets/v26/map_village_dawn.webp", "morningSrc": "assets/v26/map_village_morning.webp", "sunsetSrc": "assets/v26/map_village_sunset.webp", "nightSrc": "assets/v26/map_village_night.webp", "safe": true, "sub": "안전 구역 · 룰렛 없음", "start": 0, "spawnPool": [], "spots": [{"id": "mill", "name": "방앗간", "x": 15.6, "y": 16.0, "icon": "v26-craft", "act": "mill"}, {"id": "tavern", "name": "주막", "x": 29.7, "y": 30.0, "icon": "hs-ic-food", "act": "tavern"}, {"id": "seodang", "name": "서당", "x": 19.6, "y": 48.2, "icon": "hs-ic-book", "act": "seodang"}, {"id": "market", "name": "만물상", "x": 11.9, "y": 60.2, "icon": "hs-ic-bag", "act": "market"}, {"id": "forge", "name": "대장간", "x": 33.6, "y": 78.5, "icon": "hs-ic-sword", "act": "forge"}, {"id": "chief", "name": "촌장댁", "x": 56.0, "y": 20.2, "icon": "v26-house", "act": "chief"}, {"id": "tree", "name": "당산나무", "x": 44.1, "y": 45.2, "icon": "v26-tree", "act": "tree"}, {"id": "well", "name": "우물", "x": 48.2, "y": 57, "icon": "v26-well", "act": "well"}, {"id": "rest", "name": "쉼터", "x": 67.7, "y": 59.6, "icon": "v26-rest", "act": "rest"}, {"id": "apothecary", "name": "약방", "x": 77.6, "y": 34.4, "icon": "hs-ic-potion", "act": "apothecary"}, {"id": "herbpatch", "name": "약초밭", "x": 90.1, "y": 32, "icon": "hs-ic-herb", "act": "herbpatch"}, {"id": "weaver", "name": "옷방", "x": 77.7, "y": 45.2, "icon": "hs-ic-hero", "act": "weaver"}, {"id": "barracks", "name": "병영", "x": 89.6, "y": 64.0, "icon": "hs-ic-shield", "act": "barracks"}, {"id": "train", "name": "수련장", "x": 82.4, "y": 77.4, "icon": "v26-sun", "act": "train"}, {"id": "gofield", "name": "마을 밖으로", "x": 57.9, "y": 82.9, "icon": "v26-bridge", "act": "travel", "to": ["meadow", "snowfield", "forest", "lake"]}], "trail": [[15, 27, "open"], [24, 35, "grass"], [32, 45, "grass"], [35, 57, "open"], [42, 68, "open"], [47, 74, "open"], [52, 88, "water"], [60, 80, "water"], [72, 66, "open"], [84, 59, "grass"], [81, 38, "open"], [70, 33, "open"], [79, 22, "tree"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]}, {"key": "meadow", "chip": "초원", "title": "초원 들판", "src": "assets/v26/map_meadow.webp", "morningSrc": "assets/v26/map_meadow_morning.webp", "sunsetSrc": "assets/v26/map_meadow_sunset.webp", "nightSrc": "assets/v26/map_meadow_night.webp", "safe": false, "sub": "흙길을 따라 징검다리 · 랜덤 이벤트", "start": 0, "spawnPool": ["treasure", "spirit", "herb", "fish", "wood", "food", "potion"], "spots": [{"id": "lumber", "name": "벌목", "x": 36, "y": 24, "icon": "hs-ic-wood", "act": "roulette", "mult": 1, "slices": [{"key": "wood", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "spirit", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "spirit", "name": "정령", "x": 27, "y": 46, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "herb", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}], "risk": "normal"}, {"id": "mine", "name": "채광", "x": 71, "y": 18, "icon": "v26-pick", "act": "roulette", "mult": 1, "give": {"treasure": ["ore", 2], "scroll": ["gem", 1]}, "slices": [{"key": "treasure", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "scroll", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal", "mine": true}, {"id": "fish", "name": "낚시", "x": 5.6, "y": 45, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "treasure", "name": "보물", "x": 82, "y": 84.3, "icon": "hs-ic-treasure", "act": "roulette", "mult": 1.6, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "tovillage", "name": "마을로", "x": 94, "y": 71, "icon": "v26-bridge", "act": "travel", "to": "village"}, {"id": "toforest", "name": "숲으로", "x": 14.9, "y": 26, "icon": "v26-bridge", "act": "travel", "to": "forest"}], "trail": [[17, 30.5, "open"], [24.1, 34.1, "grass"], [32.1, 38.7, "grass"], [40.6, 41.4, "open", 1], [49.1, 43.7, "open"], [57.5, 46.1, "grass"], [64.5, 53.7, "open"], [71.6, 61.0, "grass"], [79.6, 65.8, "open"], [88.0, 69.0, "open"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]}, {"key": "forest", "chip": "숲", "title": "새벽숲", "src": "assets/v26/map_forest.webp", "morningSrc": "assets/v26/map_forest_morning.webp", "sunsetSrc": "assets/v26/map_forest_sunset.webp", "nightSrc": "assets/v26/map_forest_night.webp", "safe": false, "sub": "이끼와 고목의 숲길 · 랜덤 이벤트", "start": 0, "spawnPool": ["herb", "wood", "spirit", "treasure", "food", "fish", "potion"], "spots": [{"id": "valleyfish", "name": "계곡 낚시", "x": 33, "y": 28, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "mosslog", "name": "버섯·약초", "x": 10, "y": 55, "icon": "v26-mushroom", "act": "roulette", "mult": 1, "slices": [{"key": "herb", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "fish", "deg": 45}], "risk": "normal"}, {"id": "lumber", "name": "벌목", "x": 50, "y": 17, "icon": "hs-ic-wood", "act": "roulette", "mult": 1, "slices": [{"key": "wood", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "spirit", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "spirit", "name": "정령·모험", "x": 44, "y": 63, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1.6, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "hollow", "name": "고목 동굴", "x": 62, "y": 23, "icon": "v26-gate", "act": "choice", "choice": "hollow"}, {"id": "tomeadow", "name": "초원으로", "x": 25, "y": 20, "icon": "v26-bridge", "act": "travel", "to": "meadow"}, {"id": "tolake", "name": "호수로", "x": 88, "y": 68, "icon": "v26-bridge", "act": "travel", "to": "lake"}], "trail": [[22.0, 28.0, "tree"], [30.1, 20.8, "tree"], [39.1, 16.4, "open"], [51, 24, "tree", 1], [55.0, 29.1, "tree"], [53.1, 40.2, "grass"], [56.3, 48.6, "tree"], [65.2, 52.9, "tree"], [74.3, 56.6, "grass"], [83.0, 62.0, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]}, {"key": "lake", "chip": "호수", "title": "은빛 호수", "src": "assets/v26/map_lake.webp", "morningSrc": "assets/v26/map_lake_morning.webp", "sunsetSrc": "assets/v26/map_lake_sunset.webp", "nightSrc": "assets/v26/map_lake_night.webp", "safe": false, "sub": "벚나무 섬과 나루터 · 랜덤 이벤트", "start": 0, "spawnPool": ["fish", "treasure", "spirit", "herb", "potion", "food"], "spots": [{"id": "dock", "name": "나루터 낚시", "x": 19.5, "y": 26, "icon": "v26-boat", "act": "roulette", "mult": 1, "extra": ["pearl", 1], "slices": [{"key": "fish", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "blossom", "name": "벚나무 제단", "x": 52, "y": 45, "icon": "v26-blossom", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}], "risk": "normal"}, {"id": "pebble", "name": "조약돌·약초", "x": 8.1, "y": 44, "icon": "hs-ic-herb", "act": "roulette", "mult": 1, "slices": [{"key": "herb", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "fish", "deg": 45}], "risk": "normal"}, {"id": "adventure", "name": "호수 모험", "x": 86, "y": 48.6, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1.6, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "bridge", "name": "나무다리", "x": 80, "y": 83.2, "icon": "v26-bridge", "act": "travel", "to": ["village", "meadow", "forest"]}], "trail": [[7.0, 20.0, "grass"], [6.8, 36.8, "grass"], [10.6, 52.9, "water"], [19.4, 63.2, "water"], [30.0, 69.3, "water", 1], [41.2, 73.0, "grass"], [52.3, 76.3, "open"], [63.6, 79.1, "open"], [75.0, 80.0, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8]]}, {"key": "shrine", "chip": "사당", "title": "새벽 사당", "src": "assets/v26/map_shrine.webp", "morningSrc": "assets/v26/map_shrine_morning.webp", "sunsetSrc": "assets/v26/map_shrine_sunset.webp", "nightSrc": "assets/v26/map_shrine_night.webp", "safe": false, "sub": "굽이치는 산길 · 랜덤 이벤트", "start": 0, "spawnPool": ["spirit", "herb", "treasure", "fish", "wood", "food", "potion"], "spots": [{"id": "shrine", "name": "사당", "x": 80.5, "y": 20.5, "icon": "v26-house", "act": "choice", "choice": "shrine"}, {"id": "stele", "name": "옛 비석", "x": 67, "y": 24, "icon": "v26-stele", "act": "stele", "story": ["길가에 선 오래된 비석이다. 달과 별이 나란히 새겨져 있고, 바람에 이끼 냄새가 스친다.", "“새벽이 오기 전, 달이 길을 비추고 별이 문을 연다.” 비석 아래에 누군가가 조용히 고대 조각 하나를 놓아 두었다."]}, {"id": "valleyfish", "name": "계곡 낚시", "x": 8, "y": 57, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "sign", "name": "이정표", "x": 35, "y": 57, "icon": "v26-sign", "act": "travel", "to": ["village", "ruins", "forest"]}, {"id": "trailadv", "name": "산길 모험", "x": 85, "y": 58, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1.6, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}], "trail": [[13.0, 96.0, "open"], [22.3, 92.6, "open"], [31.6, 88.9, "grass"], [40.0, 82.0, "open"], [42.9, 69.3, "open", 1], [42.9, 54.9, "open"], [41.4, 40.7, "open"], [43.8, 30.0, "grass"], [52.5, 24.4, "open"], [62.0, 22.0, "open"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]}, {"key": "tree", "chip": "당산나무", "title": "당산나무 숲", "src": "assets/v26/map_tree.webp", "morningSrc": "assets/v26/map_tree_morning.webp", "sunsetSrc": "assets/v26/map_tree_sunset.webp", "nightSrc": "assets/v26/map_tree_night.webp", "safe": false, "sub": "금줄 감은 당산나무 · 랜덤 이벤트", "start": 0, "spawnPool": ["spirit", "herb", "treasure", "fish", "wood", "food", "potion"], "spots": [{"id": "dangsan", "name": "당산나무", "x": 79.5, "y": 31, "icon": "v26-tree", "act": "tree"}, {"id": "stele", "name": "비석", "x": 92.5, "y": 52, "icon": "v26-stele", "act": "stele", "story": ["금줄을 두른 당산나무 곁에 오래된 비석이 서 있다. 마을의 오랜 약속이 빼곡히 새겨져 있다.", "“나무가 뿌리내린 땅, 그 그늘 아래 사람이 산다.” 비석을 쓰다듬자 마음이 차분해지고 고대 조각 하나가 손에 쥐어진다."]}, {"id": "pavilion", "name": "초가 정자", "x": 9, "y": 46, "icon": "v26-rest", "act": "restSmall"}, {"id": "falls", "name": "폭포 낚시", "x": 24, "y": 84, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "slices": [{"key": "fish", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "rock", "name": "바위 정령", "x": 46, "y": 51, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1.6, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "bridge", "name": "나무다리", "x": 82, "y": 72, "icon": "v26-bridge", "act": "travel", "to": ["village", "forest", "shrine"]}], "trail": [[18.0, 44.0, "tree"], [27.1, 43.0, "tree"], [36.1, 42.0, "open"], [45.0, 43.9, "open", 1], [50.7, 52.2, "open"], [53.6, 63.2, "tree"], [61.9, 67.2, "open"], [70.8, 69.9, "open"], [79, 67, "water"], [86.0, 60.0, "water"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]}, {"key": "snowfield", "chip": "설원", "title": "서리바람 설원", "src": "assets/v26/map_snowfield.webp", "morningSrc": "assets/v26/map_snowfield_morning.webp", "sunsetSrc": "assets/v26/map_snowfield_sunset.webp", "nightSrc": "assets/v26/map_snowfield_night.webp", "safe": false, "sub": "눈길과 얼음 호수 · 랜덤 이벤트", "start": 0, "spawnPool": ["treasure", "spirit", "herb", "wood", "fish", "food", "potion"], "spots": [{"id": "mine", "name": "폐광 입구", "x": 16, "y": 21, "icon": "v26-mine", "act": "choice", "choice": "mine"}, {"id": "tower", "name": "눈속 돌탑", "x": 27, "y": 44, "icon": "v26-tower", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "spirit", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "herb", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}], "risk": "normal"}, {"id": "shelter", "name": "눈속 쉼터", "x": 61, "y": 43, "icon": "v26-rest", "act": "restSmall"}, {"id": "icefish", "name": "얼음 낚시", "x": 73, "y": 18, "icon": "hs-ic-fish", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "fish", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "icetreasure", "name": "빙결 보물", "x": 82, "y": 28, "icon": "hs-ic-treasure", "act": "roulette", "mult": 1.8, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "adv", "name": "설원 모험", "x": 39, "y": 59, "icon": "hs-ic-spirit", "act": "roulette", "mult": 1, "slices": [{"key": "spirit", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "treasure", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "rockherb", "name": "바위 약초", "x": 71.5, "y": 56, "icon": "hs-ic-herb", "act": "roulette", "mult": 1, "extra": ["ice_shard", 1], "slices": [{"key": "herb", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "potion", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "food", "deg": 45}, {"key": "compass", "deg": 45}, {"key": "fish", "deg": 45}], "risk": "normal"}, {"id": "pillar", "name": "석주", "x": 89, "y": 70, "icon": "v26-stele", "act": "roulette", "mult": 1.5, "extra": ["ice_shard", 1], "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}], "trail": [[20.0, 24.0, "open"], [24.8, 34.1, "open"], [31.3, 41.5, "grass"], [39.3, 44.3, "open", 1], [47.5, 45.9, "open"], [55.8, 46.0, "open"], [63.8, 48.6, "grass"], [72, 50, "open"], [79.2, 57.8, "open"], [84.0, 66.0, "water"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]}, {"key": "ruins", "chip": "유적지", "title": "고대 유적지", "src": "assets/v26/map_ruins.webp", "morningSrc": "assets/v26/map_ruins_morning.webp", "sunsetSrc": "assets/v26/map_ruins_sunset.webp", "nightSrc": "assets/v26/map_ruins_night.webp", "safe": false, "sub": "태양과 별의 석판 · 랜덤 이벤트", "start": 0, "spawnPool": ["treasure", "spirit", "scroll", "potion", "food", "herb"], "spots": [{"id": "altar", "name": "유적 제단", "x": 48, "y": 53, "icon": "v26-sun", "act": "roulette", "mult": 1.6, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "moonstele", "name": "달의 비석", "x": 32, "y": 35, "icon": "hs-ic-moon", "act": "stele", "story": ["달과 별이 새겨진 비석이 유적 한가운데를 지키고 있다. 오래전 이곳에서 별을 읽던 사람들이 세운 것이라 한다.", "“별이 기운 자리에서 고대의 조각은 스스로 빛난다.” 비석에 손을 얹자 머릿속이 맑아지고 고대 조각 하나가 손에 쥐어진다."]}, {"id": "arch", "name": "던전 입구", "x": 65, "y": 28, "icon": "v26-gate", "act": "choice", "choice": "arch"}, {"id": "lantern", "name": "등불 상자", "x": 28, "y": 75, "icon": "v26-lantern", "act": "roulette", "mult": 1, "slices": [{"key": "treasure", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "scroll", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "food", "deg": 45}], "risk": "normal"}, {"id": "eastlantern", "name": "동쪽 석등", "x": 81.8, "y": 53, "icon": "v26-lantern", "act": "roulette", "mult": 1.2, "slices": [{"key": "treasure", "deg": 90}, {"key": "trap", "deg": 60}, {"key": "food", "deg": 45}, {"key": "wind", "deg": 30}, {"key": "herb", "deg": 45}, {"key": "potion", "deg": 45}, {"key": "compass", "deg": 45}], "risk": "normal"}, {"id": "pillar", "name": "빛바랜 기둥", "x": 92.2, "y": 76, "icon": "hs-ic-treasure", "act": "roulette", "mult": 1.5, "give": {"treasure": ["relic", 1]}, "slices": [{"key": "treasure", "deg": 90}, {"key": "spirit", "deg": 75}, {"key": "scroll", "deg": 75}, {"key": "potion", "deg": 30}, {"key": "trap", "deg": 90}], "risk": "high"}, {"id": "tovillage", "name": "마을로", "x": 7, "y": 22, "icon": "v26-bridge", "act": "travel", "to": "village"}], "trail": [[10.0, 30.0, "ruin"], [17.4, 38.3, "ruin"], [25.9, 43.4, "ruin"], [34.4, 48.9, "ruin", 1], [43.4, 48.4, "ruin"], [52.4, 45.5, "ruin"], [61.0, 40.4, "ruin"], [68.8, 33.2, "ruin"], [71.2, 23.6, "ruin"], [78.0, 33.0, "grass"]], "segments": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]}];
 const V26_ZONE_KEYS = V26_ZONES.map(function (z) { return z.key; });
 function v26ZoneByKey(k) {
   for (let i = 0; i < V26_ZONES.length; i++) if (V26_ZONES[i].key === k) return V26_ZONES[i];
@@ -24312,13 +24602,17 @@ function v26RenderTime() {
   if (v26TimeEl) v26TimeEl.textContent = t.icon + ' ' + t.name;
   const z = v26ZoneByKey(v26Zone);
   if (!z) return;
-  const src = v26ZoneSrc(z);
+  /* v2.7.0 : 실내·야외 이벤트·던전 입구 장면(v27Scene)이 열려 있으면 그 장면 그림이 바탕이다 */
+  const sceneSrc = (typeof v27SceneActive === 'function' && v27SceneActive()) ? v27SceneSrc() : '';
+  const src = sceneSrc || v26ZoneSrc(z);
   if (v26ImgEl && v26ImgEl.src !== src) v26ImgEl.src = src;
+  const real = sceneSrc ? true : v26ZoneHasRealTime(z);
   if (v26FrameEl && v26FrameEl.dataset) {
     v26FrameEl.dataset.time = t.key;
-    v26FrameEl.dataset.real = v26ZoneHasRealTime(z) ? '1' : '0';
+    v26FrameEl.dataset.real = real ? '1' : '0';
   }
   if (v26TintEl && v26TintEl.dataset) v26TintEl.dataset.time = t.key;
+  if (typeof v27RenderSceneTime === 'function') v27RenderSceneTime();
   return t;
 }
 
@@ -24677,7 +24971,8 @@ function v26GoHome() {
 function v26RenderZone() {
   const z = v26ZoneByKey(v26Zone);
   if (!z) return;
-  if (v26ImgEl) { v26ImgEl.src = v26ZoneSrc(z); v26ImgEl.alt = z.title + ' — ' + z.chip + ' 구역 지도'; }
+  const sceneSrcZ = (typeof v27SceneActive === 'function' && v27SceneActive()) ? v27SceneSrc() : '';
+  if (v26ImgEl) { v26ImgEl.src = sceneSrcZ || v26ZoneSrc(z); v26ImgEl.alt = z.title + ' — ' + z.chip + ' 구역 지도'; }
   if (v26ZoneNameEl) v26ZoneNameEl.textContent = z.title;
   if (v26FrameEl && v26FrameEl.dataset) v26FrameEl.dataset.safe = z.safe ? '1' : '0';
   v26RenderTime();
@@ -24741,6 +25036,8 @@ function v26SetZone(key, opts) {
   const z = v26ZoneByKey(key);
   if (!z) return false;
   if (v26Spinning) return false;
+  /* v2.7.0 : 구역을 옮기면 열려 있던 실내·이벤트 장면은 닫는다 */
+  if (typeof v27ExitScene === 'function' && typeof v27SceneActive === 'function' && v27SceneActive()) v27ExitScene(true);
   const prev = v26Zone;
   const prevZ = v26ZoneByKey(prev);
   v26Zone = key;
@@ -24779,6 +25076,7 @@ function v26ZoneStep(delta) {
 function v26EnterStage(opts) {
   opts = opts || {};
   if (typeof titleActive !== 'undefined' && titleActive) return false;
+  if (typeof v27ExitScene === 'function') v27ExitScene(true);
   /* 새 게임은 새벽(0) · 마을에서 시작한다 */
   if (opts.fresh) { v26Time = 0; v26Explored = {}; v26Zone = 'village'; v26MarkerPos = {}; v26MarkerXY = {}; v26Spawns = {}; v26SpotFocus = {}; }
   if (typeof uiStackReset === 'function') {
@@ -24796,7 +25094,8 @@ function v26EnterStage(opts) {
 /* 도트 필드로 나가기 (기존 도트 타일 화면 유지) */
 function v26ExitToField() {
   if (v26Spinning) return false;
-  v26CloseWheel(true); v26CloseSheet();
+  if (typeof v27ExitScene === 'function') v27ExitScene(true);
+  v26CloseWheel(true); v26CloseSheet(true);
   v26MoveToken++; v26Moving = false; clearTimeout(v26MoveTimer);
   if (typeof uiStackReset === 'function') uiStackReset('field'); else mode = 'field';
   v26Sync();
@@ -24815,6 +25114,7 @@ function v26OpenStage(opts) {
   if (mode === 'stage') return true;
   if (mode === 'mapview' && typeof closeMapView === 'function') closeMapView();
   if (mode !== 'field') return false;
+  if (typeof v27ExitScene === 'function') v27ExitScene(true);
   if (typeof uiStackReset === 'function') uiStackReset('stage'); else mode = 'stage';
   prevMode = 'stage';
   v26SetZone(opts.zone || v26Zone || 'village', { silent: true });
@@ -25019,6 +25319,8 @@ function v26CloseWheel(silent) {
   if (!silent) { try { AudioSys.sfx('ui'); } catch (e) {} }
   /* v2.6.5 : 확인을 누른 뒤 — 채집·벌목·낚시·채광 결과이면 타이밍 게이지를 띄운다 */
   if (!silent && res && res.gather) v26StartGatherGauge(res.gather);
+  /* v2.7.0 : 룰렛 뒤에 열려 있던 야외 이벤트 장면을 닫는다 (채집 게이지 중이면 게이지가 끝난 뒤) */
+  if (typeof v27AfterOverlay === 'function') v27AfterOverlay();
   return true;
 }
 /* v2.6.5 : '확인 (구역으로)' — 룰렛을 닫고(마커 이동) 필요하면 채집 게이지로 넘어간다 */
@@ -25283,18 +25585,20 @@ function v26OpenSheet(title, items) {
   try { AudioSys.sfx('ui'); } catch (e) {}
   return true;
 }
-function v26CloseSheet() {
+function v26CloseSheet(skipV27Exit) {
   if (v26SheetEl) v26SheetEl.hidden = true;
   v26SheetOn = false;
   v26SheetItems = null;
+  if (!skipV27Exit && typeof v27AfterOverlay === 'function' && !v27ExitHold) v27AfterOverlay();
   return true;
 }
 function v26SheetPick(i) {
   const it = v26SheetItems && v26SheetItems[i];
   if (!it) return false;
   const fn = it.fn;
-  v26CloseSheet();
+  v26CloseSheet(true);
   if (fn) fn();
+  if (typeof v27AfterOverlay === 'function') v27AfterOverlay();
   return true;
 }
 
@@ -25554,6 +25858,8 @@ function v26TapSpot(i) {
   if (!s) return false;
   if (z.safe) v26SetSpotFocus(i, { silent: true });   /* 탭한 장소로 포커스도 옮겨 둔다 */
   try { AudioSys.sfx('ui'); } catch (e) {}
+  /* v2.7.0 : 마을 시설 11곳은 실내 장면으로, 야외 이벤트 장소는 이벤트 배경으로 전체 전환한 뒤 동작을 연다 */
+  if (typeof v27SpotTap === 'function' && v27SpotTap(z, s)) return true;
   v26RunSpot(z, s);
   return true;
 }
@@ -25572,6 +25878,8 @@ function v26OpenBgWheel(tx, ty) {
   tx = Math.max(4, Math.min(96, Number(tx)));
   ty = Math.max(4, Math.min(96, Number(ty)));
   if (!isFinite(tx) || !isFinite(ty)) return false;
+  /* v2.7.0 : 빈 땅 탐색도 야외 이벤트 장면 위에서 — 구역에 이벤트 배경이 있으면 먼저 장면을 연다 */
+  if (typeof v27EnterEventForZone === 'function') v27EnterEventForZone(z);
   const mp = v26MarkerPoint(v26Zone) || { x: 50, y: 50 };
   const tiles = v26BgTiles(mp.x, mp.y, tx, ty);
   const tier = v26BgTier(tiles);
@@ -25679,6 +25987,18 @@ function v26BindUI() {
 v26BuildChips();
 v26BindUI();
 
+/* v2.7.0 : stage 가 없는 저장을 불러올 때 — 이전 게임의 구역·시간대가 남지 않게 마을·새벽으로 되돌린다 */
+function v26ResetStage() {
+  v26Zone = 'village';
+  v26Time = 0;
+  v26Explored = {};
+  v26MarkerXY = {};
+  v26Spawns = {};
+  v26SpotFocus = {};
+  if (typeof v27ExitScene === 'function') v27ExitScene(true);
+  if (typeof v26RenderZone === 'function') v26RenderZone();
+  return true;
+}
 /* 저장 슬롯에서 월드 뷰의 구역·시간대를 되살린다 (v2.6.1 · 적용은 applySave 끝) */
 function v26RestoreStage(st) {
   if (!st || typeof st !== 'object') return false;
@@ -25689,6 +26009,9 @@ function v26RestoreStage(st) {
   }
   v26Explored = {};
   v26MarkerXY = {};
+  v26Spawns = {};
+  v26SpotFocus = {};
+  if (typeof v27ExitScene === 'function') v27ExitScene(true);
   return !!z;
 }
 
@@ -25781,6 +26104,609 @@ window.__V26 = {
   schoolTips: v26SchoolTips, treeChoices: function () { return v26TreeItems().map(function (x) { return x.label; }); },
   herbPatch: v26HerbPatch, menuTab: function () { return (typeof menuTab !== 'undefined') ? menuTab : null; },
   fit: v26Fit
+};
+
+
+/* ======================== v27_scene.js ======================== */
+/* =========================================================
+   v2.7.0 — 수채화 실내 장면 · 야외 이벤트 장면 · 던전 입구/내부 배경 · 정중앙 초상화 대화(A안 오른쪽 세로 선택지)
+            · 시선 방향에 따른 거래 슬라이드 + 한지 상점 창 · 수채화 메인 화면 하단 패드 숨김 · 맵 이름 우상단
+   ---------------------------------------------------------
+   · assets/v27/ : 마을 실내 11곳 × 5시간대(int_<loc>_<time>) · 야외 이벤트 5곳 × 5시간대(ev_<site>_<time>)
+                   · 던전 5종 입구/내부(dg_<id>_entrance|inside) · 초상화 2명(portraits/) · UI 틀·상점 파츠(ui/)
+   · 마을 시설 11곳에 들어가면 해당 건물의 현재 시간대 실내 배경으로 전체 전환(v27Scene) — 뒤에 마을이 비치지 않는다.
+   · 야외 이벤트 5곳은 해당 구역의 룰렛·이동 표지·사당/비석에 연결해 그 장면 배경 위에서 동작이 열린다.
+   · 던전은 입구 확인 대화에서 입구 배경, 던전 보드에서는 내부 배경(#ovDungeon 배경 레이어)을 깐다.
+   · 대화창: 무대(stage) 위에서는 전체 화면 스킨 — 캐릭터 정중앙 · 이름표 탭 · 한지 대사창 · A안(오른쪽 세로 선택지).
+   · 거래(사기/팔기·제작·강화·구매 등): 캐릭터가 시선 반대쪽으로 슬라이드 이동.
+       facing 'right' → 캐릭터 왼쪽 · 상점 창 오른쪽 (A안) / facing 'left' → 캐릭터 오른쪽 · 상점 창 왼쪽 (B안)
+       새 NPC 초상화가 추가되면 V27_FACING 에 id: 'left'|'right' 한 줄만 적으면 그대로 적용된다 (기본 'right').
+   ========================================================= */
+
+const V27_DIR = 'assets/v27/';
+const V27_TIME_KEYS = ['dawn', 'morning', 'day', 'sunset', 'night'];
+const V27_PORTRAIT_URL = {
+  yun_narae: 'assets/v27/portraits/yun_narae.webp',
+  gang_dolsoe: 'assets/v27/portraits/gang_dolsoe.webp',
+  jo_nami: 'assets/v27/portraits/jo_nami.webp',
+  han_iseul: 'assets/v27/portraits/han_iseul.webp',
+  song_gain: 'assets/v27/portraits/song_gain.webp',
+  seo_silbi: 'assets/v27/portraits/seo_silbi.webp',
+  baek_byulha: 'assets/v27/portraits/baek_byulha.webp',
+  choi_bumsu: 'assets/v27/portraits/choi_bumsu.webp'
+};
+/* 시선 방향 메타데이터 — 새 수채화 초상화 8명의 실제 응시 방향을 눈동자로 확인해 정했다.
+   · 'right' (화면 오른쪽을 바라봄) : 조남이 · 윤나래 · 송가인 · 서실비 · 백별하  → 거래 시 캐릭터 왼쪽 · 상점 창 오른쪽 (A안)
+   · 'left'  (화면 왼쪽을 바라봄)    : 강돌쇠 · 한이슬 · 경비대장(최범수)          → 거래 시 캐릭터 오른쪽 · 상점 창 왼쪽 (B안)
+   새 NPC 초상화가 추가되면 여기에 id: 'left' | 'right' 한 줄만 적으면 슬라이드 규칙이 자동 적용된다 (기본 'right'). */
+const V27_FACING = {
+  jo_nami: 'right', yun_narae: 'right', song_gain: 'right', seo_silbi: 'right', baek_byulha: 'right',
+  gang_dolsoe: 'left', han_iseul: 'left', choi_bumsu: 'left'
+};
+function v27FacingForPortrait(id) { return V27_FACING[id] || 'right'; }
+function v27FacingForName(name) {
+  const id = (typeof portraitIdForName === 'function') ? portraitIdForName(name) : null;
+  return v27FacingForPortrait(id);
+}
+
+/* 마을 시설 11곳 → 실내 배경 int_<loc>_<time>.webp */
+const V27_INTERIORS = {
+  mill:       { name: '방앗간', asset: 'int_mill', npc: '방아꾼 조남이' },
+  market:     { name: '만물상', asset: 'int_market', npc: '만물상 윤나래' },
+  forge:      { name: '대장간', asset: 'int_forge', npc: '대장장이 강돌쇠' },
+  apothecary: { name: '약방', asset: 'int_apothecary', npc: '약방 한이슬' },
+  tailor:     { name: '옷방', asset: 'int_tailor', npc: '옷방 서실비' },
+  inn:        { name: '주막', asset: 'int_inn', npc: '주막지기 송가인' },
+  dojo:       { name: '수련장', asset: 'int_dojo', npc: '수련장 최범수' },
+  chief:      { name: '촌장댁', asset: 'int_chief', npc: '촌장 김정웅' },
+  school:     { name: '서당', asset: 'int_school', npc: '서당 훈장 백별하' },
+  barracks:   { name: '병영', asset: 'int_barracks', npc: null },
+  herb:       { name: '약초밭', asset: 'int_herb', npc: null }
+};
+/* 마을 장소 id → 실내 키 */
+const V27_SPOT_INTERIOR = {
+  mill: 'mill', market: 'market', forge: 'forge', chief: 'chief', apothecary: 'apothecary',
+  tavern: 'inn', weaver: 'tailor', train: 'dojo', seodang: 'school', barracks: 'barracks', herbpatch: 'herb'
+};
+/* 야외 이벤트 5곳 → ev_<site>_<time>.webp */
+const V27_EVENT_SITES = {
+  signpost:    { name: '숲 이정표 꽃길', zones: ['forest'] },
+  foresttrail: { name: '숲 속 오솔길', zones: ['forest'] },
+  meadowpath:  { name: '초원 들꽃 흙길', zones: ['meadow'] },
+  shrineclimb: { name: '산길 · 사당 오름길', zones: ['shrine'] },
+  shrineyard:  { name: '사당 앞마당', zones: ['shrine'] }
+};
+/* 구역별 기본 야외 이벤트 장면 (룰렛·빈 땅 탐색) */
+const V27_ZONE_EVENT = { meadow: 'meadowpath', forest: 'foresttrail', shrine: 'shrineclimb' };
+/* 장소별 야외 이벤트 장면 (룰렛이 아닌 이동 표지·사당·비석 포함) */
+const V27_EVENT_SPOT = {
+  meadow: { toforest: 'meadowpath' },
+  forest: { tomeadow: 'signpost' },
+  shrine: { sign: 'shrineclimb', shrine: 'shrineyard', stele: 'shrineyard' }
+};
+const V27_DUNGEONS = ['forest', 'coast', 'frost', 'volcano', 'gate'];
+function v27DungeonSrc(id, part) {
+  const did = (V27_DUNGEONS.indexOf(id) >= 0) ? id : null;
+  if (!did) return '';
+  return V27_DIR + 'dg_' + did + '_' + (part === 'inside' ? 'inside' : 'entrance') + '.webp';
+}
+function v27DungeonName(id) {
+  if (id === 'gate') return '새벽 게이트';
+  return (typeof DUNGEONS !== 'undefined' && DUNGEONS[id]) ? DUNGEONS[id].name : '던전';
+}
+
+/* ---------- 상태 ---------- */
+var v27Scene = null;          /* null | { kind:'interior'|'event'|'dungeon', ... } */
+var v27ExitHold = false;      /* 오버레이 전환 중에는 장면을 닫지 않는다 */
+var v27Shop = null;           /* { kind:'market', tab:'buy'|'sell', sel, qty } */
+const V27_EL = {
+  stage: $('v26Stage'), frame: $('v26Frame'), img: $('v26Img'),
+  bar: $('v27SceneBar'), name: $('v27SceneName'), back: $('v27BackBtn'), shop: $('v27Shop')
+};
+
+function v27TimeKeyNow() {
+  if (typeof v26TimeKey === 'function') return v26TimeKey();
+  const i = (typeof v26Time === 'number') ? (((v26Time % 5) + 5) % 5) : 0;
+  return V27_TIME_KEYS[i];
+}
+function v27TimeInfoNow() {
+  if (typeof v26TimeInfo === 'function') return v26TimeInfo();
+  return { key: v27TimeKeyNow(), icon: '', name: '' };
+}
+function v27SceneActive() { return !!v27Scene; }
+function v27SceneSrc() {
+  if (!v27Scene) return '';
+  const tk = v27TimeKeyNow();
+  if (v27Scene.kind === 'interior') return V27_DIR + v27Scene.asset + '_' + tk + '.webp';
+  if (v27Scene.kind === 'event') return V27_DIR + 'ev_' + v27Scene.site + '_' + tk + '.webp';
+  if (v27Scene.kind === 'dungeon') return V27_DIR + 'dg_' + v27Scene.dungeon + '_entrance.webp';
+  return '';
+}
+function v27SceneTitle() {
+  if (!v27Scene) return '';
+  const t = v27TimeInfoNow();
+  if (v27Scene.kind === 'dungeon') return v27Scene.name + ' 입구';
+  return v27Scene.name + ' · ' + t.icon + ' ' + t.name;
+}
+function v27RenderSceneTime() {
+  if (v27Scene && V27_EL.name) V27_EL.name.textContent = v27SceneTitle();
+}
+function v27RenderScene() {
+  if (V27_EL.stage && V27_EL.stage.dataset) V27_EL.stage.dataset.scene = v27Scene ? v27Scene.kind : '';
+  if (V27_EL.bar) V27_EL.bar.hidden = !v27Scene;
+  if (v27Scene) {
+    if (V27_EL.name) V27_EL.name.textContent = v27SceneTitle();
+    if (V27_EL.back) {
+      if (v27Scene.kind === 'interior') V27_EL.back.textContent = '← 마을로';
+      else if (v27Scene.kind === 'event') {
+        const z = (typeof v26ZoneByKey === 'function') ? v26ZoneByKey(v26Zone) : null;
+        V27_EL.back.textContent = '← ' + ((z && z.chip) ? z.chip + ' 지도로' : '지도로');
+      } else V27_EL.back.textContent = '← 돌아가기';
+    }
+  }
+  if (typeof v26RenderTime === 'function') v26RenderTime();
+}
+function v27EnterInterior(loc) {
+  const info = V27_INTERIORS[loc];
+  if (!info) return false;
+  if (typeof v26Spinning !== 'undefined' && v26Spinning) return false;
+  v27ExitHold = false;
+  v27Scene = { kind: 'interior', key: loc, asset: info.asset, name: info.name };
+  v27RenderScene();
+  return true;
+}
+function v27EnterEvent(site) {
+  const info = V27_EVENT_SITES[site];
+  if (!info) return false;
+  v27ExitHold = false;
+  v27Scene = { kind: 'event', key: site, site: site, name: info.name };
+  v27RenderScene();
+  return true;
+}
+function v27EventSiteFor(z, s) {
+  if (!z || !s) return null;
+  const m = V27_EVENT_SPOT[z.key];
+  if (m && m[s.id]) return m[s.id];
+  if (s.act === 'roulette' && V27_ZONE_EVENT[z.key]) return V27_ZONE_EVENT[z.key];
+  return null;
+}
+function v27EnterEventForZone(z) {
+  const site = z && V27_ZONE_EVENT[z.key];
+  if (!site) return false;
+  if (v27Scene && v27Scene.kind === 'event' && v27Scene.site === site) return false;
+  return v27EnterEvent(site);
+}
+function v27EnterDungeonEntrance(id) {
+  const did = (V27_DUNGEONS.indexOf(id) >= 0) ? id : null;
+  if (!did) return false;
+  v27ExitHold = false;
+  v27Scene = { kind: 'dungeon', key: did, dungeon: did, name: v27DungeonName(did) };
+  v27RenderScene();
+  return true;
+}
+/* 마을 시설·야외 이벤트 장소를 누르면 장면으로 전체 전환한 뒤 원래 동작(v26RunSpot)을 연다 */
+function v27SpotTap(z, s) {
+  if (!z || !s) return false;
+  if (z.safe) {
+    const loc = V27_SPOT_INTERIOR[s.id];
+    if (!loc) return false;
+    v27EnterInterior(loc);
+    v26RunSpot(z, s);
+    return true;
+  }
+  const site = v27EventSiteFor(z, s);
+  if (!site) return false;
+  v27EnterEvent(site);
+  /* 이정표처럼 곧바로 다른 구역으로 넘어가는 이동 장소는 — 이벤트 배경 위에서 '떠날까요?' 한 번 묻고 움직인다 */
+  if (s.act === 'travel' && typeof s.to === 'string' && typeof v26OpenSheet === 'function' && typeof v26TravelItem === 'function') {
+    v26OpenSheet(s.name + ' — 어디로 갈까요?', [v26TravelItem(s.to)].filter(function (x) { return !!x; }));
+    return true;
+  }
+  v26RunSpot(z, s);
+  return true;
+}
+function v27ExitScene(silent) {
+  if (!v27Scene) return false;
+  v27Scene = null;
+  if (V27_EL.stage && V27_EL.stage.dataset) V27_EL.stage.dataset.scene = '';
+  if (V27_EL.bar) V27_EL.bar.hidden = true;
+  if (typeof v26RenderTime === 'function') v26RenderTime();
+  return true;
+}
+/* 오버레이(대화·룰렛·시트·메뉴·가방·던전·채집)가 모두 닫혔을 때만 장면을 닫는다 */
+function v27AfterOverlay() {
+  if (!v27Scene) return false;
+  if (v27ExitHold) return false;
+  if (typeof dlg !== 'undefined' && dlg.open) return false;
+  if (typeof v26WheelOpen !== 'undefined' && (v26WheelOpen || v26Spinning)) return false;
+  if (typeof v26SheetOn !== 'undefined' && v26SheetOn) return false;
+  const m = (typeof mode !== 'undefined') ? mode : '';
+  if (m === 'dialog' || m === 'confirm' || m === 'menu' || m === 'bag' || m === 'storage' || m === 'mapview' || m === 'battle' || m === 'dungeon' || m === 'title' || m === 'onboard') return false;
+  if (typeof gatherGame !== 'undefined' && gatherGame && gatherGame.active) return false;
+  return v27ExitScene();
+}
+function v27BackAct() {
+  if (!v27Scene) return false;
+  try { AudioSys.sfx('ui'); } catch (e) {}
+  if (typeof dlg !== 'undefined' && dlg.open) { closeDialog(); return true; }
+  return v27ExitScene();
+}
+
+/* ════════════ 대화 스킨 (전체 화면 · 정중앙 초상화 · A안 선택지 · 상점) ════════════ */
+function v27DialogIsFull() {
+  if (typeof titleActive !== 'undefined' && titleActive) return false;
+  if (typeof uiStackSnapshot === 'function') {
+    try { const sn = uiStackSnapshot(); if (sn && sn.base === 'stage') return true; } catch (e) {}
+  }
+  return !!v27Scene;
+}
+function v27DecorateDialog() {
+  const ov = $('ovDialog');
+  if (!ov) return;
+  const full = v27DialogIsFull() && (typeof dlg !== 'undefined') && dlg.open;
+  if (ov.dataset) {
+    ov.dataset.v27 = full ? '1' : '0';
+    if (full) {
+      const pid = (typeof portraitIdForName === 'function') ? portraitIdForName(dlg.name) : null;
+      const facing = dlg.facing || v27FacingForPortrait(pid);
+      ov.dataset.facing = (facing === 'left') ? 'left' : 'right';
+      ov.dataset.trade = (dlg.trade || dlg.shop) ? '1' : '0';
+      ov.dataset.portrait = (typeof v233PortraitActive === 'function' && v233PortraitActive()) ? '1' : '0';
+      ov.dataset.name = dlg.name || '';
+    } else {
+      ov.dataset.trade = '0';
+      ov.dataset.facing = 'right';
+    }
+  }
+  if (V27_EL.stage && V27_EL.stage.dataset) V27_EL.stage.dataset.dialog = full ? '1' : '';
+  if (full) {
+    const dn = $('dNext');
+    if (dn && dn.style) dn.style.display = (dlg.trade || dlg.shop) ? 'none' : '';
+  }
+  v27ShopSync();
+  if (typeof v27LayoutShop === 'function') v27LayoutShop();
+}
+function v27DialogClosed() {
+  const ov = $('ovDialog');
+  if (ov && ov.dataset) { ov.dataset.v27 = '0'; ov.dataset.trade = '0'; }
+  if (V27_EL.stage && V27_EL.stage.dataset) V27_EL.stage.dataset.dialog = '';
+  if (V27_EL.shop) V27_EL.shop.hidden = true;
+}
+/* 전체 화면 대화 스킨의 fit — 초상은 뒤에 세우므로 위쪽 예약 없이 대사창만 화면 아래에 둔다 */
+function v27FitDialog() {
+  const ov = $('ovDialog');
+  if (!ov || !ov.dataset || ov.dataset.v27 !== '1') return false;
+  const box = (typeof document !== 'undefined' && document.querySelector) ? document.querySelector('#ovDialog .dbox') : null;
+  const text = $('dText'), ch = $('dChoices');
+  if (text && text.style) text.style.maxHeight = '';
+  if (ch && ch.style) ch.style.maxHeight = '';
+  const H = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 800;
+  if (box && box.style) box.style.maxHeight = Math.max(96, Math.round(H * 0.36)) + 'px';
+  if (typeof v27LayoutShop === 'function') v27LayoutShop();
+  return true;
+}
+/* 정중앙 초상화 — 화면 높이의 64% (아래는 대사창 뒤로 들어간다) */
+function v27LayoutPortrait() {
+  const ov = $('ovDialog');
+  if (!ov || !ov.dataset || ov.dataset.v27 !== '1') return false;
+  const p = $('dPortrait');
+  if (ov.dataset) ov.dataset.portrait = (typeof v233PortraitActive === 'function' && v233PortraitActive()) ? '1' : '0';
+  if (!p) return true;
+  if (p.hidden) return true;
+  const H = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : (ov.clientHeight || 800);
+  const h = Math.round(Math.min(H * 0.64, H - 150));
+  if (p.style) { p.style.height = h + 'px'; p.style.bottom = '0px'; }
+  return true;
+}
+
+/* ════════════ 한지 상점 창 ════════════ */
+function v27LayoutShop() {
+  const win = $('v27Shop');
+  if (!win || win.hidden) return;
+  const box = (typeof document !== 'undefined' && document.querySelector) ? document.querySelector('#ovDialog .dbox') : null;
+  if (!box || !box.getBoundingClientRect) return;
+  const r = box.getBoundingClientRect();
+  if (!r || !r.height || !r.top) return;
+  const H = window.innerHeight || 800;
+  const bottom = Math.max(96, Math.round(H - r.top + 8));
+  win.style.bottom = bottom + 'px';
+}
+function v27ShopMaxQty(sel) {
+  if (!sel) return 1;
+  if (v27Shop && v27Shop.tab === 'buy') {
+    const p = sel.price || 1;
+    return Math.max(1, Math.min(99, Math.floor(gold / p)));
+  }
+  return Math.max(1, Math.min(99, sel.n || 0));
+}
+function v27ShopRows() {
+  const out = [];
+  if (!v27Shop) return out;
+  if (v27Shop.tab === 'buy') {
+    ['materials', 'tools', 'meds', 'dishes'].forEach(function (cat) {
+      ((typeof GENERAL_STOCK !== 'undefined' && GENERAL_STOCK[cat]) || []).forEach(function (s) {
+        const def = ITEMS[s.key];
+        if (!def) return;
+        out.push({ key: s.key, price: s.price, item: def, have: bagCount(s.key), disabled: gold < s.price });
+      });
+    });
+  } else {
+    (typeof inv !== 'undefined' ? inv : []).forEach(function (it) {
+      const def = ITEMS[it.key];
+      if (!def) return;
+      const price = Math.max(1, Math.floor((def.value || 4) / 2));
+      out.push({ key: it.key, price: price, item: def, have: it.n, n: it.n, disabled: false, sell: true });
+    });
+  }
+  return out;
+}
+function v27ShopIconHtml(key, def) {
+  const url = (typeof v21ChoiceIcon === 'function') ? v21ChoiceIcon(key) : '';
+  if (url) return '<img src="' + url + '" alt="" draggable="false">';
+  return '<b>' + hsEsc((def.name || key).slice(0, 1)) + '</b>';
+}
+function v27ShopTitleText() {
+  if (!dlg) return '';
+  if (dlg.shop === 'market') return dlg.shopTitle || '만물상 거래';
+  return dlg.shopTitle || dlg.name || '거래';
+}
+function v27ShopSetCommon() {
+  const win = $('v27Shop');
+  const tt = $('v27ShopTitle'), gd = $('v27ShopGold');
+  if (tt) tt.textContent = v27ShopTitleText();
+  if (gd) gd.textContent = won(gold);
+  return win;
+}
+function v27ShopRenderGeneric() {
+  const win = v27ShopSetCommon();
+  if (!win) return;
+  win.dataset.mode = 'generic';
+  const list = $('v27ShopList');
+  const chs = (dlg && dlg.choices) || [];
+  if (list) {
+    let h = '';
+    chs.forEach(function (c, i) {
+      if (!c) return;
+      const icon = c.icon ? '<img src="' + c.icon + '" alt="" draggable="false">' : '';
+      const badge = icon || '<b>' + hsEsc(String(c.label || '').replace(/^[^0-9A-Za-z가-힣]+/, '').slice(0, 1)) + '</b>';
+      h += '<button type="button" class="v27srow' + (c.disabled ? ' off' : '') + '" data-i="' + i + '">' +
+        '<span class="v27sic">' + badge + '</span>' +
+        '<span class="v27stx"><b>' + hsEsc(String(c.label || '')) + '</b>' + (c.cost ? '<small>' + hsEsc(String(c.cost)) + '</small>' : '') + '</span>' +
+        '</button>';
+    });
+    list.innerHTML = h;
+  }
+  if (dlg && dlg.pages && dlg.pages[dlg.page] != null) {
+    const dt = $('dText');
+    if (dt) dt.textContent = dlg.pages[dlg.page];
+  }
+}
+function v27ShopRenderMarket() {
+  const win = v27ShopSetCommon();
+  if (!win) return;
+  win.dataset.mode = 'market';
+  const rows = v27ShopRows();
+  let sel = null;
+  for (let i = 0; i < rows.length; i++) if (rows[i].key === v27Shop.sel) sel = rows[i];
+  if (!sel) {
+    for (let i = 0; i < rows.length; i++) if (!rows[i].disabled) { sel = rows[i]; break; }
+    if (!sel) sel = rows[0] || null;
+    v27Shop.sel = sel ? sel.key : null;
+    v27Shop.qty = 1;
+  }
+  const maxQ = v27ShopMaxQty(sel);
+  if (v27Shop.qty > maxQ) v27Shop.qty = maxQ;
+  if (v27Shop.qty < 1) v27Shop.qty = 1;
+  /* 탭 */
+  const tabs = $('v27ShopTabs');
+  if (tabs && tabs.querySelectorAll) {
+    const bs = tabs.querySelectorAll('button');
+    for (let i = 0; i < bs.length; i++) {
+      const on = bs[i].dataset && bs[i].dataset.tab === v27Shop.tab;
+      bs[i].className = on ? 'on' : '';
+    }
+  }
+  /* 품목 행 */
+  const list = $('v27ShopList');
+  if (list) {
+    let h = '';
+    rows.forEach(function (r) {
+      const on = sel && r.key === sel.key;
+      const sub = (r.item.desc || '') + ' · 보유 ' + r.have;
+      h += '<button type="button" class="v27srow' + (on ? ' on' : '') + (r.disabled ? ' off' : '') + '" data-key="' + hsEsc(r.key) + '">' +
+        '<span class="v27sic">' + v27ShopIconHtml(r.key, r.item) + '</span>' +
+        '<span class="v27stx"><b>' + hsEsc(r.item.name) + '</b><small>' + hsEsc(sub) + '</small></span>' +
+        '<span class="v27spr">' + hsEsc(won(r.price)) + '</span></button>';
+    });
+    list.innerHTML = h;
+  }
+  /* 수량 · 확인 버튼 */
+  const qn = $('v27QtyNum'), qb = $('v27ShopBuy');
+  if (qn) qn.textContent = String(v27Shop.qty);
+  if (qb) {
+    if (sel) {
+      const total = sel.price * v27Shop.qty;
+      qb.textContent = sel.item.name + ' ' + v27Shop.qty + '개 ' + (v27Shop.tab === 'buy' ? '구매' : '판매') + ' (' + won(total) + ')';
+      qb.disabled = (v27Shop.tab === 'buy') ? (gold < sel.price) : (sel.have < 1);
+    } else {
+      qb.textContent = (v27Shop.tab === 'buy') ? '살 물건이 없어요' : '팔 물건이 없어요';
+      qb.disabled = true;
+    }
+  }
+  const dt = $('dText');
+  if (dt) {
+    const line = sel ? (sel.item.name + ' — ' + (sel.item.desc || '') + '\n보유 엽전: ' + won(gold) + ' · 가방 ' + bagUsed() + ' / ' + bagCap())
+      : ((v27Shop.tab === 'buy') ? '살 물건을 골라 주세요.' : '팔 물건이 없어요.');
+    dt.textContent = line;
+  }
+}
+function v27ShopSync() {
+  const win = $('v27Shop'), ov = $('ovDialog');
+  if (!win) return;
+  const d = (typeof dlg !== 'undefined') ? dlg : null;
+  const on = !!(d && d.open && ov && ov.dataset && ov.dataset.v27 === '1' && ov.dataset.trade === '1');
+  if (!on) { win.hidden = true; return; }
+  win.hidden = false;
+  if (d.shop === 'market' && v27Shop) v27ShopRenderMarket();
+  else v27ShopRenderGeneric();
+  v27LayoutShop();
+}
+/* 만물상 거래 창 열기 — 한지 창 + 사기/팔기 탭 */
+function v27MarketOpen(tab) {
+  v27Shop = { kind: 'market', tab: (tab === 'sell') ? 'sell' : 'buy', sel: null, qty: 1 };
+  openDialog({
+    name: '만물상 거래', shopTitle: '만물상 거래', pages: [''], choices: [],
+    trade: true, shop: 'market', shopBack: function () { if (typeof marketDialog === 'function') marketDialog(); }
+  });
+  return true;
+}
+function v27ShopSetTab(tab) {
+  if (!v27Shop || !dlg || dlg.shop !== 'market') return false;
+  v27Shop.tab = (tab === 'sell') ? 'sell' : 'buy';
+  v27Shop.sel = null; v27Shop.qty = 1;
+  try { AudioSys.sfx('ui'); } catch (e) {}
+  v27ShopSync();
+  return true;
+}
+function v27ShopSelect(key) {
+  if (!v27Shop || !dlg || dlg.shop !== 'market') return false;
+  v27Shop.sel = key; v27Shop.qty = 1;
+  try { AudioSys.sfx('ui'); } catch (e) {}
+  v27ShopSync();
+  return true;
+}
+function v27ShopQtyStep(delta) {
+  if (!v27Shop || !dlg || dlg.shop !== 'market') return false;
+  const rows = v27ShopRows();
+  let sel = null;
+  for (let i = 0; i < rows.length; i++) if (rows[i].key === v27Shop.sel) sel = rows[i];
+  const maxQ = v27ShopMaxQty(sel);
+  v27Shop.qty = Math.max(1, Math.min(maxQ, (v27Shop.qty || 1) + (delta < 0 ? -1 : 1)));
+  try { AudioSys.sfx('ui'); } catch (e) {}
+  v27ShopSync();
+  return true;
+}
+function v27ShopAct() {
+  if (!v27Shop || !dlg || dlg.shop !== 'market') return false;
+  const rows = v27ShopRows();
+  let sel = null;
+  for (let i = 0; i < rows.length; i++) if (rows[i].key === v27Shop.sel) sel = rows[i];
+  if (!sel) return false;
+  const qty = Math.max(1, v27Shop.qty || 1);
+  if (v27Shop.tab === 'buy') {
+    if (gold < sel.price) { showToast('골드가 모자라다'); return false; }
+    let bought = 0;
+    for (let i = 0; i < qty; i++) {
+      if (gold < sel.price) break;
+      if (!canAddItem(sel.key)) break;
+      gold -= sel.price;
+      giveItem(sel.key);
+      bought++;
+    }
+    if (bought > 0) {
+      try { AudioSys.sfx('buy'); } catch (e) {}
+      showToast(sel.item.name + ' ' + bought + '개를 샀다');
+      updateHud(); scheduleSave();
+    } else {
+      showToast('공간이 꽉 차서 살 수 없습니다. 가방을 비워 주세요', 2400);
+    }
+    v27Shop.qty = 1;
+    v27ShopSync();
+    return bought > 0;
+  }
+  const owned = bagCount(sel.key);
+  const n = Math.min(qty, owned);
+  if (n <= 0) return false;
+  const price = Math.max(1, Math.floor((sel.item.value || 4) / 2));
+  for (let i = 0; i < n; i++) { takeItem(sel.key, 1); gold += price; }
+  try { AudioSys.sfx('buy'); } catch (e) {}
+  showToast(sel.item.name + ' ' + n + '개를 팔아 ' + won(price * n) + (typeof josa === 'function' ? josa(won(price * n), '을', '를') : '을') + ' 받았다');
+  updateHud(); scheduleSave();
+  v27Shop.qty = 1;
+  v27ShopSync();
+  return true;
+}
+function v27ShopClose() {
+  try { AudioSys.sfx('ui'); } catch (e) {}
+  if (!dlg) return false;
+  if (dlg.shop === 'market' && dlg.shopBack) { dlg.shopBack(); return true; }
+  if (typeof dlg.shopBack === 'function') { dlg.shopBack(); return true; }
+  closeDialog();
+  return true;
+}
+function v27ShopPickGeneric(idx) {
+  const c = dlg && dlg.choices && dlg.choices[idx];
+  if (!c || c.disabled) { try { AudioSys.sfx('ui'); } catch (e) {} return false; }
+  try { AudioSys.sfx('ui'); } catch (e) {}
+  if (c.fn) c.fn();
+  return true;
+}
+
+/* ════════════ 이벤트 연결 ════════════ */
+function v27Closest(e, sel) {
+  try { return (e && e.target && e.target.closest) ? e.target.closest(sel) : null; } catch (err) { return null; }
+}
+function v27BindUI() {
+  if (V27_EL.back) V27_EL.back.addEventListener('click', function () { v27BackAct(); });
+  const win = $('v27Shop');
+  if (win) win.addEventListener('click', function (e) {
+    const t = v27Closest(e, 'button');
+    if (!t) return;
+    if (t.id === 'v27ShopClose') { v27ShopClose(); return; }
+    if (t.dataset && t.dataset.tab) { v27ShopSetTab(t.dataset.tab); return; }
+    if (t.id === 'v27QtyMinus') { v27ShopQtyStep(-1); return; }
+    if (t.id === 'v27QtyPlus') { v27ShopQtyStep(1); return; }
+    if (t.id === 'v27ShopBuy') { v27ShopAct(); return; }
+    const row = v27Closest(e, '.v27srow');
+    if (!row) return;
+    if (row.dataset && row.dataset.key != null) { v27ShopSelect(row.dataset.key); return; }
+    if (row.dataset && row.dataset.i != null) { v27ShopPickGeneric(parseInt(row.dataset.i, 10)); return; }
+  });
+  const mapBtn = $('v26MapBtn');
+  if (mapBtn) mapBtn.addEventListener('click', function () { try { AudioSys.unlock(); } catch (e) {} if (typeof openMapView === 'function') openMapView(); });
+}
+v27BindUI();
+
+window.__V27 = {
+  dir: V27_DIR,
+  facing: Object.assign({}, V27_FACING),
+  facingForPortrait: v27FacingForPortrait,
+  facingForName: v27FacingForName,
+  portraitUrl: Object.assign({}, V27_PORTRAIT_URL),
+  interiors: Object.keys(V27_INTERIORS),
+  interiorInfo: function (loc) { return V27_INTERIORS[loc] || null; },
+  eventSites: Object.keys(V27_EVENT_SITES),
+  eventSiteFor: function (zk, spotId) {
+    const z = (typeof v26ZoneByKey === 'function') ? v26ZoneByKey(zk) : null; const s = z ? z.spots.find(function (x) { return x.id === spotId; }) : null;
+    return v27EventSiteFor(z, s);
+  },
+  dungeonSrc: v27DungeonSrc,
+  active: v27SceneActive,
+  scene: function () { return v27Scene ? Object.assign({}, v27Scene) : null; },
+  sceneSrc: v27SceneSrc,
+  sceneTitle: v27SceneTitle,
+  enterInterior: v27EnterInterior, enterEvent: v27EnterEvent, enterDungeonEntrance: v27EnterDungeonEntrance,
+  exitScene: v27ExitScene, afterOverlay: v27AfterOverlay,
+  spotTap: v27SpotTap, back: v27BackAct,
+  dialogIsFull: v27DialogIsFull,
+  decorate: v27DecorateDialog,
+  dialogEls: function () {
+    const ov = $('ovDialog'); const p = $('dPortrait'); const ch = $('dChoices'); const wn = $('v27Shop');
+    return {
+      v27: ov && ov.dataset ? ov.dataset.v27 : '', trade: ov && ov.dataset ? ov.dataset.trade : '', facing: ov && ov.dataset ? ov.dataset.facing : '',
+      portrait: ov && ov.dataset ? ov.dataset.portrait : '', stageScene: V27_EL.stage && V27_EL.stage.dataset ? V27_EL.stage.dataset.scene : '',
+      stageDialog: V27_EL.stage && V27_EL.stage.dataset ? V27_EL.stage.dataset.dialog : '',
+      shopOpen: !!(wn && !wn.hidden), shopMode: wn && wn.dataset ? wn.dataset.mode : '', shopTitle: ($('v27ShopTitle') && $('v27ShopTitle').textContent) || '',
+      shopGold: ($('v27ShopGold') && $('v27ShopGold').textContent) || '', shopQty: ($('v27QtyNum') && $('v27QtyNum').textContent) || '',
+      buyLabel: ($('v27ShopBuy') && $('v27ShopBuy').textContent) || '', list: ($('v27ShopList') && $('v27ShopList').innerHTML) || '',
+      text: ($('dText') && $('dText').textContent) || '', name: ($('dName') && $('dName').textContent) || '',
+      choicesHidden: ch ? !!ch.hidden : null, choicesPosition: ch && ch.style ? ch.style.position : '', portraitSide: p ? (p.className || '') : ''
+    };
+  },
+  shop: function () { return v27Shop ? Object.assign({}, v27Shop) : null; },
+  marketOpen: v27MarketOpen, shopSetTab: v27ShopSetTab, shopSelect: v27ShopSelect, shopQtyStep: v27ShopQtyStep, shopAct: v27ShopAct, shopClose: v27ShopClose,
+  shopPick: v27ShopPickGeneric, shopRows: v27ShopRows,
+  sceneBar: function () { return { hidden: !!(V27_EL.bar && V27_EL.bar.hidden), label: (V27_EL.name && V27_EL.name.textContent) || '', back: (V27_EL.back && V27_EL.back.textContent) || '' }; }
 };
 
 
@@ -25965,8 +26891,10 @@ function applySave(d, legacy) {
   clampVitals();
   /* v2.5.0 : 예전 저장에서 이미 던전을 정화했다면 남은 랜드마크(다리·낚시터·금고)도 같이 열어 준다 */
   if (typeof v250CheckLandmarkTriggers === 'function') v250CheckLandmarkTriggers(true);
-  /* v2.6.1 : 저장된 월드 뷰 구역·시간대 복원 (옛 저장에는 stage 가 없어 마을·새벽 그대로) */
+  /* v2.6.1 : 저장된 월드 뷰 구역·시간대 복원 (옛 저장에는 stage 가 없어 마을·새벽 그대로)
+     v2.7.0 : stage 가 없는 저장(또는 이전 게임의 값이 남아 있는 경우)은 반드시 마을·새벽으로 되돌린다 */
   if (d.stage && typeof v26RestoreStage === 'function') v26RestoreStage(d.stage);
+  else if (typeof v26ResetStage === 'function') v26ResetStage();
 }
 function loadGame(slot) {
   const sn = clamp(slot || activeSlot || 1, 1, 3);
