@@ -3005,6 +3005,7 @@
   #ovTitle .titlelogo .t27-logo { display: block; width: clamp(150px, 24vw, 240px); height: auto; margin: 0 auto; filter: drop-shadow(0 3px 6px rgba(40, 16, 4, .55)) drop-shadow(0 0 14px rgba(255, 226, 170, .35)); }
   /* v2.7.1 : 새 타이틀은 화면 전체를 덮는 풀스크린(fixed) — 휴대폰에서도 일러스트가 화면 가득 */
   body.title-on { padding: 0; overflow: hidden; }
+  body.title-on .pad, body.title-on .hint, body.title-on .brand, body.title-on .ctxline { display: none !important; }
   body.title-on #ovTitle { position: fixed; inset: 0; z-index: 40; }
   body.title-on #ovTitle .titlebg { inset: 0; }
   #ovTitle .titlemenu.t27menu {
