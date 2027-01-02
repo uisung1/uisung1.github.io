@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>새벽골 미리보기 프레임 (390×844 / 844×390 캡처용)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14110d; }
+  body { display: flex; align-items: center; justify-content: center; }
+  iframe { display: block; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+<script>
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get('w') || '390', 10), h = parseInt(q.get('h') || '844', 10);
+  var f = document.createElement('iframe');
+  f.id = 'pv';
+  f.width = w; f.height = h;
+  f.style.width = w + 'px'; f.style.height = h + 'px';
+  f.src = q.get('u') || './?v=271';
+  document.body.appendChild(f);
+</script>
+</body>
+</html>
